@@ -1,0 +1,31 @@
+id = "pub:pdf:claims-ledger"
+kind = "pub_target"
+title = "Publication Sink: Master Claims & Grounding Ledger PDF"
+chapter = "ch00"
+section = "PUB.4"
+seq_order = 904
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "gh_pages"
+sensitivity = "spec_body_and_grounding"
+published_paths = ["pdfs/crm_vol3_claims_ledger.pdf"]
+outputs = [
+  "build/tex/crm_vol3_claims_ledger.pdf",
+  "build/gh_pages/pdfs/crm_vol3_claims_ledger.pdf"
+]
+
+[edges]
+logical_dep = [
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+  "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

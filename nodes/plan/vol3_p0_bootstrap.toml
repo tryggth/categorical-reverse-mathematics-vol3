@@ -1,0 +1,47 @@
+id = "plan:vol3-p0-bootstrap"
+kind = "work_item"
+title = "Phase 0 Bootstrap: Dual-Pin 5-Fiber Pipeline, AST Gates R1-R4, & Ch. 1 §1.1 Slice"
+chapter = "ch01"
+section = "1.1"
+seq_order = 1
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains"
+milestone_num = 1
+slice_code = "Phase 0"
+target_modules = [
+  "HomotopyCRM.Vol3.UpperSetQuantale",
+  "HomotopyCRM.Vol3.RobustCutRankTouchstone",
+  "HomotopyCRM.Vol3.BoundarySharpness"
+]
+deliverable_nodes = [
+  "vol1:def:residuum",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "sym:witness-quantale",
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "ch01:claim:caramello-nakata-higuchi-pauly-principality-split",
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+  "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+  "ch01:claim:atg-strassen-smith-quantitative-currency",
+  "ch01:prose:vol3-2crm-overture-roadmap",
+  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+]
+guardrails = [
+  "weihrauch_vs_medvedev_tagging",
+  "geometric_1crm_principality_vs_2crm_pi3",
+  "atg_preprint_scientific_neutrality"
+]
+summary = "Bootstrap dual-pin Vol. III 5-fiber DuckDB pipeline, four WO-006 red-teaming gates (R1-R4, including AST Gate R2 anti-triviality), Five Celestial North Stars, native Yoneda AI Capsule, and the 13-node Ch. 1 §1.1 Witness-Quantale + Boundary-Sharpness + ATG Pocket Slice."
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

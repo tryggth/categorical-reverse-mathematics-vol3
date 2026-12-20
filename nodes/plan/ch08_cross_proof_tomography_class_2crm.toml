@@ -1,0 +1,25 @@
+id = "plan:ch08-cross-proof-tomography-class-2crm"
+kind = "work_item"
+title = "Chapter 8: Comparative .olean/Comonadic Proof Tomography ([Alp26] vs. ATG) & Class-Level 2-CRM"
+chapter = "ch08"
+section = "8.1"
+seq_order = 9
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM"
+milestone_num = 8
+slice_code = "Ch. 8"
+target_modules = ["HomotopyCRM.Vol3.CrossProofTomography"]
+deliverable_nodes = ["ch08:thm:cross-proof-tomography-class-unraveling"]
+guardrails = ["eltop_cic_vs_2ltt_univalence", "ltt_eff_muchnik_meets"]
+summary = "North Star IV (Tao's 'Math 2.0' Concept Compression Under Proof Abundance): comparative .olean and comonadic-kernel Proof Tomography across [Alp26] vs. ATG, plus class-level 2-CRM across (C, S) and ElTop_infty."
+
+[edges]
+logical_dep = ["plan:ch07-atg-spectral-wire-scotoma"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

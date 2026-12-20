@@ -1,0 +1,67 @@
+id = "ch01:claim:atg-strassen-smith-quantitative-currency"
+kind = "inline_claim"
+title = "External Benchmark: Strassen Spectrum, Feng, Gunter, & OpenAI ATG Preprint Scope"
+chapter = "ch01"
+section = "1.1"
+seq_order = 70
+axis = "atg_probes"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["strassen1988_spectrum", "feng2026_atg", "gunter2026_atg", "openai2026_atg"]
+
+[spec]
+statement = "Genre-signposted Cohort III benchmark strictly enforcing scientific neutrality (Guardrail atg_preprint_scientific_neutrality): indexes Strassen (1988, asymptotic spectrum), Feng (2026, arXiv:2612.21913), Gunter (2026), and OpenAI (2026) strictly as preliminary external preprint benchmarks motivating integral/spectral cut-rank and Smith probes, without endorsing unrefereed number-theoretic claims."
+
+[body]
+index_entries = [
+  "ATG benchmark!scientific neutrality"
+]
+tex = """
+\\begin{inlineclaim}[External Benchmark: Strassen Spectrum and ATG Quantitative Currency]\\label{ch01:claim:atg-strassen-smith-quantitative-currency}%
+\\uses{ch01:thm:atg-robust-cut-rank-divisibility-pincer,ch01:cex:rational-similarity-scotoma-vs-integral-smith}%
+\\emph{Genre Signpost (Scientific Neutrality):} Under Guardrail \\texttt{atg\\_preprint\\_scientific\\_neutrality}, the mechanized algebraic results of Theorem~\\ref{ch01:thm:atg-robust-cut-rank-divisibility-pincer} and Counterexample~\\ref{ch01:cex:rational-similarity-scotoma-vs-integral-smith} motivate quantitative proof-tomography currencies indexed against Strassen's asymptotic spectrum~\\cite[pp.~102--152]{strassen1988_spectrum} and three external preliminary preprints: Feng~\\cite[\\texttt{arXiv:2612.21913}]{feng2026_atg}, Gunter~\\cite[\\S\\S 1--2]{gunter2026_atg}, and OpenAI~\\cite[preliminary benchmark notes]{openai2026_atg}. No unrefereed number-theoretic claims from those preprints are asserted or endorsed in Volume~III; all formal claims rely solely on their explicit algebraic hypotheses.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Quantitative Cut-Rank / Divisibility", "Integral Invariant Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "strassen1988_spectrum"
+locator = "pp. 102--152"
+purpose = "Asymptotic spectrum of tensors motivating spectral restriction probes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "feng2026_atg"
+locator = "arXiv:2612.21913"
+purpose = "Preliminary external preprint benchmark (neutral scoping only)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gunter2026_atg"
+locator = "Sec. 1--2"
+purpose = "Preliminary external preprint benchmark on integral Smith probes (neutral scoping only)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "openai2026_atg"
+locator = "Sec. 1 (preliminary benchmark notes)"
+purpose = "Preliminary external preprint benchmark cited strictly with scientific neutrality"
+
+[edges]
+logical_dep = [
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+]
+lean_dep = []
+curriculum = [
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+]
+prose_paraphrase = []

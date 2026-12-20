@@ -1,0 +1,71 @@
+# Cross-Volume Precision Guardrails for Categorical Reverse Mathematics — Volume III
+
+[[guardrail]]
+id = "nom_not_iac"
+title = "Schanuel Nominal Topos Refutes Internal Choice"
+statement = "In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC."
+latex = "\\mathbf{Nom} = \\mathbf{Cont}(\\mathrm{Sym}(\\mathbb{N})) \\models \\mathrm{LEM} \\wedge \\neg\\mathrm{IAC}"
+anchor = "vol1:rem:anchor-witnesses"
+
+[[guardrail]]
+id = "ltt_eff_muchnik_meets"
+title = "Muchnik Meets in the Effective Topos Sublattice"
+statement = "In the Lawvere-Tierney topology lattice LTT(Eff), non-trivial Muchnik meets strictly dominate the identity topology: j_{O_1} /\\ j_{O_2} > id_Omega."
+latex = "\\mathrm{In}\\;\\mathrm{LTT}(\\mathcal{E}\\mathrm{ff}),\\; j_{\\mathcal{O}_1} \\wedge j_{\\mathcal{O}_2} > \\mathrm{id}_\\Omega"
+anchor = "vol1:def:doctrinal-philosophy"
+
+[[guardrail]]
+id = "global_section_dc"
+title = "Global-Section Dependent Choice via Epic First Projection"
+statement = "Global-section Dependent Choice (DC) is formulated via epic first projection pr_1 : R ->> X."
+latex = "\\mathrm{DC}\\;\\text{via epic}\\; \\mathrm{pr}_1 : R \\twoheadrightarrow X"
+anchor = "vol1:ch:choice-atlas"
+
+[[guardrail]]
+id = "eltop_cic_vs_2ltt_univalence"
+title = "ElTop_infty Chosen Universes and CIC vs. External 2LTT Univalence"
+statement = "Chosen cumulative hierarchies (S_n, u_n) in ElTop_infty are not equivalent to existential HasEnoughUniverses; global UIP collapses U^f into U^s and blocks Boolean univalence inside CIC, whereas 2LTT validates univalence externally in cSet/KernelArena."
+latex = "\\mathrm{UIP} \\implies \\neg\\mathrm{UA}_{\\mathbf{2}},\\quad (S_n, u_n) \\not\\simeq \\exists\\text{-Univ}"
+anchor = "vol2:ch09:thm:uip-blocks-bool-univalence"
+
+[[guardrail]]
+id = "weihrauch_vs_medvedev_tagging"
+title = "Weihrauch Single-Oracle Degrees vs. Medvedev Index-Tagged Residuals"
+statement = "Non-Brouwerian Weihrauch single-oracle degrees W must never be conflated with index-tagged n^f Medvedev Brouwerian mass-problem residuals M, where explicit program tags restore principal least oracle sets."
+latex = "\\mathcal{W}\\;(\\text{untagged, non-Brouwerian}) \\neq \\mathfrak{M}\\;(\\text{tagged } n\\hat{}f\\text{, Brouwerian})"
+anchor = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+
+[[guardrail]]
+id = "geometric_1crm_principality_vs_2crm_pi3"
+title = "Geometric / j-Transparent 1-CRM Principality vs. Pi_3 and 2-CRM Antichains"
+statement = "Geometric and j-transparent 1-CRM axioms admit principal least local operators, whereas non-transparent Pi_3 realizability formulas and proof-level 2-CRM witness translations generate non-principal upper-set quantale Pareto antichains."
+latex = "\\mathrm{1\\text{-}CRM}\\;(j\\text{-transp., principal}) \\neq \\mathrm{2\\text{-}CRM}/\\Pi_3\\;(\\mathcal{U}(\\mathrm{Ext}(T_0))\\text{ antichains})"
+anchor = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+
+[[guardrail]]
+id = "nonopen_pi2_joins_vs_etale_giraud"
+title = "Non-Open Pi_2-Subtopos Joins vs. Etale Giraud Descent"
+statement = "1-conservative geometric surjections and non-open Pi_2-subtopos joins must not be conflated with etale Giraud descent or connected/hyperconnected 2-conservativity."
+latex = "\\text{1-cons.}\\;\\Pi_2\\text{-joins} \\neq \\text{etale Giraud / connected 2-cons.}"
+anchor = "vol2:ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+
+[[guardrail]]
+id = "lax_comma_comonadic_vs_symmetric_pullback"
+title = "Directed Lax-Comma Descent vs. Collapsed Symmetric 2-Pullbacks"
+statement = "Symmetric 2-pullbacks collapse on the four-point circle poset Q_Y; recovering Bool.not holonomy and the universal comonadic Giraud kernel ker(p^*) requires directed lax-comma descent (p downarrow p)."
+latex = "(p \\downarrow p)\\;\\&\\;\\ker(p^*) \\neq \\text{symmetric 2-pullback on } Q_Y"
+anchor = "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+
+[[guardrail]]
+id = "degree2_baer_vs_higher_bitorsors"
+title = "Untwisted Degree-2 Baer Sums vs. Higher Inner-Twisted Bitorsors"
+statement = "Abelian untwisted degree-2 Baer sums (S_2 ~= Z/2Z) do not generalize naively to degree n >= 3, which require inner-twisted (Aut(U_2), Aut(U_1))-bitorsors and the coherent discriminant Disc(U) = Fr_n(U)/A_n."
+latex = "S_2 \\cong \\mathbb{Z}/2\\mathbb{Z}\\;(\\text{Baer}) \\neq n \\ge 3\\;(\\text{bitorsors, } \\mathrm{Disc}(U)=\\mathrm{Fr}_n(U)/A_n)"
+anchor = "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+
+[[guardrail]]
+id = "atg_preprint_scientific_neutrality"
+title = "Scientific Neutrality on External [Alp26] / ATG Preprints"
+statement = "External [Alp26] and ATG number-theoretic preprints are referenced strictly as preliminary external benchmarks; formal claims verify integral/spectral cut-rank and Smith invariants solely under explicit algebraic hypotheses without endorsing unrefereed number-theoretic claims."
+latex = "\\text{ATG benchmarks: explicit algebraic hypotheses only (neutral on unrefereed claims)}"
+anchor = "ch01:claim:atg-strassen-smith-quantitative-currency"

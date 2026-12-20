@@ -1,0 +1,52 @@
+id = "pub:web:observatory"
+kind = "pub_target"
+title = "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)"
+chapter = "ch00"
+section = "PUB.2"
+seq_order = 902
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "gh_pages"
+sensitivity = "spec_body_and_grounding"
+published_paths = [
+  "index.html",
+  "data/network.json",
+  "badges/observatory.svg",
+  "badges/ai_capsule.svg",
+  "llms.txt",
+  "ai/CAPSULE_INDEX.json",
+  "ai/claims.skeleton.jsonl",
+  "ai/declarations.lean4.jsonl",
+  "ai/touchstones.yoneda.jsonl",
+  "ai/croissant.json"
+]
+outputs = [
+  "build/gh_pages/index.html",
+  "build/gh_pages/styles.css",
+  "build/gh_pages/app.js",
+  "build/gh_pages/data/network.json",
+  "build/gh_pages/badges/observatory.svg",
+  "build/gh_pages/badges/ai_capsule.svg",
+  "build/gh_pages/llms.txt",
+  "build/gh_pages/ai/CAPSULE_INDEX.json",
+  "build/gh_pages/ai/claims.skeleton.jsonl",
+  "build/gh_pages/ai/declarations.lean4.jsonl",
+  "build/gh_pages/ai/touchstones.yoneda.jsonl",
+  "build/gh_pages/ai/croissant.json",
+  "build/crm_vol3_yoneda_ai_capsule.tar.gz",
+  "build/gh_pages/.nojekyll"
+]
+
+[edges]
+logical_dep = [
+  "plan:vol3-p0-bootstrap",
+  "ch01:prose:vol3-2crm-overture-roadmap",
+  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+]
+lean_dep = []
+curriculum = ["ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"]
+prose_paraphrase = []

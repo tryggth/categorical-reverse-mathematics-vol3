@@ -1,0 +1,219 @@
+id = "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+kind = "counterexample"
+title = "Rational Similarity Scotoma vs. Integral Smith Invariant Separation"
+chapter = "ch01"
+section = "1.1"
+seq_order = 60
+axis = "atg_probes"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["strassen1988_spectrum", "gunter2026_atg"]
+
+[spec]
+statement = "Purely constructively in Lean 4 Init (Emerald, 0 axioms): (i) U_p = [[1, 1], [1, 1 + p]] has coprime entries yet is SL_2(Z)-equivalent to diag(1, p). (ii) For all odd p ≥ 3, A_p = diag(p, ..., p, -p) and B_p = p I_p - 2 J_p satisfy A_p^2 = p^2 I_p = B_p^2 and Tr(A_p) = Tr(B_p) = p(p - 2), while p ∣ (A_p)_{ij} for all i, j and ¬(p ∣ (B_p)_{0,1}), preventing any integral equivalence U A_p V = B_p. (iii) Explicitly at p = 3, B_3 P_3 = P_3 A_3 with det(P_3) = 3 ≠ 0 (GL_3(Q)-similar), U_3 B_3 V_3 = diag(1, 3, 9) with det(U_3) = -1, det(V_3) = 1, and the local Smith reciprocal mean (exact unreduced rational pair (num, den) under cross-multiplication ratPairEq) separates ratPairEq (smithRecipMean 3 [1,1,1]) (1, 3) and ratPairEq (smithRecipMean 3 [0,1,2]) (13, 27) via ¬ ratPairEq (smithRecipMean 3 [1,1,1]) (smithRecipMean 3 [0,1,2])."
+owned_declarations = [
+  "HomotopyCRM.Vol3.matUp",
+  "HomotopyCRM.Vol3.matSL2L",
+  "HomotopyCRM.Vol3.matSL2R",
+  "HomotopyCRM.Vol3.matAp",
+  "HomotopyCRM.Vol3.matBp",
+  "HomotopyCRM.Vol3.matP3",
+  "HomotopyCRM.Vol3.matU3Smith",
+  "HomotopyCRM.Vol3.matV3Smith",
+  "HomotopyCRM.Vol3.matTrace",
+  "HomotopyCRM.Vol3.smithRecipMean",
+  "HomotopyCRM.Vol3.ratPairEq",
+  "HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith",
+  "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.RobustCutRankTouchstone"
+imports = ["HomotopyCRM.EmeraldInt"]
+decl_names = [
+  "HomotopyCRM.Vol3.matUp",
+  "HomotopyCRM.Vol3.matSL2L",
+  "HomotopyCRM.Vol3.matSL2R",
+  "HomotopyCRM.Vol3.matAp",
+  "HomotopyCRM.Vol3.matBp",
+  "HomotopyCRM.Vol3.matP3",
+  "HomotopyCRM.Vol3.matU3Smith",
+  "HomotopyCRM.Vol3.matV3Smith",
+  "HomotopyCRM.Vol3.matTrace",
+  "HomotopyCRM.Vol3.smithRecipMean",
+  "HomotopyCRM.Vol3.ratPairEq",
+  "HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith",
+  "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Unimodularly reducible coprime matrix `U_p = [[1, 1], [1, 1 + p]]`. -/
+def matUp (p : Int) : Fin 2 → Fin 2 → Int := fun i j => match i.val, j.val with | 1, 1 => 1 + p | _, _ => 1
+/-- Left `SL₂(ℤ)` factor `[[1, 0], [-1, 1]]`. -/
+def matSL2L : Fin 2 → Fin 2 → Int := fun i j => match i.val, j.val with | 0, 0 | 1, 1 => 1 | 1, 0 => -1 | _, _ => 0
+/-- Right `SL₂(ℤ)` factor `[[1, -1], [0, 1]]`. -/
+def matSL2R : Fin 2 → Fin 2 → Int := fun i j => match i.val, j.val with | 0, 0 | 1, 1 => 1 | 0, 1 => -1 | _, _ => 0
+/-- Diagonal matrix `A_p = diag(p, …, p, -p)`. -/
+def matAp (p : Nat) : Fin p → Fin p → Int := fun i j => match Nat.decEq i.val j.val with | isTrue _ => (match Nat.decEq (i.val + 1) p with | isTrue _ => -(Int.ofNat p) | isFalse _ => Int.ofNat p) | isFalse _ => 0
+/-- Matrix `B_p = p I_p - 2 J_p`. -/
+def matBp (p : Nat) : Fin p → Fin p → Int := fun i j => (match Nat.decEq i.val j.val with | isTrue _ => Int.ofNat p | isFalse _ => 0) - 2
+/-- Rational similarity intertwiner `P_3` with `B_3 P_3 = P_3 A_3` and `det P_3 = 3`. -/
+def matP3 : Fin 3 → Fin 3 → Int := fun i j => match i.val, j.val with | 0, _ => 1 | 1, 0 => -1 | 1, 2 => 1 | 2, 1 => -1 | 2, 2 => 1 | _, _ => 0
+/-- Left unimodular Smith factor `U_3` (`det = -1`). -/
+def matU3Smith : Fin 3 → Fin 3 → Int := fun i j => match i.val, j.val with | 0, 0 => 1 | 1, 0 => -2 | 1, 1 => -1 | 2, 0 => -2 | 2, 1 => -2 | 2, 2 => 1 | _, _ => 0
+/-- Right unimodular Smith factor `V_3` (`det = 1`). -/
+def matV3Smith : Fin 3 → Fin 3 → Int := fun i j => match i.val, j.val with | 0, 0 => 1 | 0, 1 => 2 | 0, 2 => -2 | 1, 1 => 1 | 1, 2 => -2 | 2, 2 => 1 | _, _ => 0
+/-- Matrix trace over `Int`. -/
+def matTrace {n : Nat} (A : Fin n → Fin n → Int) : Int := sumFin (fun i => A i i)
+/-- Local `p`-adic Smith reciprocal mean `S_p` as exact unreduced rational pair `(num, den)`. -/
+def smithRecipMean (p : Nat) (exps : List Nat) : Nat × Nat := let s := exps.foldl (fun (acc : Nat × Nat) e => let d := p ^ e; (acc.1 * d + acc.2, acc.2 * d)) (0, 1); (s.1, s.2 * exps.length)
+/-- Exact rational-pair equality via cross-multiplication (`0` axioms). -/
+def ratPairEq (a b : Nat × Nat) : Prop := a.1 * b.2 = b.1 * a.2
+/-- Rational similarity scotoma vs. integral Smith invariant separation (Emerald, 0 axioms). -/
+theorem rational_similarity_scotoma_vs_integral_smith :
+    (∀ p : Int, (∀ d : Int, (∀ i j, d ∣ matUp p i j) → d ∣ 1) ∧ intDet matSL2L = 1 ∧ intDet matSL2R = 1 ∧
+      ∀ i j, matMul (matMul matSL2L (matUp p)) matSL2R i j = match i.val, j.val with | 0, 0 => 1 | 1, 1 => p | _, _ => 0) ∧
+    (∀ (p : Nat) (_hp : p ≥ 3) (_hodd : p % 2 = 1),
+      (∀ i j, matMul (matAp p) (matAp p) i j = match Nat.decEq i.val j.val with | isTrue _ => (Int.ofNat p) ^ 2 | isFalse _ => 0) ∧
+      (∀ i j, matMul (matBp p) (matBp p) i j = match Nat.decEq i.val j.val with | isTrue _ => (Int.ofNat p) ^ 2 | isFalse _ => 0) ∧
+      matTrace (matAp p) = matTrace (matBp p) ∧
+      (∀ U V : Fin p → Fin p → Int, ¬ ∀ i j, matMul (matMul U (matAp p)) V i j = matBp p i j) ∧
+      p ^ 2 < 2 * p ^ 2 - 2 * p + 1) ∧
+    ((∀ i j, matMul (matBp 3) matP3 i j = matMul matP3 (matAp 3) i j) ∧
+      intDet matP3 = 3 ∧ intDet matU3Smith = -1 ∧ intDet matV3Smith = 1 ∧
+      (∀ i j, matMul (matMul matU3Smith (matBp 3)) matV3Smith i j = match i.val, j.val with | 0, 0 => 1 | 1, 1 => 3 | 2, 2 => 9 | _, _ => 0) ∧
+      ¬ ratPairEq (smithRecipMean 3 [1, 1, 1]) (smithRecipMean 3 [0, 1, 2])) := by
+  {{LEAN_BODY}}
+/-- Gate R2 inhabitation witness at `p = 3`. -/
+theorem rational_similarity_scotoma_inhabited :
+    intDet matP3 = 3 ∧ intDet matU3Smith = -1 ∧ intDet matV3Smith = 1 ∧
+    ratPairEq (smithRecipMean 3 [1, 1, 1]) (1, 3) ∧ ratPairEq (smithRecipMean 3 [0, 1, 2]) (13, 27) :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith' does not depend on any axioms -/\n#guard_msgs in\n#print axioms rational_similarity_scotoma_vs_integral_smith",
+  "/-- info: 'HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms rational_similarity_scotoma_inhabited"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_⟩
+  · intro p; refine ⟨fun d hd => hd ⟨0, Nat.zero_lt_succ 1⟩ ⟨0, Nat.zero_lt_succ 1⟩, rfl, rfl, ?_⟩
+    rintro ⟨iv, hi⟩ ⟨jv, hj⟩; cases iv with
+    | zero => (cases jv with
+      | zero => change (1 * 1 + (0 * 1 + 0)) * 1 + ((1 * 1 + (0 * (1 + p) + 0)) * 0 + 0) = 1; rw [Int.add_zero, Int.add_zero, Int.mul_zero, Int.add_zero]; rfl
+      | succ j1 => (cases j1 with | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) hj) | zero => change (1 * 1 + (0 * 1 + 0)) * (-1) + ((1 * 1 + (0 * (1 + p) + 0)) * 1 + 0) = 0; rw [z_zero_mul (1 + p)]; rfl))
+    | succ i1 => (cases i1 with | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) hi) | zero => (cases jv with
+      | zero => change ((-1) * 1 + (1 * 1 + 0)) * 1 + (((-1) * 1 + (1 * (1 + p) + 0)) * 0 + 0) = 0; rw [Int.add_zero, Int.add_zero, Int.mul_zero, Int.add_zero]; rfl
+      | succ j1 => (cases j1 with | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) hj) | zero => change ((-1) * 1 + (1 * 1 + 0)) * (-1) + (((-1) * 1 + (1 * (1 + p) + 0)) * 1 + 0) = p; rw [Int.add_zero, Int.add_zero, Int.add_zero, z_one_mul, z_mul_one, z_mul_one, z_add_comm (-1) 1, z_add_neg, z_zero_mul, z_zero_add, z_one_mul, z_add_comm (-1) (1 + p), z_add_assoc 1 p (-1), z_add_comm p (-1), ← z_add_assoc 1 (-1) p, z_add_neg, z_zero_add])))
+  · intro p hp _
+    have hsum_id : ∀ {n : Nat} (a : Fin n) (c : Int), sumFin (fun t : Fin n => match Nat.decEq a.val t.val with | isTrue _ => c | isFalse _ => 0) = c := by
+      intro n; induction n with | zero => intro a _; exact Fin.elim0 a | succ _ ih =>
+        rintro ⟨av, hav⟩ c; cases av with
+        | zero => dsimp only [sumFin]; exact (congrArg (c + ·) (sumFin_zero _ fun i => by cases Nat.decEq 0 (i.val + 1) with | isTrue h => exact False.elim (Nat.noConfusion h) | isFalse _ => rfl)).trans (Int.add_zero c)
+        | succ k =>
+          rw [sumFin_succ]; dsimp only; cases Nat.decEq (k + 1) 0 with | isTrue h => exact False.elim (Nat.noConfusion h) | isFalse _ => rw [z_zero_add]; refine (sumFin_congr ?_).trans (ih ⟨k, Nat.lt_of_succ_lt_succ hav⟩ c); intro i; dsimp only; cases Nat.decEq (k + 1) (i.val + 1) with | isTrue h => (cases Nat.decEq k i.val with | isTrue _ => rfl | isFalse h2 => exact False.elim (h2 (Nat.succ.inj h))) | isFalse h => (cases Nat.decEq k i.val with | isTrue h2 => exact False.elim (h (congrArg Nat.succ h2)) | isFalse _ => rfl)
+    have hsum_c : ∀ {n : Nat} (c : Int), sumFin (fun _ : Fin n => c) = Int.ofNat n * c := by
+      intro n; induction n with | zero => intro c; exact (z_zero_mul c).symm | succ m ih => intro c; dsimp only [sumFin]; rw [ih c]; exact (congrArg (· + Int.ofNat m * c) (z_one_mul c).symm).trans ((z_add_mul 1 (Int.ofNat m) c).symm.trans (congrArg (· * c) (z_add_comm 1 (Int.ofNat m))))
+    have hquad : p ^ 2 < 2 * p ^ 2 - 2 * p + 1 := by
+      have h2p : 2 * p < p * p := by
+        cases p with
+        | zero => exact False.elim (Nat.not_lt_zero _ hp)
+        | succ p1 => cases p1 with
+          | zero => exact False.elim (Nat.not_lt_of_le hp (Nat.succ_lt_succ (Nat.zero_lt_succ 1)))
+          | succ p2 => cases p2 with
+            | zero => exact False.elim (Nat.not_lt_of_le hp (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))))
+            | succ k =>
+              rw [n_two_mul (k + 3)]; change k + 3 + (k + 3) < (k + 3) * (k + 3)
+              rw [n_add_mul k 3 (k + 3), n_add_mul 2 1 (k + 3), n_two_mul (k + 3), Nat.one_mul]
+              exact Nat.lt_of_succ_le (by rw [Nat.add_comm (k * (k + 3)) _, n_add_assoc (k + 3 + (k + 3)), Nat.add_comm (k + 3) (k * (k + 3))]; exact Nat.add_le_add_left (Nat.succ_le_succ (Nat.zero_le _)) _)
+      have hsq : p ^ 2 = p * p := by change 1 * p * p = p * p; rw [Nat.one_mul]
+      rw [hsq, n_two_mul (p * p)]; have hdiff := n_add_sub_cancel (Nat.le_of_lt h2p)
+      have hsub_eq : (p * p + p * p) - 2 * p = (p * p - 2 * p) + p * p := n_eq_of_add_r (c := 2 * p) (by
+        rw [Nat.add_comm ((p * p + p * p) - 2 * p), n_add_sub_cancel (Nat.le_trans (Nat.le_of_lt h2p) (Nat.le_add_right _ _)),
+            n_add_assoc (p * p - 2 * p) (p * p) (2 * p), Nat.add_comm (p * p) (2 * p), ← n_add_assoc (p * p - 2 * p) (2 * p), Nat.add_comm (p * p - 2 * p) (2 * p), hdiff])
+      rw [hsub_eq]; exact Nat.lt_of_le_of_lt (Nat.le_add_left _ _) (Nat.lt_succ_self _)
+    refine ⟨fun i j => ?_, fun i j => ?_, ?_, fun U V hEq => ?_, hquad⟩
+    · dsimp only [matMul, matAp]; cases Nat.decEq i.val j.val with
+      | isTrue hij =>
+        dsimp only; refine (sumFin_congr fun t => ?_).trans (hsum_id i ((Int.ofNat p) ^ 2))
+        cases Nat.decEq i.val t.val with
+        | isFalse _ => exact z_zero_mul _
+        | isTrue hit => (cases Nat.decEq t.val j.val with | isFalse h => exact False.elim (h (hit.symm.trans hij)) | isTrue _ =>
+          cases Nat.decEq (i.val + 1) p with
+          | isTrue hi1 => (cases Nat.decEq (t.val + 1) p with | isTrue _ => change (-Int.ofNat p) * (-Int.ofNat p) = (Int.ofNat p) ^ 2; rw [z_neg_mul, z_mul_neg, z_neg_neg, z_natCast_pow]; exact congrArg Int.ofNat (congrArg (· * p) (Nat.one_mul p).symm) | isFalse ht1 => exact False.elim (ht1 (by rw [← hit]; exact hi1)))
+          | isFalse hi1 => (cases Nat.decEq (t.val + 1) p with | isTrue ht1 => exact False.elim (hi1 (by rw [hit]; exact ht1)) | isFalse _ => change Int.ofNat p * Int.ofNat p = (Int.ofNat p) ^ 2; rw [z_natCast_pow]; exact congrArg Int.ofNat (congrArg (· * p) (Nat.one_mul p).symm)))
+      | isFalse hij => exact sumFin_zero _ fun t => by cases Nat.decEq i.val t.val with | isFalse _ => exact z_zero_mul _ | isTrue hit => (cases Nat.decEq t.val j.val with | isTrue htj => exact False.elim (hij (hit.trans htj)) | isFalse _ => exact Int.mul_zero _)
+    · let d : Fin p → Fin p → Int := fun a b => match Nat.decEq a.val b.val with | isTrue _ => Int.ofNat p | isFalse _ => 0
+      have hmul2 : ∀ a b : Int, (a - 2) * (b - 2) = a * b + ((-2) * a + ((-2) * b + 4)) := fun a b => by rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, z_add_mul, z_mul_add, z_mul_add, z_mul_comm a (-2), show (-2 : Int) * (-2) = 4 from rfl, z_add_assoc]
+      have hstep0 : matMul (matBp p) (matBp p) i j = sumFin (fun t => d i t * d t j + ((-2) * d i t + ((-2) * d t j + 4))) := sumFin_congr fun t => by dsimp only [matBp, d]; cases Nat.decEq i.val t.val with | isTrue _ => (cases Nat.decEq t.val j.val with | isTrue _ => exact hmul2 _ _ | isFalse _ => exact hmul2 _ _) | isFalse _ => (cases Nat.decEq t.val j.val with | isTrue _ => exact hmul2 _ _ | isFalse _ => exact hmul2 _ _)
+      have hd1 : sumFin (fun t => d i t) = Int.ofNat p := hsum_id i _
+      have hd2 : sumFin (fun t => d t j) = Int.ofNat p := (sumFin_congr fun t => by dsimp only [d]; cases Nat.decEq t.val j.val with | isTrue h => (cases Nat.decEq j.val t.val with | isTrue _ => rfl | isFalse h2 => exact False.elim (h2 h.symm)) | isFalse h => (cases Nat.decEq j.val t.val with | isTrue h2 => exact False.elim (h h2.symm) | isFalse _ => rfl)).trans (hsum_id j _)
+      have h4 : (-2) * Int.ofNat p + ((-2) * Int.ofNat p + Int.ofNat p * 4) = 0 := by rw [z_mul_comm (Int.ofNat p) 4, ← z_add_assoc, ← z_add_mul, ← z_add_mul]; exact z_zero_mul _
+      rw [hstep0, sumFin_add, sumFin_add, sumFin_add, sumFin_mul, sumFin_mul, hd1, hd2, hsum_c, h4, Int.add_zero]
+      cases Nat.decEq i.val j.val with
+      | isTrue hij => exact (sumFin_congr fun t => by dsimp only [d]; cases Nat.decEq i.val t.val with | isFalse _ => exact z_zero_mul _ | isTrue hit => (cases Nat.decEq t.val j.val with | isFalse h => exact False.elim (h (hit.symm.trans hij)) | isTrue _ => change Int.ofNat p * Int.ofNat p = (Int.ofNat p) ^ 2; rw [z_natCast_pow]; exact congrArg Int.ofNat (congrArg (· * p) (Nat.one_mul p).symm))).trans (hsum_id i _)
+      | isFalse hij => exact sumFin_zero _ fun t => by dsimp only [d]; cases Nat.decEq i.val t.val with | isFalse _ => exact z_zero_mul _ | isTrue hit => (cases Nat.decEq t.val j.val with | isTrue htj => exact False.elim (hij (hit.trans htj)) | isFalse _ => exact Int.mul_zero _)
+    · dsimp only [matTrace]; have haux : ∀ (n : Nat) (k : Int), sumFin (fun i : Fin n => match Nat.decEq (i.val + 1) n with | isTrue _ => -k | isFalse _ => k) = match n with | 0 => 0 | _ + 1 => (Int.ofNat n + (-2)) * k := by
+        intro n; induction n with
+        | zero => intro _; rfl
+        | succ m ih => intro k; cases m with | zero => exact (Int.add_zero (-k)).trans (by rw [show Int.ofNat 1 + (-2) = -1 from rfl, z_neg_mul, z_one_mul]) | succ m' => rw [sumFin_succ]; dsimp only; cases Nat.decEq (0 + 1) (m' + 2) with | isTrue h => exact False.elim (Nat.noConfusion (Nat.succ.inj h)) | isFalse _ => refine (congrArg (k + ·) ((sumFin_congr ?_).trans (ih k))).trans (((congrArg (· + _) (z_one_mul k).symm).trans (z_add_mul 1 _ k).symm).trans (congrArg (· * k) (by rw [z_add_comm 1, z_add_assoc, z_add_comm (-2) 1, ← z_add_assoc]; rfl))); intro i; dsimp only; cases Nat.decEq (i.val + 1 + 1) (m' + 2) with | isTrue h => (cases Nat.decEq (i.val + 1) (m' + 1) with | isTrue _ => rfl | isFalse h2 => exact False.elim (h2 (Nat.succ.inj h))) | isFalse h => (cases Nat.decEq (i.val + 1) (m' + 1) with | isTrue h2 => exact False.elim (h (congrArg Nat.succ h2)) | isFalse _ => rfl)
+      refine ((sumFin_congr fun i => by dsimp only [matAp]; cases Nat.decEq i.val i.val with | isFalse h => exact False.elim (h rfl) | isTrue _ => (cases Nat.decEq (i.val + 1) p with | isTrue _ => rfl | isFalse _ => rfl)).trans ((haux p (Int.ofNat p)).trans (by cases p with | zero => exact False.elim (Nat.not_lt_zero _ hp) | succ _ => exact z_mul_comm _ _))).trans ((sumFin_congr fun i => by dsimp only [matBp]; cases Nat.decEq i.val i.val with | isTrue _ => exact Int.sub_eq_add_neg | isFalse h => exact False.elim (h rfl)).trans (hsum_c (Int.ofNat p + (-2)))).symm
+    · have hp0 : 0 < p := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hp; have hp1 : 1 < p := Nat.lt_of_lt_of_le (Nat.succ_lt_succ (Nat.zero_lt_succ 1)) hp
+      have hdA : ∀ a b, Int.ofNat p ∣ matAp p a b := fun a b => by dsimp only [matAp]; cases Nat.decEq a.val b.val with | isFalse _ => exact ⟨0, (Int.mul_zero _).symm⟩ | isTrue _ => (cases Nat.decEq (a.val + 1) p with | isTrue _ => exact ⟨-1, ((z_mul_neg (Int.ofNat p) 1).trans (congrArg Neg.neg (z_mul_one _))).symm⟩ | isFalse _ => exact ⟨1, (z_mul_one _).symm⟩)
+      have hdM : Int.ofNat p ∣ matMul (matMul U (matAp p)) V ⟨0, hp0⟩ ⟨1, hp1⟩ := sumFin_dvd _ _ fun t => z_dvd_trans (sumFin_dvd _ _ fun s => z_dvd_mul_r (hdA s t)) (z_mul_comm _ _ ▸ z_dvd_mul_r ⟨1, (z_mul_one _).symm⟩)
+      rw [hEq ⟨0, hp0⟩ ⟨1, hp1⟩] at hdM; rcases hdM with ⟨k, hk⟩; have habs : 2 = p * k.natAbs := (congrArg Int.natAbs hk).trans (z_natAbs_mul (Int.ofNat p) k)
+      match hkn : k.natAbs with
+      | 0 => rw [hkn, Nat.mul_zero] at habs; exact Nat.noConfusion habs | 1 => rw [hkn, Nat.mul_one] at habs; rw [← habs] at hp; exact Nat.not_lt_of_le (Nat.le_refl 2) hp
+      | m + 2 => have hle : p * 2 ≤ p * (m + 2) := Nat.mul_le_mul_left p (Nat.le_add_left 2 m); rw [hkn] at habs; rw [← habs] at hle; exact Nat.not_lt_of_le (Nat.le_trans (Nat.mul_le_mul_right 2 hp) hle) (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3)))
+  · have fin3Eq : ∀ {P : Fin 3 → Fin 3 → Prop}, (P ⟨0, Nat.zero_lt_succ 2⟩ ⟨0, Nat.zero_lt_succ 2⟩ ∧ P ⟨0, Nat.zero_lt_succ 2⟩ ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∧ P ⟨0, Nat.zero_lt_succ 2⟩ ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ∧ P ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ⟨0, Nat.zero_lt_succ 2⟩ ∧ P ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∧ P ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ∧ P ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ⟨0, Nat.zero_lt_succ 2⟩ ∧ P ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∧ P ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩) → ∀ i j, P i j := by
+      rintro _ ⟨h00, h01, h02, h10, h11, h12, h20, h21, h22⟩ ⟨iv, hi⟩ ⟨jv, hj⟩; cases iv with
+      | zero => (cases jv with | zero => exact h00 | succ j1 => (cases j1 with | zero => exact h01 | succ j2 => (cases j2 with | zero => exact h02 | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) hj))))
+      | succ i1 => (cases i1 with | zero => (cases jv with | zero => exact h10 | succ j1 => (cases j1 with | zero => exact h11 | succ j2 => (cases j2 with | zero => exact h12 | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) hj)))) | succ i2 => (cases i2 with | zero => (cases jv with | zero => exact h20 | succ j1 => (cases j1 with | zero => exact h21 | succ j2 => (cases j2 with | zero => exact h22 | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) hj)))) | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) hi)))
+    exact ⟨fin3Eq ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, fin3Eq ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, fun h => Bool.noConfusion (congrArg (Nat.beq · ((smithRecipMean 3 [1, 1, 1]).1 * (smithRecipMean 3 [0, 1, 2]).2)) h)⟩
+"""
+index_entries = [
+  "Rational similarity scotoma",
+  "Smith normal form!local reciprocal mean"
+]
+tex = """
+\\begin{counterexample}[Rational Similarity Scotoma vs.\\ Integral Smith Invariant Separation]\\label{ch01:cex:rational-similarity-scotoma-vs-integral-smith}%
+\\uses{ch01:thm:atg-robust-cut-rank-divisibility-pincer}%
+Purely constructively in Lean~4 \\texttt{Init} (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{rational\\_similarity\\_scotoma\\_inhabited}):
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item $U_p = \\bigl(\\begin{smallmatrix}1 & 1\\\\ 1 & 1+p\\end{smallmatrix}\\bigr)$ has coprime entries yet is $\\mathrm{SL}_2(\\mathbb{Z})$-equivalent to $\\mathrm{diag}(1, p)$.
+  \\item For every odd $p \\ge 3$, $A_p = \\mathrm{diag}(p, \\dots, p, -p)$ and $B_p = p I_p - 2 J_p$ satisfy $A_p^2 = p^2 I_p = B_p^2$ and $\\mathrm{Tr}(A_p) = \\mathrm{Tr}(B_p)$, yet $p \\mid (A_p)_{ij}$ while $p \\nmid (B_p)_{0,1} = -2$, ruling out any $\\mathrm{GL}_p(\\mathbb{Z})$-equivalence $U A_p V = B_p$.
+  \\item At $p = 3$, $B_3 P_3 = P_3 A_3$ with $\\det P_3 = 3 \\neq 0$ ($\\mathrm{GL}_3(\\mathbb{Q})$-similar), while $U_3 B_3 V_3 = \\mathrm{diag}(1, 3, 9)$ ($\\det U_3 = -1, \\det V_3 = 1$) separates under the local Smith reciprocal mean {{sym:smith-probe}}: $S_3([1,1,1]) = 1/3 \\neq 13/27 = S_3([0,1,2])$.
+\\end{enumerate}
+\\end{counterexample}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Counterexample / Disproof", "Integral Invariant Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith"
+purpose = "Zero-axiom separation of rational similarity vs. integral Smith invariants"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+purpose = "Gate R2 witness at p = 3"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "strassen1988_spectrum"
+locator = "pp. 102--152"
+purpose = "Spectral invariant background motivating quantitative probe separation"
+
+[edges]
+logical_dep = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
+lean_dep = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
+curriculum = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
+prose_paraphrase = []

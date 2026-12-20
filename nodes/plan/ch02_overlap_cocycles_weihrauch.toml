@@ -1,0 +1,25 @@
+id = "plan:ch02-overlap-cocycles-weihrauch"
+kind = "work_item"
+title = "Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica"
+chapter = "ch02"
+section = "2.1"
+seq_order = 3
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding"
+milestone_num = 2
+slice_code = "Ch. 2"
+target_modules = ["HomotopyCRM.Vol3.OverlapCocyclesWeihrauch"]
+deliverable_nodes = ["ch02:thm:cech-overlap-cocycle-weihrauch-split"]
+guardrails = ["weihrauch_vs_medvedev_tagging", "geometric_1crm_principality_vs_2crm_pi3"]
+summary = "North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls)."
+
+[edges]
+logical_dep = ["plan:ch01-pretopos-witness-pareto"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

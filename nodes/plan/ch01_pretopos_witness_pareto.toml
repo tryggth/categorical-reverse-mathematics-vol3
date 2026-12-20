@@ -1,0 +1,28 @@
+id = "plan:ch01-pretopos-witness-pareto"
+kind = "work_item"
+title = "Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0))"
+chapter = "ch01"
+section = "1.2"
+seq_order = 2
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains"
+milestone_num = 1
+slice_code = "Ch. 1 Full"
+target_modules = ["HomotopyCRM.Vol3.PretoposWitnessPareto"]
+deliverable_nodes = [
+  "ch01:def:pretopos-witness-category",
+  "ch01:thm:full-pareto-frontier-quantale-duality"
+]
+guardrails = ["geometric_1crm_principality_vs_2crm_pi3", "weihrauch_vs_medvedev_tagging"]
+summary = "North Star I (Hilbert's 24th Problem, Part I): refute uniqueness prior to (-1)-truncation via full pretopos witness categories, finite Pareto antichain enumeration in U(Ext(T_0)), and Heyting-vs.-non-Brouwerian residuum separations."
+
+[edges]
+logical_dep = ["plan:vol3-p0-bootstrap"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

@@ -1,0 +1,118 @@
+id = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+kind = "proposition"
+title = "Medvedev Program-Selector Tagging vs. Untagged Subtopos Overlap Obstruction"
+chapter = "ch01"
+section = "1.1"
+seq_order = 30
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["medvedev1955", "sorbi1996_medvedev", "higuchi_pauly2013"]
+
+[spec]
+statement = "Purely constructively (Emerald, 0 axioms): adjoining a decidable program-selector tag tag : Bool to the 4-relation LitSockStruct (TaggedSockStruct, homomorphisms TaggedSockHom preserving tag and Boot/Sock/Left/Neq) enables taggedDispatch (if M.tag then relId else relSwap), which is covariant and satisfies all three pretopos functionality sequents (isFunc, typed into Left × RightPred) across all four tagged cover models (⟨m021, false⟩, ⟨m022, false⟩, ⟨m022, true⟩, ⟨m033, true⟩), restoring a principal least oracle set ↑{⊥} (modeling Medvedev's n^f Brouwerian residual). Forgetting the tag collapses ⟨m022, false⟩ and ⟨m022, true⟩ onto untagged m022, exposing the non-trivial overlap transition η₁₂ = Bool.not ≠ id between relSwap and relId."
+owned_declarations = [
+  "HomotopyCRM.Vol3.TaggedSockStruct",
+  "HomotopyCRM.Vol3.TaggedSockHom",
+  "HomotopyCRM.Vol3.taggedDispatch",
+  "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged",
+  "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.UpperSetQuantale"
+imports = ["Mathlib.Order.CompleteLattice.Defs"]
+decl_names = [
+  "HomotopyCRM.Vol3.TaggedSockStruct",
+  "HomotopyCRM.Vol3.TaggedSockHom",
+  "HomotopyCRM.Vol3.taggedDispatch",
+  "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged",
+  "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- `LitSockStruct` equipped with a decidable Medvedev program-selector tag `n ∈ Bool`. -/
+structure TaggedSockStruct where
+  base : LitSockStruct
+  tag : Bool
+/-- Positive homomorphism preserving the program-selector tag. -/
+structure TaggedSockHom (M N : TaggedSockStruct) where
+  tagEq : M.tag = N.tag
+  hom : PosLitHom M.base N.base
+/-- Tagged dispatch program modeling Medvedev's `n^f` selector. -/
+def taggedDispatch (M : TaggedSockStruct) (x y : M.base.Carrier) : Prop :=
+  match M.tag with | true => relId M.base x y | false => relSwap M.base x y
+/-- Tagging restores principal covariant functionality across the cover; forgetting it yields `η₁₂ = Bool.not ≠ id` on `m022`. -/
+theorem medvedev_tagging_vs_untagged :
+    (∀ (M N : TaggedSockStruct) (φ : TaggedSockHom M N) x y,
+      taggedDispatch M x y → taggedDispatch N (φ.hom.fn x) (φ.hom.fn y)) ∧
+    (∀ M ∈ ([⟨m021, false⟩, ⟨m022, false⟩, ⟨m022, true⟩, ⟨m033, true⟩] : List TaggedSockStruct),
+      isFunc M.base (taggedDispatch M)) ∧
+    (∀ b : Bool,
+      relSwap m022 (match b with | true => f21 | false => f20) (match Bool.not b with | true => f21 | false => f20) ∧
+      relId m022 (match b with | true => f21 | false => f20) (match b with | true => f21 | false => f20) ∧
+      Bool.not b ≠ id b) := by
+  {{LEAN_BODY}}
+/-- Gate R2 inhabitation witness for tagged dispatch on `m021`/`m033` with `RightPred` and `η₁₂ = Bool.not ≠ id`. -/
+theorem medvedev_tagging_vs_untagged_inhabited :
+    taggedDispatch ⟨m021, false⟩ f20 f21 ∧ RightPred m021 f21 ∧ taggedDispatch ⟨m033, true⟩ f32 f32 ∧ RightPred m033 f32 ∧ (Bool.not false ≠ id false) :=
+  ⟨⟨rfl, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩, ⟨trivial, f20, rfl, fun h => Nat.noConfusion (congrArg Fin.val h)⟩, ⟨trivial, rfl⟩, ⟨trivial, f30, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩, Bool.noConfusion⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.medvedev_tagging_vs_untagged' does not depend on any axioms -/\n#guard_msgs in\n#print axioms medvedev_tagging_vs_untagged",
+  "/-- info: 'HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms medvedev_tagging_vs_untagged_inhabited"
+]
+
+[body]
+lean_body = """
+  have hBase := three_antichain_nonprincipal_and_no_covariant_rel
+  refine ⟨?_, ?_, ?_⟩
+  · intro M N φ x y h; dsimp only [taggedDispatch] at h ⊢; rw [← φ.tagEq]
+    cases ht : M.tag with
+    | false => rw [ht] at h; exact ⟨φ.hom.mapLeft x h.1, φ.hom.mapSock y h.2.1, φ.hom.mapNeq x y h.2.2⟩
+    | true => rw [ht] at h; exact ⟨φ.hom.mapLeft x h.1, congrArg φ.hom.fn h.2⟩
+  · intro M hM; cases hM with | head => exact hBase.1.1 | tail _ hM => cases hM with | head => exact hBase.1.2.1 | tail _ hM => cases hM with | head => exact hBase.2.1.2.1 | tail _ hM => cases hM with | head => exact hBase.2.1.2.2.1 | tail _ hM => cases hM
+  · intro b; cases b
+    · exact ⟨⟨trivial, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩, ⟨trivial, rfl⟩, Bool.noConfusion⟩
+    · exact ⟨⟨trivial, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩, ⟨trivial, rfl⟩, Bool.noConfusion⟩
+"""
+index_entries = [
+  "Medvedev degrees!index-tagging",
+  "Overlap transition!untagged collision"
+]
+tex = """
+\\begin{proposition}[Medvedev Tagging vs.\\ Untagged Subtopos Overlap Obstruction]\\label{ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction}%
+\\uses{ch01:thm:principality-iff-meet-closure-and-three-antichain}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{medvedev\\_tagging\\_vs\\_untagged\\_inhabited}): adjoining a decidable program-selector tag $n \\in \\mathtt{Bool}$ (\\texttt{TaggedSockStruct}) renders \\texttt{taggedDispatch} covariant and functional (\\texttt{isFunc}, typed into $\\mathrm{Left} \\times \\mathrm{RightPred}$) across all four tagged cover models ($\\mathcal{M}(0,2,1), \\mathcal{M}(0,2,2), \\mathcal{M}(0,3,3)$), restoring a principal least oracle set $\\uparrow\\!\\{\\bot\\}$ and modeling Medvedev's $n\\hat{}f$ Brouwerian residual~\\cite{medvedev1955,sorbi1996_medvedev}. Forgetting the tag collapses $\\langle\\mathcal{M}_{2,2}, \\mathtt{false}\\rangle$ and $\\langle\\mathcal{M}_{2,2}, \\mathtt{true}\\rangle$ onto untagged $\\mathcal{M}_{2,2}$, exposing the overlap transition $\\eta_{12} = \\mathtt{Bool.not} \\neq \\mathrm{id}$~\\cite{higuchi_pauly2013}.
+\\end{proposition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Duality", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged"
+purpose = "Zero-axiom separation between tagged Medvedev dispatch and untagged m022 overlap collision"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+purpose = "Gate R2 premise-inhabitation witness referencing taggedDispatch"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "sorbi1996_medvedev"
+locator = "pp. 289--312"
+purpose = "Medvedev lattice Brouwerian structure via index-tagged mass problems"
+
+[edges]
+logical_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
+lean_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
+curriculum = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
+prose_paraphrase = []

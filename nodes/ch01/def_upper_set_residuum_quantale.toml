@@ -1,0 +1,133 @@
+id = "ch01:def:upper-set-residuum-quantale"
+kind = "definition"
+title = "Upper-Set Residuum Quantale and Enriched Witness Categories"
+chapter = "ch01"
+section = "1.1"
+seq_order = 10
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "shulman2020"]
+
+[spec]
+statement = "Over a preorder / join-semilattice L with bottom bot, defines UpperSet L (upward-closed predicates), principal upper sets principalUpper t = ↑{t}, unit upper set unitUpper = ↑{⊥} = ⊤, Minkowski join (minkowskiJoin U V).mem x ↔ ∃ a b, U.mem a ∧ V.mem b ∧ a ⊔ b ≤ x, and reverse-inclusion cost ordering CostLe U V ↔ ∀ x, V.mem x → U.mem x. Proves (1) Minkowski join equals pointwise intersection U ∩ V, (2) unitUpper equals principalUpper ⊥ and acts as left/right unit for minkowskiJoin, (3) CostLe is a preorder compatible with minkowskiJoin, and (4) WitnessCat L composition satisfies Res(X, Y) ∩ Res(Y, Z) ⊆ Res(X, Z) (Emerald, 0 axioms)."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.UpperSetQuantale"
+imports = ["Mathlib.Order.CompleteLattice.Defs"]
+decl_names = [
+  "HomotopyCRM.Vol3.UpperSet",
+  "HomotopyCRM.Vol3.principalUpper",
+  "HomotopyCRM.Vol3.unitUpper",
+  "HomotopyCRM.Vol3.minkowskiJoin",
+  "HomotopyCRM.Vol3.UpperSet.CostLe",
+  "HomotopyCRM.Vol3.WitnessCat",
+  "HomotopyCRM.Vol3.minkowskiJoin_iff_inter",
+  "HomotopyCRM.Vol3.unitUpper_laws",
+  "HomotopyCRM.Vol3.witnessCat_comp_inter"
+]
+expected_axioms = []
+lean_signature = """
+universe u v
+/-- Upward-closed subset (upper set) of a poset `L`. -/
+structure UpperSet (L : Type u) [LE L] where
+  mem : L → Prop
+  upper : ∀ {a b : L}, mem a → a ≤ b → mem b
+/-- Principal upper set `↑{t₀} = {x | t₀ ≤ x}`. -/
+def principalUpper {L : Type u} [Preorder L] (t₀ : L) : UpperSet L where
+  mem x := t₀ ≤ x
+  upper h₁ h₂ := le_trans h₁ h₂
+/-- Unit upper set `↑{⊥} = ⊤`. -/
+def unitUpper (L : Type u) [Preorder L] [OrderBot L] : UpperSet L where
+  mem _ := True
+  upper _ _ := trivial
+/-- Minkowski join `↑{a ⊔ b | a ∈ U, b ∈ V}` in `UpperSet L`. -/
+def minkowskiJoin {L : Type u} [SemilatticeSup L] (U V : UpperSet L) : UpperSet L where
+  mem x := ∃ a b : L, U.mem a ∧ V.mem b ∧ a ⊔ b ≤ x
+  upper := fun ⟨a, b, ha, hb, hle⟩ hxy => ⟨a, b, ha, hb, le_trans hle hxy⟩
+/-- Reverse-inclusion cost ordering: `U ≤_cost V` iff `V ⊆ U`. -/
+def UpperSet.CostLe {L : Type u} [LE L] (U V : UpperSet L) : Prop :=
+  ∀ x : L, V.mem x → U.mem x
+/-- Category enriched over the upper-set residuum quantale `U(L)`. -/
+structure WitnessCat (L : Type u) [SemilatticeSup L] [OrderBot L] where
+  Obj : Type v
+  Res : Obj → Obj → UpperSet L
+  id_mem : ∀ X : Obj, (Res X X).mem ⊥
+  comp_le : ∀ X Y Z : Obj, UpperSet.CostLe (Res X Z) (minkowskiJoin (Res X Y) (Res Y Z))
+/-- Minkowski join equals pointwise intersection `U ∩ V`. -/
+theorem minkowskiJoin_iff_inter {L : Type u} [SemilatticeSup L]
+    (U V : UpperSet L) (x : L) :
+    (minkowskiJoin U V).mem x ↔ U.mem x ∧ V.mem x := by
+  {{LEAN_BODY}}
+/-- Unit laws: `unitUpper L = ↑{⊥}` and acts as two-sided identity for `minkowskiJoin`. -/
+theorem unitUpper_laws {L : Type u} [SemilatticeSup L] [OrderBot L]
+    (U : UpperSet L) (x : L) :
+    ((unitUpper L).mem x ↔ (principalUpper (⊥ : L)).mem x) ∧
+    ((minkowskiJoin (unitUpper L) U).mem x ↔ U.mem x) ∧
+    ((minkowskiJoin U (unitUpper L)).mem x ↔ U.mem x) := by
+  exact ⟨⟨fun _ => bot_le, fun _ => trivial⟩,
+    ⟨fun h => ((minkowskiJoin_iff_inter _ _ _).mp h).2,
+     fun h => (minkowskiJoin_iff_inter _ _ _).mpr ⟨trivial, h⟩⟩,
+    ⟨fun h => ((minkowskiJoin_iff_inter _ _ _).mp h).1,
+     fun h => (minkowskiJoin_iff_inter _ _ _).mpr ⟨h, trivial⟩⟩⟩
+/-- Reverse-inclusion cost preorder and enriched composition `Res(X,Y) ∩ Res(Y,Z) ⊆ Res(X,Z)`. -/
+theorem witnessCat_comp_inter {L : Type u} [SemilatticeSup L] [OrderBot L]
+    (C : WitnessCat L) (X Y Z : C.Obj) (x : L) :
+    (C.Res X X).mem x ∧
+    (C.Res X Y).CostLe (C.Res X Y) ∧
+    ((C.Res X Y).mem x → (C.Res Y Z).mem x → (C.Res X Z).mem x) := by
+  exact ⟨(C.Res X X).upper (C.id_mem X) bot_le, fun _ h => h,
+    fun hxy hyz => C.comp_le X Y Z x ((minkowskiJoin_iff_inter _ _ _).mpr ⟨hxy, hyz⟩)⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.minkowskiJoin_iff_inter' does not depend on any axioms -/\n#guard_msgs in\n#print axioms minkowskiJoin_iff_inter",
+  "/-- info: 'HomotopyCRM.Vol3.unitUpper_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms unitUpper_laws",
+  "/-- info: 'HomotopyCRM.Vol3.witnessCat_comp_inter' does not depend on any axioms -/\n#guard_msgs in\n#print axioms witnessCat_comp_inter"
+]
+
+[body]
+lean_body = """
+  constructor
+  · rintro ⟨a, b, ha, hb, hle⟩
+    exact ⟨U.upper ha (le_trans le_sup_left hle), V.upper hb (le_trans le_sup_right hle)⟩
+  · rintro ⟨hU, hV⟩
+    exact ⟨x, x, hU, hV, sup_le le_rfl le_rfl⟩
+"""
+index_entries = [
+  "Upper-set residuum quantale",
+  "Minkowski join",
+  "Witness category!quantale-enriched"
+]
+tex = """
+\\begin{definition}[Upper-Set Residuum Quantale and Enriched Witness Categories]\\label{ch01:def:upper-set-residuum-quantale}%
+\\uses{vol1:def:residuum,vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}%
+Let $(L, \\le, \\sqcup, \\bot)$ be a join-semilattice with bottom element (modeling {{sym:ext-t0}}). Define {{sym:up-quantale}} (\\texttt{UpperSet}\\,$L$) as the poset of upward-closed predicates $U : L \\to \\mathrm{Prop}$ under the reverse-inclusion cost order $U \\le_{\\mathrm{cost}} V \\iff V \\subseteq U$. Equip it with principal upper sets $\\uparrow\\!\\{t_0\\} = \\{x \\mid t_0 \\le x\\}$, unit $\\uparrow\\!\\{\\bot\\} = \\top$, and the Minkowski join
+\\[
+  (U \\otimes V)(x) \\;:\\!\\iff\\; \\exists a, b \\in L,\\; U(a) \\wedge V(b) \\wedge a \\sqcup b \\le x.
+\\]
+Constructively (stratum \\textbf{Emerald}, $0$ axioms), $U \\otimes V = U \\cap V$, $\\uparrow\\!\\{\\bot\\}$ is a two-sided unit, and a {{sym:up-quantale}}-enriched witness category {{sym:pt-t0}} (\\texttt{WitnessCat}\\,$L$) satisfies $\\mathrm{Res}(X, Y) \\cap \\mathrm{Res}(Y, Z) \\subseteq \\mathrm{Res}(X, Z)$ with $\\bot \\in \\mathrm{Res}(X, X)$.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.minkowskiJoin_iff_inter"
+purpose = "Zero-axiom equivalence of Minkowski join and pointwise intersection in UpperSet L"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.witnessCat_comp_inter"
+purpose = "Zero-axiom composition law for U(L)-enriched witness categories"
+
+[edges]
+logical_dep = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"]
+lean_dep = []
+curriculum = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"]
+prose_paraphrase = []

@@ -1,0 +1,16 @@
+build/
+logs/
+mathlib_vol3/.lake/
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store

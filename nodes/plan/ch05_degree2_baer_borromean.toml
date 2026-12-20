@@ -1,0 +1,25 @@
+id = "plan:ch05-degree2-baer-borromean"
+kind = "work_item"
+title = "Chapter 5: Isom_(E_0)(U_1, U_2), Degree-2 Baer Sums, & 2-Chu-Dialectica Walls"
+chapter = "ch05"
+section = "5.1"
+seq_order = 6
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U"
+milestone_num = 5
+slice_code = "Ch. 5"
+target_modules = ["HomotopyCRM.Vol3.Degree2BaerBorromean"]
+deliverable_nodes = ["ch05:thm:baer-group-borromean-proof-synthesis"]
+guardrails = ["degree2_baer_vs_higher_bitorsors", "global_section_dc"]
+summary = "North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 ⊞ U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls."
+
+[edges]
+logical_dep = ["plan:ch04-lax-comma-comonadic-scars"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

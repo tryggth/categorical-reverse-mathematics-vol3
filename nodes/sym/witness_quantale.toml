@@ -1,0 +1,55 @@
+id = "sym:witness-quantale"
+kind = "symbol"
+title = "Witness Quantale and ATG Probe Notation Registry"
+chapter = "ch01"
+section = "1.1"
+seq_order = 5
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "pt-t0"
+latex = "\\ensuremath{\\mathbf{PT}_{T_0}}"
+description = "Category of proof-translation / witness theories over base T_0"
+
+[[spec.exports]]
+key = "ext-t0"
+latex = "\\ensuremath{\\mathrm{Ext}(T_0)}"
+description = "Lattice of admissible oracle/theory extensions of T_0"
+
+[[spec.exports]]
+key = "up-quantale"
+latex = "\\ensuremath{\\mathcal{U}(\\mathrm{Ext}(T_0))}"
+description = "Upper-set residuum quantale over Ext(T_0) ordered by reverse inclusion"
+
+[[spec.exports]]
+key = "res-2crm"
+latex = "\\ensuremath{\\mathcal{R}_{T_0}}"
+description = "Non-principal 2-CRM upper-set residuum"
+
+[[spec.exports]]
+key = "smith-probe"
+latex = "\\ensuremath{L_p}"
+description = "Local p-adic Smith invariant probe"
+
+[[spec.exports]]
+key = "trunc-m1"
+latex = "\\ensuremath{\\|-\\|_{-1}}"
+description = "Propositional (-1)-truncation operator"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Witness Quantale \\& Quantitative Probes]\\label{sym:witness-quantale}%
+Registers Volume~III notation: witness category {{sym:pt-t0}}, extension lattice {{sym:ext-t0}}, upper-set residuum quantale {{sym:up-quantale}}, 2-CRM residuum {{sym:res-2crm}}, local Smith probe {{sym:smith-probe}}, and $(-1)$-truncation {{sym:trunc-m1}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

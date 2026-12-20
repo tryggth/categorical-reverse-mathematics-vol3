@@ -1,0 +1,88 @@
+# Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
+
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 0`, `v0.1.0-p0`).
+
+- **Total Slices:** `10` · **VERIFIED:** `1` · **ACTIVE:** `1` · **PLANNED:** `8`
+
+## Five Celestial North Stars & Four-Part Architecture
+
+1. **North Star I — Hilbert's Unpublished 24th Problem (1900):** Refuting uniqueness prior to `(-1)`-truncation (Part I, Chs. 1–2 Pareto antichains in `U(Ext(T_0))`), isolating *variant aids* via cut-elimination `H^1` ghost scars (Part II, Chs. 3–4), and reifying *the area lying between two routes* via `Isom_(E_0)(U_1, U_2)` & degree-2 Baer sums `U_1 ⊞ U_2` (Part III, Chs. 5–6).
+2. **North Star II — 2-Chu–Dialectica & Functional Unwinding** (Chs. 2 & 5: off-diagonal `Conf_2(U)` count bounds vs. diagonal `Delta_U` `Sigma^0_1-LEM` height walls).
+3. **North Star III — Strassen–Zuiddam–Fritz Quantitative *Vergleichsstellensätze*** (Ch. 7: `TR_+ -> B` semiring probe hierarchy, planar convex-hull wire prices `W(S) log_2 q`, 3-site Flattening Scotoma, `I = Z + G + L` robust cut rank, and Smith-factor `L_p(M)` Stasis).
+4. **North Star IV — Tao's "Math 2.0" Concept Compression Under Proof Abundance** (Ch. 8: comparative `.olean` & comonadic-kernel Proof Tomography across `[Alp26]` vs. `ATG`, plus class-level 2-CRM across `(C, S)` & `ElTop_infty`).
+5. **North Star V — The Yoneda Epistemic Contract for AI-Native Mathematics** (Cross-cutting `ai/` capsule & `WO-006` Red-Teaming Gates `R1`–`R4`, including AST anti-triviality `GATE_R2_TRIVIAL_WITNESS`).
+
+| # | Slice | Milestone | Status | Deliverables | Target Modules | Guardrails |
+|---|---|---|---|---|---|---|
+| 1 | `Phase 0` (`plan:vol3-p0-bootstrap`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `13/13` | `HomotopyCRM.Vol3.UpperSetQuantale`, `HomotopyCRM.Vol3.RobustCutRankTouchstone`, `HomotopyCRM.Vol3.BoundarySharpness` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3`, `atg_preprint_scientific_neutrality` |
+| 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `ACTIVE` | `0/2` | `HomotopyCRM.Vol3.PretoposWitnessPareto` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
+| 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
+| 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ConnectedConservativity` | `nonopen_pi2_joins_vs_etale_giraud` |
+| 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
+| 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
+| 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
+| 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
+| 9 | `Ch. 8` (`plan:ch08-cross-proof-tomography-class-2crm`) | Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.CrossProofTomography` | `eltop_cic_vs_2ltt_univalence`, `ltt_eff_muchnik_meets` |
+| 10 | `Release v1.0` (`plan:vol3-rc1-cohesion-v1`) | Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule) | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.All` | `nom_not_iac`, `eltop_cic_vs_2ltt_univalence`, `atg_preprint_scientific_neutrality` |
+
+## Detailed Slice Specifications
+
+### 1. Phase 0 Bootstrap: Dual-Pin 5-Fiber Pipeline, AST Gates R1-R4, & Ch. 1 §1.1 Slice (`plan:vol3-p0-bootstrap`)
+- **Status:** `VERIFIED` (`13/13` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.UpperSetQuantale`, `HomotopyCRM.Vol3.RobustCutRankTouchstone`, `HomotopyCRM.Vol3.BoundarySharpness`
+- **Deliverables:** `vol1:def:residuum`, `vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis`, `sym:witness-quantale`, `ch01:def:upper-set-residuum-quantale`, `ch01:thm:principality-iff-meet-closure-and-three-antichain`, `ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction`, `ch01:claim:caramello-nakata-higuchi-pauly-principality-split`, `ch01:thm:atg-robust-cut-rank-divisibility-pincer`, `ch01:cex:rational-similarity-scotoma-vs-integral-smith`, `ch01:cex:evanescent-residuum-and-pincer-sharpness`, `ch01:claim:atg-strassen-smith-quantitative-currency`, `ch01:prose:vol3-2crm-overture-roadmap`, `ch01:tab:1crm-vs-2crm-and-atg-probe-ledger`
+- **Scope:** Bootstrap dual-pin Vol. III 5-fiber DuckDB pipeline, four WO-006 red-teaming gates (R1-R4, including AST Gate R2 anti-triviality), Five Celestial North Stars, native Yoneda AI Capsule, and the 13-node Ch. 1 §1.1 Witness-Quantale + Boundary-Sharpness + ATG Pocket Slice.
+
+### 2. Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0)) (`plan:ch01-pretopos-witness-pareto`)
+- **Status:** `ACTIVE` (`0/2` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.PretoposWitnessPareto`
+- **Deliverables:** `ch01:def:pretopos-witness-category`, `ch01:thm:full-pareto-frontier-quantale-duality`
+- **Scope:** North Star I (Hilbert's 24th Problem, Part I): refute uniqueness prior to (-1)-truncation via full pretopos witness categories, finite Pareto antichain enumeration in U(Ext(T_0)), and Heyting-vs.-non-Brouwerian residuum separations.
+
+### 3. Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica (`plan:ch02-overlap-cocycles-weihrauch`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch`
+- **Deliverables:** `ch02:thm:cech-overlap-cocycle-weihrauch-split`
+- **Scope:** North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls).
+
+### 4. Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity (`plan:ch03-surjection-connected-conservativity`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.ConnectedConservativity`
+- **Deliverables:** `ch03:thm:pi2-glued-join-vs-etale-giraud-descent`
+- **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent.
+
+### 5. Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars (`plan:ch04-lax-comma-comonadic-scars`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.LaxCommaGiraudKernel`
+- **Deliverables:** `ch04:thm:comonadic-giraud-kernel-cut-scars`
+- **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks.
+
+### 6. Chapter 5: Isom_(E_0)(U_1, U_2), Degree-2 Baer Sums, & 2-Chu-Dialectica Walls (`plan:ch05-degree2-baer-borromean`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.Degree2BaerBorromean`
+- **Deliverables:** `ch05:thm:baer-group-borromean-proof-synthesis`
+- **Scope:** North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 ⊞ U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls.
+
+### 7. Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U) (`plan:ch06-higher-bitorsors-discriminants`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.HigherBitorsorDiscriminants`
+- **Deliverables:** `ch06:thm:inner-twisted-bitorsor-discriminant-a5`
+- **Scope:** North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars.
+
+### 8. Chapter 7: Quantitative Vergleichsstellensatze, Wire Prices, Flattening Scotoma, & Smith Stasis (`plan:ch07-atg-spectral-wire-scotoma`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.ATGSpectralWireTomography`
+- **Deliverables:** `ch07:thm:spectral-wire-smith-scotoma-full`
+- **Scope:** North Star III (Strassen-Zuiddam-Fritz Quantitative Vergleichsstellensatze): TR_+ -> B semiring probe hierarchy, planar convex-hull wire prices W(S) log_2 q, 3-site Flattening Scotoma, I = Z + G + L robust cut rank, and Smith-factor L_p(M) Stasis under strict scientific neutrality.
+
+### 9. Chapter 8: Comparative .olean/Comonadic Proof Tomography ([Alp26] vs. ATG) & Class-Level 2-CRM (`plan:ch08-cross-proof-tomography-class-2crm`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.CrossProofTomography`
+- **Deliverables:** `ch08:thm:cross-proof-tomography-class-unraveling`
+- **Scope:** North Star IV (Tao's 'Math 2.0' Concept Compression Under Proof Abundance): comparative .olean and comonadic-kernel Proof Tomography across [Alp26] vs. ATG, plus class-level 2-CRM across (C, S) and ElTop_infty.
+
+### 10. Release Closure v1.0: Full Monograph Cohesion, External Audit, & Zenodo Lock (`plan:vol3-rc1-cohesion-v1`)
+- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.All`
+- **Deliverables:** `ch08:prose:vol3-closing-synthesis-and-v1-lock`
+- **Scope:** North Star V (Yoneda Epistemic Contract for AI-Native Mathematics): finalize Volume III v1.0 monograph cohesion, title lock, complete ai_capsule/ & WO-006 Red-Teaming Gates R1-R4 archive, Course Packs, and Zenodo Concept DOI release.

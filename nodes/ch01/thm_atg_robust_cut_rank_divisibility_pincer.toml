@@ -1,0 +1,298 @@
+id = "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+kind = "theorem"
+title = "ATG Robust Cut-Rank Determinant Divisibility Theorem and Two-Error Pincer"
+chapter = "ch01"
+section = "1.1"
+seq_order = 50
+axis = "atg_probes"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["strassen1988_spectrum", "feng2026_atg"]
+
+[spec]
+statement = "Purely constructively in Lean 4 Init (Emerald, 0 axioms, no Mathlib imports): defines row-0 Laplace determinant intDet on r x r integer matrices and cleared-denominator rational row-rank bound RowRankLeQ Ztilde R (∃ d ≠ 0, ∃ C B, ∀ i j, d * Ztilde i j = sumFin (fun k => C i k * B k j)). Proves (1) multilinear row-rank determinant divisibility: m ^ (r - R) ∣ intDet (matAdd Ztilde Gtilde) whenever RowRankLeQ Ztilde R and ∀ i j, m ∣ Gtilde i j; and (2) two-error robust cut-rank pincer: if ∀ i j, (p ^ (q + b) : Int) ∣ Gtilde i j and intDet (matAdd Ztilde Gtilde) ≠ 0, then p ^ ((q + b) * (r - R)) ≤ (intDet (matAdd Ztilde Gtilde)).natAbs, forcing q ≤ b on the 2 x 2 dyadic regime (r = 2, R = 1, p = 2, |det| < 2 * 4^b)."
+owned_declarations = [
+  "HomotopyCRM.Vol3.sumFin",
+  "HomotopyCRM.Vol3.altSign",
+  "HomotopyCRM.Vol3.subMat",
+  "HomotopyCRM.Vol3.intDet",
+  "HomotopyCRM.Vol3.matAdd",
+  "HomotopyCRM.Vol3.matMul",
+  "HomotopyCRM.Vol3.RowRankLeQ",
+  "HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ",
+  "HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer",
+  "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.RobustCutRankTouchstone"
+imports = ["HomotopyCRM.EmeraldInt"]
+decl_names = [
+  "HomotopyCRM.Vol3.sumFin",
+  "HomotopyCRM.Vol3.altSign",
+  "HomotopyCRM.Vol3.subMat",
+  "HomotopyCRM.Vol3.intDet",
+  "HomotopyCRM.Vol3.matAdd",
+  "HomotopyCRM.Vol3.matMul",
+  "HomotopyCRM.Vol3.RowRankLeQ",
+  "HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ",
+  "HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer",
+  "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+open EmeraldInt
+/-- Sum of `f : Fin n → Int`. -/
+def sumFin : ∀ {n : Nat}, (Fin n → Int) → Int | 0, _ => 0 | _ + 1, f => f fz + sumFin (fun i => f (fsucc i))
+/-- Alternating cofactor sign `(-1)^j`. -/
+def altSign : Nat → Int | 0 => 1 | 1 => -1 | n + 2 => altSign n
+private theorem altSign_succ : ∀ n : Nat, altSign (n + 1) = -altSign n | 0 => rfl | 1 => rfl | n + 2 => altSign_succ n
+private def finSkip {n : Nat} (k : Fin (n + 1)) (i : Fin n) : Fin (n + 1) := match Nat.decLt i.val k.val with | isTrue h => ⟨i.val, Nat.lt_trans h k.isLt⟩ | isFalse _ => ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
+private theorem finSkip_lt {n : Nat} {k : Fin (n + 1)} {i : Fin n} (h : i.val < k.val) : (finSkip k i).val = i.val := by dsimp only [finSkip]; cases Nat.decLt i.val k.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem finSkip_ge {n : Nat} {k : Fin (n + 1)} {i : Fin n} (h : ¬ i.val < k.val) : (finSkip k i).val = i.val + 1 := by dsimp only [finSkip]; cases Nat.decLt i.val k.val with | isTrue ht => exact False.elim (h ht) | isFalse _ => rfl
+private theorem finSkip_fz {n : Nat} (i : Fin n) : finSkip fz i = fsucc i := Fin.ext (finSkip_ge (Nat.not_lt_zero i.val))
+/-- Minor obtained by deleting row `r` and column `c`. -/
+def subMat {n : Nat} (A : Fin (n + 1) → Fin (n + 1) → Int) (r c : Fin (n + 1)) : Fin n → Fin n → Int := fun i j => A (finSkip r i) (finSkip c j)
+/-- Exact integer determinant via row-0 Laplace expansion (zero axioms). -/
+def intDet : ∀ {n : Nat}, (Fin n → Fin n → Int) → Int | 0, _ => 1 | _ + 1, A => sumFin (fun j => altSign j.val * A fz j * intDet (subMat A fz j))
+/-- Matrix addition over `Int`. -/
+def matAdd {m n : Nat} (A B : Fin m → Fin n → Int) : Fin m → Fin n → Int := fun i j => A i j + B i j
+/-- Matrix multiplication over `Int`. -/
+def matMul {m k n : Nat} (A : Fin m → Fin k → Int) (B : Fin k → Fin n → Int) : Fin m → Fin n → Int := fun i j => sumFin (fun t => A i t * B t j)
+/-- Cleared-denominator row-rank `≤ R` over `ℚ`. -/
+def RowRankLeQ {r c : Nat} (Z : Fin r → Fin c → Int) (R : Nat) : Prop := ∃ (d : Int) (C : Fin r → Fin R → Int) (B : Fin R → Fin c → Int), d ≠ 0 ∧ ∀ i j, d * Z i j = sumFin (fun k => C i k * B k j)
+private def setRow {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (v : Fin n → Int) : Fin n → Fin n → Int := fun a b => match Nat.decEq a.val i.val with | isTrue _ => v b | isFalse _ => A a b
+private theorem setRow_eq {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (v : Fin n → Int) (a b : Fin n) (h : a.val = i.val) : setRow A i v a b = v b := by dsimp only [setRow]; cases Nat.decEq a.val i.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem setRow_ne {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (v : Fin n → Int) (a b : Fin n) (h : a.val ≠ i.val) : setRow A i v a b = A a b := by dsimp only [setRow]; cases Nat.decEq a.val i.val with | isTrue he => exact False.elim (h he) | isFalse _ => rfl
+private theorem sumFin_congr : ∀ {n : Nat} {f g : Fin n → Int}, (∀ i, f i = g i) → sumFin f = sumFin g | 0, _, _, _ => rfl | _ + 1, _, _, h => by dsimp only [sumFin]; rw [h fz, sumFin_congr fun i => h (fsucc i)]
+private theorem intDet_congr : ∀ {n : Nat} {A B : Fin n → Fin n → Int}, (∀ i j, A i j = B i j) → intDet A = intDet B | 0, _, _, _ => rfl | _ + 1, _, _, h => sumFin_congr fun j => by rw [h fz j]; exact congrArg _ (intDet_congr fun a b => h (finSkip fz a) (finSkip j b))
+private theorem sumFin_add : ∀ {n : Nat} (f g : Fin n → Int), sumFin (fun i => f i + g i) = sumFin f + sumFin g | 0, _, _ => rfl | _ + 1, _, _ => by dsimp only [sumFin]; rw [sumFin_add]; exact z_swap4 _ _ _ _
+private theorem sumFin_mul : ∀ {n : Nat} (c : Int) (f : Fin n → Int), sumFin (fun i => c * f i) = c * sumFin f | 0, _, _ => (Int.mul_zero _).symm | _ + 1, _, _ => by dsimp only [sumFin]; rw [sumFin_mul, z_mul_add]
+private theorem sumFin_neg : ∀ {n : Nat} (f : Fin n → Int), sumFin (fun i => -f i) = -sumFin f | 0, _ => rfl | _ + 1, f => by dsimp only [sumFin]; rw [sumFin_neg, z_to_pair (f fz), z_to_pair (sumFin _), z_neg_pair, z_neg_pair, z_add_pair, z_add_pair, z_neg_pair]
+private theorem sumFin_dvd : ∀ {n : Nat} (m : Int) (f : Fin n → Int), (∀ i, m ∣ f i) → m ∣ sumFin f | 0, _, _, _ => ⟨0, (Int.mul_zero _).symm⟩ | _ + 1, m, _, h => z_dvd_add (h fz) (sumFin_dvd m _ fun i => h (fsucc i))
+private theorem sumFin_zero : ∀ {n : Nat} (f : Fin n → Int), (∀ i, f i = 0) → sumFin f = 0 | 0, _, _ => rfl | _ + 1, _, h => by dsimp only [sumFin]; rw [h fz, sumFin_zero _ fun i => h (fsucc i)]; rfl
+private theorem sumFin_swap : ∀ {n : Nat} (f : Fin n → Fin n → Int), sumFin (fun i => sumFin (fun j => f i j)) = sumFin (fun j => sumFin (fun i => f i j)) | 0, _ => rfl | _ + 1, f => by dsimp only [sumFin]; rw [sumFin_add (fun i => f (fsucc i) fz) (fun i => sumFin fun j => f (fsucc i) (fsucc j)), sumFin_swap (fun i j => f (fsucc i) (fsucc j)), z_swap4]; exact congrArg (f fz fz + sumFin (fun i => f (fsucc i) fz) + ·) (sumFin_add (fun j => f fz (fsucc j)) (fun j => sumFin fun i => f (fsucc i) (fsucc j))).symm
+private theorem sumFin_succ {n : Nat} (f : Fin (n + 1) → Int) : sumFin f = f fz + sumFin (fun i => f (fsucc i)) := rfl
+private theorem sumFin_finSkip : ∀ {m : Nat} (idx : Fin (m + 1)) (g : Fin (m + 1) → Int), sumFin (fun k : Fin m => g (finSkip idx k)) = sumFin (fun b : Fin (m + 1) => match Nat.decEq b.val idx.val with | isTrue _ => 0 | isFalse _ => g b)
+  | 0, ⟨0, _⟩, _ => rfl | 0, ⟨_ + 1, h⟩, _ => False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ h))
+  | _ + 1, ⟨0, _⟩, g => by dsimp only [sumFin]; rw [z_zero_add]; refine congrArg (g f1 + ·) (sumFin_congr fun k => ?_); rw [finSkip_fz (fsucc k)]; cases Nat.decEq (k.val + 1 + 1) 0 with | isTrue h => exact False.elim (Nat.noConfusion h) | isFalse _ => rfl
+  | m' + 1, ⟨iv + 1, hlt⟩, g => by
+    rw [sumFin_succ, sumFin_succ, show finSkip ⟨iv + 1, hlt⟩ fz = fz from Fin.ext (finSkip_lt (Nat.zero_lt_succ _))]; dsimp only
+    cases Nat.decEq 0 (iv + 1) with | isTrue h => exact False.elim (Nat.noConfusion h) | isFalse _ =>
+    refine congrArg (g fz + ·) ((sumFin_congr ?_).trans ((sumFin_finSkip ⟨iv, Nat.lt_of_succ_lt_succ hlt⟩ fun b => g (fsucc b)).trans (sumFin_congr ?_)))
+    · intro k; exact congrArg g (Fin.ext (by
+        change (finSkip ⟨iv + 1, hlt⟩ (fsucc k)).val = (finSkip ⟨iv, Nat.lt_of_succ_lt_succ hlt⟩ k).val + 1
+        match n_lt_or_eq_or_gt k.val iv with
+        | Or.inl hl => rw [finSkip_lt (Nat.succ_lt_succ hl), finSkip_lt hl]
+        | Or.inr (Or.inl he) => rw [finSkip_ge (show ¬ k.val + 1 < iv + 1 by rw [he]; exact Nat.lt_irrefl _), finSkip_ge (show ¬ k.val < iv by rw [he]; exact Nat.lt_irrefl _)]
+        | Or.inr (Or.inr hg) => rw [finSkip_ge (Nat.not_lt_of_le (Nat.le_of_lt (Nat.succ_lt_succ hg))), finSkip_ge (Nat.not_lt_of_le (Nat.le_of_lt hg))]))
+    · intro b; dsimp only; cases Nat.decEq b.val iv with | isTrue h => (cases Nat.decEq (b.val + 1) (iv + 1) with | isTrue _ => rfl | isFalse hn => exact False.elim (hn (congrArg Nat.succ h))) | isFalse h => (cases Nat.decEq (b.val + 1) (iv + 1) with | isTrue he => exact False.elim (h (Nat.succ.inj he)) | isFalse _ => rfl)
+private theorem intDet_row_lin : ∀ {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (c : Int) (u v : Fin n → Int), intDet (setRow A i (fun j => c * u j + v j)) = c * intDet (setRow A i u) + intDet (setRow A i v)
+  | 0, _, i, _, _, _ => Fin.elim0 i
+  | _ + 1, A, ⟨0, _⟩, c, u, v => by
+    dsimp only [intDet]; rw [← sumFin_mul, ← sumFin_add]; exact sumFin_congr fun j => by
+      have hs : ∀ w, intDet (subMat (setRow A fz w) fz j) = intDet (subMat A fz j) := fun w => intDet_congr fun a b => setRow_ne A fz w (finSkip fz a) (finSkip j b) (by rw [finSkip_fz]; exact fun h => Nat.noConfusion h)
+      rw [setRow_eq A fz _ fz j rfl, setRow_eq A fz _ fz j rfl, setRow_eq A fz _ fz j rfl, hs, hs, hs, z_mul_add, z_add_mul, z_mul_left_comm (altSign j.val) c, z_mul_assoc c]
+  | _ + 1, A, ⟨iv + 1, hlt⟩, c, u, v => by
+    dsimp only [intDet]; rw [← sumFin_mul, ← sumFin_add]; exact sumFin_congr fun j => by
+      let i' : Fin _ := ⟨iv, Nat.lt_of_succ_lt_succ hlt⟩; have h0 : ∀ w, setRow A ⟨iv + 1, hlt⟩ w fz j = A fz j := fun w => setRow_ne A _ w fz j fun h => Nat.noConfusion h
+      have hs : ∀ w, intDet (subMat (setRow A ⟨iv + 1, hlt⟩ w) fz j) = intDet (setRow (subMat A fz j) i' fun b => w (finSkip j b)) := fun w => intDet_congr fun a b => by
+        dsimp only [subMat]; rw [finSkip_fz a]; cases Nat.decEq a.val iv with
+        | isTrue h => rw [setRow_eq A ⟨iv + 1, hlt⟩ w (fsucc a) _ (congrArg Nat.succ h), setRow_eq _ i' _ a b h]
+        | isFalse h => rw [setRow_ne A ⟨iv + 1, hlt⟩ w (fsucc a) _ (fun e => h (Nat.succ.inj e)), setRow_ne _ i' _ a b h]; rfl
+      change altSign j.val * setRow A ⟨iv + 1, hlt⟩ _ fz j * intDet (subMat (setRow A ⟨iv + 1, hlt⟩ _) fz j) = c * (altSign j.val * setRow A ⟨iv + 1, hlt⟩ u fz j * intDet (subMat (setRow A ⟨iv + 1, hlt⟩ u) fz j)) + altSign j.val * setRow A ⟨iv + 1, hlt⟩ v fz j * intDet (subMat (setRow A ⟨iv + 1, hlt⟩ v) fz j)
+      rw [h0, h0, h0, hs, hs, hs, intDet_row_lin (subMat A fz j) i' c, z_mul_add, z_mul_left_comm _ c]
+private theorem intDet_row_zero {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) : intDet (setRow A i (fun _ => 0)) = 0 := by have h := intDet_row_lin A i (-1) (fun _ => 0) (fun _ => 0); rw [show intDet (setRow A i (fun _ => (-1) * 0 + 0)) = intDet (setRow A i (fun _ => 0)) from rfl, z_neg_mul, z_one_mul, z_add_comm (-_), z_add_neg] at h; exact h
+private theorem intDet_row_add {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (u v : Fin n → Int) : intDet (setRow A i (fun j => u j + v j)) = intDet (setRow A i u) + intDet (setRow A i v) := (intDet_congr fun a b => by cases Nat.decEq a.val i.val with | isTrue h => rw [setRow_eq _ _ _ a b h, setRow_eq _ _ _ a b h, z_one_mul] | isFalse h => rw [setRow_ne _ _ _ a b h, setRow_ne _ _ _ a b h]).trans ((intDet_row_lin A i 1 u v).trans (by rw [z_one_mul]))
+private theorem intDet_row_mul {n : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (c : Int) (u : Fin n → Int) : intDet (setRow A i (fun j => c * u j)) = c * intDet (setRow A i u) := by have h1 := intDet_row_lin A i c u (fun _ => 0); rw [intDet_row_zero A i, Int.add_zero] at h1; exact (intDet_congr fun a b => by cases Nat.decEq a.val i.val with | isTrue h => rw [setRow_eq _ _ _ a b h, setRow_eq _ _ _ a b h, Int.add_zero] | isFalse h => rw [setRow_ne _ _ _ a b h, setRow_ne _ _ _ a b h]).trans h1
+private theorem intDet_row_sumFin : ∀ {n m : Nat} (A : Fin n → Fin n → Int) (i : Fin n) (F : Fin m → Fin n → Int), intDet (setRow A i (fun j => sumFin (fun k => F k j))) = sumFin (fun k => intDet (setRow A i (F k))) | _, 0, A, i, _ => intDet_row_zero A i | _, _ + 1, A, i, F => (intDet_row_add A i (F fz) (fun j => sumFin fun k => F (fsucc k) j)).trans (congrArg _ (intDet_row_sumFin A i fun k => F (fsucc k)))
+private def sw01 {n : Nat} (i : Fin (n + 2)) : Fin (n + 2) := match i.val with | 0 => f1 | 1 => fz | _ => i
+private def del2Ord {n : Nat} (x y : Nat) (c : Fin n) : Fin (n + 2) := match Nat.decLt c.val x with | isTrue _ => ⟨c.val, Nat.lt_trans c.isLt (Nat.lt_trans (Nat.lt_succ_self n) (Nat.lt_succ_self (n + 1)))⟩ | isFalse _ => match Nat.decLt (c.val + 1) y with | isTrue _ => ⟨c.val + 1, Nat.lt_trans (Nat.succ_lt_succ c.isLt) (Nat.lt_succ_self (n + 1))⟩ | isFalse _ => ⟨c.val + 2, Nat.succ_lt_succ (Nat.succ_lt_succ c.isLt)⟩
+private theorem del2Ord_lt {n : Nat} {x y : Nat} {c : Fin n} (h : c.val < x) : (del2Ord x y c).val = c.val := by dsimp only [del2Ord]; cases Nat.decLt c.val x with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem del2Ord_mid {n : Nat} {x y : Nat} {c : Fin n} (h1 : ¬ c.val < x) (h2 : c.val + 1 < y) : (del2Ord x y c).val = c.val + 1 := by dsimp only [del2Ord]; cases Nat.decLt c.val x with | isTrue ht => exact False.elim (h1 ht) | isFalse _ => (cases Nat.decLt (c.val + 1) y with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h2))
+private theorem del2Ord_gt {n : Nat} {x y : Nat} {c : Fin n} (h1 : ¬ c.val < x) (h2 : ¬ c.val + 1 < y) : (del2Ord x y c).val = c.val + 2 := by dsimp only [del2Ord]; cases Nat.decLt c.val x with | isTrue ht => exact False.elim (h1 ht) | isFalse _ => (cases Nat.decLt (c.val + 1) y with | isTrue ht => exact False.elim (h2 ht) | isFalse _ => rfl)
+private def del2 {n : Nat} (a b : Fin (n + 2)) (c : Fin n) : Fin (n + 2) := match Nat.decLt a.val b.val with | isTrue _ => del2Ord a.val b.val c | isFalse _ => del2Ord b.val a.val c
+private theorem del2_lt {n : Nat} {a b : Fin (n + 2)} (h : a.val < b.val) (c : Fin n) : del2 a b c = del2Ord a.val b.val c := by dsimp only [del2]; cases Nat.decLt a.val b.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem del2_ge {n : Nat} {a b : Fin (n + 2)} (h : ¬ a.val < b.val) (c : Fin n) : del2 a b c = del2Ord b.val a.val c := by dsimp only [del2]; cases Nat.decLt a.val b.val with | isTrue ht => exact False.elim (h ht) | isFalse _ => rfl
+private def sgn2 {n : Nat} (a b : Fin (n + 2)) : Int := match Nat.decLt a.val b.val with | isTrue _ => altSign a.val * altSign (b.val - 1) | isFalse _ => altSign a.val * altSign b.val
+private theorem sgn2_lt {n : Nat} {a b : Fin (n + 2)} (h : a.val < b.val) : sgn2 a b = altSign a.val * altSign (b.val - 1) := by dsimp only [sgn2]; cases Nat.decLt a.val b.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem sgn2_ge {n : Nat} {a b : Fin (n + 2)} (h : ¬ a.val < b.val) : sgn2 a b = altSign a.val * altSign b.val := by dsimp only [sgn2]; cases Nat.decLt a.val b.val with | isTrue ht => exact False.elim (h ht) | isFalse _ => rfl
+private theorem sgn2_anti {n : Nat} (a b : Fin (n + 2)) (h : a.val ≠ b.val) : sgn2 a b = -sgn2 b a := match n_lt_or_eq_or_gt a.val b.val with
+  | Or.inr (Or.inl he) => False.elim (h he)
+  | Or.inl hlt => by rw [sgn2_lt hlt, sgn2_ge (Nat.not_lt_of_le (Nat.le_of_lt hlt))]; exact match hb : b.val with | 0 => False.elim (Nat.not_lt_zero _ (hb ▸ hlt)) | b' + 1 => by change altSign a.val * altSign b' = -(altSign (b' + 1) * altSign a.val); rw [altSign_succ, z_neg_mul, z_mul_comm (altSign b'), z_neg_neg]
+  | Or.inr (Or.inr hgt) => by rw [sgn2_ge (Nat.not_lt_of_le (Nat.le_of_lt hgt)), sgn2_lt hgt]; exact match ha : a.val with | 0 => False.elim (Nat.not_lt_zero _ (ha ▸ hgt)) | a' + 1 => by change altSign (a' + 1) * altSign b.val = -(altSign b.val * altSign a'); rw [altSign_succ, z_neg_mul, z_mul_comm (altSign a')]
+private theorem del2_symm {n : Nat} (a b : Fin (n + 2)) (c : Fin n) (h : a.val ≠ b.val) : del2 a b c = del2 b a c := match n_lt_or_eq_or_gt a.val b.val with | Or.inl hlt => (del2_lt hlt c).trans (del2_ge (Nat.not_lt_of_le (Nat.le_of_lt hlt)) c).symm | Or.inr (Or.inl he) => False.elim (h he) | Or.inr (Or.inr hgt) => (del2_ge (Nat.not_lt_of_le (Nat.le_of_lt hgt)) c).trans (del2_lt hgt c).symm
+private theorem del2_finSkip {n : Nat} (j : Fin (n + 2)) (k : Fin (n + 1)) (c : Fin n) : del2 j (finSkip j k) c = finSkip j (finSkip k c) := by
+  apply Fin.ext; cases Nat.decLt k.val j.val with
+  | isTrue hkj => have hfk : (finSkip j k).val = k.val := finSkip_lt hkj; rw [del2_ge (show ¬ j.val < (finSkip j k).val by rw [hfk]; exact Nat.not_lt_of_le (Nat.le_of_lt hkj)) c, hfk]; cases Nat.decLt c.val k.val with | isTrue hck => rw [del2Ord_lt hck, finSkip_lt (by rw [finSkip_lt hck]; exact Nat.lt_trans hck hkj), finSkip_lt hck] | isFalse hck => (cases Nat.decLt (c.val + 1) j.val with | isTrue hcj => rw [del2Ord_mid hck hcj, finSkip_lt (by rw [finSkip_ge hck]; exact hcj), finSkip_ge hck] | isFalse hcj => rw [del2Ord_gt hck hcj, finSkip_ge (by rw [finSkip_ge hck]; exact hcj), finSkip_ge hck])
+  | isFalse hkj => have hfk : (finSkip j k).val = k.val + 1 := finSkip_ge hkj; rw [del2_lt (show j.val < (finSkip j k).val by rw [hfk]; exact Nat.lt_succ_of_le (Nat.le_of_not_lt hkj)) c, hfk]; cases Nat.decLt c.val k.val with | isTrue hck => (cases Nat.decLt c.val j.val with | isTrue hcj => rw [del2Ord_lt hcj, finSkip_lt (by rw [finSkip_lt hck]; exact hcj), finSkip_lt hck] | isFalse hcj => rw [del2Ord_mid hcj (Nat.succ_lt_succ hck), finSkip_ge (by rw [finSkip_lt hck]; exact hcj), finSkip_lt hck]) | isFalse hck => have hnj : ¬ c.val < j.val := fun hcj => hck (Nat.lt_of_lt_of_le hcj (Nat.le_of_not_lt hkj)); rw [del2Ord_gt hnj (fun ht => hck (Nat.lt_of_succ_lt_succ ht)), finSkip_ge (by rw [finSkip_ge hck]; exact fun h => hnj (Nat.lt_of_succ_le (Nat.le_of_lt h))), finSkip_ge hck]
+private theorem intDet_swap_01 {n : Nat} (A : Fin (n + 2) → Fin (n + 2) → Int) : intDet (fun i j => A (sw01 i) j) = -intDet A := by
+  let G : (Fin (n + 2) → Fin (n + 2) → Int) → Fin (n + 2) → Fin (n + 2) → Int := fun M a b => match Nat.decEq a.val b.val with | isTrue _ => 0 | isFalse _ => sgn2 a b * M fz a * M f1 b * intDet (fun r c => M (fsucc (fsucc r)) (del2 a b c))
+  have hexp : ∀ M, intDet M = sumFin (fun a => sumFin (fun b => G M a b)) := fun M => sumFin_congr fun j => (sumFin_mul (altSign j.val * M fz j) _).symm.trans ((sumFin_congr fun k => by
+    have hne : j.val ≠ (finSkip j k).val := match Nat.decLt k.val j.val with | isTrue h => by rw [finSkip_lt h]; exact Nat.ne_of_gt h | isFalse h => by rw [finSkip_ge h]; exact fun e => h (e ▸ Nat.lt_succ_self k.val)
+    dsimp only [G]; cases Nat.decEq j.val (finSkip j k).val with | isTrue he => exact False.elim (hne he) | isFalse _ =>
+      dsimp only; have hs : altSign j.val * altSign k.val = sgn2 j (finSkip j k) := match Nat.decLt k.val j.val with | isTrue h => by rw [sgn2_ge (by rw [finSkip_lt h]; exact Nat.not_lt_of_le (Nat.le_of_lt h)), finSkip_lt h] | isFalse h => by rw [sgn2_lt (by rw [finSkip_ge h]; exact Nat.lt_succ_of_le (Nat.le_of_not_lt h)), finSkip_ge h]; rfl
+      rw [show intDet (subMat (subMat M fz j) fz k) = intDet (fun r c => M (fsucc (fsucc r)) (del2 j (finSkip j k) c)) from intDet_congr fun r c => by dsimp only [subMat]; rw [finSkip_fz r, finSkip_fz (fsucc r), del2_finSkip], show subMat M fz j fz k = M f1 (finSkip j k) by dsimp only [subMat]; rw [finSkip_fz fz], ← hs, ← z_mul_assoc (altSign j.val * M fz j), ← z_mul_assoc (altSign j.val * M fz j), z_mul_assoc (altSign j.val) (M fz j) (altSign k.val), z_mul_comm (M fz j) (altSign k.val), ← z_mul_assoc (altSign j.val) (altSign k.val) (M fz j)]).trans
+    ((sumFin_finSkip j fun b => G M j b).trans (sumFin_congr fun b => by cases Nat.decEq b.val j.val with | isTrue h => dsimp only [G]; (cases Nat.decEq j.val b.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h.symm)) | isFalse _ => rfl)))
+  rw [hexp (fun i => A (sw01 i)), hexp A]; refine (sumFin_congr fun a => (sumFin_congr fun b => ?_).trans (sumFin_neg fun b => G A b a)).trans ((sumFin_neg fun a => sumFin fun b => G A b a).trans (congrArg Neg.neg (sumFin_swap fun a b => G A b a)))
+  dsimp only [G]; cases Nat.decEq a.val b.val with
+  | isTrue h => dsimp only; (cases Nat.decEq b.val a.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h.symm))
+  | isFalse h => dsimp only; (cases Nat.decEq b.val a.val with | isTrue he => exact False.elim (h he.symm) | isFalse _ =>
+    dsimp only; rw [sgn2_anti a b h, z_neg_mul, z_neg_mul, z_neg_mul]; refine congrArg Neg.neg ?_
+    rw [intDet_congr (B := fun r c => A (fsucc (fsucc r)) (del2 b a c)) (fun r c => by rw [show sw01 (fsucc (fsucc r)) = fsucc (fsucc r) from rfl, del2_symm a b c h]), show A (sw01 fz) a = A f1 a from rfl, show A (sw01 f1) b = A fz b from rfl, z_mul_assoc (sgn2 b a), z_mul_comm (A f1 a) (A fz b), ← z_mul_assoc (sgn2 b a)])
+private def swAdj {n : Nat} (k : Fin n) (hk : k.val + 1 < n) (i : Fin n) : Fin n := match Nat.decEq i.val k.val with | isTrue _ => ⟨k.val + 1, hk⟩ | isFalse _ => match Nat.decEq i.val (k.val + 1) with | isTrue _ => k | isFalse _ => i
+private theorem swAdj_k {n : Nat} {k : Fin n} (hk : k.val + 1 < n) {i : Fin n} (h : i.val = k.val) : (swAdj k hk i).val = k.val + 1 := by dsimp only [swAdj]; cases Nat.decEq i.val k.val with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
+private theorem swAdj_k1 {n : Nat} {k : Fin n} (hk : k.val + 1 < n) {i : Fin n} (h : i.val = k.val + 1) : (swAdj k hk i).val = k.val := by dsimp only [swAdj]; cases Nat.decEq i.val k.val with | isTrue he => exact False.elim (Nat.lt_irrefl k.val (Nat.lt_of_lt_of_eq (Nat.lt_succ_self k.val) (h.symm.trans he))) | isFalse _ => (cases Nat.decEq i.val (k.val + 1) with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h))
+private theorem swAdj_ne {n : Nat} {k : Fin n} (hk : k.val + 1 < n) {i : Fin n} (h1 : i.val ≠ k.val) (h2 : i.val ≠ k.val + 1) : swAdj k hk i = i := by dsimp only [swAdj]; cases Nat.decEq i.val k.val with | isTrue he => exact False.elim (h1 he) | isFalse _ => (cases Nat.decEq i.val (k.val + 1) with | isTrue he2 => exact False.elim (h2 he2) | isFalse _ => rfl)
+private theorem intDet_swap_adj : ∀ {n : Nat} (A : Fin n → Fin n → Int) (k : Fin n) (hk : k.val + 1 < n), intDet (fun i j => A (swAdj k hk i) j) = -intDet A
+  | 0, _, k, _ => Fin.elim0 k | 1, _, ⟨0, _⟩, hk => False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hk)) | 1, _, ⟨_ + 1, h⟩, _ => False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ h))
+  | _ + 2, A, ⟨0, _⟩, hk => (intDet_congr fun i _ => congrArg (A · _) (Fin.ext (match i with | ⟨0, _⟩ => swAdj_k hk rfl | ⟨1, _⟩ => swAdj_k1 hk rfl | ⟨_ + 2, _⟩ => congrArg Fin.val (swAdj_ne hk (fun h => Nat.noConfusion h) (fun h => Nat.noConfusion (Nat.succ.inj h)))))).trans (intDet_swap_01 A)
+  | m + 2, A, ⟨kv + 1, hlt⟩, hk => by
+    let k' : Fin (m + 1) := ⟨kv, Nat.lt_of_succ_lt_succ hlt⟩; let hk' : k'.val + 1 < m + 1 := Nat.lt_of_succ_lt_succ hk; dsimp only [intDet]; rw [← sumFin_neg]
+    exact sumFin_congr fun j => by
+      have h0 : swAdj ⟨kv + 1, hlt⟩ hk fz = fz := swAdj_ne hk (fun h => Nat.noConfusion h) (fun h => Nat.noConfusion h)
+      have hs : intDet (subMat (fun i j' => A (swAdj ⟨kv + 1, hlt⟩ hk i) j') fz j) = intDet (fun i' j' => subMat A fz j (swAdj k' hk' i') j') := intDet_congr fun i' _ => by
+        dsimp only [subMat]; rw [finSkip_fz i', finSkip_fz (swAdj k' hk' i')]; exact congrArg (A · _) (Fin.ext (match Nat.decEq i'.val kv with | isTrue h => (swAdj_k hk (congrArg Nat.succ h)).trans (congrArg Nat.succ (swAdj_k hk' h)).symm | isFalse h => match Nat.decEq i'.val (kv + 1) with | isTrue h2 => (swAdj_k1 hk (congrArg Nat.succ h2)).trans (congrArg Nat.succ (swAdj_k1 hk' h2)).symm | isFalse h2 => by rw [swAdj_ne hk (fun e => h (Nat.succ.inj e)) (fun e => h2 (Nat.succ.inj e)), swAdj_ne hk' h h2]))
+      change altSign j.val * A (swAdj ⟨kv + 1, hlt⟩ hk fz) j * intDet (subMat (fun i j' => A (swAdj ⟨kv + 1, hlt⟩ hk i) j') fz j) = -(altSign j.val * A fz j * intDet (subMat A fz j)); rw [h0, hs, intDet_swap_adj (subMat A fz j) k' hk', z_mul_neg]
+private theorem intDet_zero_of_eq_rows {n : Nat} (A : Fin n → Fin n → Int) (i j : Fin n) (hlt : i.val < j.val) (heq : ∀ c, A i c = A j c) : intDet A = 0 := by
+  have aux : ∀ d (M : Fin n → Fin n → Int) (a b : Fin n), b.val - a.val = d → a.val < b.val → (∀ c, M a c = M b c) → intDet M = 0 := by
+    intro d; induction d with
+    | zero => intro _ a b hd hlt' _; exact False.elim (Nat.lt_irrefl _ ((by have hc := n_add_sub_cancel (Nat.le_of_lt hlt'); rw [hd, Nat.add_zero] at hc; exact hc : a.val = b.val) ▸ hlt'))
+    | succ d' ih =>
+      intro M a b hd hlt' heq'; have hk : a.val + 1 < n := Nat.lt_of_le_of_lt (Nat.succ_le_of_lt hlt') b.isLt; have hsw := intDet_swap_adj M a hk
+      cases d' with
+      | zero =>
+        have hbe : a.val + 1 = b.val := by have hc := n_add_sub_cancel (Nat.le_of_lt hlt'); rw [hd] at hc; exact hc
+        have hM := intDet_congr (A := fun r c => M (swAdj a hk r) c) (B := M) fun r c => match Nat.decEq r.val a.val with | isTrue h1 => (congrArg (M · c) (Fin.ext ((swAdj_k hk h1).trans hbe))).trans (by rw [show r = a from Fin.ext h1]; exact (heq' c).symm) | isFalse h1 => match Nat.decEq r.val (a.val + 1) with | isTrue h2 => (congrArg (M · c) (Fin.ext (swAdj_k1 hk h2))).trans (by rw [show r = b from Fin.ext (h2.trans hbe)]; exact heq' c) | isFalse h2 => congrArg (M · c) (swAdj_ne hk h1 h2)
+        exact z_eq_zero_of_neg (by rw [hM] at hsw; have := congrArg Neg.neg hsw.symm; rw [z_neg_neg] at this; exact this)
+      | succ d'' =>
+        have hlt2 : a.val + 1 < b.val := by have hc := n_add_sub_cancel (Nat.le_of_lt hlt'); rw [hd] at hc; rw [← hc]; exact Nat.lt_of_succ_le (Nat.add_le_add_left (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le d''))) a.val)
+        have hd2 : b.val - (a.val + 1) = d'' + 1 := n_eq_of_add_r (c := a.val + 1) (by rw [Nat.add_comm _ (a.val + 1), n_add_sub_cancel (Nat.le_of_lt hlt2), ← n_add_sub_cancel (Nat.le_of_lt hlt'), hd, Nat.add_comm a.val (d'' + 1 + 1), n_add_assoc (d'' + 1) 1 a.val, Nat.add_comm 1 a.val])
+        have hz := ih (fun r c => M (swAdj a hk r) c) ⟨a.val + 1, hk⟩ b hd2 hlt2 fun c => by dsimp only; rw [show swAdj a hk ⟨a.val + 1, hk⟩ = a from Fin.ext (swAdj_k1 hk rfl), swAdj_ne hk (Nat.ne_of_gt hlt') (Nat.ne_of_gt hlt2)]; exact heq' c
+        rw [hz] at hsw; have := congrArg Neg.neg hsw.symm; rw [z_neg_neg] at this; exact this
+  exact aux (j.val - i.val) A i j rfl hlt heq
+private theorem intDet_dvd_of_div_rows : ∀ {n : Nat} (m : Int) (A : Fin n → Fin n → Int) (P : Fin n → Bool), (∀ i j, P i = true → m ∣ A i j) → Int.ofNat (m.natAbs ^ countTrue P) ∣ intDet A
+  | 0, _, _, _, _ => ⟨1, (z_mul_one 1).symm⟩
+  | _ + 1, m, A, P, hdiv => sumFin_dvd _ _ fun j => by
+    have ih := intDet_dvd_of_div_rows m (subMat A fz j) (fun i => P (fsucc i)) fun i c hp => by dsimp only [subMat]; rw [finSkip_fz i]; exact hdiv (fsucc i) _ hp
+    dsimp only [countTrue]; cases h0 : P fz with | false => rw [Nat.zero_add]; exact z_dvd_mul_r ih | true => rw [Nat.add_comm 1, z_mul_assoc]; refine z_dvd_mul_r ?_; rw [← z_natCast_pow, z_natCast_pow, n_pow_add m.natAbs _ 1]; change Int.ofNat (m.natAbs ^ _ * (1 * m.natAbs)) ∣ _; rw [Nat.one_mul, Nat.mul_comm _ m.natAbs]; exact z_mul_dvd_mul (z_natAbs_dvd_of_dvd (hdiv fz j h0)) ih
+private theorem intDet_zero_of_rank_rows {r R : Nat} (d : Int) (B : Fin R → Fin r → Int) (P : Fin r → Bool) (hd : d ≠ 0) (hgt : R < countTrue P) : ∀ (rem : Nat) (M : Fin r → Fin r → Int),
+    (∀ i : Fin r, P i = true → (i.val < r - rem → ∃ (c : Int) (s : Fin R), ∀ j, M i j = c * B s j) ∧ (r - rem ≤ i.val → ∃ (C : Fin R → Int), ∀ j, d * M i j = sumFin (fun s => C s * B s j))) → intDet M = 0
+  | 0, M, hM => by
+    match R, B, hgt with
+    | 0, _, hg => exact let ⟨i, hi⟩ := oneTrue P (Nat.succ_le_of_lt hg); let ⟨_, s, _⟩ := (hM i hi).1 (by rw [Nat.sub_zero]; exact i.isLt); Fin.elim0 s
+    | R' + 1, B', hg =>
+      rcases fin_choice (fun i : Fin r => fun (p : Int × Fin (R' + 1)) => P i = true → ∀ j, M i j = p.1 * B' p.2 j) (fun i => by cases hp : P i with | false => exact ⟨(0, fz), fun h => False.elim (Bool.noConfusion (hp ▸ h))⟩ | true => exact let ⟨c, s, hc⟩ := (hM i hp).1 (by rw [Nat.sub_zero]; exact i.isLt); ⟨(c, s), fun _ => hc⟩) with ⟨fc, hfc⟩
+      rcases fin_pigeonhole_subset P (fun i => (fc i).2) hg with ⟨a, b, hab, hpa, hpb, hs⟩; let sa := (fc a).2; let ca := (fc a).1; let cb := (fc b).1; have hne : a.val ≠ b.val := Nat.ne_of_lt hab
+      have hM1 := intDet_congr (A := M) (B := setRow (setRow M a fun j => ca * B' sa j) b fun j => cb * B' sa j) fun i j => match Nat.decEq i.val b.val with | isTrue h1 => ((show M i j = cb * B' sa j by rw [show i = b from Fin.ext h1]; dsimp only [sa]; rw [hs]; exact hfc b hpb j).trans (setRow_eq (setRow M a fun j => ca * B' sa j) b (fun j => cb * B' sa j) i j h1).symm) | isFalse h1 => (match Nat.decEq i.val a.val with | isTrue h2 => ((show M i j = ca * B' sa j by rw [show i = a from Fin.ext h2]; exact hfc a hpa j).trans ((setRow_eq M a (fun j => ca * B' sa j) i j h2).symm.trans (setRow_ne (setRow M a fun j => ca * B' sa j) b (fun j => cb * B' sa j) i j h1).symm)) | isFalse h2 => ((setRow_ne _ b _ i j h1).trans (setRow_ne M a _ i j h2)).symm)
+      have hM2 := intDet_congr (A := setRow (setRow M a fun j => ca * B' sa j) b (B' sa)) (B := setRow (setRow M b (B' sa)) a fun j => ca * B' sa j) fun i j => match Nat.decEq i.val b.val, Nat.decEq i.val a.val with | isTrue h1, isTrue h2 => False.elim (hne (h2.symm.trans h1)) | isTrue h1, isFalse h2 => (setRow_eq _ b _ i j h1).trans ((setRow_ne _ a _ i j h2).trans (setRow_eq M b _ i j h1)).symm | isFalse h1, isTrue h2 => (setRow_ne _ b _ i j h1).trans ((setRow_eq M a (fun j => ca * B' sa j) i j h2).trans (setRow_eq (setRow M b (B' sa)) a (fun j => ca * B' sa j) i j h2).symm) | isFalse h1, isFalse h2 => (setRow_ne _ b _ i j h1).trans ((setRow_ne M a _ i j h2).trans ((setRow_ne _ a _ i j h2).trans (setRow_ne M b _ i j h1)).symm)
+      rw [hM1, intDet_row_mul, hM2, intDet_row_mul, intDet_zero_of_eq_rows _ a b hab fun j => (setRow_eq _ a _ a j rfl).trans ((setRow_eq _ b _ b j rfl).symm.trans (setRow_ne _ a _ b j hne.symm).symm), Int.mul_zero, Int.mul_zero]
+  | rem' + 1, M, hM => match Nat.decLe (rem' + 1) r with
+    | isFalse hn => have hz1 := n_sub_zero_of_le (Nat.le_of_lt (Nat.lt_of_not_ge hn)); have hz2 := n_sub_zero_of_le (Nat.le_of_lt_succ (Nat.lt_of_not_ge hn)); intDet_zero_of_rank_rows d B P hd hgt rem' M fun i hi => ⟨fun h => False.elim (Nat.not_lt_zero _ (hz2 ▸ h)), fun _ => (hM i hi).2 (hz1.symm ▸ Nat.zero_le _)⟩
+    | isTrue hrem =>
+      have hss : r - rem' = (r - (rem' + 1)).succ := n_sub_succ_eq hrem; let u : Fin r := ⟨r - (rem' + 1), Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (hss ▸ n_sub_le r rem')⟩
+      match hPu : P u with
+      | false => intDet_zero_of_rank_rows d B P hd hgt rem' M fun i hi => ⟨fun h => (hM i hi).1 (match n_lt_or_eq_or_gt i.val u.val with | Or.inl hl => hl | Or.inr (Or.inl he) => False.elim (Bool.noConfusion ((by rw [show i = u from Fin.ext he, hPu] at hi; exact hi : false = true))) | Or.inr (Or.inr hg) => False.elim (Nat.not_lt_of_le (Nat.succ_le_of_lt hg) (hss ▸ h))), fun h => (hM i hi).2 (Nat.le_trans (by rw [hss]; exact Nat.le_succ _) h)⟩
+      | true =>
+        let ⟨Cu, hCu⟩ := (hM u hPu).2 (Nat.le_refl _)
+        have hsc : d * intDet M = sumFin (fun s : Fin R => intDet (setRow M u fun j => Cu s * B s j)) := (congrArg (d * ·) (intDet_congr fun a b => match Nat.decEq a.val u.val with | isTrue h => (congrArg (M · b) (Fin.ext h)).trans (setRow_eq M u (M u) a b h).symm | isFalse h => (setRow_ne M u (M u) a b h).symm)).trans ((intDet_row_mul M u d (M u)).symm.trans ((intDet_congr fun a b => match Nat.decEq a.val u.val with | isTrue h => (setRow_eq M u (fun j => d * M u j) a b h).trans ((hCu b).trans (setRow_eq M u (fun j => sumFin fun s => Cu s * B s j) a b h).symm) | isFalse h => (setRow_ne M u (fun j => d * M u j) a b h).trans (setRow_ne M u (fun j => sumFin fun s => Cu s * B s j) a b h).symm).trans (intDet_row_sumFin M u fun s j => Cu s * B s j)))
+        have hz : sumFin (fun s : Fin R => intDet (setRow M u fun j => Cu s * B s j)) = 0 := sumFin_zero _ fun s => intDet_zero_of_rank_rows d B P hd hgt rem' _ fun i hi => match Nat.decEq i.val u.val with
+          | isTrue hiu => ⟨fun _ => ⟨Cu s, s, fun j => setRow_eq M u _ i j hiu⟩, fun hge => False.elim (Nat.not_lt_of_le (show u.val.succ ≤ i.val from hss ▸ hge) (by rw [hiu]; exact Nat.lt_succ_self u.val))⟩
+          | isFalse hiu => ⟨fun h => let ⟨c, s', hc⟩ := (hM i hi).1 (match n_lt_or_eq_or_gt i.val u.val with | Or.inl hl => hl | Or.inr (Or.inl he) => False.elim (hiu he) | Or.inr (Or.inr hg) => False.elim (Nat.not_lt_of_le (Nat.succ_le_of_lt hg) (hss ▸ h))); ⟨c, s', fun j => (setRow_ne M u _ i j hiu).trans (hc j)⟩, fun h => let ⟨Ci, hCi⟩ := (hM i hi).2 (Nat.le_trans (by rw [hss]; exact Nat.le_succ _) h); ⟨Ci, fun j => by rw [setRow_ne M u _ i j hiu]; exact hCi j⟩⟩
+        (z_mul_eq_zero (hsc.trans hz)).resolve_left hd
+/-- Multilinear row-rank determinant divisibility theorem (Emerald, 0 axioms). -/
+theorem intDet_add_dvd_of_rowRankLeQ {r R : Nat} (Ztilde Gtilde : Fin r → Fin r → Int) (m : Int) (hRank : RowRankLeQ Ztilde R) (hDiv : ∀ i j, m ∣ Gtilde i j) : m ^ (r - R) ∣ intDet (matAdd Ztilde Gtilde) := by
+  {{LEAN_BODY}}
+/-- Two-error robust cut-rank pincer (`r = 2, R = 1, p = 2` dyadic regime). -/
+theorem two_error_robust_cut_rank_pincer {r R p q b : Nat} (Ztilde Gtilde : Fin r → Fin r → Int) (hRank : RowRankLeQ Ztilde R) (hDiv : ∀ i j, Int.ofNat (p ^ (q + b)) ∣ Gtilde i j) (hNe : intDet (matAdd Ztilde Gtilde) ≠ 0) : p ^ ((q + b) * (r - R)) ≤ (intDet (matAdd Ztilde Gtilde)).natAbs := by
+  have hdvd := intDet_add_dvd_of_rowRankLeQ Ztilde Gtilde (Int.ofNat (p ^ (q + b))) hRank hDiv; rw [z_natCast_pow, n_pow_mul] at hdvd; rcases hdvd with ⟨k, hk⟩
+  have hkpos : 0 < k.natAbs := match hk0 : k.natAbs with | 0 => False.elim (hNe (by rw [hk, z_eq_zero_of_natAbs hk0, Int.mul_zero])) | n + 1 => Nat.zero_lt_succ n
+  rw [hk, z_natAbs_mul]; change p ^ ((q + b) * (r - R)) ≤ p ^ ((q + b) * (r - R)) * k.natAbs
+  match hk0 : k.natAbs with | 0 => exact False.elim (Nat.lt_irrefl 0 (hk0 ▸ hkpos)) | n + 1 => rw [Nat.mul_add, Nat.mul_one]; exact Nat.le_add_left _ _
+/-- Gate R2 inhabitation witness on the `2 × 2` dyadic Touchstone `Z = [[1,1],[1,1]]`, `G = [[0,0],[0,4]]`. -/
+theorem atg_robust_cut_rank_inhabited :
+    let Z : Fin 2 → Fin 2 → Int := fun _ _ => 1; let G : Fin 2 → Fin 2 → Int := fun i j => match i.val, j.val with | 1, 1 => 4 | _, _ => 0
+    RowRankLeQ Z 1 ∧ (∀ i j, Int.ofNat (2 ^ (1 + 1)) ∣ G i j) ∧ intDet (matAdd Z G) = 4 ∧ 4 < 2 * 4 ^ 1 ∧ (2 ^ ((1 + 1) * (2 - 1)) ≤ (intDet (matAdd Z G)).natAbs) := by
+  refine ⟨⟨1, fun _ _ => 1, fun _ _ => 1, fun h => Nat.noConfusion (Int.ofNat.inj h), fun _ _ => rfl⟩, ?_, rfl, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3)))), Nat.le_refl 4⟩
+  rintro ⟨iv, hi⟩ ⟨jv, hj⟩; cases iv with | zero => exact ⟨0, rfl⟩ | succ i1 => (cases i1 with | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) hi) | zero => (cases jv with | zero => exact ⟨0, rfl⟩ | succ j1 => (cases j1 with | zero => exact ⟨1, rfl⟩ | succ _ => exact False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) hj))))
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ' does not depend on any axioms -/\n#guard_msgs in\n#print axioms intDet_add_dvd_of_rowRankLeQ",
+  "/-- info: 'HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer' does not depend on any axioms -/\n#guard_msgs in\n#print axioms two_error_robust_cut_rank_pincer",
+  "/-- info: 'HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms atg_robust_cut_rank_inhabited"
+]
+
+[body]
+lean_body = """
+  rcases hRank with ⟨d, C, B, hd, hCB⟩
+  have hstep : ∀ (rem : Nat) (A : Fin r → Fin r → Int) (P : Fin r → Bool), (∀ i : Fin r, i.val < r - rem → (P i = true ∧ ∀ j, A i j = Ztilde i j) ∨ (P i = false ∧ ∀ j, A i j = Gtilde i j)) → (∀ i : Fin r, r - rem ≤ i.val → ∀ j, A i j = Ztilde i j + Gtilde i j) → m ^ (r - R) ∣ intDet A := by
+    intro rem; induction rem with
+    | zero =>
+      intro A P hP _; have htot := countTrue_compl P
+      have hgd : ∀ i j, (!P i) = true → m ∣ A i j := fun i j hi => match hP i (by rw [Nat.sub_zero]; exact i.isLt) with | Or.inl ⟨ht, _⟩ => False.elim (Bool.noConfusion ((by rw [ht] at hi; exact hi : false = true))) | Or.inr ⟨_, hG⟩ => hG j ▸ hDiv i j
+      exact match n_lt_or_eq_or_gt (countTrue fun i => !P i) (r - R) with
+      | Or.inr (Or.inl he) => z_dvd_of_natAbs (by rw [z_pow_natAbs, ← he, ← z_natCast_pow]; exact intDet_dvd_of_div_rows m A (fun i => !P i) hgd)
+      | Or.inr (Or.inr hgt) => z_dvd_of_natAbs (by rw [z_pow_natAbs]; exact z_dvd_trans (by rw [← z_natCast_pow, ← z_natCast_pow]; exact z_pow_dvd_pow (Int.ofNat m.natAbs) (Nat.le_of_lt hgt)) (intDet_dvd_of_div_rows m A (fun i => !P i) hgd))
+      | Or.inl hlt =>
+        have hgtZ : R < countTrue P := match Nat.decLe R r with
+          | isFalse hRr => False.elim (Nat.not_lt_zero _ (by rw [n_sub_zero_of_le (Nat.le_of_lt (Nat.lt_of_not_ge hRr))] at hlt; exact hlt))
+          | isTrue hRr => match n_lt_or_eq_or_gt (countTrue P) R with | Or.inr (Or.inr hg) => hg | Or.inr (Or.inl he) => False.elim (Nat.lt_irrefl _ (n_eq_of_add_r (a := countTrue fun i => !P i) (b := r - R) (c := R) (by rw [he] at htot; rw [htot, Nat.add_comm (r - R) R, n_add_sub_cancel hRr]) ▸ hlt)) | Or.inl hl => False.elim (Nat.lt_irrefl r (Nat.lt_trans (htot ▸ Nat.add_lt_add_right hlt (countTrue P)) (by have h1 := Nat.add_lt_add_left hl (r - R); rw [Nat.add_comm (r - R) R, n_add_sub_cancel hRr] at h1; exact h1)))
+        ⟨0, (intDet_zero_of_rank_rows d B P hd hgtZ r A fun i hi => match hP i (by rw [Nat.sub_zero]; exact i.isLt) with | Or.inl ⟨_, hZ⟩ => ⟨fun h => False.elim (Nat.not_lt_zero _ (by rw [Nat.sub_self r] at h; exact h)), fun _ => ⟨C i, fun j => by rw [hZ j]; exact hCB i j⟩⟩ | Or.inr ⟨hf, _⟩ => False.elim (Bool.noConfusion ((by rw [hf] at hi; exact hi : false = true)))).trans (Int.mul_zero _).symm⟩
+    | succ rem' ih =>
+      intro A P hP htail; exact match Nat.decLe (rem' + 1) r with
+      | isFalse hn => have hz1 := n_sub_zero_of_le (Nat.le_of_lt (Nat.lt_of_not_ge hn)); have hz2 := n_sub_zero_of_le (Nat.le_of_lt_succ (Nat.lt_of_not_ge hn)); ih A P (fun i h => False.elim (Nat.not_lt_zero _ (hz2 ▸ h))) (fun i _ j => htail i (hz1.symm ▸ Nat.zero_le _) j)
+      | isTrue hrem =>
+        have hss : r - rem' = (r - (rem' + 1)).succ := n_sub_succ_eq hrem; let u : Fin r := ⟨r - (rem' + 1), Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (hss ▸ n_sub_le r rem')⟩
+        have hupd : ∀ (b : Bool) (rowU : Fin r → Int), (b = true ∧ rowU = Ztilde u ∨ b = false ∧ rowU = Gtilde u) → m ^ (r - R) ∣ intDet (setRow A u rowU) := fun b rowU hb =>
+          ih (setRow A u rowU) (fun i => match Nat.decEq i.val u.val with | isTrue _ => b | isFalse _ => P i)
+            (fun i hi => match Nat.decEq i.val u.val with
+              | isTrue hiu => match hb with | Or.inl ⟨hb1, hr1⟩ => Or.inl ⟨by dsimp only; (cases Nat.decEq i.val u.val with | isTrue _ => exact hb1 | isFalse hn => exact False.elim (hn hiu)), fun j => by rw [setRow_eq A u rowU i j hiu, hr1, show i = u from Fin.ext hiu]⟩ | Or.inr ⟨hb2, hr2⟩ => Or.inr ⟨by dsimp only; (cases Nat.decEq i.val u.val with | isTrue _ => exact hb2 | isFalse hn => exact False.elim (hn hiu)), fun j => by rw [setRow_eq A u rowU i j hiu, hr2, show i = u from Fin.ext hiu]⟩
+              | isFalse hiu => match hP i (match n_lt_or_eq_or_gt i.val u.val with | Or.inl hl => hl | Or.inr (Or.inl he) => False.elim (hiu he) | Or.inr (Or.inr hg) => False.elim (Nat.not_lt_of_le (Nat.succ_le_of_lt hg) (hss ▸ hi))) with | Or.inl ⟨ht, hZ⟩ => Or.inl ⟨by dsimp only; (cases Nat.decEq i.val u.val with | isTrue he => exact False.elim (hiu he) | isFalse _ => exact ht), fun j => (setRow_ne A u rowU i j hiu).trans (hZ j)⟩ | Or.inr ⟨hf, hG⟩ => Or.inr ⟨by dsimp only; (cases Nat.decEq i.val u.val with | isTrue he => exact False.elim (hiu he) | isFalse _ => exact hf), fun j => (setRow_ne A u rowU i j hiu).trans (hG j)⟩)
+            (fun i hi j => (setRow_ne A u rowU i j fun he => Nat.not_lt_of_le (show u.val.succ ≤ i.val from hss ▸ hi) (by rw [he]; exact Nat.lt_succ_self u.val)).trans (htail i (Nat.le_trans (by rw [hss]; exact Nat.le_succ _) hi) j))
+        have hEqA : intDet A = intDet (setRow A u fun j => Ztilde u j + Gtilde u j) := intDet_congr fun a b => match Nat.decEq a.val u.val with | isTrue h => (congrArg (A · b) (Fin.ext h)).trans ((htail u (Nat.le_refl _) b).trans (setRow_eq A u (fun j => Ztilde u j + Gtilde u j) a b h).symm) | isFalse h => (setRow_ne A u _ a b h).symm
+        (hEqA.trans (intDet_row_add A u (Ztilde u) (Gtilde u))) ▸ z_dvd_add (hupd true (Ztilde u) (Or.inl ⟨rfl, rfl⟩)) (hupd false (Gtilde u) (Or.inr ⟨rfl, rfl⟩))
+  exact hstep r (matAdd Ztilde Gtilde) (fun _ => false) (fun i h => False.elim (Nat.not_lt_zero _ (by rw [Nat.sub_self r] at h; exact h))) (fun _ _ _ => rfl)
+"""
+index_entries = [
+  "Algebraic topology of tensors!robust cut-rank divisibility",
+  "Determinant!row-rank divisibility pincer"
+]
+tex = """
+\\begin{theorem}[ATG Robust Cut-Rank Determinant Divisibility Theorem and Two-Error Pincer]\\label{ch01:thm:atg-robust-cut-rank-divisibility-pincer}%
+\\uses{ch01:def:upper-set-residuum-quantale}%
+Purely constructively in Lean~4 \\texttt{Init} (stratum \\textbf{Emerald}, $0$ axioms, zero Mathlib imports, Gate~R2 witness \\texttt{atg\\_robust\\_cut\\_rank\\_inhabited}):
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item If $\\widetilde{Z}, \\widetilde{G} \\in \\mathbb{Z}^{r \\times r}$, $\\operatorname{rank}_{\\mathbb{Q}}(\\widetilde{Z}) \\le R$ (via cleared denominator $d \\neq 0$, $d \\widetilde{Z} = C B$), and $m \\mid \\widetilde{G}_{ij}$ for all $i, j$, then $m^{r - R} \\mid \\det(\\widetilde{Z} + \\widetilde{G})$.
+  \\item In particular, if $p^{q + b} \\mid \\widetilde{G}_{ij}$ for all $i, j$ and $\\det(\\widetilde{Z} + \\widetilde{G}) \\neq 0$, then $p^{(q+b)(r-R)} \\le |\\det(\\widetilde{Z} + \\widetilde{G})|$, forcing $q \\le b$ on the $2 \\times 2$ dyadic regime ($r = 2, R = 1, p = 2, |\\det| < 2 \\cdot 4^b$).
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Quantitative Cut-Rank / Divisibility", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ"
+purpose = "Zero-axiom multilinear row-rank determinant divisibility proof"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer"
+purpose = "Zero-axiom two-error robust cut-rank pincer inequality"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+purpose = "Gate R2 witness on the 2x2 dyadic Touchstone"
+
+[edges]
+logical_dep = ["ch01:def:upper-set-residuum-quantale"]
+lean_dep = ["ch01:def:upper-set-residuum-quantale"]
+curriculum = ["ch01:def:upper-set-residuum-quantale"]
+prose_paraphrase = []

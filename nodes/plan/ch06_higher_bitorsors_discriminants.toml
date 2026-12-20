@@ -1,0 +1,25 @@
+id = "plan:ch06-higher-bitorsors-discriminants"
+kind = "work_item"
+title = "Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U)"
+chapter = "ch06"
+section = "6.1"
+seq_order = 7
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants"
+milestone_num = 6
+slice_code = "Ch. 6"
+target_modules = ["HomotopyCRM.Vol3.HigherBitorsorDiscriminants"]
+deliverable_nodes = ["ch06:thm:inner-twisted-bitorsor-discriminant-a5"]
+guardrails = ["degree2_baer_vs_higher_bitorsors", "nom_not_iac"]
+summary = "North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars."
+
+[edges]
+logical_dep = ["plan:ch05-degree2-baer-borromean"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

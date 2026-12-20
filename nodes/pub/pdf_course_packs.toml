@@ -1,0 +1,25 @@
+id = "pub:pdf:course-packs"
+kind = "pub_target"
+title = "Publication Sink: Standalone Chapter 1 Course Pack PDF"
+chapter = "ch00"
+section = "PUB.5"
+seq_order = 905
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "gh_pages"
+sensitivity = "spec_and_body"
+published_paths_source = "build/course_pack_manifest.json"
+outputs = [
+  "build/tex/course_pack_ch01_witness_quantales_and_atg.pdf",
+  "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+]
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = ["ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"]
+prose_paraphrase = []

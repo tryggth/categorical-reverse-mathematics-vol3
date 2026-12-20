@@ -1,0 +1,25 @@
+id = "plan:ch07-atg-spectral-wire-scotoma"
+kind = "work_item"
+title = "Chapter 7: Quantitative Vergleichsstellensatze, Wire Prices, Flattening Scotoma, & Smith Stasis"
+chapter = "ch07"
+section = "7.1"
+seq_order = 8
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis"
+milestone_num = 7
+slice_code = "Ch. 7"
+target_modules = ["HomotopyCRM.Vol3.ATGSpectralWireTomography"]
+deliverable_nodes = ["ch07:thm:spectral-wire-smith-scotoma-full"]
+guardrails = ["atg_preprint_scientific_neutrality"]
+summary = "North Star III (Strassen-Zuiddam-Fritz Quantitative Vergleichsstellensatze): TR_+ -> B semiring probe hierarchy, planar convex-hull wire prices W(S) log_2 q, 3-site Flattening Scotoma, I = Z + G + L robust cut rank, and Smith-factor L_p(M) Stasis under strict scientific neutrality."
+
+[edges]
+logical_dep = ["plan:ch06-higher-bitorsors-discriminants"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

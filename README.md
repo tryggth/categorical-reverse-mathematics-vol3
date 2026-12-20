@@ -1,0 +1,81 @@
+# Categorical Reverse Mathematics — Volume III
+### *Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography*
+
+[![Glass-Box Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol3/badges/observatory.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/) [![Yoneda AI Capsule](https://tryggth.github.io/categorical-reverse-mathematics-vol3/badges/ai_capsule.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt)
+
+> **[Live Interactive Glass-Box Observatory (GitHub Pages)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/)** · **[Methodology & R1–R4 Gates (`PROCESS.md`)](PROCESS.md)** · **[10-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  
+> **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_monograph.pdf) · [Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf)  
+> **Issue Tracker:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol3/milestones)
+
+> **Dual-Pin 5-Fiber 2-CRM Network (`Phase 0`, `v0.1.0-p0`)**  
+> **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Title Locked:** `false`  
+> **Upstream Vol. I Pin:** `61de48cd` · Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)  
+> **Upstream Vol. II Pin:** `f014d4ef` · Concept DOI [`10.5281/zenodo.25460784`](https://doi.org/10.5281/zenodo.25460784)
+
+Volume III develops **Proof-Level 2-CRM**, cut-elimination scars, and quantitative proof tomography on a single-network DuckDB architecture (`build/vol3.duckdb`) with **two OS-locked upstream pins** (`build/vol1_pin/` and `build/vol2_pin/`), **four built-in `WO-006` red-teaming gates (`R1`–`R4`)**, mandatory `_inhabited` premise-inhabitation witnesses on every Cohort I formal node, and a native **Yoneda AI Capsule**.
+
+## Five Celestial North Stars & Four-Part Architecture
+
+1. **North Star I — Hilbert's Unpublished 24th Problem (1900):** Refuting uniqueness prior to `(-1)`-truncation (Part I, Chs. 1–2 Pareto antichains in `U(Ext(T_0))`), isolating *variant aids* via cut-elimination `H^1` ghost scars (Part II, Chs. 3–4), and reifying *the area lying between two routes* via `Isom_(E_0)(U_1, U_2)` & degree-2 Baer sums `U_1 ⊞ U_2` (Part III, Chs. 5–6).
+2. **North Star II — 2-Chu–Dialectica & Functional Unwinding** (Chs. 2 & 5: off-diagonal `Conf_2(U)` count bounds vs. diagonal `Delta_U` `Sigma^0_1-LEM` height walls).
+3. **North Star III — Strassen–Zuiddam–Fritz Quantitative *Vergleichsstellensätze*** (Ch. 7: `TR_+ -> B` semiring probe hierarchy, planar convex-hull wire prices `W(S) log_2 q`, 3-site Flattening Scotoma, `I = Z + G + L` robust cut rank, and Smith-factor `L_p(M)` Stasis).
+4. **North Star IV — Tao's "Math 2.0" Concept Compression Under Proof Abundance** (Ch. 8: comparative `.olean` & comonadic-kernel Proof Tomography across `[Alp26]` vs. `ATG`, plus class-level 2-CRM across `(C, S)` & `ElTop_infty`).
+5. **North Star V — The Yoneda Epistemic Contract for AI-Native Mathematics** (Cross-cutting `ai/` capsule & `WO-006` Red-Teaming Gates `R1`–`R4`, including AST anti-triviality `GATE_R2_TRIVIAL_WITNESS`).
+
+## Live Public Surfaces
+
+| Surface | Channel | Location |
+|---|---|---|
+| **Source Repository (`main`)** | GitHub | [tryggth/categorical-reverse-mathematics-vol3](https://github.com/tryggth/categorical-reverse-mathematics-vol3) |
+| **Glass-Box Interactive Observatory** | `gh-pages` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/](https://tryggth.github.io/categorical-reverse-mathematics-vol3/) |
+| **Standalone Lean 4 Workspace** | `lean-export` | [branch `lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol3/tree/lean-export) |
+| **Royal Octavo Monograph PDF** | `gh-pages` PDF | [crm_vol3_monograph.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_monograph.pdf) |
+| **Four-Part Master Claims & Grounding Ledger PDF** | `gh-pages` PDF | [crm_vol3_claims_ledger.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_claims_ledger.pdf) |
+| **Standalone Ch. 1 Course Pack PDF** | `gh-pages` PDF | [course_pack_ch01_witness_quantales_and_atg.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf) |
+| **Methodology & Gates R1–R4** | Repository Doc | [PROCESS.md](PROCESS.md) |
+| **10-Slice Volume III Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |
+
+## AI & Formal Math Search Entrypoints (Yoneda Theory Capsule)
+
+Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose and tactic proofs down to exact formal specifications, disjoint Lean 4 declarations (with Gate R2 `_inhabited` witnesses), and Yoneda separation matrices (zero local paths).
+
+| Artifact | Format | Endpoint |
+|---|---|---|
+| **`llms.txt`** (also [`./llms.txt`](llms.txt) on `main`) | `llmstxt.org` Markdown router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt](https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt) |
+| **`ai/CAPSULE_INDEX.json`** | Progressive-disclosure JSON router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json) |
+| **`ai/claims.skeleton.jsonl`** | 13 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl) |
+| **`ai/declarations.lean4.jsonl`** | 63 Lean 4 declaration index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl) |
+| **`ai/touchstones.yoneda.jsonl`** | Separation matrix & prime transversals | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl) |
+| **`ai/croissant.json`** | MLCommons Croissant 1.0 / Schema.org JSON-LD | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json) |
+| **Branch `lean-export`** | Standalone `mathlib_vol3/` workspace | [branch `lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol3/tree/lean-export) |
+
+## Current Verification Telemetry
+
+- **Core Nodes:** `13` (`13` CLEAN, `0` TAINTED across `126` directed edges)
+- **10-Slice Blueprint (`nodes/plan/*.toml`):** `1 VERIFIED`, `1 ACTIVE`, `8 PLANNED` — active slice: `plan:ch01-pretopos-witness-pareto` (Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0)))
+- **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks with `0` outgoing core edges
+- **Formal Package (`mathlib_vol3`, `leanprover/lean4:v4.28.0`):** `63` disjoint Emerald Lean 4 declarations (`0` axioms, `< 370` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)
+- **Four-Color Stratum:** Emerald=8, Amber=0, Crimson=0, Prose/Symbol/Benchmark=5
+- **Cohorts:** I=5, II=4, III=2, IV=2
+
+## Headline Verified Nodes (Locked via `prose_paraphrase`)
+
+| Node ID | Title | Stratum | Blueprint Tier | Spec8 |
+|---|---|---|---|---|
+| `ch01:def:upper-set-residuum-quantale` | Upper-Set Residuum Quantale and Enriched Witness Categories | Emerald (Axiom-Free) | `lean_ok` | `ef9d6399` |
+| `ch01:thm:principality-iff-meet-closure-and-three-antichain` | Principality iff Meet Closure and Three-Element Lit Russell-Sock Pareto Antichain | Emerald (Axiom-Free) | `lean_ok` | `b2675fbc` |
+| `ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction` | Medvedev Program-Selector Tagging vs. Untagged Subtopos Overlap Obstruction | Emerald (Axiom-Free) | `lean_ok` | `92e9807e` |
+| `ch01:thm:atg-robust-cut-rank-divisibility-pincer` | ATG Robust Cut-Rank Determinant Divisibility Theorem and Two-Error Pincer | Emerald (Axiom-Free) | `lean_ok` | `7aaaae27` |
+| `ch01:cex:rational-similarity-scotoma-vs-integral-smith` | Rational Similarity Scotoma vs. Integral Smith Invariant Separation | Emerald (Axiom-Free) | `lean_ok` | `730f59dc` |
+| `ch01:cex:evanescent-residuum-and-pincer-sharpness` | Infinite-Lattice Evanescent Residuum and Dyadic Cut-Rank Pincer Sharpness | Emerald (Axiom-Free) | `lean_ok` | `9b652fe4` |
+
+## Quickstart & Local Verification
+
+```bash
+python3 scripts/fence_check.py --verify
+python3 scripts/compile_db.py
+python3 scripts/mine_transversals.py
+python3 scripts/emit_public_docs.py --check
+python3 scripts/emit_ai_capsule.py --check
+python3 scripts/gatekeeper.py --strict-spec
+```

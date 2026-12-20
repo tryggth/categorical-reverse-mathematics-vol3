@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you cite this formalization or monograph draft, please note that title_locked = false and also cite Volumes I and II."
+title: "Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography (Working Title, title_locked = false)"
+version: "0.1.0-p0"
+type: software
+authors:
+  - family-names: "Walters"
+    given-names: "James F."
+date-released: "2026-12-20"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/tryggth/categorical-reverse-mathematics-vol3"
+url: "https://tryggth.github.io/categorical-reverse-mathematics-vol3/"
+keywords:
+  - "categorical reverse mathematics"
+  - "proof-level cohomology"
+  - "quantales"
+  - "lean4"
+  - "proof tomography"
+references:
+  - type: book
+    title: "Categorical Reverse Mathematics — Volume I"
+    doi: "10.5281/zenodo.24238086"
+  - type: book
+    title: "Categorical Reverse Mathematics — Volume II: Universes, Classes, and Higher Fixed Points"
+    doi: "10.5281/zenodo.25460784"

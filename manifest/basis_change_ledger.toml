@@ -1,0 +1,12 @@
+# Basis-Change Ledger for Gate R3 (Anti-Poisson-Bulging Statement Lock)
+#
+# Whenever a previously locked node's `spec_hash` in `manifest/verification_lock.json`
+# changes under `gatekeeper.py --strict-spec` (or `--publish`), a matching receipt
+# MUST be appended below, or Gate R3 fails with POISSON_BULGE_DETECTED:
+#
+# [[change]]
+# node_id = "ch01:..."
+# old_spec_hash = "<64-hex>"
+# new_spec_hash = "<64-hex>"
+# separating_touchstone = "<concrete Touchstone separating old vs. new spec>"
+# rationale = "<concise mathematical reason for the statement change>"

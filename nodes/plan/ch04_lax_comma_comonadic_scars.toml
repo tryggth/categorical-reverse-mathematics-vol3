@@ -1,0 +1,25 @@
+id = "plan:ch04-lax-comma-comonadic-scars"
+kind = "work_item"
+title = "Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars"
+chapter = "ch04"
+section = "4.1"
+seq_order = 5
+axis = "project_plan"
+grounding_tier = "plan"
+formal_pkg = "none"
+stratum = "none"
+
+[plan]
+milestone = "Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars"
+milestone_num = 4
+slice_code = "Ch. 4"
+target_modules = ["HomotopyCRM.Vol3.LaxCommaGiraudKernel"]
+deliverable_nodes = ["ch04:thm:comonadic-giraud-kernel-cut-scars"]
+guardrails = ["lax_comma_comonadic_vs_symmetric_pullback"]
+summary = "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks."
+
+[edges]
+logical_dep = ["plan:ch03-surjection-connected-conservativity"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

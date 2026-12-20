@@ -1,0 +1,221 @@
+{
+  "schema": "vol3.publication_lock.v1",
+  "updated_at_utc": "2026-12-20T23:19:52.812716+00:00",
+  "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
+  "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
+  "lean_export_commit": "111b607f2698638da0aa06ca356fb2795c94b9d4",
+  "milestones": {
+    "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains": 1,
+    "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding": 2,
+    "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity": 3,
+    "Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars": 4,
+    "Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U": 5,
+    "Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants": 6,
+    "Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis": 7,
+    "Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM": 8,
+    "Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule)": 9
+  },
+  "issues": {
+    "plan:ch01-pretopos-witness-pareto": {
+      "number": 1,
+      "title": "[Ch. 1 Full] Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0))",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/1",
+      "milestone": "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains",
+      "labels": [
+        "slice:active"
+      ]
+    },
+    "plan:ch02-overlap-cocycles-weihrauch": {
+      "number": 2,
+      "title": "[Ch. 2] Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/2",
+      "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch03-surjection-connected-conservativity": {
+      "number": 3,
+      "title": "[Ch. 3] Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/3",
+      "milestone": "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch04-lax-comma-comonadic-scars": {
+      "number": 4,
+      "title": "[Ch. 4] Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/4",
+      "milestone": "Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch05-degree2-baer-borromean": {
+      "number": 5,
+      "title": "[Ch. 5] Chapter 5: Isom_(E_0)(U_1, U_2), Degree-2 Baer Sums, & 2-Chu-Dialectica Walls",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/5",
+      "milestone": "Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch06-higher-bitorsors-discriminants": {
+      "number": 6,
+      "title": "[Ch. 6] Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U)",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/6",
+      "milestone": "Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch07-atg-spectral-wire-scotoma": {
+      "number": 7,
+      "title": "[Ch. 7] Chapter 7: Quantitative Vergleichsstellensatze, Wire Prices, Flattening Scotoma, & Smith Stasis",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/7",
+      "milestone": "Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:ch08-cross-proof-tomography-class-2crm": {
+      "number": 8,
+      "title": "[Ch. 8] Chapter 8: Comparative .olean/Comonadic Proof Tomography ([Alp26] vs. ATG) & Class-Level 2-CRM",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/8",
+      "milestone": "Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM",
+      "labels": [
+        "slice:planned"
+      ]
+    },
+    "plan:vol3-rc1-cohesion-v1": {
+      "number": 9,
+      "title": "[Release v1.0] Release Closure v1.0: Full Monograph Cohesion, External Audit, & Zenodo Lock",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/9",
+      "milestone": "Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule)",
+      "labels": [
+        "slice:planned"
+      ]
+    }
+  },
+  "pub_targets": {
+    "pub:branch:lean-export": {
+      "cone_hash": "689b28f1583cee25fa6051e67db4dc54dbf11f832bb55340dd3d503f7b8672ce",
+      "channel": "lean_export",
+      "sensitivity": "lean_only",
+      "outputs": [
+        "refs/heads/lean-export",
+        "build/lean_export_stage/EXPORT_MANIFEST.json"
+      ],
+      "published_paths": [],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:doc:repo-frontdoor": {
+      "cone_hash": "c1540782231ebae962f3e93b9d53fbd1e2df5babc7470bcb4fe8f74fb84e16b5",
+      "channel": "main_docs",
+      "sensitivity": "spec_and_metrics",
+      "outputs": [
+        "README.md",
+        "PROCESS.md",
+        "ROADMAP.md",
+        "CITATION.cff",
+        "llms.txt"
+      ],
+      "published_paths": [],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:gh:issues-board": {
+      "cone_hash": "f7227863e8aa6892780ffcf5cae4c0afb1dc2a46a722246aef494952811a075c",
+      "channel": "gh_issues",
+      "sensitivity": "plan_and_problems",
+      "outputs": [
+        "github:milestones",
+        "github:issues"
+      ],
+      "published_paths": [],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:pdf:claims-ledger": {
+      "cone_hash": "13db737f4780d91d48a99a6edc36acf417cc3ba2d7c40b4bd3a9499e302de8cf",
+      "channel": "gh_pages",
+      "sensitivity": "spec_body_and_grounding",
+      "outputs": [
+        "build/tex/crm_vol3_claims_ledger.pdf",
+        "build/gh_pages/pdfs/crm_vol3_claims_ledger.pdf"
+      ],
+      "published_paths": [
+        "pdfs/crm_vol3_claims_ledger.pdf"
+      ],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:pdf:course-packs": {
+      "cone_hash": "0c881fc4b0eec7404fc7d82330c51e8c75ad5c79b178e37dafac786856c0beaa",
+      "channel": "gh_pages",
+      "sensitivity": "spec_and_body",
+      "outputs": [
+        "build/tex/course_pack_ch01_witness_quantales_and_atg.pdf",
+        "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+      ],
+      "published_paths": [
+        "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+      ],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:pdf:monograph": {
+      "cone_hash": "b95c17c79a7672e023059c7596af1f2a59ad7b1a6ad2a87f349eaddc99f59df9",
+      "channel": "gh_pages",
+      "sensitivity": "spec_and_body",
+      "outputs": [
+        "build/tex/crm_vol3_monograph.pdf",
+        "build/gh_pages/pdfs/crm_vol3_monograph.pdf"
+      ],
+      "published_paths": [
+        "pdfs/crm_vol3_monograph.pdf"
+      ],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    },
+    "pub:web:observatory": {
+      "cone_hash": "6ceae6f3b572952222a999d4c83a336aeb157f5ecbce619c4c114cfdcc89c9f0",
+      "channel": "gh_pages",
+      "sensitivity": "spec_body_and_grounding",
+      "outputs": [
+        "build/gh_pages/index.html",
+        "build/gh_pages/styles.css",
+        "build/gh_pages/app.js",
+        "build/gh_pages/data/network.json",
+        "build/gh_pages/badges/observatory.svg",
+        "build/gh_pages/badges/ai_capsule.svg",
+        "build/gh_pages/llms.txt",
+        "build/gh_pages/ai/CAPSULE_INDEX.json",
+        "build/gh_pages/ai/claims.skeleton.jsonl",
+        "build/gh_pages/ai/declarations.lean4.jsonl",
+        "build/gh_pages/ai/touchstones.yoneda.jsonl",
+        "build/gh_pages/ai/croissant.json",
+        "build/crm_vol3_yoneda_ai_capsule.tar.gz",
+        "build/gh_pages/.nojekyll"
+      ],
+      "published_paths": [
+        "index.html",
+        "data/network.json",
+        "badges/observatory.svg",
+        "badges/ai_capsule.svg",
+        "llms.txt",
+        "ai/CAPSULE_INDEX.json",
+        "ai/claims.skeleton.jsonl",
+        "ai/declarations.lean4.jsonl",
+        "ai/touchstones.yoneda.jsonl",
+        "ai/croissant.json"
+      ],
+      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+    }
+  }
+}

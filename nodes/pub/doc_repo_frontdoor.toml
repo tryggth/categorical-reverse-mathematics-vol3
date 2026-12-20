@@ -1,0 +1,65 @@
+id = "pub:doc:repo-frontdoor"
+kind = "pub_target"
+title = "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)"
+chapter = "ch00"
+section = "PUB.1"
+seq_order = 901
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "main_docs"
+sensitivity = "spec_and_metrics"
+outputs = ["README.md", "PROCESS.md", "ROADMAP.md", "CITATION.cff", "llms.txt"]
+
+[edges]
+logical_dep = [
+  "plan:vol3-p0-bootstrap",
+  "plan:ch01-pretopos-witness-pareto",
+  "plan:ch02-overlap-cocycles-weihrauch",
+  "plan:ch03-surjection-connected-conservativity",
+  "plan:ch04-lax-comma-comonadic-scars",
+  "plan:ch05-degree2-baer-borromean",
+  "plan:ch06-higher-bitorsors-discriminants",
+  "plan:ch07-atg-spectral-wire-scotoma",
+  "plan:ch08-cross-proof-tomography-class-2crm",
+  "plan:vol3-rc1-cohesion-v1",
+  "pub:web:observatory",
+  "pub:pdf:monograph",
+  "pub:pdf:claims-ledger",
+  "pub:pdf:course-packs"
+]
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:upper-set-residuum-quantale"
+locked_spec_hash = "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52"
+scope_note = "Front-door summary of upper-set residuum quantale"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+locked_spec_hash = "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e"
+scope_note = "Front-door summary of principality iff meet closure and 3-element antichain"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+locked_spec_hash = "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f"
+scope_note = "Front-door summary of Medvedev tagging vs. untagged collision"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+locked_spec_hash = "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07"
+scope_note = "Front-door summary of ATG robust cut-rank divisibility and pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+locked_spec_hash = "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb"
+scope_note = "Front-door summary of rational similarity scotoma vs. integral Smith separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+locked_spec_hash = "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c"
+scope_note = "Front-door summary of W_{-,infinity}, dyadic q <= b, and W_{-,1}/W_{-,2} sharpness"

@@ -1,0 +1,36 @@
+# Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography
+
+> Machine-verified 5-fiber 2-CRM formal mathematics corpus (`v0.1.0-p0`, `2026-12-20`): `13` core nodes, `63` owned Lean 4 declarations (`mathlib_vol3`, AST Gate R2 `_inhabited` witnesses), `1` hypergraph grid(s), `0` cycles. Upstream Vol. I DOI: https://doi.org/10.5281/zenodo.24238086 (`61de48cd`) · Vol. II DOI: https://doi.org/10.5281/zenodo.25460784 (`f014d4ef`).
+
+## Five Celestial North Stars
+- **North Star I — Hilbert's Unpublished 24th Problem (1900):** Refuting uniqueness prior to `(-1)`-truncation (Part I, Chs. 1–2 Pareto antichains in `U(Ext(T_0))`), isolating *variant aids* via cut-elimination `H^1` ghost scars (Part II, Chs. 3–4), and reifying *the area lying between two routes* via `Isom_(E_0)(U_1, U_2)` and degree-2 Baer sums `U_1 ⊞ U_2` (Part III, Chs. 5–6).
+- **North Star II — 2-Chu–Dialectica & Functional Unwinding (Chs. 2 & 5):** Off-diagonal `Conf_2(U)` count bounds vs. diagonal `Delta_U` `Sigma^0_1-LEM` height walls.
+- **North Star III — Strassen–Zuiddam–Fritz Quantitative *Vergleichsstellensätze* (Ch. 7):** `TR_+ -> B` semiring probe hierarchy, planar convex-hull wire prices `W(S) log_2 q`, 3-site Flattening Scotoma, `I = Z + G + L` robust cut rank, and Smith-factor `L_p(M)` Stasis.
+- **North Star IV — Tao's "Math 2.0" Concept Compression Under Proof Abundance (Ch. 8):** Comparative `.olean` and comonadic-kernel Proof Tomography across `[Alp26]` vs. `ATG`, plus class-level 2-CRM across `(C, S)` and `ElTop_infty`.
+- **North Star V — The Yoneda Epistemic Contract for AI-Native Mathematics:** Cross-cutting `ai/` Capsule and `WO-006` Red-Teaming Gates `R1`–`R4` (including AST anti-triviality `GATE_R2_TRIVIAL_WITNESS`).
+
+## Precision Guardrails (DO NOT CONFLATE)
+- **`nom_not_iac` (Schanuel Nominal Topos Refutes Internal Choice):** In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC.
+- **`ltt_eff_muchnik_meets` (Muchnik Meets in the Effective Topos Sublattice):** In the Lawvere-Tierney topology lattice LTT(Eff), non-trivial Muchnik meets strictly dominate the identity topology: j_{O_1} /\ j_{O_2} > id_Omega.
+- **`global_section_dc` (Global-Section Dependent Choice via Epic First Projection):** Global-section Dependent Choice (DC) is formulated via epic first projection pr_1 : R ->> X.
+- **`eltop_cic_vs_2ltt_univalence` (ElTop_infty Chosen Universes and CIC vs. External 2LTT Univalence):** Chosen cumulative hierarchies (S_n, u_n) in ElTop_infty are not equivalent to existential HasEnoughUniverses; global UIP collapses U^f into U^s and blocks Boolean univalence inside CIC, whereas 2LTT validates univalence externally in cSet/KernelArena.
+- **`weihrauch_vs_medvedev_tagging` (Weihrauch Single-Oracle Degrees vs. Medvedev Index-Tagged Residuals):** Non-Brouwerian Weihrauch single-oracle degrees W must never be conflated with index-tagged n^f Medvedev Brouwerian mass-problem residuals M, where explicit program tags restore principal least oracle sets.
+- **`geometric_1crm_principality_vs_2crm_pi3` (Geometric / j-Transparent 1-CRM Principality vs. Pi_3 and 2-CRM Antichains):** Geometric and j-transparent 1-CRM axioms admit principal least local operators, whereas non-transparent Pi_3 realizability formulas and proof-level 2-CRM witness translations generate non-principal upper-set quantale Pareto antichains.
+- **`nonopen_pi2_joins_vs_etale_giraud` (Non-Open Pi_2-Subtopos Joins vs. Etale Giraud Descent):** 1-conservative geometric surjections and non-open Pi_2-subtopos joins must not be conflated with etale Giraud descent or connected/hyperconnected 2-conservativity.
+- **`lax_comma_comonadic_vs_symmetric_pullback` (Directed Lax-Comma Descent vs. Collapsed Symmetric 2-Pullbacks):** Symmetric 2-pullbacks collapse on the four-point circle poset Q_Y; recovering Bool.not holonomy and the universal comonadic Giraud kernel ker(p^*) requires directed lax-comma descent (p downarrow p).
+- **`degree2_baer_vs_higher_bitorsors` (Untwisted Degree-2 Baer Sums vs. Higher Inner-Twisted Bitorsors):** Abelian untwisted degree-2 Baer sums (S_2 ~= Z/2Z) do not generalize naively to degree n >= 3, which require inner-twisted (Aut(U_2), Aut(U_1))-bitorsors and the coherent discriminant Disc(U) = Fr_n(U)/A_n.
+- **`atg_preprint_scientific_neutrality` (Scientific Neutrality on External [Alp26] / ATG Preprints):** External [Alp26] and ATG number-theoretic preprints are referenced strictly as preliminary external benchmarks; formal claims verify integral/spectral cut-rank and Smith invariants solely under explicit algebraic hypotheses without endorsing unrefereed number-theoretic claims.
+
+## Machine-Readable Yoneda AI Capsule Endpoints
+- [CAPSULE_INDEX.json (progressive-disclosure router)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json)
+- [claims.skeleton.jsonl (13 prose-stripped skeletons F(X))](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl)
+- [declarations.lean4.jsonl (63 Lean 4 index rows)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl)
+- [touchstones.yoneda.jsonl (1 separation matrix & prime transversals)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl)
+- [croissant.json (MLCommons Croissant 1.0 / Schema.org JSON-LD)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json)
+- [Glass-Box Interactive Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol3/)
+
+## Standalone Lean 4 Verification
+- Branch [`lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol3/tree/lean-export) (`leanprover/lean4:v4.28.0`, standalone `mathlib_vol3/` with `AuditEnv.lean` Gate R2).
+
+## Chapter Routing Map
+- **`ch01`** (13 nodes; axes: atg_probes, meta_crm, two_crm; strata: emerald=8, none=5) — Overture: Witness Quantales, Non-Principal Pareto Residua, & ATG Robust Cut-Rank Probes

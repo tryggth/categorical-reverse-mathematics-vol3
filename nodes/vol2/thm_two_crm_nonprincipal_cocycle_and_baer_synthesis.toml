@@ -1,0 +1,48 @@
+id = "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+kind = "vol2_external"
+title = "2-CRM Non-Principality Cocycle, Q_Y Collapse, and Baer Synthesis (Volume II)"
+chapter = "ch01"
+section = "1.1"
+seq_order = 2
+axis = "two_crm"
+grounding_tier = "pinned_vol2"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["moerdijk_vermeulen2000", "breen2006_bitorsors", "kmrt1998_involutions"]
+
+[spec]
+vol2_root = "../categorical-reverse-mathematics-vol2"
+vol2_node_id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+vol2_node_path = "nodes/ch09/thm_two_crm_nonprincipal_cocycle_and_baer_synthesis.toml"
+vol2_spec_hash = "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51"
+vol2_lean_symbol = "HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis"
+vol2_pinned_head = "f014d4ef"
+vol2_concept_doi = "10.5281/zenodo.25460784"
+contract = """
+Pinned read-only Volume II theorem establishing (1) 2-CRM non-principality and overlap Z/2Z cocycle on positive Russell-sock structures M_1 -> M_22 -> M_2, (2) four-point circle poset Q_Y collapse of symmetric 2-pullbacks vs. directed specialization holonomy, and (3) quotient-free degree-2 Baer exponential splitting, Borromean V_4 cancellation, and diagonal involution descent.
+"""
+
+[body]
+tex = """
+\\begin{definition}[Volume~II Contract: 2-CRM Non-Principality, $Q_Y$ Collapse, and Baer Synthesis]\\label{vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}%
+Pinned read-only to Volume~II (\\texttt{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}, tag \\texttt{v1.0.2} / commit \\texttt{f014d4ef}, DOI \\texttt{10.5281/zenodo.25460784}, spec8 \\texttt{f94256fc})~\\cite{moerdijk_vermeulen2000,breen2006_bitorsors,kmrt1998_involutions}. Summarizes: (1)~the overlap $\\mathbb{Z}/2\\mathbb{Z}$ cocycle obstructing covariant total single-valued relations across $M_1 \\to M_{22} \\to M_2$; (2)~the collapse of symmetric $2$-pullbacks on $Q_Y = \\{u_1, u_2 \\le f_1, f_2\\}$; and (3)~quotient-free degree-$2$ Baer exponential splitting, Borromean $V_4$ cancellation, and diagonal involution descent.
+\\end{definition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume II contract"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Duality", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol2_contract"
+ref = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+locator = "nodes/ch09/thm_two_crm_nonprincipal_cocycle_and_baer_synthesis.toml"
+purpose = "Pinned read-only Volume II contract anchoring Volume III witness quantales, lax-comma descent, and Baer cohomology"

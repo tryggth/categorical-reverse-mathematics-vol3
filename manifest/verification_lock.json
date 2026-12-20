@@ -1,0 +1,123 @@
+{
+  "schema": "vol3.verification_lock.v1",
+  "updated_at_utc": "2026-12-20T23:01:18.434983+00:00",
+  "nodes": {
+    "ch01:cex:evanescent-residuum-and-pincer-sharpness": {
+      "spec_hash": "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c",
+      "body_hash": "9f86c0e93ebb978e4757912a9eb7aa9305c28f8c59406e3796b32625fca638f2",
+      "grounding_hash": "fb4c66a8e67b678eae84972f5b069b6496fa9395799da721e90e1f11a80b0225",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:cex:rational-similarity-scotoma-vs-integral-smith": {
+      "spec_hash": "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb",
+      "body_hash": "957092fadf0fe2b7c2e612bd0a57af17f1cd12275b8d4ed354e6fb49d9647c5a",
+      "grounding_hash": "173ee4417c1ade574c1cafae51c7718987a6d9bed011a2e32d52958f36b05cd4",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:claim:atg-strassen-smith-quantitative-currency": {
+      "spec_hash": "4247c9b9e4450c4033da292a9b936810187e8e16c361f203681671da863480d6",
+      "body_hash": "7f0d744d233b16bb0e5093c2a870f96cd8b3d2769fdb7a4d296d322a4abedce5",
+      "grounding_hash": "943842c579489abb8d3493fe7514ae93103f4f841f5f938f10385044afb23b19",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:claim:caramello-nakata-higuchi-pauly-principality-split": {
+      "spec_hash": "bc788b3be7fab72081f5c2ab9bc89717d5959aaaeb952d72ca277174b61d02ce",
+      "body_hash": "f79fa14ab9854e3a97ed7ca42375f173e9a4f4194841fcaabf7a1e92e4d572b4",
+      "grounding_hash": "d3cdcdc9183d22646cba5edb60e73c0a9870af5c6ead2598859e070e91dd84e8",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:def:upper-set-residuum-quantale": {
+      "spec_hash": "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52",
+      "body_hash": "1bc05ba81485200abfc5cc3a1d4b92d71d949263060f223586886cd2457117bf",
+      "grounding_hash": "3472708beb5f7ccc6a058bc81a9c694cd54af147015f8e746e1bf7a6effa07c7",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction": {
+      "spec_hash": "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f",
+      "body_hash": "4904d5e9ba510c856e789558678bab393751d2a6dd3c2ce315912b04344064d1",
+      "grounding_hash": "a2fe99909eb3558c373c822e6b9c1eee473e69370145b76be367f0cb4dadcef1",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:prose:vol3-2crm-overture-roadmap": {
+      "spec_hash": "28eb0a95f6a9c99ccdc9699f0b1faa3e0068aa53f65e7ebf2028263a90839c9f",
+      "body_hash": "3e601d966adb9ec760479c2fa3a69b8d1baad6e52d3af4dd7c27c3a92ef426ee",
+      "grounding_hash": "93b06a67b818c396d5e6b7b18d65eaf3e8d9c8f0e02f751afe89f8ab8efea8c0",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger": {
+      "spec_hash": "9c19876829fe71bddd6591995f2a9f32c8c91a5507aa207cc5b5a64495955368",
+      "body_hash": "242d066419db54156b3efbb0d61d45251c9383738b7d08c5497c6052996bde79",
+      "grounding_hash": "771856fd57dfd989c58ec78b77600104e4df62ec3a6a8705b99c963c4615b43c",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:thm:atg-robust-cut-rank-divisibility-pincer": {
+      "spec_hash": "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07",
+      "body_hash": "ba149fe38bbcf085abfb401bdcfffe9cdc60821c66e72de05b6a704c16b0a866",
+      "grounding_hash": "e9cf81b049b990b896287162190b64913165c67cc67509a2eefe1db2eb5fab9a",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "ch01:thm:principality-iff-meet-closure-and-three-antichain": {
+      "spec_hash": "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e",
+      "body_hash": "e64501cfa74389f2a126441d026a327064dbe967f9b149df9e085d8db2bc7883",
+      "grounding_hash": "d94c4c38b675ce635da0beccb4b087bb63225f1c2b880855baec8f7ba876aadf",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "sym:witness-quantale": {
+      "spec_hash": "62fad9754d5199aa33e02239d2ac5bf452a036cd59b35e65d554b714c9f900a5",
+      "body_hash": "ac3a653fc6e516167d53edd7e829bab8c25d7baee1ba1dda08e1fc184752c973",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "vol1:def:residuum": {
+      "spec_hash": "6686126abb2a24ede6ff5a6a45aa062c6c7362798f923c405b64177a7e2947ad",
+      "body_hash": "eedeafb0de0c9f89148a46c32a6bd6603916b7d68ae33dde99298061e0a0be10",
+      "grounding_hash": "78685a51884cc295b0258e87c74cdcabf93d1cbae8e1dee5aa38800846dc6d35",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    },
+    "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis": {
+      "spec_hash": "e154715db4df901ebf884f9ad36f6d93b01a80022eab1e92a10da853be7e1f41",
+      "body_hash": "2b6201d0a349659cf56c0068d5ae2126fc5794d868695cb22dcc5b022a021ce9",
+      "grounding_hash": "385aa9d1bf77fd4d6a1e222834f042f6a208e65dec9957b1c87553d926325304",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-20T23:01:18.434983+00:00",
+      "passed": true
+    }
+  }
+}

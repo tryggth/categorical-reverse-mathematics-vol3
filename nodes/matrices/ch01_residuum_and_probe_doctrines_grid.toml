@@ -1,0 +1,77 @@
+grid_id = "ch01_residuum_and_probe_doctrines_grid"
+title = "Chapter 1 Calibration Grid: 1-CRM, Pi_3, 2-CRM, Medvedev, Weihrauch, & ATG Probes"
+chapter = "ch01"
+
+[[probes]]
+id = "TruncM1"
+label = "(-1)-Truncation Invariance"
+
+[[probes]]
+id = "PrincipalAdd"
+label = "Principal Additive Oracle Residuum"
+
+[[probes]]
+id = "ConjHeyting"
+label = "Conjunctive Heyting Implication"
+
+[[probes]]
+id = "SymBaer0"
+label = "0-Truncated Symmetry / Baer-Cancellation Sensitivity"
+
+[[probes]]
+id = "LocalPrimeMono"
+label = "Local-Processing / Prime-Divisibility Monotonicity"
+
+[[touchstones]]
+id = "D1_1CRM_Geom"
+label = "1-CRM Geometric / j-Transparent Sequents"
+k_ast = 1
+sat = ["TruncM1", "PrincipalAdd", "ConjHeyting"]
+
+[[touchstones]]
+id = "D2_Pi3_Realiz"
+label = "Non-Transparent Pi_3 Realizability Formulas"
+k_ast = 2
+sat = ["TruncM1"]
+
+[[touchstones]]
+id = "D3_2CRM_Untagged"
+label = "2-CRM Untagged Pretopos Witness Translations"
+k_ast = 2
+sat = ["SymBaer0"]
+
+[[touchstones]]
+id = "D4_Medvedev"
+label = "Medvedev Index-Tagged Mass Problems (M)"
+k_ast = 2
+sat = ["PrincipalAdd"]
+
+[[touchstones]]
+id = "D5_Weihrauch"
+label = "Computable Weihrauch Single-Oracle Degrees (W)"
+k_ast = 3
+sat = []
+
+[[touchstones]]
+id = "D6_ATG_Smith"
+label = "ATG Integral / Spectral Tensor Restriction Probes"
+k_ast = 2
+sat = ["LocalPrimeMono"]
+
+[[implications]]
+id = "imp_trunc_to_principal"
+premises = ["TruncM1"]
+conclusion = "PrincipalAdd"
+description = "Pi_3 realizability separates (-1)-truncation invariance from principal additive oracle residua"
+
+[[implications]]
+id = "imp_principal_to_heyting"
+premises = ["PrincipalAdd"]
+conclusion = "ConjHeyting"
+description = "Medvedev index-tagged mass problems separate principal additive residua from full conjunctive Heyting implication"
+
+[[implications]]
+id = "imp_localprime_to_symbaer"
+premises = ["LocalPrimeMono"]
+conclusion = "SymBaer0"
+description = "ATG integral Smith probes separate prime-divisibility monotonicity from 0-truncated Baer symmetry sensitivity"

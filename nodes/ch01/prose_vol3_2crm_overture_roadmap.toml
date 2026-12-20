@@ -1,0 +1,90 @@
+id = "ch01:prose:vol3-2crm-overture-roadmap"
+kind = "prose_block"
+title = "Opening Roadmap: Five Celestial North Stars, Red-Teaming Gates, and Proof Probes"
+chapter = "ch01"
+section = "1.1"
+seq_order = 8
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["johnstone2002", "caramello2018", "nakata2024_local_ops", "higuchi_pauly2013", "sorbi1996_medvedev", "strassen1988_spectrum"]
+
+[body]
+index_entries = [
+  "Proof-level 2-CRM!Volume III overture",
+  "Red-teaming gates!R1--R4"
+]
+tex = """
+Building directly on the pinned contracts of Volume~I ({{ref:vol1:def:residuum}}, commit \\texttt{61de48cd}) and Volume~II ({{ref:vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}}, commit \\texttt{f014d4ef}), Volume~III formalizes \\textbf{Proof-Level 2-CRM} over a dual-pin five-fiber network organized around \\textbf{Five Celestial North Stars}:
+\\begin{enumerate}[label=\\textup{(\\Roman*)},leftmargin=2.2em]
+  \\item \\emph{Hilbert's Unpublished 24th Problem (1900):} Refuting uniqueness prior to $(-1)$-truncation (Part~I, Chs.~1--2 Pareto antichains in {{sym:up-quantale}}), isolating ``variant aids'' via cut-elimination $H^1$ ghost scars (Part~II, Chs.~3--4), and reifying ``the area lying between two routes'' via $\\underline{\\mathrm{Isom}}_{\\mathcal{E}_0}(U_1, U_2)$ and degree-$2$ Baer sums $U_1 \\boxplus U_2$ (Part~III, Chs.~5--6).
+  \\item \\emph{2-Chu--Dialectica \\& Functional Unwinding} (Chs.~2 \\& 5: off-diagonal $\\mathrm{Conf}_2(U)$ count bounds vs.\\ diagonal $\\Delta_U$ $\\Sigma^0_1\\text{-LEM}$ height walls).
+  \\item \\emph{Strassen--Zuiddam--Fritz Quantitative \\emph{Vergleichsstellens\\\"atze}} (Ch.~7: $\\mathbb{TR}_+ \\to \\mathbb{B}$ semiring probe hierarchy, planar convex-hull wire prices $W(S)\\log_2 q$, $3$-site Flattening Scotoma, $I = Z + G + L$ robust cut rank, and Smith-factor $L_p(M)$ Stasis).
+  \\item \\emph{Tao's ``Math~2.0'' Concept Compression Under Proof Abundance} (Ch.~8: comparative \\texttt{.olean} and comonadic-kernel Proof Tomography across \\texttt{[Alp26]} vs.\\ ATG, plus class-level 2-CRM across $(\\mathcal{C}, \\mathcal{S})$ and $\\mathbf{ElTop}_\\infty$).
+  \\item \\emph{Yoneda Epistemic Contract for AI-Native Mathematics} (cross-cutting \\texttt{ai/} Capsule \\& four \\texttt{WO-006} red-teaming gates: Forgetful Differential R1, AST anti-trivial \\texttt{\\_inhabited} witnesses R2, Anti-Poisson-Bulging locks R3, and Cumulative Obligation Sieve R4).
+\\end{enumerate}
+
+In \\S 1.1, Definition~\\ref{ch01:def:upper-set-residuum-quantale} constructs {{sym:up-quantale}} and enriched witness categories {{sym:pt-t0}}. Theorem~\\ref{ch01:thm:principality-iff-meet-closure-and-three-antichain} proves principality iff meet closure and exhibits a strict $3$-element Pareto antichain ($T_1 = \\{0,1,3\\}, T_2 = \\{1,2\\}, T_3 = \\{2,3\\}$) over $\\mathcal{M}(0,2,1), \\mathcal{M}(0,2,2), \\mathcal{M}(0,3,3), \\mathcal{M}(1,2,1)$ on the exact $4$-relation signature $\\{\\mathrm{Boot}, \\mathrm{Sock}, \\mathrm{Left}, \\mathrm{Neq}\\}$. Proposition~\\ref{ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction} contrasts index-tagged Medvedev dispatch with the untagged $\\mathcal{M}_{2,2}$ overlap collision, contextualized in Claim~\\ref{ch01:claim:caramello-nakata-higuchi-pauly-principality-split}~\\cite{johnstone2002,caramello2018,nakata2024_local_ops,higuchi_pauly2013,sorbi1996_medvedev}. On the quantitative and sharpness axes, Theorem~\\ref{ch01:thm:atg-robust-cut-rank-divisibility-pincer} proves multilinear row-rank determinant divisibility and the two-error dyadic pincer, Counterexample~\\ref{ch01:cex:rational-similarity-scotoma-vs-integral-smith} separates rational similarity from integral Smith invariants {{sym:smith-probe}}, Counterexample~\\ref{ch01:cex:evanescent-residuum-and-pincer-sharpness} supplies the $W_{-,\\infty}$ infinite-chain and $W_{-,1}, W_{-,2}$ hypothesis-drop witnesses, and Claim~\\ref{ch01:claim:atg-strassen-smith-quantitative-currency} benchmarks external preprints strictly under scientific neutrality~\\cite{strassen1988_spectrum}.
+"""
+
+[edges]
+logical_dep = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"]
+lean_dep = []
+curriculum = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"]
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:upper-set-residuum-quantale"
+locked_spec_hash = "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52"
+scope_note = "Roadmap summary of upper-set residuum quantale and enriched witness category"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+locked_spec_hash = "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e"
+scope_note = "Roadmap summary of principality iff meet closure and Claim #9 3-element antichain"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+locked_spec_hash = "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f"
+scope_note = "Roadmap summary of Medvedev tagging vs. untagged m022 overlap collision"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:caramello-nakata-higuchi-pauly-principality-split"
+locked_spec_hash = "bc788b3be7fab72081f5c2ab9bc89717d5959aaaeb952d72ca277174b61d02ce"
+scope_note = "Roadmap summary of literature principality split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+locked_spec_hash = "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07"
+scope_note = "Roadmap summary of ATG robust cut-rank divisibility and dyadic pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+locked_spec_hash = "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb"
+scope_note = "Roadmap summary of rational similarity scotoma vs. integral Smith separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+locked_spec_hash = "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c"
+scope_note = "Roadmap summary of W_{-,infinity} evanescent residuum and W_{-,1}/W_{-,2} pincer sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:atg-strassen-smith-quantitative-currency"
+locked_spec_hash = "4247c9b9e4450c4033da292a9b936810187e8e16c361f203681671da863480d6"
+scope_note = "Roadmap summary of ATG benchmark under scientific neutrality"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:def:upper-set-residuum-quantale"
+purpose = "Overture roadmap locked to §1.1 spec hashes"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+purpose = "Overture roadmap locked to boundary sharpness counterexample spec hash"

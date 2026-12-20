@@ -1,0 +1,115 @@
+id = "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+kind = "summary_table"
+title = "Table 1.1: 1-CRM vs. 2-CRM Witness Quantales, Boundary Sharpness, and ATG Probe Ledger"
+chapter = "ch01"
+section = "1.1"
+seq_order = 80
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = [
+  "Witness quantale!Table 1.1 summary",
+  "ATG probes!Table 1.1 summary"
+]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.8pt}
+\\renewcommand{\\arraystretch}{1.15}
+\\begin{tabularx}{\\textwidth}{@{}P{0.21\\textwidth}P{0.21\\textwidth}YP{0.22\\textwidth}@{}}
+\\toprule
+\\textbf{Axis / Regime} & \\textbf{Principal / Invariant?} & \\textbf{Key Mechanism \\& AST Gate~R2 Touchstone} & \\textbf{Anchor} \\\\
+\\midrule
+Upper-Set Quantale {{sym:up-quantale}} & Enriched monoidal poset & Minkowski join equals intersection; unit $\\uparrow\\!\\{\\bot\\}$; reverse-inclusion cost order on {{sym:pt-t0}}. & {{ref:ch01:def:upper-set-residuum-quantale}} \\\\
+Lit Russell Socks ($4$ models) & Non-principal ($3$-antichain) & $4$-rel.\\ signature; $T_1=\\{0,1,3\\}$, $T_2=\\{1,2\\}$, $T_3=\\{2,3\\}$ on $\\mathcal{M}(0,2,1)$, $\\mathcal{M}(0,2,2)$, $\\mathcal{M}(0,3,3)$, $\\mathcal{M}(1,2,1)$; \\texttt{principality\\_and\\_three\\_antichain\\_inhabited}. & {{ref:ch01:thm:principality-iff-meet-closure-and-three-antichain}} \\\\
+Medvedev Tagging vs.\\ Untagged & Principal iff tagged & Tag $n \\in \\mathtt{Bool}$ restores $\\uparrow\\!\\{\\bot\\}$ with \\texttt{isFunc} into $\\mathrm{Left}\\times\\mathrm{RightPred}$; untagged $\\mathcal{M}_{2,2}$ collides via $\\eta_{12} = \\mathtt{Bool.not}$. & {{ref:ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction}} \\\\
+Literature Principality Split & Cohort~III benchmark & Separates Johnstone/Caramello/Nakata ($j$-transp.) from Higuchi--Pauly ($\\mathcal{W}$) and Sorbi ($\\mathfrak{M}$). & {{ref:ch01:claim:caramello-nakata-higuchi-pauly-principality-split}} \\\\
+ATG Robust Cut-Rank & $m^{r-R} \\mid \\det(\\widetilde{Z}+\\widetilde{G})$ & Row-rank $\\le R$ over $\\mathbb{Q}$; dyadic $2 \\times 2$ pincer forces $q \\le b$ ($\\det = 4 < 8$). & {{ref:ch01:thm:atg-robust-cut-rank-divisibility-pincer}} \\\\
+Rational vs.\\ Integral Smith & $S_3([1,1,1]) \\neq S_3([0,1,2])$ & $A_p, B_p$ satisfy $A_p^2 = B_p^2$ and $\\mathrm{GL}_3(\\mathbb{Q})$-similarity yet fail $\\mathrm{GL}_p(\\mathbb{Z})$-equivalence; $1/3 \\neq 13/27$. & {{ref:ch01:cex:rational-similarity-scotoma-vs-integral-smith}} \\\\
+Boundary Sharpness ($W_{-,\\infty}$, $W_{-,1}$, $W_{-,2}$) & Sharpness counterexamples & Infinite chain $W_{-,\\infty}$ fails principality; $q \\le b$ proved; $W_{-,1}$ drops archimedean bound ($q=b+1$), $W_{-,2}$ drops $1 \\le q$ ($2I_2, L=0$). & {{ref:ch01:cex:evanescent-residuum-and-pincer-sharpness}} \\\\
+Strassen / ATG Preprints & Neutral benchmark & Indexes Strassen, Feng, Gunter, OpenAI preprints strictly under scientific neutrality. & {{ref:ch01:claim:atg-strassen-smith-quantitative-currency}} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Synthesis of Chapter~1 \\S 1.1: 1-CRM vs.\\ 2-CRM witness quantales, Medvedev tagging, boundary sharpness, and ATG integral/cut-rank probes.}
+\\label{ch01:tab:1crm-vs-2crm-and-atg-probe-ledger}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "vol1:def:residuum",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "sym:witness-quantale",
+  "ch01:prose:vol3-2crm-overture-roadmap",
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "ch01:claim:caramello-nakata-higuchi-pauly-principality-split",
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+  "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+  "ch01:claim:atg-strassen-smith-quantitative-currency"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:upper-set-residuum-quantale"
+locked_spec_hash = "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52"
+scope_note = "Table 1.1 row for upper-set residuum quantale"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+locked_spec_hash = "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e"
+scope_note = "Table 1.1 row for Claim #9 3-element Russell-sock antichain"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+locked_spec_hash = "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f"
+scope_note = "Table 1.1 row for Medvedev tagging vs. untagged collision"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:caramello-nakata-higuchi-pauly-principality-split"
+locked_spec_hash = "bc788b3be7fab72081f5c2ab9bc89717d5959aaaeb952d72ca277174b61d02ce"
+scope_note = "Table 1.1 row for literature principality split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+locked_spec_hash = "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07"
+scope_note = "Table 1.1 row for ATG robust cut-rank divisibility and pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+locked_spec_hash = "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb"
+scope_note = "Table 1.1 row for rational similarity scotoma vs. integral Smith"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+locked_spec_hash = "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c"
+scope_note = "Table 1.1 row for W_{-,infinity}, dyadic q <= b, and W_{-,1}/W_{-,2}"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:atg-strassen-smith-quantitative-currency"
+locked_spec_hash = "4247c9b9e4450c4033da292a9b936810187e8e16c361f203681671da863480d6"
+scope_note = "Table 1.1 row for Strassen/ATG neutral benchmark"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+purpose = "Table 1.1 summary locked to Ch. 1 §1.1 spec hashes"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+purpose = "Table 1.1 summary locked to boundary sharpness counterexample spec hash"

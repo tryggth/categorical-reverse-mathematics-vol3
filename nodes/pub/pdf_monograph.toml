@@ -1,0 +1,28 @@
+id = "pub:pdf:monograph"
+kind = "pub_target"
+title = "Publication Sink: Royal Octavo Volume III Monograph PDF"
+chapter = "ch00"
+section = "PUB.3"
+seq_order = 903
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "gh_pages"
+sensitivity = "spec_and_body"
+published_paths = ["pdfs/crm_vol3_monograph.pdf"]
+outputs = [
+  "build/tex/crm_vol3_monograph.pdf",
+  "build/gh_pages/pdfs/crm_vol3_monograph.pdf"
+]
+
+[edges]
+logical_dep = [
+  "ch01:prose:vol3-2crm-overture-roadmap",
+  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

@@ -1,0 +1,31 @@
+id = "pub:branch:lean-export"
+kind = "pub_target"
+title = "Publication Sink: Standalone lean-export Branch"
+chapter = "ch00"
+section = "PUB.6"
+seq_order = 906
+axis = "publication"
+grounding_tier = "publication"
+formal_pkg = "none"
+stratum = "none"
+
+[pub]
+channel = "lean_export"
+sensitivity = "lean_only"
+outputs = [
+  "refs/heads/lean-export",
+  "build/lean_export_stage/EXPORT_MANIFEST.json"
+]
+
+[edges]
+logical_dep = []
+lean_dep = [
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+  "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+  "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+]
+curriculum = []
+prose_paraphrase = []
