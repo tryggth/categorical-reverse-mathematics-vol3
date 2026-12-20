@@ -1,0 +1,163 @@
+{
+  "nodes": [
+    {
+      "id": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "kind": "counterexample",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.EvanescentChain",
+        "HomotopyCRM.Vol3.instPreorderEvanescentChain",
+        "HomotopyCRM.Vol3.chainInf",
+        "HomotopyCRM.Vol3.evanescentUpper",
+        "HomotopyCRM.Vol3.evanescent_residuum_not_principal",
+        "HomotopyCRM.Vol3.dyadic_cut_rank_q_le_b",
+        "HomotopyCRM.Vol3.archimedean_drop_counterexample",
+        "HomotopyCRM.Vol3.padic_margin_drop_counterexample",
+        "HomotopyCRM.Vol3.evanescent_and_pincer_sharpness_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.evanescent_and_pincer_sharpness_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+      "kind": "counterexample",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.matUp",
+        "HomotopyCRM.Vol3.matSL2L",
+        "HomotopyCRM.Vol3.matSL2R",
+        "HomotopyCRM.Vol3.matAp",
+        "HomotopyCRM.Vol3.matBp",
+        "HomotopyCRM.Vol3.matP3",
+        "HomotopyCRM.Vol3.matU3Smith",
+        "HomotopyCRM.Vol3.matV3Smith",
+        "HomotopyCRM.Vol3.matTrace",
+        "HomotopyCRM.Vol3.smithRecipMean",
+        "HomotopyCRM.Vol3.ratPairEq",
+        "HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith",
+        "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:def:upper-set-residuum-quantale",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.UpperSet",
+        "HomotopyCRM.Vol3.principalUpper",
+        "HomotopyCRM.Vol3.unitUpper",
+        "HomotopyCRM.Vol3.minkowskiJoin",
+        "HomotopyCRM.Vol3.UpperSet.CostLe",
+        "HomotopyCRM.Vol3.WitnessCat",
+        "HomotopyCRM.Vol3.minkowskiJoin_iff_inter",
+        "HomotopyCRM.Vol3.unitUpper_laws",
+        "HomotopyCRM.Vol3.witnessCat_comp_inter"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "kind": "proposition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.TaggedSockStruct",
+        "HomotopyCRM.Vol3.TaggedSockHom",
+        "HomotopyCRM.Vol3.taggedDispatch",
+        "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged",
+        "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.sumFin",
+        "HomotopyCRM.Vol3.altSign",
+        "HomotopyCRM.Vol3.subMat",
+        "HomotopyCRM.Vol3.intDet",
+        "HomotopyCRM.Vol3.matAdd",
+        "HomotopyCRM.Vol3.matMul",
+        "HomotopyCRM.Vol3.RowRankLeQ",
+        "HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ",
+        "HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer",
+        "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.principality_iff_sInf_closed",
+        "HomotopyCRM.Vol3.finite_principality_iff_inf_closed",
+        "HomotopyCRM.Vol3.LitSockStruct",
+        "HomotopyCRM.Vol3.PosLitHom",
+        "HomotopyCRM.Vol3.RightPred",
+        "HomotopyCRM.Vol3.m021",
+        "HomotopyCRM.Vol3.m022",
+        "HomotopyCRM.Vol3.m033",
+        "HomotopyCRM.Vol3.m121",
+        "HomotopyCRM.Vol3.relSwap",
+        "HomotopyCRM.Vol3.relId",
+        "HomotopyCRM.Vol3.relF3",
+        "HomotopyCRM.Vol3.isFunc",
+        "HomotopyCRM.Vol3.posLitHom_preserves_rightPred_and_relF3",
+        "HomotopyCRM.Vol3.sockTheory",
+        "HomotopyCRM.Vol3.three_antichain_nonprincipal_and_no_covariant_rel",
+        "HomotopyCRM.Vol3.principality_and_three_antichain_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.principality_and_three_antichain_inhabited"
+      ]
+    }
+  ]
+}

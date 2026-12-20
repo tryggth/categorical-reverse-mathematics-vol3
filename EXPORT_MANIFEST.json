@@ -1,0 +1,164 @@
+{
+  "schema": "vol3.lean_export.v1",
+  "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
+  "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
+  "title_locked": false,
+  "version": "0.1.0-p0",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "vol1_concept_doi": "10.5281/zenodo.24238086",
+  "vol1_pinned_head": "61de48cd",
+  "vol2_concept_doi": "10.5281/zenodo.25460784",
+  "vol2_pinned_head": "f014d4ef",
+  "support_modules": [
+    "HomotopyCRM.EmeraldInt"
+  ],
+  "emitted_modules": [
+    "HomotopyCRM.Vol3.BoundarySharpness",
+    "HomotopyCRM.Vol3.RobustCutRankTouchstone",
+    "HomotopyCRM.Vol3.UpperSetQuantale"
+  ],
+  "formal_node_count": 6,
+  "formal_nodes": [
+    {
+      "id": "ch01:def:upper-set-residuum-quantale",
+      "kind": "definition",
+      "title": "Upper-Set Residuum Quantale and Enriched Witness Categories",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.UpperSetQuantale",
+      "decl_names": [
+        "HomotopyCRM.Vol3.UpperSet",
+        "HomotopyCRM.Vol3.principalUpper",
+        "HomotopyCRM.Vol3.unitUpper",
+        "HomotopyCRM.Vol3.minkowskiJoin",
+        "HomotopyCRM.Vol3.UpperSet.CostLe",
+        "HomotopyCRM.Vol3.WitnessCat",
+        "HomotopyCRM.Vol3.minkowskiJoin_iff_inter",
+        "HomotopyCRM.Vol3.unitUpper_laws",
+        "HomotopyCRM.Vol3.witnessCat_comp_inter"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52",
+      "body_hash": "1bc05ba81485200abfc5cc3a1d4b92d71d949263060f223586886cd2457117bf"
+    },
+    {
+      "id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "kind": "theorem",
+      "title": "Principality iff Meet Closure and Three-Element Lit Russell-Sock Pareto Antichain",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.UpperSetQuantale",
+      "decl_names": [
+        "HomotopyCRM.Vol3.principality_iff_sInf_closed",
+        "HomotopyCRM.Vol3.finite_principality_iff_inf_closed",
+        "HomotopyCRM.Vol3.LitSockStruct",
+        "HomotopyCRM.Vol3.PosLitHom",
+        "HomotopyCRM.Vol3.RightPred",
+        "HomotopyCRM.Vol3.m021",
+        "HomotopyCRM.Vol3.m022",
+        "HomotopyCRM.Vol3.m033",
+        "HomotopyCRM.Vol3.m121",
+        "HomotopyCRM.Vol3.relSwap",
+        "HomotopyCRM.Vol3.relId",
+        "HomotopyCRM.Vol3.relF3",
+        "HomotopyCRM.Vol3.isFunc",
+        "HomotopyCRM.Vol3.posLitHom_preserves_rightPred_and_relF3",
+        "HomotopyCRM.Vol3.sockTheory",
+        "HomotopyCRM.Vol3.three_antichain_nonprincipal_and_no_covariant_rel",
+        "HomotopyCRM.Vol3.principality_and_three_antichain_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e",
+      "body_hash": "e64501cfa74389f2a126441d026a327064dbe967f9b149df9e085d8db2bc7883"
+    },
+    {
+      "id": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "kind": "proposition",
+      "title": "Medvedev Program-Selector Tagging vs. Untagged Subtopos Overlap Obstruction",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.UpperSetQuantale",
+      "decl_names": [
+        "HomotopyCRM.Vol3.TaggedSockStruct",
+        "HomotopyCRM.Vol3.TaggedSockHom",
+        "HomotopyCRM.Vol3.taggedDispatch",
+        "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged",
+        "HomotopyCRM.Vol3.medvedev_tagging_vs_untagged_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f",
+      "body_hash": "4904d5e9ba510c856e789558678bab393751d2a6dd3c2ce315912b04344064d1"
+    },
+    {
+      "id": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+      "kind": "theorem",
+      "title": "ATG Robust Cut-Rank Determinant Divisibility Theorem and Two-Error Pincer",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.RobustCutRankTouchstone",
+      "decl_names": [
+        "HomotopyCRM.Vol3.sumFin",
+        "HomotopyCRM.Vol3.altSign",
+        "HomotopyCRM.Vol3.subMat",
+        "HomotopyCRM.Vol3.intDet",
+        "HomotopyCRM.Vol3.matAdd",
+        "HomotopyCRM.Vol3.matMul",
+        "HomotopyCRM.Vol3.RowRankLeQ",
+        "HomotopyCRM.Vol3.intDet_add_dvd_of_rowRankLeQ",
+        "HomotopyCRM.Vol3.two_error_robust_cut_rank_pincer",
+        "HomotopyCRM.Vol3.atg_robust_cut_rank_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07",
+      "body_hash": "ba149fe38bbcf085abfb401bdcfffe9cdc60821c66e72de05b6a704c16b0a866"
+    },
+    {
+      "id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+      "kind": "counterexample",
+      "title": "Rational Similarity Scotoma vs. Integral Smith Invariant Separation",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.RobustCutRankTouchstone",
+      "decl_names": [
+        "HomotopyCRM.Vol3.matUp",
+        "HomotopyCRM.Vol3.matSL2L",
+        "HomotopyCRM.Vol3.matSL2R",
+        "HomotopyCRM.Vol3.matAp",
+        "HomotopyCRM.Vol3.matBp",
+        "HomotopyCRM.Vol3.matP3",
+        "HomotopyCRM.Vol3.matU3Smith",
+        "HomotopyCRM.Vol3.matV3Smith",
+        "HomotopyCRM.Vol3.matTrace",
+        "HomotopyCRM.Vol3.smithRecipMean",
+        "HomotopyCRM.Vol3.ratPairEq",
+        "HomotopyCRM.Vol3.rational_similarity_scotoma_vs_integral_smith",
+        "HomotopyCRM.Vol3.rational_similarity_scotoma_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb",
+      "body_hash": "957092fadf0fe2b7c2e612bd0a57af17f1cd12275b8d4ed354e6fb49d9647c5a"
+    },
+    {
+      "id": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "kind": "counterexample",
+      "title": "Infinite-Lattice Evanescent Residuum and Dyadic Cut-Rank Pincer Sharpness",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.BoundarySharpness",
+      "decl_names": [
+        "HomotopyCRM.Vol3.EvanescentChain",
+        "HomotopyCRM.Vol3.instPreorderEvanescentChain",
+        "HomotopyCRM.Vol3.chainInf",
+        "HomotopyCRM.Vol3.evanescentUpper",
+        "HomotopyCRM.Vol3.evanescent_residuum_not_principal",
+        "HomotopyCRM.Vol3.dyadic_cut_rank_q_le_b",
+        "HomotopyCRM.Vol3.archimedean_drop_counterexample",
+        "HomotopyCRM.Vol3.padic_margin_drop_counterexample",
+        "HomotopyCRM.Vol3.evanescent_and_pincer_sharpness_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c",
+      "body_hash": "9f86c0e93ebb978e4757912a9eb7aa9305c28f8c59406e3796b32625fca638f2"
+    }
+  ]
+}
