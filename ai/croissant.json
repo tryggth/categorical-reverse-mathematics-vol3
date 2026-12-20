@@ -1,0 +1,376 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "jsonPath": "cr:jsonPath",
+    "recordSet": "cr:recordSet",
+    "sc": "https://schema.org/",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "citeAs": "James F. Walters (2026). Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography (v0.1.0-p0). https://github.com/tryggth/categorical-reverse-mathematics-vol3",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "James F. Walters"
+  },
+  "datePublished": "2026-12-20",
+  "description": "Machine-verified 5-fiber 2-CRM corpus exported as prose-stripped formal skeletons, Lean 4 declaration index, and Yoneda separation matrices.",
+  "distribution": [
+    {
+      "@id": "llms-txt",
+      "@type": "cr:FileObject",
+      "contentSize": "6116",
+      "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt",
+      "encodingFormat": "text/markdown",
+      "name": "llms.txt",
+      "sha256": "0deb19cf2fa055e2ae7c0a4b2604aed1e5d4a88ade9210899ad6a674ed633f11"
+    },
+    {
+      "@id": "capsule-index",
+      "@type": "cr:FileObject",
+      "contentSize": "8231",
+      "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
+      "encodingFormat": "application/json",
+      "name": "ai/CAPSULE_INDEX.json",
+      "sha256": "68056e675a5166225ad099ab61d5bb48e325ff1a00534cfe313f0344c063421c"
+    },
+    {
+      "@id": "claims-skeleton",
+      "@type": "cr:FileObject",
+      "contentSize": "103326",
+      "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "name": "ai/claims.skeleton.jsonl",
+      "sha256": "bc00c1fc0c38ccce7755bdbda7fb796c8a7b8c2256d5b28a612bb4ec00e8c1fc"
+    },
+    {
+      "@id": "declarations-lean4",
+      "@type": "cr:FileObject",
+      "contentSize": "29008",
+      "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "name": "ai/declarations.lean4.jsonl",
+      "sha256": "b4cb82a45a277b60b0b32ca093445dcd29b83f4c0412caa2099bc330bbde4f89"
+    },
+    {
+      "@id": "touchstones-yoneda",
+      "@type": "cr:FileObject",
+      "contentSize": "3698",
+      "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "name": "ai/touchstones.yoneda.jsonl",
+      "sha256": "52890825f7dc22bc758796edfc8f6d12d93aa447bcad159b6a9867f1521e94c4"
+    }
+  ],
+  "isPartOf": {
+    "@type": "sc:CreativeWorkSeries",
+    "identifier": "https://doi.org/10.5281/zenodo.25460784",
+    "name": "Categorical Reverse Mathematics (Volumes I-III)",
+    "url": "https://doi.org/10.5281/zenodo.25460784"
+  },
+  "keywords": [
+    "categorical reverse mathematics",
+    "2-crm",
+    "lean4",
+    "mathlib4",
+    "formal mathematics",
+    "quantales",
+    "proof tomography",
+    "llms-txt",
+    "croissant-ml"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography — Yoneda AI Capsule",
+  "recordSet": [
+    {
+      "@id": "claims_skeleton",
+      "@type": "cr:RecordSet",
+      "description": "Prose-stripped formal claim skeletons (Forgetful Projection F(X)).",
+      "field": [
+        {
+          "@id": "claims_skeleton/id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "id",
+          "source": {
+            "extract": {
+              "jsonPath": "$.id"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/kind",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "kind",
+          "source": {
+            "extract": {
+              "jsonPath": "$.kind"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/cohort",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "cohort",
+          "source": {
+            "extract": {
+              "jsonPath": "$.cohort"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/chapter",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "chapter",
+          "source": {
+            "extract": {
+              "jsonPath": "$.chapter"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/stratum",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "stratum",
+          "source": {
+            "extract": {
+              "jsonPath": "$.stratum"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/spec_hash",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "spec_hash",
+          "source": {
+            "extract": {
+              "jsonPath": "$.spec_hash"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        },
+        {
+          "@id": "claims_skeleton/lean_module",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "lean_module",
+          "source": {
+            "extract": {
+              "jsonPath": "$.lean_module"
+            },
+            "fileObject": {
+              "@id": "claims-skeleton"
+            }
+          }
+        }
+      ],
+      "name": "claims.skeleton.jsonl"
+    },
+    {
+      "@id": "declarations_lean4",
+      "@type": "cr:RecordSet",
+      "description": "Disjoint Lean 4 declarations owned in mathlib_vol3.",
+      "field": [
+        {
+          "@id": "declarations_lean4/decl_name",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "decl_name",
+          "source": {
+            "extract": {
+              "jsonPath": "$.decl_name"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/node_id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "node_id",
+          "source": {
+            "extract": {
+              "jsonPath": "$.node_id"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/formal_pkg",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "formal_pkg",
+          "source": {
+            "extract": {
+              "jsonPath": "$.formal_pkg"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/lean_module",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "lean_module",
+          "source": {
+            "extract": {
+              "jsonPath": "$.lean_module"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/stratum",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "stratum",
+          "source": {
+            "extract": {
+              "jsonPath": "$.stratum"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/spec_hash",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "spec_hash",
+          "source": {
+            "extract": {
+              "jsonPath": "$.spec_hash"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        },
+        {
+          "@id": "declarations_lean4/lean_export_branch",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "lean_export_branch",
+          "source": {
+            "extract": {
+              "jsonPath": "$.lean_export_branch"
+            },
+            "fileObject": {
+              "@id": "declarations-lean4"
+            }
+          }
+        }
+      ],
+      "name": "declarations.lean4.jsonl"
+    },
+    {
+      "@id": "touchstones_yoneda",
+      "@type": "cr:RecordSet",
+      "description": "Yoneda inhabitation and separation hypergraph matrices.",
+      "field": [
+        {
+          "@id": "touchstones_yoneda/grid_id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "grid_id",
+          "source": {
+            "extract": {
+              "jsonPath": "$.grid_id"
+            },
+            "fileObject": {
+              "@id": "touchstones-yoneda"
+            }
+          }
+        },
+        {
+          "@id": "touchstones_yoneda/chapter",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "chapter",
+          "source": {
+            "extract": {
+              "jsonPath": "$.chapter"
+            },
+            "fileObject": {
+              "@id": "touchstones-yoneda"
+            }
+          }
+        },
+        {
+          "@id": "touchstones_yoneda/grid_hash",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "grid_hash",
+          "source": {
+            "extract": {
+              "jsonPath": "$.grid_hash"
+            },
+            "fileObject": {
+              "@id": "touchstones-yoneda"
+            }
+          }
+        },
+        {
+          "@id": "touchstones_yoneda/unseparated_pairs",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "name": "unseparated_pairs",
+          "source": {
+            "extract": {
+              "jsonPath": "$.unseparated_pairs"
+            },
+            "fileObject": {
+              "@id": "touchstones-yoneda"
+            }
+          }
+        }
+      ],
+      "name": "touchstones.yoneda.jsonl"
+    }
+  ],
+  "url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
+  "version": "0.1.0-p0"
+}

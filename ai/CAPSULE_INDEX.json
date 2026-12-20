@@ -1,0 +1,170 @@
+{
+  "chapters": {
+    "ch01": {
+      "axes": [
+        "atg_probes",
+        "meta_crm",
+        "two_crm"
+      ],
+      "node_count": 13,
+      "node_ids": [
+        "vol1:def:residuum",
+        "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+        "sym:witness-quantale",
+        "ch01:prose:vol3-2crm-overture-roadmap",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+        "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+        "ch01:claim:caramello-nakata-higuchi-pauly-principality-split",
+        "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+        "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+        "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+        "ch01:claim:atg-strassen-smith-quantitative-currency",
+        "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+      ],
+      "strata": {
+        "emerald": 8,
+        "none": 5
+      },
+      "theme": "Overture: Witness Quantales, Non-Principal Pareto Residua, & ATG Robust Cut-Rank Probes"
+    }
+  },
+  "counts": {
+    "core_nodes": 13,
+    "guardrails": 10,
+    "owned_declarations": 63,
+    "symbols": 6,
+    "touchstone_grids": 1
+  },
+  "endpoints": {
+    "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
+    "claims_skeleton": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl",
+    "croissant": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json",
+    "declarations_lean4": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl",
+    "llms_txt": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt",
+    "observatory": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
+    "touchstones_yoneda": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl"
+  },
+  "guardrails": [
+    {
+      "anchor": "vol1:rem:anchor-witnesses",
+      "id": "nom_not_iac",
+      "statement": "In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC.",
+      "title": "Schanuel Nominal Topos Refutes Internal Choice"
+    },
+    {
+      "anchor": "vol1:def:doctrinal-philosophy",
+      "id": "ltt_eff_muchnik_meets",
+      "statement": "In the Lawvere-Tierney topology lattice LTT(Eff), non-trivial Muchnik meets strictly dominate the identity topology: j_{O_1} /\\ j_{O_2} > id_Omega.",
+      "title": "Muchnik Meets in the Effective Topos Sublattice"
+    },
+    {
+      "anchor": "vol1:ch:choice-atlas",
+      "id": "global_section_dc",
+      "statement": "Global-section Dependent Choice (DC) is formulated via epic first projection pr_1 : R ->> X.",
+      "title": "Global-Section Dependent Choice via Epic First Projection"
+    },
+    {
+      "anchor": "vol2:ch09:thm:uip-blocks-bool-univalence",
+      "id": "eltop_cic_vs_2ltt_univalence",
+      "statement": "Chosen cumulative hierarchies (S_n, u_n) in ElTop_infty are not equivalent to existential HasEnoughUniverses; global UIP collapses U^f into U^s and blocks Boolean univalence inside CIC, whereas 2LTT validates univalence externally in cSet/KernelArena.",
+      "title": "ElTop_infty Chosen Universes and CIC vs. External 2LTT Univalence"
+    },
+    {
+      "anchor": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "id": "weihrauch_vs_medvedev_tagging",
+      "statement": "Non-Brouwerian Weihrauch single-oracle degrees W must never be conflated with index-tagged n^f Medvedev Brouwerian mass-problem residuals M, where explicit program tags restore principal least oracle sets.",
+      "title": "Weihrauch Single-Oracle Degrees vs. Medvedev Index-Tagged Residuals"
+    },
+    {
+      "anchor": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "id": "geometric_1crm_principality_vs_2crm_pi3",
+      "statement": "Geometric and j-transparent 1-CRM axioms admit principal least local operators, whereas non-transparent Pi_3 realizability formulas and proof-level 2-CRM witness translations generate non-principal upper-set quantale Pareto antichains.",
+      "title": "Geometric / j-Transparent 1-CRM Principality vs. Pi_3 and 2-CRM Antichains"
+    },
+    {
+      "anchor": "vol2:ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "id": "nonopen_pi2_joins_vs_etale_giraud",
+      "statement": "1-conservative geometric surjections and non-open Pi_2-subtopos joins must not be conflated with etale Giraud descent or connected/hyperconnected 2-conservativity.",
+      "title": "Non-Open Pi_2-Subtopos Joins vs. Etale Giraud Descent"
+    },
+    {
+      "anchor": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "id": "lax_comma_comonadic_vs_symmetric_pullback",
+      "statement": "Symmetric 2-pullbacks collapse on the four-point circle poset Q_Y; recovering Bool.not holonomy and the universal comonadic Giraud kernel ker(p^*) requires directed lax-comma descent (p downarrow p).",
+      "title": "Directed Lax-Comma Descent vs. Collapsed Symmetric 2-Pullbacks"
+    },
+    {
+      "anchor": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "id": "degree2_baer_vs_higher_bitorsors",
+      "statement": "Abelian untwisted degree-2 Baer sums (S_2 ~= Z/2Z) do not generalize naively to degree n >= 3, which require inner-twisted (Aut(U_2), Aut(U_1))-bitorsors and the coherent discriminant Disc(U) = Fr_n(U)/A_n.",
+      "title": "Untwisted Degree-2 Baer Sums vs. Higher Inner-Twisted Bitorsors"
+    },
+    {
+      "anchor": "ch01:claim:atg-strassen-smith-quantitative-currency",
+      "id": "atg_preprint_scientific_neutrality",
+      "statement": "External [Alp26] and ATG number-theoretic preprints are referenced strictly as preliminary external benchmarks; formal claims verify integral/spectral cut-rank and Smith invariants solely under explicit algebraic hypotheses without endorsing unrefereed number-theoretic claims.",
+      "title": "Scientific Neutrality on External [Alp26] / ATG Preprints"
+    }
+  ],
+  "project": {
+    "author": "James F. Walters",
+    "citation_date": "2026-12-20",
+    "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
+    "lean_export_branch": "lean-export",
+    "lean_toolchain": "leanprover/lean4:v4.28.0",
+    "license": "CC-BY-4.0",
+    "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
+    "phase": "Phase 0",
+    "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
+    "title": "Categorical Reverse Mathematics — Volume III",
+    "version": "0.1.0-p0",
+    "vol1_concept_doi": "10.5281/zenodo.24238086",
+    "vol1_pinned_head": "61de48cd",
+    "vol2_concept_doi": "10.5281/zenodo.25460784",
+    "vol2_pinned_head": "f014d4ef"
+  },
+  "schema": "vol3.yoneda_ai_capsule_index.v1",
+  "strata": {
+    "emerald": 8,
+    "none": 5
+  },
+  "symbols": [
+    {
+      "description": "Lattice of admissible oracle/theory extensions of T_0",
+      "key": "ext-t0",
+      "latex": "\\ensuremath{\\mathrm{Ext}(T_0)}",
+      "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Category of proof-translation / witness theories over base T_0",
+      "key": "pt-t0",
+      "latex": "\\ensuremath{\\mathbf{PT}_{T_0}}",
+      "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Non-principal 2-CRM upper-set residuum",
+      "key": "res-2crm",
+      "latex": "\\ensuremath{\\mathcal{R}_{T_0}}",
+      "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Local p-adic Smith invariant probe",
+      "key": "smith-probe",
+      "latex": "\\ensuremath{L_p}",
+      "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Propositional (-1)-truncation operator",
+      "key": "trunc-m1",
+      "latex": "\\ensuremath{\\|-\\|_{-1}}",
+      "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Upper-set residuum quantale over Ext(T_0) ordered by reverse inclusion",
+      "key": "up-quantale",
+      "latex": "\\ensuremath{\\mathcal{U}(\\mathrm{Ext}(T_0))}",
+      "node_id": "sym:witness-quantale"
+    }
+  ]
+}
