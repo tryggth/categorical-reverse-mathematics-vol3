@@ -1,7 +1,10 @@
 import HomotopyCRM.Vol3.BoundarySharpness
 import HomotopyCRM.Vol3.OverlapCocycleObstruction
 import HomotopyCRM.Vol3.QuantaleResiduationAndTransparency
+import HomotopyCRM.Vol3.RelativeBethAndChoiceScars
 import HomotopyCRM.Vol3.RobustCutRankTouchstone
+import HomotopyCRM.Vol3.SplitVsUnsplitCutScars
+import HomotopyCRM.Vol3.SurjectionConnectedConservativity
 import HomotopyCRM.Vol3.TwoChuDialecticaUnwinding
 import HomotopyCRM.Vol3.UpperSetQuantale
 import HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation

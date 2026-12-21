@@ -418,6 +418,155 @@
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
       ]
+    },
+    {
+      "id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PullbackSystem",
+        "HomotopyCRM.Vol3.BaseIso",
+        "HomotopyCRM.Vol3.AuxIso",
+        "HomotopyCRM.Vol3.Is1Conservative",
+        "HomotopyCRM.Vol3.Is2Conservative",
+        "HomotopyCRM.Vol3.IsHyperconnected",
+        "HomotopyCRM.Vol3.HasTorsorScar",
+        "HomotopyCRM.Vol3.is2Conservative_no_torsor_scar"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:def:inverse-image-conservativity-ladder"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "proposition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.Perm3",
+        "HomotopyCRM.Vol3.perm3Act",
+        "HomotopyCRM.Vol3.permOfPair",
+        "HomotopyCRM.Vol3.perm3Mul",
+        "HomotopyCRM.Vol3.perm3Inv",
+        "HomotopyCRM.Vol3.Frame3",
+        "HomotopyCRM.Vol3.idFrame3",
+        "HomotopyCRM.Vol3.actFrame3",
+        "HomotopyCRM.Vol3.OrdPair3",
+        "HomotopyCRM.Vol3.actOrdPair3",
+        "HomotopyCRM.Vol3.ordPairToFrame3",
+        "HomotopyCRM.Vol3.frameToOrdPair3",
+        "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3",
+        "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+      ]
+    },
+    {
+      "id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ArrowCarrier",
+        "HomotopyCRM.Vol3.ArrowMap",
+        "HomotopyCRM.Vol3.ArrowSub",
+        "HomotopyCRM.Vol3.arrowConstPullback",
+        "HomotopyCRM.Vol3.Z2Act",
+        "HomotopyCRM.Vol3.Z2Hom",
+        "HomotopyCRM.Vol3.Z2Sub",
+        "HomotopyCRM.Vol3.Z4Act",
+        "HomotopyCRM.Vol3.Z4Hom",
+        "HomotopyCRM.Vol3.Z4Sub",
+        "HomotopyCRM.Vol3.z4Add",
+        "HomotopyCRM.Vol3.z4Mod2",
+        "HomotopyCRM.Vol3.z4ToZ2Pullback",
+        "HomotopyCRM.Vol3.forgetZ2Pullback",
+        "HomotopyCRM.Vol3.four_rung_conservativity_and_hyperconnected_separation",
+        "HomotopyCRM.Vol3.four_rung_conservativity_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:def:inverse-image-conservativity-ladder",
+        "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.four_rung_conservativity_inhabited"
+      ]
+    },
+    {
+      "id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.StrictSockOrder",
+        "HomotopyCRM.Vol3.ord01M021",
+        "HomotopyCRM.Vol3.ord01M022",
+        "HomotopyCRM.Vol3.ord10M022",
+        "HomotopyCRM.Vol3.ord01M121",
+        "HomotopyCRM.Vol3.swap01M022",
+        "HomotopyCRM.Vol3.ArrowPSh",
+        "HomotopyCRM.Vol3.ArrowHom",
+        "HomotopyCRM.Vol3.ArrowEpi",
+        "HomotopyCRM.Vol3.HasArrowSection",
+        "HomotopyCRM.Vol3.ArrowOmega3",
+        "HomotopyCRM.Vol3.finiteStageSection",
+        "HomotopyCRM.Vol3.diaconescuTot",
+        "HomotopyCRM.Vol3.diaconescuBase",
+        "HomotopyCRM.Vol3.diaconescuArrowEpi",
+        "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split",
+        "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+        "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+      ]
+    },
+    {
+      "id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.SimpleGrp",
+        "HomotopyCRM.Vol3.GrpAction",
+        "HomotopyCRM.Vol3.EquivMap",
+        "HomotopyCRM.Vol3.EquivIso",
+        "HomotopyCRM.Vol3.SliceEquivMap",
+        "HomotopyCRM.Vol3.SliceIso",
+        "HomotopyCRM.Vol3.ExpEquivMap",
+        "HomotopyCRM.Vol3.retractSliceMap",
+        "HomotopyCRM.Vol3.retractSliceIso",
+        "HomotopyCRM.Vol3.pullSliceMap",
+        "HomotopyCRM.Vol3.currySliceMap",
+        "HomotopyCRM.Vol3.uncurrySliceMap",
+        "HomotopyCRM.Vol3.boolGrp",
+        "HomotopyCRM.Vol3.z2TrivUnit",
+        "HomotopyCRM.Vol3.z2SwapAct",
+        "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars",
+        "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+      ]
     }
   ]
 }
