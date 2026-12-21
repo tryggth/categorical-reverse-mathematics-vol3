@@ -567,6 +567,163 @@
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
       ]
+    },
+    {
+      "id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ScarGroup",
+        "HomotopyCRM.Vol3.scarGroup_inv_mul_rev",
+        "HomotopyCRM.Vol3.AuxCover",
+        "HomotopyCRM.Vol3.CoverHom",
+        "HomotopyCRM.Vol3.GroupCocycle",
+        "HomotopyCRM.Vol3.oneCocycle",
+        "HomotopyCRM.Vol3.CocycleCohomologous",
+        "HomotopyCRM.Vol3.TrivializedOnCover",
+        "HomotopyCRM.Vol3.InvariantCosetSection",
+        "HomotopyCRM.Vol3.extractedCocycle",
+        "HomotopyCRM.Vol3.constCosetSection",
+        "HomotopyCRM.Vol3.CosetOrbitEq",
+        "HomotopyCRM.Vol3.comonadic_coset_section_basic_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CirclePt",
+        "HomotopyCRM.Vol3.circleLe",
+        "HomotopyCRM.Vol3.circleLe_poset_laws",
+        "HomotopyCRM.Vol3.CircleSheaf",
+        "HomotopyCRM.Vol3.CircleHom",
+        "HomotopyCRM.Vol3.CircleIso",
+        "HomotopyCRM.Vol3.CircleSub",
+        "HomotopyCRM.Vol3.CircleGlobalSec",
+        "HomotopyCRM.Vol3.StalkQuad",
+        "HomotopyCRM.Vol3.stalkEval",
+        "HomotopyCRM.Vol3.stalkEvalHom",
+        "HomotopyCRM.Vol3.stalkEvalSub",
+        "HomotopyCRM.Vol3.SymPointPair",
+        "HomotopyCRM.Vol3.SymBijCircleDatum"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PosetSite",
+        "HomotopyCRM.Vol3.SiteSheaf",
+        "HomotopyCRM.Vol3.SiteIso",
+        "HomotopyCRM.Vol3.SiteGlobalSec",
+        "HomotopyCRM.Vol3.Comma1",
+        "HomotopyCRM.Vol3.Comma2",
+        "HomotopyCRM.Vol3.LaxCommaDatum",
+        "HomotopyCRM.Vol3.LaxCommaIso",
+        "HomotopyCRM.Vol3.LaxGlobalSec",
+        "HomotopyCRM.Vol3.sheafToLax",
+        "HomotopyCRM.Vol3.laxToSheaf",
+        "HomotopyCRM.Vol3.siteSecToLax",
+        "HomotopyCRM.Vol3.laxSecToSite",
+        "HomotopyCRM.Vol3.siteIsoToLax",
+        "HomotopyCRM.Vol3.laxIsoToSite",
+        "HomotopyCRM.Vol3.circleSite",
+        "HomotopyCRM.Vol3.circleSheafMap",
+        "HomotopyCRM.Vol3.circleSheafToSite",
+        "HomotopyCRM.Vol3.natOpSite",
+        "HomotopyCRM.Vol3.natCofinalTailSheaf",
+        "HomotopyCRM.Vol3.FinitePrefixSec",
+        "HomotopyCRM.Vol3.natPrefixSection",
+        "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape",
+        "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+        "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+        "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+      ]
+    },
+    {
+      "id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.constBoolSheaf",
+        "HomotopyCRM.Vol3.mobiusCircleSheaf",
+        "HomotopyCRM.Vol3.skyTopSheaf",
+        "HomotopyCRM.Vol3.StarT0Datum",
+        "HomotopyCRM.Vol3.StarT1Datum",
+        "HomotopyCRM.Vol3.OpenStarGlueDatum",
+        "HomotopyCRM.Vol3.StarT0Sec",
+        "HomotopyCRM.Vol3.StarT1Sec",
+        "HomotopyCRM.Vol3.restrictToOpenStars",
+        "HomotopyCRM.Vol3.glueOpenStars",
+        "HomotopyCRM.Vol3.glueOpenStars_iso",
+        "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover",
+        "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+        "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+      ]
+    },
+    {
+      "id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CoverTower",
+        "HomotopyCRM.Vol3.scarBaseDialObj",
+        "HomotopyCRM.Vol3.comonadicScarDialObj",
+        "HomotopyCRM.Vol3.z2ScarGrp",
+        "HomotopyCRM.Vol3.z2TrivCover",
+        "HomotopyCRM.Vol3.z2SwapCover",
+        "HomotopyCRM.Vol3.z2IdCocycle",
+        "HomotopyCRM.Vol3.z2SwapCosetSec",
+        "HomotopyCRM.Vol3.CoverStage",
+        "HomotopyCRM.Vol3.instSemilatticeSupCoverStage",
+        "HomotopyCRM.Vol3.instOrderBotCoverStage",
+        "HomotopyCRM.Vol3.z2CoverTower",
+        "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge",
+        "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch02:def:two-chu-dialectica-witness-system",
+        "ch03:def:inverse-image-conservativity-ladder",
+        "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+      ]
     }
   ]
 }
