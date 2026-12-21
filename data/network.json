@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.1.0-p0",
-    "phase": "Phase 0",
-    "active_slice": "2-CRM Pipeline, R1-R4 Gates, Witness Quantale, & ATG Pocket Slice Complete (v0.1.0-p0)",
+    "version": "0.2.0-ch01",
+    "phase": "Phase 1",
+    "active_slice": "Chapter 1 Complete \u2014 Hilbert-24 Truncation Dichotomy, Quantale Residuation, & j-Transparency (v0.2.0-ch01)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,31 +20,31 @@
     "lean_export_commit": "111b607f2698638da0aa06ca356fb2795c94b9d4"
   },
   "metrics": {
-    "total_nodes": 30,
-    "core_nodes": 13,
-    "core_clean": 13,
+    "total_nodes": 38,
+    "core_nodes": 21,
+    "core_clean": 21,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 1,
+      "VERIFIED": 2,
       "ACTIVE": 1,
-      "PLANNED": 8
+      "PLANNED": 7
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 126,
+    "pub_targets_clean": 4,
+    "total_edges": 229,
     "edges_by_fiber": {
-      "curriculum": 28,
-      "lean_dep": 12,
-      "logical_dep": 50,
-      "notation": 14,
-      "prose_paraphrase": 22
+      "curriculum": 56,
+      "lean_dep": 23,
+      "logical_dep": 74,
+      "notation": 32,
+      "prose_paraphrase": 44
     },
     "strata": {
-      "emerald": 8,
-      "none": 5
+      "emerald": 12,
+      "none": 9
     },
-    "decl_ownership_count": 63
+    "decl_ownership_count": 108
   },
   "nodes": [
     {
@@ -122,11 +122,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "625bc9e5b21d91bc796bc0076daf13b93e2f9e0830b4cadbae2b34c8eebfacd0",
+      "spec_hash": "bfdc6aed987da64c5ac43bce6efbf9d635976c3e7f3af53e113a9901a8b33ce3",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/2 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "8/8 deliverables CLEAN",
       "file_path": "nodes/plan/ch01_pretopos_witness_pareto.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -183,7 +183,7 @@
       "spec_hash": "a43fbf5c3cefb79dd8f68dcfcb5033d99dd3db62de9e26fd3eb2b53dd7dbbe32",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch02_overlap_cocycles_weihrauch.toml",
       "primary_category": "",
@@ -794,6 +794,293 @@
       "lean_signature": ""
     },
     {
+      "id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Pretopos Witness Bundles, (-1)-Truncation, and Support vs. Witness Residua",
+      "chapter": "ch01",
+      "section": "1.2",
+      "seq_order": 90,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.WitnessTruncationBridge",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ModelSite",
+        "HomotopyCRM.Vol3.TheoryPred",
+        "HomotopyCRM.Vol3.instCoeFunTheoryPred",
+        "HomotopyCRM.Vol3.instPreorderTheoryPred",
+        "HomotopyCRM.Vol3.WitnessBundle",
+        "HomotopyCRM.Vol3.WitnessBundle.Supp",
+        "HomotopyCRM.Vol3.WitnessBundle.mapSupp",
+        "HomotopyCRM.Vol3.CovariantTranslation",
+        "HomotopyCRM.Vol3.supportResiduum",
+        "HomotopyCRM.Vol3.witnessResiduum",
+        "HomotopyCRM.Vol3.bundleWitnessCat",
+        "HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum",
+        "HomotopyCRM.Vol3.witnessResiduum_comp_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae",
+      "body_hash": "83006bda81b79bb3441f8d0d7edd6fd729ce0d520c745438ade48f3d0d0d3089",
+      "grounding_hash": "fd0c1ba2a9f599cde8f477edd950abfc1ed7f9d1f01878c7e7812b8c6090f20c",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/def_pretopos_witness_bundle_and_truncation.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Over a model category/site with objects Mod : Type u and morphisms Hom : Mod \u2192 Mod \u2192 Type w (captured by ModelSite with identity and composition), defines theory predicates TheoryPred Mod := Mod \u2192 Prop ordered by theory strength (T\u2081 \u2264 T\u2082 \u2194 \u2200 M, T\u2082 M \u2192 T\u2081 M), covariant 0-truncated WitnessBundle (Fiber : Mod \u2192 Type v, map : Hom M N \u2192 Fiber M \u2192 Fiber N), (-1)-truncated propositional support Supp B M := Nonempty (B.Fiber M), natural/covariant sections CovariantTranslation B\u2081 B\u2082 S, the 1-CRM supportResiduum : UpperSet (TheoryPred Mod), the 2-CRM witnessResiduum : UpperSet (TheoryPred Mod), and the WitnessCat L enrichment bundleWitnessCat over any monotone interp : L \u2192 TheoryPred Mod. Proves constructively (Emerald, 0 axioms) the forgetful truncation bound CostLe (supportResiduum B\u2081 B\u2082) (witnessResiduum B\u2081 B\u2082) together with identity and composition laws on witnessResiduum.",
+      "lean_signature": "universe u v w z\n\n/-- Model space equipped with morphisms, identity, and composition. -/\nstructure ModelSite where\n  Mod : Type u\n  Hom : Mod \u2192 Mod \u2192 Type w\n  idHom : \u2200 M : Mod, Hom M M\n  compHom : \u2200 {M N P : Mod}, Hom M N \u2192 Hom N P \u2192 Hom M P\n\n/-- Subtheory predicate on a model space `Mod` (`def` avoids clashing with `Pi.instLE`). -/\ndef TheoryPred (Mod : Type u) : Type u := Mod \u2192 Prop\n\n/-- Coercion allowing `S M` notation on `S : TheoryPred Mod`. -/\ninstance instCoeFunTheoryPred {Mod : Type u} : CoeFun (TheoryPred Mod) (fun _ => Mod \u2192 Prop) :=\n  \u27e8fun T => T\u27e9\n\n/-- Theory-strength preorder: `T\u2081 \u2264 T\u2082` iff every `T\u2082`-model satisfies `T\u2081`. -/\ninstance instPreorderTheoryPred (Mod : Type u) : Preorder (TheoryPred Mod) where\n  le T\u2081 T\u2082 := \u2200 M : Mod, T\u2082 M \u2192 T\u2081 M\n  lt T\u2081 T\u2082 := (\u2200 M : Mod, T\u2082 M \u2192 T\u2081 M) \u2227 \u00ac (\u2200 M : Mod, T\u2081 M \u2192 T\u2082 M)\n  le_refl _ _ h := h\n  le_trans _ _ _ h12 h23 M h3 := h12 M (h23 M h3)\n  lt_iff_le_not_ge _ _ := Iff.rfl\n\n/-- Covariant 0-truncated witness bundle over `(Mod, Hom)`. -/\nstructure WitnessBundle (Mod : Type u) (Hom : Mod \u2192 Mod \u2192 Type w) where\n  Fiber : Mod \u2192 Type v\n  map : \u2200 {M N : Mod}, Hom M N \u2192 Fiber M \u2192 Fiber N\n\n/-- Propositional `(-1)`-truncation (support) of a witness bundle fiber. -/\ndef WitnessBundle.Supp {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B : WitnessBundle Mod Hom) (M : Mod) : Prop :=\n  Nonempty (B.Fiber M)\n\n/-- Forward functorial action of a morphism on `(-1)`-truncated support. -/\ndef WitnessBundle.mapSupp {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B : WitnessBundle Mod Hom) {M N : Mod} (\u03c6 : Hom M N) :\n    B.Supp M \u2192 B.Supp N\n  | \u27e8x\u27e9 => \u27e8B.map \u03c6 x\u27e9\n\n/-- Homomorphism-covariant witness translation section over a subtheory `S`. -/\ndef CovariantTranslation {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle Mod Hom) (S : TheoryPred Mod) : Prop :=\n  \u2203 f : \u2200 M : Mod, S M \u2192 B\u2081.Fiber M \u2192 B\u2082.Fiber M,\n    \u2200 {M N : Mod} (\u03c6 : Hom M N) (hM : S M) (hN : S N) (x : B\u2081.Fiber M),\n      B\u2082.map \u03c6 (f M hM x) = f N hN (B\u2081.map \u03c6 x)\n\n/-- 1-CRM support residuum in `UpperSet (TheoryPred Mod)`. -/\ndef supportResiduum {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle Mod Hom) : UpperSet (TheoryPred Mod) where\n  mem S := \u2200 M : Mod, S M \u2192 B\u2081.Supp M \u2192 B\u2082.Supp M\n  upper hS hle M hT hSupp := hS M (hle M hT) hSupp\n\n/-- 2-CRM covariant witness residuum in `UpperSet (TheoryPred Mod)`. -/\ndef witnessResiduum {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle Mod Hom) : UpperSet (TheoryPred Mod) where\n  mem S := CovariantTranslation B\u2081 B\u2082 S\n  upper := fun \u27e8f, hf\u27e9 hle =>\n    \u27e8fun M hT => f M (hle M hT),\n     fun \u03c6 hM hN x => hf \u03c6 (hle _ hM) (hle _ hN) x\u27e9\n\n/-- `WitnessCat L` enrichment induced by any monotone interpretation `L \u2192 TheoryPred Mod`. -/\ndef bundleWitnessCat {L : Type z} [SemilatticeSup L] [OrderBot L]\n    (Mod : Type u) (Hom : Mod \u2192 Mod \u2192 Type w)\n    (interp : L \u2192 TheoryPred Mod)\n    (hmono : \u2200 {a b : L}, a \u2264 b \u2192 interp a \u2264 interp b) : WitnessCat L where\n  Obj := WitnessBundle.{u, v, w} Mod Hom\n  Res B\u2081 B\u2082 := {\n    mem := fun t => (witnessResiduum B\u2081 B\u2082).mem (interp t)\n    upper := fun ht hle => (witnessResiduum B\u2081 B\u2082).upper ht (hmono hle)\n  }\n  id_mem _ := \u27e8fun _ _ x => x, fun _ _ _ _ => rfl\u27e9\n  comp_le _ _ _ t ht := by\n    rcases (minkowskiJoin_iff_inter _ _ t).mp ht with \u27e8\u27e8f, hf\u27e9, \u27e8g, hg\u27e9\u27e9\n    refine \u27e8fun M hM x => g M hM (f M hM x), ?_\u27e9\n    intro M N \u03c6 hM hN x\n    rw [hg \u03c6 hM hN (f M hM x), hf \u03c6 hM hN x]\n\n/-- Forgetful `(-1)`-truncation comparison: `supportResiduum \u2264_cost witnessResiduum`. -/\ntheorem witnessResiduum_sub_supportResiduum {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom) :\n    UpperSet.CostLe (supportResiduum B\u2081 B\u2082) (witnessResiduum B\u2081 B\u2082) \u2227\n    (\u2200 {M N : Mod}, Hom M N \u2192 B\u2081.Supp M \u2192 B\u2081.Supp N) \u2227\n    (\u2200 {M N : Mod}, Hom M N \u2192 B\u2082.Supp M \u2192 B\u2082.Supp N) := by\n  {{LEAN_BODY}}\n\n/-- Identity and composition laws for `witnessResiduum` on `TheoryPred Mod`. -/\ntheorem witnessResiduum_comp_laws {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 B\u2083 : WitnessBundle.{u, v, w} Mod Hom) :\n    (witnessResiduum B\u2081 B\u2081).mem (fun _ => True) \u2227\n    (\u2200 S : TheoryPred Mod,\n      (witnessResiduum B\u2081 B\u2082).mem S \u2192\n      (witnessResiduum B\u2082 B\u2083).mem S \u2192\n      (witnessResiduum B\u2081 B\u2083).mem S) := by\n  refine \u27e8\u27e8fun _ _ x => x, fun _ _ _ _ => rfl\u27e9, ?_\u27e9\n  rintro S \u27e8f, hf\u27e9 \u27e8g, hg\u27e9\n  refine \u27e8fun M hM x => g M hM (f M hM x), ?_\u27e9\n  intro M N \u03c6 hM hN x\n  rw [hg \u03c6 hM hN (f M hM x), hf \u03c6 hM hN x]\n"
+    },
+    {
+      "id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Hilbert-24 Truncation Uniqueness Dichotomy and Subterminal Collapse Boundary",
+      "chapter": "ch01",
+      "section": "1.2",
+      "seq_order": 100,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.WitnessTruncationBridge",
+      "decl_names": [
+        "HomotopyCRM.Vol3.supportMinTheory",
+        "HomotopyCRM.Vol3.sockModel",
+        "HomotopyCRM.Vol3.Sock4Hom",
+        "HomotopyCRM.Vol3.sock4Site",
+        "HomotopyCRM.Vol3.leftBundle",
+        "HomotopyCRM.Vol3.rightBundle",
+        "HomotopyCRM.Vol3.truncRightBundle",
+        "HomotopyCRM.Vol3.sockPred",
+        "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy",
+        "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+      ],
+      "spec_hash": "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a",
+      "body_hash": "276a76e234a97b424f90833394a0707d22acb5e62c996bbd8df3682ec31adeef",
+      "grounding_hash": "a2d83dd298e1a1213be0071056d19574124faa1deb798600efc7b6ba46fe069b",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/thm_hilbert24_truncation_uniqueness_dichotomy.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Purely constructively (Emerald, 0 axioms, AST Gate R2 witness hilbert24_truncation_dichotomy_inhabited): (i) 1-CRM uniqueness after (-1)-truncation: for all witness bundles B\u2081, B\u2082 over (Mod, Hom), supportResiduum B\u2081 B\u2082 is principal with explicit least theory generator supportMinTheory B\u2081 B\u2082 M := B\u2081.Supp M \u2192 B\u2082.Supp M (no propext or Set.ext). (ii) Subterminal-target collapse boundary (W_-): whenever B\u2082 has subterminal fibers (\u2200 M y\u2081 y\u2082, y\u2081 = y\u2082), every pointwise section f : \u2200 M, S M \u2192 B\u2081.Fiber M \u2192 B\u2082.Fiber M is automatically Hom-covariant, and given constructive extraction \u2200 M, B\u2082.Supp M \u2192 B\u2082.Fiber M, witnessResiduum B\u2081 B\u2082 collapses onto principal supportResiduum B\u2081 B\u2082. (iii) Concrete 4-model truncation gap (W_+ on {m021, m022, m033, m121}): leftBundle and rightBundle satisfy supportResiduum over the trivial theory (true, true, true, true) on all 4 models, whereas CovariantTranslation leftBundle rightBundle fails on the full 4-model base and succeeds individually on T\u2081 = {0,1,3}, T\u2082 = {1,2}, and T\u2083 = {2,3}; replacing rightBundle with subterminal truncRightBundle restores full 4-model covariance.",
+      "lean_signature": "/-- Explicit least theory generator for the `(-1)`-truncated 1-CRM support residuum. -/\ndef supportMinTheory {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom) : TheoryPred Mod :=\n  fun M => B\u2081.Supp M \u2192 B\u2082.Supp M\n\n/-- The four benchmark `LitSockStruct` models indexed by `Fin 4`. -/\ndef sockModel : Fin 4 \u2192 LitSockStruct\n  | \u27e80, _\u27e9 => m021\n  | \u27e81, _\u27e9 => m022\n  | \u27e82, _\u27e9 => m033\n  | \u27e8_ + 3, _\u27e9 => m121\n\n/-- Positive homomorphisms between the four benchmark Russell-sock models. -/\nabbrev Sock4Hom (i j : Fin 4) : Type := PosLitHom (sockModel i) (sockModel j)\n\n/-- `ModelSite` instance for the four-model Russell-sock benchmark family. -/\ndef sock4Site : ModelSite.{0, 0} where\n  Mod := Fin 4\n  Hom := Sock4Hom\n  idHom _ := \u27e8fun x => x, fun _ h => h, fun _ h => h, fun _ h => h, fun _ _ h => h\u27e9\n  compHom \u03c6 \u03c8 :=\n    \u27e8fun x => \u03c8.fn (\u03c6.fn x),\n     fun x h => \u03c8.mapBoot _ (\u03c6.mapBoot x h), fun x h => \u03c8.mapSock _ (\u03c6.mapSock x h),\n     fun x h => \u03c8.mapLeft _ (\u03c6.mapLeft x h), fun x y h => \u03c8.mapNeq _ _ (\u03c6.mapNeq x y h)\u27e9\n\n/-- Covariant bundle of left-sock witnesses over the four-model family. -/\ndef leftBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where\n  Fiber i := { x : (sockModel i).Carrier // (sockModel i).Left x }\n  map \u03c6 x := \u27e8\u03c6.fn x.1, \u03c6.mapLeft x.1 x.2\u27e9\n\n/-- Covariant bundle of right-sock witnesses over the four-model family. -/\ndef rightBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where\n  Fiber i := { y : (sockModel i).Carrier // RightPred (sockModel i) y }\n  map \u03c6 y := \u27e8\u03c6.fn y.1, (posLitHom_preserves_rightPred_and_relF3 \u03c6).1 y.1 y.2\u27e9\n\n/-- Constructively subterminal (`(-1)`-truncated) target right-sock bundle. -/\ndef truncRightBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where\n  Fiber i := PLift (\u2203 y : (sockModel i).Carrier, RightPred (sockModel i) y)\n  map \u03c6 h := \u27e8let \u27e8y, hy\u27e9 := h.down; \u27e8\u03c6.fn y, (posLitHom_preserves_rightPred_and_relF3 \u03c6).1 y hy\u27e9\u27e9\n\n/-- Convert a Boolean indicator vector on `Fin 4` to a `TheoryPred (Fin 4)`. -/\ndef sockPred (T : Fin 4 \u2192 Bool) : TheoryPred (Fin 4) := fun i => T i = true\n\nprivate abbrev s4_0 : Fin 4 := \u27e80, Nat.zero_lt_succ 3\u27e9\nprivate abbrev s4_1 : Fin 4 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 2)\u27e9\nprivate abbrev s4_2 : Fin 4 := \u27e82, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))\u27e9\nprivate abbrev s4_3 : Fin 4 := \u27e83, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0)))\u27e9\n\nprivate def swapFin2 : Fin 2 \u2192 Fin 2 | \u27e80, _\u27e9 => \u27e81, by decide\u27e9 | \u27e8_ + 1, _\u27e9 => \u27e80, by decide\u27e9\nprivate def swapFin3 : Fin 3 \u2192 Fin 3\n  | \u27e80, _\u27e9 => \u27e81, by decide\u27e9 | \u27e81, _\u27e9 => \u27e80, by decide\u27e9 | \u27e8_ + 2, _\u27e9 => \u27e82, by decide\u27e9\nprivate theorem rightPred_m021_m022_ne (x y : Fin 2) (h : x \u2260 y) : RightPred m022 y :=\n  \u27e8trivial, x, trivial, fun e => h e.symm\u27e9\nprivate theorem rightPred_m021 (y : Fin 2) (hy : y.val = 1) : RightPred m021 y :=\n  \u27e8trivial, \u27e80, by decide\u27e9, rfl, fun e => Nat.noConfusion (hy.symm.trans (congrArg Fin.val e))\u27e9\nprivate theorem fin3_cases {P : Fin 3 \u2192 Prop}\n    (h0 : P \u27e80, by decide\u27e9) (h1 : P \u27e81, by decide\u27e9) (h2 : P \u27e82, by decide\u27e9) (x : Fin 3) : P x :=\n  match xv : x.val, x.isLt with\n  | 0, _ => (show x = \u27e80, by decide\u27e9 from Fin.ext xv) \u25b8 h0\n  | 1, _ => (show x = \u27e81, by decide\u27e9 from Fin.ext xv) \u25b8 h1\n  | 2, _ => (show x = \u27e82, by decide\u27e9 from Fin.ext xv) \u25b8 h2\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\nprivate theorem rightPred_m033 (y : Fin 3) : RightPred m033 y :=\n  fin3_cases (P := RightPred m033)\n    \u27e8trivial, \u27e81, by decide\u27e9, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)\u27e9\n    \u27e8trivial, \u27e80, by decide\u27e9, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)\u27e9\n    \u27e8trivial, \u27e80, by decide\u27e9, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)\u27e9 y\nprivate theorem rightPred_m121 (y : Fin 3) (hy : y.val = 1) : RightPred m121 y :=\n  \u27e8fun h => Nat.noConfusion (Nat.succ.inj (hy.symm.trans h)), \u27e80, by decide\u27e9, rfl,\n   fun e => Nat.noConfusion (hy.symm.trans (congrArg Fin.val e))\u27e9\nprivate theorem m121_sock_uniq {y\u2081 y\u2082 : Fin 3} (hs1 : y\u2081.val \u2260 2) (hs2 : y\u2082.val \u2260 2)\n    (h01 : y\u2081.val \u2260 0) (h02 : y\u2082.val \u2260 0) : y\u2081 = y\u2082 := by\n  have f1 : \u2200 x : Fin 3, x.val \u2260 2 \u2192 x.val \u2260 0 \u2192 x = \u27e81, by decide\u27e9 :=\n    fin3_cases (P := fun x => x.val \u2260 2 \u2192 x.val \u2260 0 \u2192 x = \u27e81, by decide\u27e9)\n      (fun _ h0 => False.elim (h0 rfl)) (fun _ _ => rfl) (fun h2 _ => False.elim (h2 rfl))\n  exact (f1 y\u2081 hs1 h01).trans (f1 y\u2082 hs2 h02).symm\nprivate theorem no_hom_m033_to_m121 (\u03c6 : PosLitHom m033 m121) : False := by\n  have hne : \u2200 a b : Fin 3, a.val \u2260 b.val \u2192 \u03c6.fn a \u2260 \u03c6.fn b :=\n    fun a b h => \u03c6.mapNeq a b (fun e => h (congrArg Fin.val e))\n  have hs : \u2200 a : Fin 3, (\u03c6.fn a).val \u2260 2 := fun a => \u03c6.mapSock a trivial\n  have f01 : \u2200 x : Fin 3, x.val \u2260 2 \u2192 x = \u27e80, by decide\u27e9 \u2228 x = \u27e81, by decide\u27e9 :=\n    fin3_cases (P := fun x => x.val \u2260 2 \u2192 x = \u27e80, by decide\u27e9 \u2228 x = \u27e81, by decide\u27e9)\n      (fun _ => Or.inl rfl) (fun _ => Or.inr rfl) (fun h => False.elim (h rfl))\n  rcases f01 _ (hs \u27e80, by decide\u27e9) with h0 | h0 <;> rcases f01 _ (hs \u27e81, by decide\u27e9) with h1 | h1 <;>\n    rcases f01 _ (hs \u27e82, by decide\u27e9) with h2 | h2 <;> first\n    | exact hne \u27e80, by decide\u27e9 \u27e81, by decide\u27e9 (by decide) (h0.trans h1.symm)\n    | exact hne \u27e80, by decide\u27e9 \u27e82, by decide\u27e9 (by decide) (h0.trans h2.symm)\n    | exact hne \u27e81, by decide\u27e9 \u27e82, by decide\u27e9 (by decide) (h1.trans h2.symm)\nprivate theorem m121_right_eq {y : Fin 3} (hs : y.val \u2260 2) (h0 : y.val \u2260 0) :\n    y = \u27e81, by decide\u27e9 := m121_sock_uniq hs (by decide) h0 (by decide)\n\nprivate theorem fin2_cases {P : Fin 2 \u2192 Prop}\n    (h0 : P \u27e80, by decide\u27e9) (h1 : P \u27e81, by decide\u27e9) (x : Fin 2) : P x :=\n  match xv : x.val, x.isLt with\n  | 0, _ => (show x = \u27e80, by decide\u27e9 from Fin.ext xv) \u25b8 h0\n  | 1, _ => (show x = \u27e81, by decide\u27e9 from Fin.ext xv) \u25b8 h1\n  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)\n\nprivate theorem fin2_right_eq {y : Fin 2} (h0 : y.val \u2260 0) : y = \u27e81, by decide\u27e9 :=\n  fin2_cases (P := fun z => z.val \u2260 0 \u2192 z = \u27e81, by decide\u27e9)\n    (fun h => False.elim (h rfl)) (fun _ => rfl) y h0\n\nprivate theorem fin2_inj_swap {x y\u2081 y\u2082 : Fin 2} (h1 : x \u2260 y\u2081) (h2 : x \u2260 y\u2082) : y\u2081 = y\u2082 := by\n  have hx := fin2_cases (P := fun a => a = \u27e80, by decide\u27e9 \u2228 a = \u27e81, by decide\u27e9)\n    (Or.inl rfl) (Or.inr rfl)\n  rcases hx x with rfl | rfl <;> rcases hx y\u2081 with rfl | rfl <;> rcases hx y\u2082 with rfl | rfl <;>\n    first | rfl | exact absurd rfl h1 | exact absurd rfl h2\nprivate theorem fin2_ne_swap (x : Fin 2) : swapFin2 x \u2260 x :=\n  fin2_cases (P := fun z => swapFin2 z \u2260 z)\n    (fun e => Nat.noConfusion (congrArg Fin.val e))\n    (fun e => Nat.noConfusion (congrArg Fin.val e)) x\nprivate def fin4Rec {C : Fin 4 \u2192 Sort _}\n    (h0 : C s4_0) (h1 : C s4_1) (h2 : C s4_2) (h3 : C s4_3) (i : Fin 4) : C i :=\n  match iv : i.val, i.isLt with\n  | 0, _ => (show i = s4_0 from Fin.ext iv) \u25b8 h0\n  | 1, _ => (show i = s4_1 from Fin.ext iv) \u25b8 h1\n  | 2, _ => (show i = s4_2 from Fin.ext iv) \u25b8 h2\n  | 3, _ => (show i = s4_3 from Fin.ext iv) \u25b8 h3\n  | _ + 4, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 4 _) h)\n\n/-- Hilbert-24 truncation uniqueness dichotomy and subterminal collapse boundary. -/\ntheorem hilbert24_truncation_uniqueness_dichotomy :\n    (\u2200 {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n      (B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod),\n      (supportResiduum B\u2081 B\u2082).mem S \u2194 supportMinTheory B\u2081 B\u2082 \u2264 S) \u2227\n    (\u2200 {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n      (B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod),\n      (\u2200 M (y\u2081 y\u2082 : B\u2082.Fiber M), y\u2081 = y\u2082) \u2192\n      (\u2200 (f : \u2200 M, S M \u2192 B\u2081.Fiber M \u2192 B\u2082.Fiber M)\n        {M N : Mod} (\u03c6 : Hom M N) (hM : S M) (hN : S N) (x : B\u2081.Fiber M),\n        B\u2082.map \u03c6 (f M hM x) = f N hN (B\u2081.map \u03c6 x)) \u2227\n      ((\u2200 M, B\u2082.Supp M \u2192 B\u2082.Fiber M) \u2192\n        ((witnessResiduum B\u2081 B\u2082).mem S \u2194 (supportResiduum B\u2081 B\u2082).mem S))) \u2227\n    ((supportResiduum leftBundle rightBundle).mem (fun _ => True) \u2227\n     \u00ac (witnessResiduum leftBundle rightBundle).mem (fun _ => True) \u2227\n     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory true true false true)) \u2227\n     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false true true false)) \u2227\n     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false false true true)) \u2227\n     (witnessResiduum leftBundle truncRightBundle).mem (fun _ => True)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness jointly inhabiting `W_+` (4-model gap) and `W_-` (subterminal collapse). -/\ntheorem hilbert24_truncation_dichotomy_inhabited :\n    (supportResiduum leftBundle rightBundle).mem (fun _ => True) \u2227\n    \u00ac (witnessResiduum leftBundle rightBundle).mem (fun _ => True) \u2227\n    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory true true false true)) \u2227\n    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false true true false)) \u2227\n    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false false true true)) \u2227\n    (witnessResiduum leftBundle truncRightBundle).mem (fun _ => True) :=\n  hilbert24_truncation_uniqueness_dichotomy.{0, 0, 0}.2.2\n"
+    },
+    {
+      "id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Upper-Set Quantale Residuation, Enriched Kan Pre-Condition Bounds, and Non-Booleanness Sharpness",
+      "chapter": "ch01",
+      "section": "1.3",
+      "seq_order": 110,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.QuantaleResiduationAndTransparency",
+      "decl_names": [
+        "HomotopyCRM.Vol3.quantaleImpl",
+        "HomotopyCRM.Vol3.emptyUpper",
+        "HomotopyCRM.Vol3.UpperSet.TruthLe",
+        "HomotopyCRM.Vol3.Chain2",
+        "HomotopyCRM.Vol3.instSemilatticeSupChain2",
+        "HomotopyCRM.Vol3.instOrderBotChain2",
+        "HomotopyCRM.Vol3.Disc2",
+        "HomotopyCRM.Vol3.instPreorderDisc2",
+        "HomotopyCRM.Vol3.quantale_heyting_adjunction",
+        "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
+        "HomotopyCRM.Vol3.upperset_nonboolean_sharpness",
+        "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+      ],
+      "spec_hash": "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f",
+      "body_hash": "7be865f1e06466e01ee292f0577a6022fa57a05f571960573990569232c37a19",
+      "grounding_hash": "0ff0d5d13954626fd5244129238babcc4326d50ba06a272d9ce484a823ab33e4",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/thm_upperset_quantale_residuation_and_kan_lifts.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Over a preorder / join-semilattice L, defines Kripke upward-closed implication quantaleImpl U V (mem x := \u2200 y, x \u2264 y \u2192 U.mem y \u2192 V.mem y), emptyUpper (mem _ := False), and pointwise truth order UpperSet.TruthLe U V := \u2200 x, U.mem x \u2192 V.mem x (dual to reverse-inclusion CostLe V U). Proves constructively (Emerald, 0 axioms, AST Gate R2 witness upperset_quantale_residuation_inhabited): (a) Residuated quantale / Heyting adjunction in both orders: TruthLe (minkowskiJoin W U) V \u2194 TruthLe W (quantaleImpl U V) and CostLe V (minkowskiJoin W U) \u2194 CostLe (quantaleImpl U V) W; (b) Enriched Kan pre-condition bound in any WitnessCat L: Res X Y \u2286 quantaleImpl (Res Y Z) (Res X Z) (equivalently CostLe (quantaleImpl (Res Y Z) (Res X Z)) (Res X Y)); (c) Non-Booleanness sharpness: on any poset with a \u2264 b and \u00ac (b \u2264 a) (instantiated by Chain2), principalUpper b fails excluded middle at a, whereas on any discrete poset (instantiated by Disc2), every decidable upper set U satisfies U.mem x \u2228 (quantaleImpl U emptyUpper).mem x.",
+      "lean_signature": "/-- Kripke upward-closed implication (residuum) in `UpperSet L`. -/\ndef quantaleImpl {L : Type u} [Preorder L] (U V : UpperSet L) : UpperSet L where\n  mem x := \u2200 y : L, x \u2264 y \u2192 U.mem y \u2192 V.mem y\n  upper hx hxy z hyz hUz := hx z (le_trans hxy hyz) hUz\n\n/-- Empty upper set `\u22a5` in truth order (`\u22a4` in reverse-inclusion cost order). -/\ndef emptyUpper (L : Type u) [LE L] : UpperSet L where\n  mem _ := False\n  upper h _ := h\n\n/-- Pointwise truth order `U \u2286 V`, explicitly dual to `UpperSet.CostLe V U`. -/\ndef UpperSet.TruthLe {L : Type u} [LE L] (U V : UpperSet L) : Prop :=\n  \u2200 x : L, U.mem x \u2192 V.mem x\n\n/-- Two-element strict chain `lo < hi` witnessing non-Booleanness (`W_+`). -/\ninductive Chain2 where\n  | lo\n  | hi\n\n/-- `SemilatticeSup` instance on `Chain2` with `lo < hi` (exhaustive match, `0` axioms). -/\ninstance instSemilatticeSupChain2 : SemilatticeSup Chain2 where\n  le | .lo, .lo => True | .lo, .hi => True | .hi, .lo => False | .hi, .hi => True\n  lt | .lo, .lo => False | .lo, .hi => True | .hi, .lo => False | .hi, .hi => False\n  le_refl | .lo | .hi => trivial\n  le_trans\n    | .lo, .lo, .lo, _, _ | .lo, .lo, .hi, _, _ | .lo, .hi, .hi, _, _ | .hi, .hi, .hi, _, _ => trivial\n    | .lo, .hi, .lo, _, h | .hi, .lo, .lo, h, _ | .hi, .lo, .hi, h, _ | .hi, .hi, .lo, _, h => False.elim h\n  le_antisymm\n    | .lo, .lo, _, _ | .hi, .hi, _, _ => rfl\n    | .lo, .hi, _, h | .hi, .lo, h, _ => False.elim h\n  lt_iff_le_not_ge\n    | .lo, .lo => \u27e8False.elim, fun \u27e8_, h\u27e9 => h trivial\u27e9\n    | .lo, .hi => \u27e8fun _ => \u27e8trivial, id\u27e9, fun _ => trivial\u27e9\n    | .hi, .lo => \u27e8False.elim, fun \u27e8h, _\u27e9 => h\u27e9\n    | .hi, .hi => \u27e8False.elim, fun \u27e8_, h\u27e9 => h trivial\u27e9\n  sup | .lo, .lo => .lo | .lo, .hi => .hi | .hi, .lo => .hi | .hi, .hi => .hi\n  le_sup_left | .lo, .lo | .lo, .hi | .hi, .lo | .hi, .hi => trivial\n  le_sup_right | .lo, .lo | .lo, .hi | .hi, .lo | .hi, .hi => trivial\n  sup_le | .lo, .lo, _, h, _ | .lo, .hi, _, _, h | .hi, .lo, _, h, _ | .hi, .hi, _, h, _ => h\n\n/-- `OrderBot` instance on `Chain2` with bottom `lo`. -/\ninstance instOrderBotChain2 : OrderBot Chain2 where\n  bot := .lo\n  bot_le a := match a with | .lo => trivial | .hi => trivial\n\n/-- Two-element discrete poset witnessing Boolean complementation (`W_-`). -/\ninductive Disc2 where\n  | d0\n  | d1\n\n/-- Discrete `Preorder` on `Disc2` (`a \u2264 b \u2194 a = b`). -/\ninstance instPreorderDisc2 : Preorder Disc2 where\n  le a b := a = b\n  lt a b := a = b \u2227 a \u2260 b\n  le_refl _ := rfl\n  le_trans _ _ _ h1 h2 := h1.trans h2\n  lt_iff_le_not_ge _ _ :=\n    \u27e8fun \u27e8h, hn\u27e9 => \u27e8h, fun h' => hn h'.symm\u27e9, fun \u27e8h, hn\u27e9 => \u27e8h, fun h' => hn h'.symm\u27e9\u27e9\n\n/-- Residuated quantale / Heyting adjunction in both truth and cost orders. -/\ntheorem quantale_heyting_adjunction {L : Type u} [SemilatticeSup L]\n    (W U V : UpperSet L) :\n    (UpperSet.TruthLe (minkowskiJoin W U) V \u2194 UpperSet.TruthLe W (quantaleImpl U V)) \u2227\n    (UpperSet.CostLe V (minkowskiJoin W U) \u2194 UpperSet.CostLe (quantaleImpl U V) W) \u2227\n    UpperSet.TruthLe V (quantaleImpl U V) := by\n  {{LEAN_BODY}}\n\n/-- Enriched Kan pre-condition bound in any `WitnessCat L`. -/\ntheorem witnessCat_kan_precondition_bound {L : Type u} [SemilatticeSup L] [OrderBot L]\n    (C : WitnessCat L) (X Y Z : C.Obj) :\n    UpperSet.TruthLe (C.Res X Y) (quantaleImpl (C.Res Y Z) (C.Res X Z)) \u2227\n    UpperSet.CostLe (quantaleImpl (C.Res Y Z) (C.Res X Z)) (C.Res X Y) \u2227\n    (C.Res X X).mem \u22a5 := by\n  have hTruth : UpperSet.TruthLe (C.Res X Y) (quantaleImpl (C.Res Y Z) (C.Res X Z)) :=\n    fun x hx y hxy hyz =>\n      C.comp_le X Y Z y ((minkowskiJoin_iff_inter _ _ y).mpr \u27e8(C.Res X Y).upper hx hxy, hyz\u27e9)\n  exact \u27e8hTruth, hTruth, C.id_mem X\u27e9\n\n/-- Non-Booleanness sharpness: strict chain fails LEM (`W_+`), discrete poset recovers it (`W_-`). -/\ntheorem upperset_nonboolean_sharpness :\n    (\u2200 {L : Type u} [Preorder L] (a b : L), a \u2264 b \u2192 \u00ac (b \u2264 a) \u2192\n      \u00ac ((principalUpper b).mem a \u2228 (quantaleImpl (principalUpper b) (emptyUpper L)).mem a)) \u2227\n    (\u2200 {L : Type u} [Preorder L], (\u2200 x y : L, x \u2264 y \u2192 x = y) \u2192\n      \u2200 (U : UpperSet L), (\u2200 x : L, Decidable (U.mem x)) \u2192 \u2200 x : L,\n        (U.mem x \u2228 (quantaleImpl U (emptyUpper L)).mem x) \u2227\n        (\u2200 y : L, U.mem x \u2192 x \u2264 y \u2192 U.mem y)) := by\n  refine \u27e8?_, ?_\u27e9\n  \u00b7 intro _ _ a b hab hnba hOr\n    cases hOr with\n    | inl hmem => exact hnba hmem\n    | inr himp => exact himp b hab le_rfl\n  \u00b7 intro _ _ hDisc U hdec x\n    refine \u27e8?_, fun y hx hxy => U.upper hx hxy\u27e9\n    cases hdec x with\n    | isTrue hx => exact Or.inl hx\n    | isFalse hnx =>\n      refine Or.inr fun y hxy hy => hnx ?_\n      have heq : x = y := hDisc x y hxy\n      exact heq \u25b8 hy\n\n/-- AST Gate R2 witness on `Chain2` (`W_+`) and `Disc2` (`W_-`). -/\ntheorem upperset_quantale_residuation_inhabited :\n    let Uhi := principalUpper Chain2.hi\n    let U0 : UpperSet Disc2 := { mem := fun d => d = .d0, upper := fun hd hxy => Eq.symm hxy |>.trans hd }\n    UpperSet.TruthLe Uhi (quantaleImpl Uhi Uhi) \u2227\n    \u00ac (Uhi.mem .lo \u2228 (quantaleImpl Uhi (emptyUpper Chain2)).mem .lo) \u2227\n    (U0.mem .d0 \u2228 (quantaleImpl U0 (emptyUpper Disc2)).mem .d0) \u2227\n    (U0.mem .d1 \u2228 (quantaleImpl U0 (emptyUpper Disc2)).mem .d1) := by\n  dsimp only\n  refine \u27e8(quantale_heyting_adjunction (principalUpper Chain2.hi) (principalUpper Chain2.hi)\n             (principalUpper Chain2.hi)).2.2,\n          upperset_nonboolean_sharpness.{0}.1 Chain2.lo Chain2.hi trivial id,\n          Or.inl rfl,\n          Or.inr fun y hy hEq => by cases y with | d0 => exact Disc2.noConfusion hy | d1 => exact Disc2.noConfusion hEq\u27e9\n"
+    },
+    {
+      "id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Geometric j-Transparency Principality vs. Non-Geometric Nested-Implication Schism on Omega_5",
+      "chapter": "ch01",
+      "section": "1.3",
+      "seq_order": 120,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.QuantaleResiduationAndTransparency",
+      "decl_names": [
+        "HomotopyCRM.Vol3.LocalOp",
+        "HomotopyCRM.Vol3.LocalOp.Le",
+        "HomotopyCRM.Vol3.LocalOp.inf",
+        "HomotopyCRM.Vol3.ForcesSeq",
+        "HomotopyCRM.Vol3.leastSeqOp",
+        "HomotopyCRM.Vol3.Omega5",
+        "HomotopyCRM.Vol3.instGeneralizedHeytingAlgebraOmega5",
+        "HomotopyCRM.Vol3.ForcesNegDisj5",
+        "HomotopyCRM.Vol3.j_transparency_principality_vs_nongeometric_schism",
+        "HomotopyCRM.Vol3.j_transparency_vs_nongeometric_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.j_transparency_vs_nongeometric_inhabited"
+      ],
+      "spec_hash": "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6",
+      "body_hash": "72f827d4a17ca04bfbcce79026f21db76c4b44613cd7b616abdbdcd1d69a10a5",
+      "grounding_hash": "59ccfb6095bec2063740394e0df1d4749f3620c3bc908bb0f3e474020300233e",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/thm_j_transparency_principality_vs_nongeometric_schism.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Defines Lawvere-Tierney local operators LocalOp \u03a9 (monotone, inflationary, idempotent, binary-meet-preserving) with pointwise order LocalOp.Le and binary meet LocalOp.inf, geometric sequent forcing ForcesSeq j a b := a \u2264 j.op b, and the explicit principal local operator leastSeqOp a b (op x := x \u2294 (a \u2293 (b \u21e8 x))) over any GeneralizedHeytingAlgebra \u03a9. Proves constructively (Emerald, 0 axioms, AST Gate R2 witness j_transparency_vs_nongeometric_inhabited): (a) Geometric / j-transparent principality (W_+): ForcesSeq (j\u2081 \u2293 j\u2082) a b \u2194 ForcesSeq j\u2081 a b \u2227 ForcesSeq j\u2082 a b and ForcesSeq j a b \u2194 leastSeqOp a b \u2264 j; (b) Non-geometric nested-implication schism (W_- on the 5-element Heyting algebra Omega5 = {bot, left, right, mid, top}, modeling Nakata Guardrail 7): for \u03a6(j) := j((left \u21e8 j(bot)) \u2294 (right \u21e8 j(bot))) = top (internal truth of \u00acA \u2228 \u00acB in Sh_j), the closed topologies cL = leastSeqOp left bot and cR = leastSeqOp right bot are pairwise incomparable minimal LocalOps forcing \u03a6, yet their meet cL \u2293 cR equals id_{Omega5} and evaluates to mid \u2260 top, failing \u03a6; hence no principal least LocalOp forces \u03a6.",
+      "lean_signature": "/-- Lawvere--Tierney local operator (nucleus) on a lattice `\u03a9`. -/\nstructure LocalOp (\u03a9 : Type u) [Lattice \u03a9] where\n  op : \u03a9 \u2192 \u03a9\n  mono : \u2200 {x y : \u03a9}, x \u2264 y \u2192 op x \u2264 op y\n  infl : \u2200 x : \u03a9, x \u2264 op x\n  idem : \u2200 x : \u03a9, op (op x) = op x\n  map_inf : \u2200 x y : \u03a9, op (x \u2293 y) = op x \u2293 op y\n\n/-- Pointwise order on local operators: `j\u2081 \u2264 j\u2082 \u2194 \u2200 x, j\u2081.op x \u2264 j\u2082.op x`. -/\ndef LocalOp.Le {\u03a9 : Type u} [Lattice \u03a9] (j\u2081 j\u2082 : LocalOp \u03a9) : Prop :=\n  \u2200 x : \u03a9, j\u2081.op x \u2264 j\u2082.op x\n\n/-- Binary meet of local operators: `(j\u2081 \u2293 j\u2082).op x := j\u2081.op x \u2293 j\u2082.op x`. -/\ndef LocalOp.inf {\u03a9 : Type u} [Lattice \u03a9] (j\u2081 j\u2082 : LocalOp \u03a9) : LocalOp \u03a9 where\n  op x := j\u2081.op x \u2293 j\u2082.op x\n  mono h := inf_le_inf (j\u2081.mono h) (j\u2082.mono h)\n  infl x := le_inf (j\u2081.infl x) (j\u2082.infl x)\n  idem x :=\n    le_antisymm\n      (le_inf (le_trans inf_le_left (le_trans (j\u2081.mono inf_le_left) (le_of_eq (j\u2081.idem x))))\n              (le_trans inf_le_right (le_trans (j\u2082.mono inf_le_right) (le_of_eq (j\u2082.idem x)))))\n      (le_inf (j\u2081.infl _) (j\u2082.infl _))\n  map_inf x y := by\n    rw [j\u2081.map_inf, j\u2082.map_inf]\n    apply le_antisymm <;> exact le_inf\n      (le_inf (le_trans inf_le_left inf_le_left) (le_trans inf_le_right inf_le_left))\n      (le_inf (le_trans inf_le_left inf_le_right) (le_trans inf_le_right inf_le_right))\n\n/-- Geometric sequent forcing: `j` forces `a \u22a2 b` iff `a \u2264 j(b)`. -/\ndef ForcesSeq {\u03a9 : Type u} [Lattice \u03a9] (j : LocalOp \u03a9) (a b : \u03a9) : Prop :=\n  a \u2264 j.op b\n\nprivate theorem ha_inf_comm {\u03a9 : Type u} [Lattice \u03a9] (a b : \u03a9) : a \u2293 b = b \u2293 a :=\n  le_antisymm (le_inf inf_le_right inf_le_left) (le_inf inf_le_right inf_le_left)\n\nprivate theorem ha_inf_himp_le {\u03a9 : Type u} [GeneralizedHeytingAlgebra \u03a9] (a b : \u03a9) :\n    a \u2293 (a \u21e8 b) \u2264 b :=\n  le_trans (le_inf inf_le_right inf_le_left)\n    ((GeneralizedHeytingAlgebra.le_himp_iff (a \u21e8 b) a b).mp le_rfl)\n\nprivate theorem ha_inf_sup_left {\u03a9 : Type u} [GeneralizedHeytingAlgebra \u03a9]\n    (x y z : \u03a9) : x \u2293 (y \u2294 z) = (x \u2293 y) \u2294 (x \u2293 z) :=\n  le_antisymm\n    (le_trans (le_inf inf_le_right inf_le_left)\n      ((GeneralizedHeytingAlgebra.le_himp_iff (y \u2294 z) x ((x \u2293 y) \u2294 (x \u2293 z))).mp\n        (sup_le\n          ((GeneralizedHeytingAlgebra.le_himp_iff y x _).mpr\n            (le_trans (le_inf inf_le_right inf_le_left) le_sup_left))\n          ((GeneralizedHeytingAlgebra.le_himp_iff z x _).mpr\n            (le_trans (le_inf inf_le_right inf_le_left) le_sup_right)))))\n    (sup_le (inf_le_inf_left x le_sup_left) (inf_le_inf_left x le_sup_right))\n\nprivate theorem ha_himp_mono_r {\u03a9 : Type u} [GeneralizedHeytingAlgebra \u03a9]\n    {b x y : \u03a9} (h : x \u2264 y) : b \u21e8 x \u2264 b \u21e8 y :=\n  (GeneralizedHeytingAlgebra.le_himp_iff (b \u21e8 x) b y).mpr\n    (le_trans ((GeneralizedHeytingAlgebra.le_himp_iff (b \u21e8 x) b x).mp le_rfl) h)\n\n/-- Explicit least local operator forcing `a \u2264 j(b)` on any `GeneralizedHeytingAlgebra`. -/\ndef leastSeqOp {\u03a9 : Type u} [GeneralizedHeytingAlgebra \u03a9] (a b : \u03a9) : LocalOp \u03a9 where\n  op x := x \u2294 (a \u2293 (b \u21e8 x))\n  mono h := sup_le (le_trans h le_sup_left)\n                   (le_trans (inf_le_inf_left a (ha_himp_mono_r h)) le_sup_right)\n  infl _ := le_sup_left\n  idem x := by\n    let u := x \u2294 (a \u2293 (b \u21e8 x))\n    apply le_antisymm _ le_sup_left\n    refine sup_le le_rfl (le_trans (le_inf inf_le_left\n      ((GeneralizedHeytingAlgebra.le_himp_iff (a \u2293 (b \u21e8 u)) b x).mpr ?_)) le_sup_right)\n    have h1 : (a \u2293 (b \u21e8 u)) \u2293 b \u2264 u :=\n      le_trans (inf_le_inf_right b inf_le_right)\n        (le_trans (le_of_eq (ha_inf_comm _ _)) (ha_inf_himp_le b u))\n    have h2 : (a \u2293 (b \u21e8 u)) \u2293 b \u2264 b \u2293 u := le_inf inf_le_right h1\n    have hdist : b \u2293 u = (b \u2293 x) \u2294 (b \u2293 (a \u2293 (b \u21e8 x))) := ha_inf_sup_left b x _\n    exact le_trans h2 (hdist \u25b8 sup_le inf_le_right\n      (le_trans (inf_le_inf_left b inf_le_right) (ha_inf_himp_le b x)))\n  map_inf x y := by\n    apply le_antisymm\n    \u00b7 exact le_inf\n        (sup_le (le_trans inf_le_left le_sup_left)\n                (le_trans (inf_le_inf_left a (ha_himp_mono_r inf_le_left)) le_sup_right))\n        (sup_le (le_trans inf_le_right le_sup_left)\n                (le_trans (inf_le_inf_left a (ha_himp_mono_r inf_le_right)) le_sup_right))\n    \u00b7 have hX : x \u2293 (a \u2293 (b \u21e8 y)) \u2264 (x \u2293 y) \u2294 (a \u2293 ((b \u21e8 x) \u2293 (b \u21e8 y))) :=\n        le_trans (le_inf (le_trans inf_le_right inf_le_left)\n          (le_inf (le_trans inf_le_left ((GeneralizedHeytingAlgebra.le_himp_iff x b x).mpr inf_le_left))\n            (le_trans inf_le_right inf_le_right))) le_sup_right\n      have hY : (a \u2293 (b \u21e8 x)) \u2293 y \u2264 (x \u2293 y) \u2294 (a \u2293 ((b \u21e8 x) \u2293 (b \u21e8 y))) :=\n        le_trans (le_inf (le_trans inf_le_left inf_le_left)\n          (le_inf (le_trans inf_le_left inf_le_right)\n            (le_trans inf_le_right ((GeneralizedHeytingAlgebra.le_himp_iff y b y).mpr inf_le_left))))\n          le_sup_right\n      have hXY : (a \u2293 (b \u21e8 x)) \u2293 (a \u2293 (b \u21e8 y)) \u2264 (x \u2293 y) \u2294 (a \u2293 ((b \u21e8 x) \u2293 (b \u21e8 y))) :=\n        le_trans (le_inf (le_trans inf_le_left inf_le_left)\n          (le_inf (le_trans inf_le_left inf_le_right) (le_trans inf_le_right inf_le_right)))\n          le_sup_right\n      have h1 : (x \u2294 (a \u2293 (b \u21e8 x))) \u2293 (y \u2294 (a \u2293 (b \u21e8 y))) \u2264\n                (x \u2293 y) \u2294 (a \u2293 ((b \u21e8 x) \u2293 (b \u21e8 y))) := by\n        rw [ha_inf_sup_left]\n        refine sup_le ?_ ?_\n        \u00b7 rw [ha_inf_comm, ha_inf_sup_left]\n          exact sup_le (le_trans (le_of_eq (ha_inf_comm _ _)) le_sup_left)\n            (le_trans (le_of_eq (ha_inf_comm _ _)) hY)\n        \u00b7 rw [ha_inf_comm, ha_inf_sup_left]\n          exact sup_le (le_trans (le_of_eq (ha_inf_comm _ _)) hX)\n            (le_trans (le_of_eq (ha_inf_comm _ _)) hXY)\n      refine le_trans h1 (sup_le le_sup_left (le_trans (inf_le_inf_left a ?_) le_sup_right))\n      exact (GeneralizedHeytingAlgebra.le_himp_iff ((b \u21e8 x) \u2293 (b \u21e8 y)) b (x \u2293 y)).mpr (le_inf\n        (le_trans (inf_le_inf_right b inf_le_left)\n          (le_trans (le_of_eq (ha_inf_comm _ _)) (ha_inf_himp_le b x)))\n        (le_trans (inf_le_inf_right b inf_le_right)\n          (le_trans (le_of_eq (ha_inf_comm _ _)) (ha_inf_himp_le b y))))\n\n/-- Five-element distributive Heyting algebra `\u03a9\u2085 = {bot < left, right < mid < top}`. -/\ninductive Omega5 where | bot | left | right | mid | top\n\nprivate def o5Le : Omega5 \u2192 Omega5 \u2192 Prop\n  | .bot, .bot | .bot, .left | .bot, .right | .bot, .mid | .bot, .top => True\n  | .left, .left | .left, .mid | .left, .top => True\n  | .right, .right | .right, .mid | .right, .top => True\n  | .mid, .mid | .mid, .top | .top, .top => True\n  | .left, .bot | .left, .right | .right, .bot | .right, .left => False\n  | .mid, .bot | .mid, .left | .mid, .right => False\n  | .top, .bot | .top, .left | .top, .right | .top, .mid => False\n\nprivate def o5Sup : Omega5 \u2192 Omega5 \u2192 Omega5\n  | .bot, .bot => .bot | .bot, .left => .left | .bot, .right => .right | .bot, .mid => .mid | .bot, .top => .top\n  | .left, .bot => .left | .left, .left => .left | .left, .right => .mid | .left, .mid => .mid | .left, .top => .top\n  | .right, .bot => .right | .right, .left => .mid | .right, .right => .right | .right, .mid => .mid | .right, .top => .top\n  | .mid, .bot => .mid | .mid, .left => .mid | .mid, .right => .mid | .mid, .mid => .mid | .mid, .top => .top\n  | .top, .bot => .top | .top, .left => .top | .top, .right => .top | .top, .mid => .top | .top, .top => .top\n\nprivate def o5Inf : Omega5 \u2192 Omega5 \u2192 Omega5\n  | .bot, .bot | .bot, .left | .bot, .right | .bot, .mid | .bot, .top => .bot\n  | .left, .bot => .bot | .left, .left => .left | .left, .right => .bot | .left, .mid => .left | .left, .top => .left\n  | .right, .bot => .bot | .right, .left => .bot | .right, .right => .right | .right, .mid => .right | .right, .top => .right\n  | .mid, .bot => .bot | .mid, .left => .left | .mid, .right => .right | .mid, .mid => .mid | .mid, .top => .mid\n  | .top, .bot => .bot | .top, .left => .left | .top, .right => .right | .top, .mid => .mid | .top, .top => .top\n\nprivate def o5Himp : Omega5 \u2192 Omega5 \u2192 Omega5\n  | .bot, .bot | .bot, .left | .bot, .right | .bot, .mid | .bot, .top => .top\n  | .left, .bot => .right | .left, .left => .top | .left, .right => .right | .left, .mid => .top | .left, .top => .top\n  | .right, .bot => .left | .right, .left => .left | .right, .right => .top | .right, .mid => .top | .right, .top => .top\n  | .mid, .bot => .bot | .mid, .left => .left | .mid, .right => .right | .mid, .mid => .top | .mid, .top => .top\n  | .top, .bot => .bot | .top, .left => .left | .top, .right => .right | .top, .mid => .mid | .top, .top => .top\n\n/-- `GeneralizedHeytingAlgebra` instance on `Omega5` (`0` axioms by finite case split). -/\ninstance instGeneralizedHeytingAlgebraOmega5 : GeneralizedHeytingAlgebra Omega5 where\n  le := o5Le\n  lt a b := o5Le a b \u2227 \u00ac o5Le b a\n  sup := o5Sup\n  inf := o5Inf\n  himp := o5Himp\n  top := .top\n  le_refl a := by cases a <;> trivial\n  le_trans a b c h1 h2 := by cases a <;> cases b <;> cases c <;> trivial\n  le_antisymm a b h1 h2 := by cases a <;> cases b <;> first | rfl | exact False.elim h1 | exact False.elim h2\n  lt_iff_le_not_ge _ _ := Iff.rfl\n  le_sup_left a b := by cases a <;> cases b <;> trivial\n  le_sup_right a b := by cases a <;> cases b <;> trivial\n  sup_le a b c h1 h2 := by cases a <;> cases b <;> cases c <;> trivial\n  inf_le_left a b := by cases a <;> cases b <;> trivial\n  inf_le_right a b := by cases a <;> cases b <;> trivial\n  le_inf a b c h1 h2 := by cases a <;> cases b <;> cases c <;> trivial\n  le_top a := by cases a <;> trivial\n  le_himp_iff a b c := by\n    cases a <;> cases b <;> cases c <;>\n      first | exact \u27e8fun _ => trivial, fun _ => trivial\u27e9 | exact \u27e8False.elim, False.elim\u27e9\n\n/-- Internal truth in `Sh_j(\u03a9\u2085)` of the non-geometric negated disjunction `\u00acleft \u2228 \u00acright`. -/\ndef ForcesNegDisj5 (j : LocalOp Omega5) : Prop :=\n  j.op ((Omega5.left \u21e8 j.op .bot) \u2294 (Omega5.right \u21e8 j.op .bot)) = .top\n\n/-- Geometric `j`-transparency principality (`W_+`) vs. non-geometric schism on `\u03a9\u2085` (`W_-`). -/\ntheorem j_transparency_principality_vs_nongeometric_schism :\n    (\u2200 {\u03a9 : Type u} [GeneralizedHeytingAlgebra \u03a9] (a b : \u03a9),\n      (\u2200 j\u2081 j\u2082 : LocalOp \u03a9,\n        ForcesSeq (LocalOp.inf j\u2081 j\u2082) a b \u2194 ForcesSeq j\u2081 a b \u2227 ForcesSeq j\u2082 a b) \u2227\n      ForcesSeq (leastSeqOp a b) a b \u2227\n      (\u2200 j : LocalOp \u03a9, ForcesSeq j a b \u2194 LocalOp.Le (leastSeqOp a b) j)) \u2227\n    (let cL := leastSeqOp Omega5.left Omega5.bot\n     let cR := leastSeqOp Omega5.right Omega5.bot\n     ForcesNegDisj5 cL \u2227 ForcesNegDisj5 cR \u2227\n     (\u2200 x : Omega5, (LocalOp.inf cL cR).op x = x) \u2227\n     \u00ac ForcesNegDisj5 (LocalOp.inf cL cR) \u2227\n     \u00ac LocalOp.Le cL cR \u2227 \u00ac LocalOp.Le cR cL \u2227\n     (\u2200 j : LocalOp Omega5, LocalOp.Le j cL \u2192 ForcesNegDisj5 j \u2192 LocalOp.Le cL j) \u2227\n     (\u2200 j : LocalOp Omega5, LocalOp.Le j cR \u2192 ForcesNegDisj5 j \u2192 LocalOp.Le cR j) \u2227\n     \u00ac \u2203 j\u2080 : LocalOp Omega5, ForcesNegDisj5 j\u2080 \u2227\n         \u2200 j : LocalOp Omega5, ForcesNegDisj5 j \u2192 LocalOp.Le j\u2080 j) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness jointly inhabiting `j`-transparency (`W_+`) and the `\u03a9\u2085` schism (`W_-`). -/\ntheorem j_transparency_vs_nongeometric_inhabited :\n    let cL := leastSeqOp Omega5.left Omega5.bot\n    let cR := leastSeqOp Omega5.right Omega5.bot\n    ForcesSeq cL Omega5.left Omega5.bot \u2227\n    ForcesNegDisj5 cL \u2227\n    ForcesNegDisj5 cR \u2227\n    \u00ac ForcesNegDisj5 (LocalOp.inf cL cR) := by\n  dsimp only\n  have h := j_transparency_principality_vs_nongeometric_schism.{0}\n  exact \u27e8(h.1 Omega5.left Omega5.bot).2.1, h.2.1, h.2.2.1, h.2.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Makkai-Reyes, Johnstone, Maietti, Nakata, and Kihara on Pretopos Transparency",
+      "chapter": "ch01",
+      "section": "1.3",
+      "seq_order": 130,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "75a3922e2c8e890dde7b270055360d7b28a87e2c747a181e41466c56d24c64aa",
+      "body_hash": "eccb0ecc4b9a1c5325766b3a1b9ac458f3db5eba61dcc90c117b4b6a36f63bfa",
+      "grounding_hash": "ea0e2cbed3ae6783f043db8182c064bcfaf6a933183f81e088ab756cd05b1189",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/claim_makkai_reyes_nakata_pretopos_transparency.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a71.2-1.3 in Makkai-Reyes (1977, Ch. 7-8 conceptual completeness of pretoposes), Johnstone (2002, Sec. D1.3-D1.4 geometric logic & Sec. A4.5 local operators), Maietti (2005, Sec. 3-5 modular correspondence for pretopoi and topoi), Nakata (2024, CSL 2024 Thm. 4.3 on least local operators and j-transparency), and Kihara (2023, Sec. 3-5 Lawvere-Tierney topologies for computability theorists).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 1.1: Pareto Antichain Width Spectrum and Residuation Height in Syntactic Pretoposes",
+      "chapter": "ch01",
+      "section": "1.4",
+      "seq_order": 140,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "4ccbf21cc4a2502b42b31368db5758fb4ddbc43653e5c46f023d334e34d0e775",
+      "body_hash": "3dd75cf5f9c77971bd69a0f3076056c7a1530c0c8c9a84b6100ffd71ec25b5b8",
+      "grounding_hash": "b8678af379e0bff5b27cc64a410630d392a7f43f5c28993ec8847a4841ba3294",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/prob_pareto_antichain_width_spectrum_in_pretoposes.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 1.1: For finitely axiomatized geometric theories T_0 with syntactic pretopos PT_{T_0} and covariant witness bundles U_1, U_2 over the category of T_0-models, determine the exact achievable Pareto antichain width spectrum w(R_{T_0}(U_1 -> U_2)) in N cup {aleph_0} and the corresponding upper-set quantale residuation height in U(Ext(T_0)). Chapter 1 establishes width >= 3 for the 4-model Russell-sock signature (Theorem ch01:thm:principality-iff-meet-closure-and-three-antichain) and width >= 2 for the non-geometric Omega_5 modality (Theorem ch01:thm:j-transparency-principality-vs-nongeometric-schism); it remains open which finite widths n >= 4, which infinite cardinalities, and which residuation heights arise from bounded-arity first-order signatures and single nested-implication modalities.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Chapter 1 Closing Synthesis: North Stars I & V and Bridge to Chapter 2",
+      "chapter": "ch01",
+      "section": "1.4",
+      "seq_order": 150,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "91a33c8a81f3a7190214567bd9d752509798ebe46ae8c7e93b005732e035483d",
+      "body_hash": "fad45ec4fcaec9345ba9a8da576245273db2909a1a14f6dbe1fa49b4679fcb6d",
+      "grounding_hash": "63d4d19118121546abae9e529cb9c467b650f5f30415a65109f27df1640697a1",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/prose_ch01_truncation_and_transparency_synthesis.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 1.2: Complete Chapter 1 Witness Quantale, Truncation, Transparency, and ATG Atlas",
+      "chapter": "ch01",
+      "section": "1.4",
+      "seq_order": 160,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "14accd96c74b0cf300d2da7d3a581fe1087fdaebfc065491174a05c37cb62a23",
+      "body_hash": "6b3da68c01418be0dc538e84d1eff039b4ae1b67472643ec62a12524813312ce",
+      "grounding_hash": "279c437c6994c19ff82b35686f27b7f7b7785ce5f4e26a3af5f895603dc6d8fc",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch01/tab_ch01_complete_witness_quantale_atlas.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -813,8 +1100,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -842,8 +1129,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -900,8 +1187,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1029,6 +1316,48 @@
       "metadata": {}
     },
     {
+      "src": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -1042,7 +1371,37 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -1059,6 +1418,12 @@
       "metadata": {}
     },
     {
+      "src": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:prose:vol3-2crm-overture-roadmap",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -1066,12 +1431,18 @@
     },
     {
       "src": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "dst": "pub:pdf:course-packs",
       "fiber": "curriculum",
       "metadata": {}
     },
     {
-      "src": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "src": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "dst": "pub:web:observatory",
       "fiber": "curriculum",
       "metadata": {}
@@ -1101,6 +1472,54 @@
       "metadata": {}
     },
     {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
       "fiber": "curriculum",
@@ -1114,6 +1533,12 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "fiber": "curriculum",
       "metadata": {}
@@ -1121,6 +1546,36 @@
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -1179,8 +1634,26 @@
       "metadata": {}
     },
     {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:def:pretopos-witness-bundle-and-truncation",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -1192,7 +1665,25 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -1227,6 +1718,18 @@
       "metadata": {}
     },
     {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "fiber": "lean_dep",
@@ -1234,6 +1737,24 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -1257,8 +1778,26 @@
       "metadata": {}
     },
     {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:def:pretopos-witness-bundle-and-truncation",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1270,7 +1809,31 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1283,6 +1846,18 @@
     {
       "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "dst": "pub:pdf:claims-ledger",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "dst": "pub:web:observatory",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1306,6 +1881,18 @@
     },
     {
       "src": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "dst": "pub:web:observatory",
       "fiber": "logical_dep",
       "metadata": {}
@@ -1335,6 +1922,42 @@
       "metadata": {}
     },
     {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "pub:pdf:claims-ledger",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "pub:pdf:claims-ledger",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
       "fiber": "logical_dep",
@@ -1348,12 +1971,42 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "fiber": "logical_dep",
       "metadata": {}
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "pub:pdf:claims-ledger",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
       "metadata": {}
@@ -1377,6 +2030,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch01-pretopos-witness-pareto",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch02-overlap-cocycles-weihrauch",
       "dst": "plan:ch03-surjection-connected-conservativity",
       "fiber": "logical_dep",
@@ -1385,6 +2044,12 @@
     {
       "src": "plan:ch02-overlap-cocycles-weihrauch",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch02-overlap-cocycles-weihrauch",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1547,8 +2212,24 @@
       }
     },
     {
+      "src": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+      }
+    },
+    {
       "src": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+      }
+    },
+    {
+      "src": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "fiber": "notation",
       "metadata": {
         "ref_id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
@@ -1571,11 +2252,43 @@
       }
     },
     {
+      "src": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:claim:makkai-reyes-nakata-pretopos-transparency"
+      }
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:def:pretopos-witness-bundle-and-truncation"
+      }
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "notation",
       "metadata": {
         "ref_id": "ch01:def:upper-set-residuum-quantale"
+      }
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:def:upper-set-residuum-quantale"
+      }
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes"
       }
     },
     {
@@ -1587,6 +2300,22 @@
       }
     },
     {
+      "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+      }
+    },
+    {
+      "src": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:prose:ch01-truncation-and-transparency-synthesis"
+      }
+    },
+    {
       "src": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "notation",
@@ -1595,11 +2324,51 @@
       }
     },
     {
+      "src": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+      }
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+      }
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+      }
+    },
+    {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "notation",
       "metadata": {
         "ref_id": "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      }
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      }
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
       }
     },
     {
@@ -1612,10 +2381,34 @@
     },
     {
       "src": "sym:witness-quantale",
+      "dst": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "trunc-m1"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
       "dst": "ch01:def:upper-set-residuum-quantale",
       "fiber": "notation",
       "metadata": {
         "macro_key": "ext-t0"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
+      "dst": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "pt-t0"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "trunc-m1"
       }
     },
     {
@@ -1629,6 +2422,22 @@
     {
       "src": "sym:witness-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "up-quantale"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "up-quantale"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
+      "dst": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "fiber": "notation",
       "metadata": {
         "macro_key": "up-quantale"
@@ -1670,6 +2479,15 @@
     },
     {
       "src": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c",
+        "scope_note": "Table 1.2 row for evanescent chain and pincer sharpness"
+      }
+    },
+    {
+      "src": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
       "dst": "pub:doc:repo-frontdoor",
       "fiber": "prose_paraphrase",
       "metadata": {
@@ -1693,6 +2511,15 @@
       "metadata": {
         "locked_spec_hash": "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb",
         "scope_note": "Table 1.1 row for rational similarity scotoma vs. integral Smith"
+      }
+    },
+    {
+      "src": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb",
+        "scope_note": "Table 1.2 row for rational similarity scotoma vs. integral Smith"
       }
     },
     {
@@ -1741,6 +2568,51 @@
       }
     },
     {
+      "src": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "75a3922e2c8e890dde7b270055360d7b28a87e2c747a181e41466c56d24c64aa",
+        "scope_note": "Synthesis of Makkai-Reyes, Johnstone, Maietti, Nakata, and Kihara literature context"
+      }
+    },
+    {
+      "src": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "75a3922e2c8e890dde7b270055360d7b28a87e2c747a181e41466c56d24c64aa",
+        "scope_note": "Table 1.2 row for pretopos transparency literature context"
+      }
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae",
+        "scope_note": "Synthesis of pretopos witness bundles, (-1)-truncation, and support vs. witness residua"
+      }
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae",
+        "scope_note": "Table 1.2 row for pretopos witness bundles and (-1)-truncation"
+      }
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae",
+        "scope_note": "Front-door summary of pretopos witness bundles, (-1)-truncation, and residua"
+      }
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:prose:vol3-2crm-overture-roadmap",
       "fiber": "prose_paraphrase",
@@ -1760,11 +2632,38 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52",
+        "scope_note": "Table 1.2 row for upper-set residuum quantale"
+      }
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "pub:doc:repo-frontdoor",
       "fiber": "prose_paraphrase",
       "metadata": {
         "locked_spec_hash": "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52",
         "scope_note": "Front-door summary of upper-set residuum quantale"
+      }
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "4ccbf21cc4a2502b42b31368db5758fb4ddbc43653e5c46f023d334e34d0e775",
+        "scope_note": "Synthesis of Open Problem 1.1 on Pareto antichain width spectrum"
+      }
+    },
+    {
+      "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "4ccbf21cc4a2502b42b31368db5758fb4ddbc43653e5c46f023d334e34d0e775",
+        "scope_note": "Table 1.2 row for Open Problem 1.1"
       }
     },
     {
@@ -1783,6 +2682,15 @@
       "metadata": {
         "locked_spec_hash": "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f",
         "scope_note": "Table 1.1 row for Medvedev tagging vs. untagged collision"
+      }
+    },
+    {
+      "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f",
+        "scope_note": "Table 1.2 row for Medvedev tagging vs. untagged collision"
       }
     },
     {
@@ -1814,11 +2722,74 @@
     },
     {
       "src": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07",
+        "scope_note": "Table 1.2 row for ATG robust cut-rank divisibility pincer"
+      }
+    },
+    {
+      "src": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
       "dst": "pub:doc:repo-frontdoor",
       "fiber": "prose_paraphrase",
       "metadata": {
         "locked_spec_hash": "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07",
         "scope_note": "Front-door summary of ATG robust cut-rank divisibility and pincer"
+      }
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a",
+        "scope_note": "Synthesis of Hilbert-24 truncation dichotomy, subterminal collapse, and 4-model gap"
+      }
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a",
+        "scope_note": "Table 1.2 row for Hilbert-24 truncation uniqueness dichotomy"
+      }
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a",
+        "scope_note": "Front-door summary of Hilbert-24 truncation uniqueness dichotomy and subterminal collapse"
+      }
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6",
+        "scope_note": "Synthesis of geometric j-transparency principality vs. non-geometric Omega_5 schism"
+      }
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6",
+        "scope_note": "Table 1.2 row for geometric j-transparency vs. Omega_5 schism"
+      }
+    },
+    {
+      "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6",
+        "scope_note": "Front-door summary of geometric j-transparency vs. non-geometric Omega_5 schism"
       }
     },
     {
@@ -1841,11 +2812,47 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e",
+        "scope_note": "Table 1.2 row for Claim #9 3-element Russell-sock antichain"
+      }
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "pub:doc:repo-frontdoor",
       "fiber": "prose_paraphrase",
       "metadata": {
         "locked_spec_hash": "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e",
         "scope_note": "Front-door summary of principality iff meet closure and 3-element antichain"
+      }
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f",
+        "scope_note": "Synthesis of upper-set quantale Heyting residuation, Kan bound, and Chain2/Disc2 sharpness"
+      }
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f",
+        "scope_note": "Table 1.2 row for quantale residuation and Kan lifts"
+      }
+    },
+    {
+      "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f",
+        "scope_note": "Front-door summary of upper-set quantale residuation, Kan bound, and non-Booleanness"
       }
     }
   ],
@@ -1895,20 +2902,27 @@
       "milestone_num": 1,
       "slice_code": "Ch. 1 Full",
       "target_modules": [
-        "HomotopyCRM.Vol3.PretoposWitnessPareto"
+        "HomotopyCRM.Vol3.WitnessTruncationBridge",
+        "HomotopyCRM.Vol3.QuantaleResiduationAndTransparency"
       ],
       "deliverable_nodes": [
-        "ch01:def:pretopos-witness-category",
-        "ch01:thm:full-pareto-frontier-quantale-duality"
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+        "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+        "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+        "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+        "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+        "ch01:prose:ch01-truncation-and-transparency-synthesis",
+        "ch01:tab:ch01-complete-witness-quantale-atlas"
       ],
       "guardrails": [
         "geometric_1crm_principality_vs_2crm_pi3",
         "weihrauch_vs_medvedev_tagging"
       ],
-      "summary": "North Star I (Hilbert's 24th Problem, Part I): refute uniqueness prior to (-1)-truncation via full pretopos witness categories, finite Pareto antichain enumeration in U(Ext(T_0)), and Heyting-vs.-non-Brouwerian residuum separations.",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 2
+      "summary": "North Stars I & V (Part I, \u00a7\u00a71.2-1.4): Hilbert-24 truncation uniqueness dichotomy, subterminal-target collapse boundary, upper-set quantale Heyting residuation and Kan pre-condition bounds, Nakata j-transparency principality vs. non-geometric Omega_5 schism, Open Problem 1.1, and Complete Chapter 1 Atlas.",
+      "status": "VERIFIED",
+      "verified_deliverables": 8,
+      "total_deliverables": 8
     },
     {
       "id": "plan:ch02-overlap-cocycles-weihrauch",
@@ -1928,7 +2942,7 @@
         "geometric_1crm_principality_vs_2crm_pi3"
       ],
       "summary": "North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls).",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -2091,8 +3105,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "c1540782231ebae962f3e93b9d53fbd1e2df5babc7470bcb4fe8f74fb84e16b5",
-      "pub_status": "CLEAN",
+      "cone_hash": "7758314ebde5e7834ceae1ec3f62eb58a30a4b6d4a4c606017645b664b8d6494",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -2100,8 +3114,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "6ceae6f3b572952222a999d4c83a336aeb157f5ecbce619c4c114cfdcc89c9f0",
-      "pub_status": "CLEAN",
+      "cone_hash": "17399704c872fd282f1e36118cf1e5d9210d8ad1c2397c483ef806abe98422b1",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -2120,7 +3134,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "b95c17c79a7672e023059c7596af1f2a59ad7b1a6ad2a87f349eaddc99f59df9",
+      "cone_hash": "075d978dca582d64394e31316f6aaea4ed2236bb3c60bf75356a3b69adb4792c",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -2131,8 +3145,8 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "13db737f4780d91d48a99a6edc36acf417cc3ba2d7c40b4bd3a9499e302de8cf",
-      "pub_status": "CLEAN",
+      "cone_hash": "8ae9a545ccad3d967617771d627a16494ecaec2440e9e3ee6dcbbac7ef535d9e",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
@@ -2142,7 +3156,7 @@
       "title": "Publication Sink: Standalone Chapter 1 Course Pack PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "0c881fc4b0eec7404fc7d82330c51e8c75ad5c79b178e37dafac786856c0beaa",
+      "cone_hash": "91592ee72727fea3e1bd70570bc5b3b96f76398cd7ea2aa35d251e20fdc6688a",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
@@ -2153,7 +3167,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "689b28f1583cee25fa6051e67db4dc54dbf11f832bb55340dd3d503f7b8672ce",
+      "cone_hash": "8270dedc347708cc961c5fb4cfc56ec44f2981f6cfb1a5c0632c1381b10d2ade",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -2162,7 +3176,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "f7227863e8aa6892780ffcf5cae4c0afb1dc2a46a722246aef494952811a075c",
+      "cone_hash": "fc90504b9e5e896b37ea75b9332f70be23ce1c201627d191a539cc318e6e85da",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -2276,6 +3290,71 @@
     {
       "decl": "HomotopyCRM.Vol3.smithRecipMean",
       "node_id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CovariantTranslation",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ModelSite",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.TheoryPred",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.WitnessBundle",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.WitnessBundle.Supp",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.WitnessBundle.mapSupp",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bundleWitnessCat",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instCoeFunTheoryPred",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instPreorderTheoryPred",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.supportResiduum",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.witnessResiduum",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.witnessResiduum_comp_laws",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum",
+      "node_id": "ch01:def:pretopos-witness-bundle-and-truncation",
       "kind": "lean_decl"
     },
     {
@@ -2399,6 +3478,106 @@
       "kind": "lean_decl"
     },
     {
+      "decl": "HomotopyCRM.Vol3.Sock4Hom",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.leftBundle",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.rightBundle",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sock4Site",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockModel",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockPred",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.supportMinTheory",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.truncRightBundle",
+      "node_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ForcesNegDisj5",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ForcesSeq",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalOp",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalOp.Le",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalOp.inf",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Omega5",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instGeneralizedHeytingAlgebraOmega5",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.j_transparency_principality_vs_nongeometric_schism",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.j_transparency_vs_nongeometric_inhabited",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.leastSeqOp",
+      "node_id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "lean_decl"
+    },
+    {
       "decl": "HomotopyCRM.Vol3.LitSockStruct",
       "node_id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "kind": "lean_decl"
@@ -2481,6 +3660,66 @@
     {
       "decl": "HomotopyCRM.Vol3.three_antichain_nonprincipal_and_no_covariant_rel",
       "node_id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Chain2",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Disc2",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.UpperSet.TruthLe",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.emptyUpper",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instOrderBotChain2",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instPreorderDisc2",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instSemilatticeSupChain2",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.quantaleImpl",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.quantale_heyting_adjunction",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.upperset_nonboolean_sharpness",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
+      "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "kind": "lean_decl"
     }
   ],
@@ -2599,9 +3838,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Overture (Ch. 1 \u00a71.1): witness quantales, Russell's socks 3-antichain, Medvedev tagging vs. untagged collision, ATG robust cut-rank pincer, rational-similarity scotoma, 10 guardrails, and Subject Index.",
+      "description": "Volume III Chapter 1 Complete (\u00a7\u00a71.1\u20131.4): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 466.4
+      "size_kb": 505.9
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -2609,15 +3848,15 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 309.7
+      "size_kb": 315.9
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
       "href": "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
       "label": "Standalone Ch. 1 Course Pack",
-      "description": "Curriculum-cone extract terminating at Table 1.1 (1-CRM vs. 2-CRM & ATG Probe Ledger).",
+      "description": "Complete Chapter 1 (\u00a7\u00a71.1\u20131.4) curriculum-cone extract terminating at Table 1.2 (Complete Witness-Quantale Atlas).",
       "available": true,
-      "size_kb": 442.2
+      "size_kb": 481.6
     }
   ],
   "kernel_tomography": {
@@ -2635,6 +3874,13 @@
         "unused_structure_projections": [],
         "stratum": "emerald",
         "id": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch01:def:pretopos-witness-bundle-and-truncation",
         "choice_skolem_signatures": [],
         "choice_profile": null
       },
@@ -2662,17 +3908,38 @@
       {
         "unused_structure_projections": [],
         "stratum": "emerald",
+        "id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
         "id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
         "choice_skolem_signatures": [],
         "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 6
+    "audited_mathlib_nodes": 10
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 1,
+    "grid_count": 2,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -2962,6 +4229,295 @@
               }
             ],
             "regime": "Pareto Schism"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch01_truncation_and_transparency_grid",
+        "title": "Chapter 1 Calibration Grid #2: (-1)-Truncation, Subterminal Collapse, j-Transparency, and Witness Covers",
+        "chapter": "ch01",
+        "file_path": "nodes/matrices/ch01_truncation_and_transparency_grid.toml",
+        "grid_hash": "b8f345279d7b1535ef11b3058b2efac47774bbb684a85caca2ef0ea49461a8b2",
+        "probes": [
+          {
+            "id": "SubtermM1",
+            "label": "Subterminal (-1)-Truncated Fiber"
+          },
+          {
+            "id": "MeetClosed",
+            "label": "Meet-Closed / Binary-Inf-Closed Residuum"
+          },
+          {
+            "id": "PrincipalGen",
+            "label": "Principal Least Generator Exists"
+          },
+          {
+            "id": "JTranspMeet",
+            "label": "j-Transparent Meet Commutation"
+          },
+          {
+            "id": "CovBaseSec",
+            "label": "Homomorphism-Covariant Base Section Exists"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "R1_GeomJTransp",
+            "k_ast": 1,
+            "label": "Geometric / j-Transparent (-1)-Truncated Sequents",
+            "sat": [
+              "SubtermM1",
+              "MeetClosed",
+              "PrincipalGen",
+              "JTranspMeet"
+            ]
+          },
+          {
+            "id": "R2_Subterm0Trunc",
+            "k_ast": 1,
+            "label": "Subterminal-Target 0-Truncated Witness Families (\u2200 M y\u2081 y\u2082, y\u2081 = y\u2082)",
+            "sat": [
+              "SubtermM1",
+              "MeetClosed",
+              "PrincipalGen",
+              "CovBaseSec"
+            ]
+          },
+          {
+            "id": "R3_NonGeomPi3",
+            "k_ast": 2,
+            "label": "Non-Geometric Nested-Implication (Pi_3-Style) Modalities in Sh_j",
+            "sat": [
+              "SubtermM1"
+            ]
+          },
+          {
+            "id": "R4_UntaggedMultiFiber",
+            "k_ast": 2,
+            "label": "Multi-Fiber Untagged Pretopos Witness Covers (W_Left \u2192 W_Right)",
+            "sat": []
+          },
+          {
+            "id": "R5_MedvedevTagged",
+            "k_ast": 2,
+            "label": "Medvedev Bool-Selector Tagged Witness Covers",
+            "sat": [
+              "MeetClosed",
+              "PrincipalGen",
+              "CovBaseSec"
+            ]
+          },
+          {
+            "id": "R6_EvanescentChain",
+            "k_ast": 2,
+            "label": "Infinite-Chain Evanescent Upper-Set Residua (EvanescentChain)",
+            "sat": [
+              "MeetClosed"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "R1_GeomJTransp",
+            "label": "Geometric / j-Transparent (-1)-Truncated Sequents",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_principal_to_covbase"
+            ]
+          },
+          {
+            "touchstone_id": "R2_Subterm0Trunc",
+            "label": "Subterminal-Target 0-Truncated Witness Families (\u2200 M y\u2081 y\u2082, y\u2081 = y\u2082)",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_principal_to_jtransp"
+            ]
+          },
+          {
+            "touchstone_id": "R3_NonGeomPi3",
+            "label": "Non-Geometric Nested-Implication (Pi_3-Style) Modalities in Sh_j",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_subterm_to_principal"
+            ]
+          },
+          {
+            "touchstone_id": "R5_MedvedevTagged",
+            "label": "Medvedev Bool-Selector Tagged Witness Covers",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_principal_to_jtransp"
+            ]
+          },
+          {
+            "touchstone_id": "R6_EvanescentChain",
+            "label": "Infinite-Chain Evanescent Upper-Set Residua (EvanescentChain)",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_meetclosed_to_principal"
+            ]
+          },
+          {
+            "touchstone_id": "R4_UntaggedMultiFiber",
+            "label": "Multi-Fiber Untagged Pretopos Witness Covers (W_Left \u2192 W_Right)",
+            "minimal_cuts": 0,
+            "k_ast": 2,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_subterm_to_principal",
+            "premises": [
+              "SubtermM1"
+            ],
+            "conclusion": "PrincipalGen",
+            "description": "Non-geometric nested-implication modalities in Sh_j separate subterminal (-1)-truncation from principal least local operators",
+            "core_K": [
+              "R1_GeomJTransp",
+              "R2_Subterm0Trunc"
+            ],
+            "defects_W": [
+              "R3_NonGeomPi3"
+            ],
+            "valid_candidate_probes": [
+              "MeetClosed"
+            ],
+            "hyperedges": [
+              {
+                "defect": "R3_NonGeomPi3",
+                "refuted_candidates": [
+                  "MeetClosed"
+                ]
+              }
+            ],
+            "prime_transversals": [
+              [
+                "MeetClosed"
+              ]
+            ],
+            "maximal_extents": [
+              {
+                "extent": [
+                  "R1_GeomJTransp",
+                  "R2_Subterm0Trunc",
+                  "R5_MedvedevTagged",
+                  "R6_EvanescentChain"
+                ],
+                "generators": [
+                  [
+                    "MeetClosed"
+                  ]
+                ]
+              }
+            ],
+            "regime": "Unique Residuum (Singleton Reversal)"
+          },
+          {
+            "id": "imp_meetclosed_to_principal",
+            "premises": [
+              "MeetClosed"
+            ],
+            "conclusion": "PrincipalGen",
+            "description": "Infinite-chain evanescent upper-set residua separate binary-meet closure from existence of a principal least generator",
+            "core_K": [
+              "R1_GeomJTransp",
+              "R2_Subterm0Trunc",
+              "R5_MedvedevTagged"
+            ],
+            "defects_W": [
+              "R6_EvanescentChain"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "R6_EvanescentChain",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_principal_to_covbase",
+            "premises": [
+              "PrincipalGen"
+            ],
+            "conclusion": "CovBaseSec",
+            "description": "General geometric / j-transparent sequents admit a principal least local operator without forcing a covariant base section",
+            "core_K": [
+              "R2_Subterm0Trunc",
+              "R5_MedvedevTagged"
+            ],
+            "defects_W": [
+              "R1_GeomJTransp"
+            ],
+            "valid_candidate_probes": [
+              "MeetClosed"
+            ],
+            "hyperedges": [
+              {
+                "defect": "R1_GeomJTransp",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_principal_to_jtransp",
+            "premises": [
+              "PrincipalGen"
+            ],
+            "conclusion": "JTranspMeet",
+            "description": "Subterminal-target 0-truncated witness families and Medvedev Bool-tagged covers separate principality from geometric j-transparency",
+            "core_K": [
+              "R1_GeomJTransp"
+            ],
+            "defects_W": [
+              "R2_Subterm0Trunc",
+              "R5_MedvedevTagged"
+            ],
+            "valid_candidate_probes": [
+              "SubtermM1",
+              "MeetClosed"
+            ],
+            "hyperedges": [
+              {
+                "defect": "R2_Subterm0Trunc",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "R5_MedvedevTagged",
+                "refuted_candidates": [
+                  "SubtermM1"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
           }
         ],
         "missing_touchstone_symptom_vectors": [],

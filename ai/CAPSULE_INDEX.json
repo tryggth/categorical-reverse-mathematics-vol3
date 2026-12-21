@@ -6,7 +6,7 @@
         "meta_crm",
         "two_crm"
       ],
-      "node_count": 13,
+      "node_count": 21,
       "node_ids": [
         "vol1:def:residuum",
         "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
@@ -20,21 +20,29 @@
         "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
         "ch01:cex:evanescent-residuum-and-pincer-sharpness",
         "ch01:claim:atg-strassen-smith-quantitative-currency",
-        "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+        "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+        "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+        "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+        "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+        "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+        "ch01:prose:ch01-truncation-and-transparency-synthesis",
+        "ch01:tab:ch01-complete-witness-quantale-atlas"
       ],
       "strata": {
-        "emerald": 8,
-        "none": 5
+        "emerald": 12,
+        "none": 9
       },
-      "theme": "Overture: Witness Quantales, Non-Principal Pareto Residua, & ATG Robust Cut-Rank Probes"
+      "theme": "Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes"
     }
   },
   "counts": {
-    "core_nodes": 13,
+    "core_nodes": 21,
     "guardrails": 10,
-    "owned_declarations": 63,
+    "owned_declarations": 108,
     "symbols": 6,
-    "touchstone_grids": 1
+    "touchstone_grids": 2
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -115,10 +123,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 0",
+    "phase": "Phase 1",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.1.0-p0",
+    "version": "0.2.0-ch01",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -126,8 +134,8 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "emerald": 8,
-    "none": 5
+    "emerald": 12,
+    "none": 9
   },
   "symbols": [
     {
