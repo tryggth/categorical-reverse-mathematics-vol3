@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.2.0-ch01",
-    "phase": "Phase 1",
-    "active_slice": "Chapter 1 Complete \u2014 Hilbert-24 Truncation Dichotomy, Quantale Residuation, & j-Transparency (v0.2.0-ch01)",
+    "version": "0.3.0-ch02",
+    "phase": "Phase 2",
+    "active_slice": "Part I & Chapter 2 Complete \u2014 Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Split (v0.3.0-ch02)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,31 +20,31 @@
     "lean_export_commit": "a56ec25bbc5024d9fd8f95a32e8c2f1b92386f03"
   },
   "metrics": {
-    "total_nodes": 38,
-    "core_nodes": 21,
-    "core_clean": 21,
+    "total_nodes": 49,
+    "core_nodes": 32,
+    "core_clean": 32,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 2,
+      "VERIFIED": 3,
       "ACTIVE": 1,
-      "PLANNED": 7
+      "PLANNED": 6
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 229,
+    "pub_targets_clean": 4,
+    "total_edges": 350,
     "edges_by_fiber": {
-      "curriculum": 56,
-      "lean_dep": 23,
-      "logical_dep": 74,
-      "notation": 32,
-      "prose_paraphrase": 44
+      "curriculum": 88,
+      "lean_dep": 33,
+      "logical_dep": 105,
+      "notation": 61,
+      "prose_paraphrase": 63
     },
     "strata": {
-      "emerald": 12,
-      "none": 9
+      "emerald": 17,
+      "none": 15
     },
-    "decl_ownership_count": 108
+    "decl_ownership_count": 177
   },
   "nodes": [
     {
@@ -168,7 +168,7 @@
       "kind": "work_item",
       "is_core": false,
       "cohort": "Project Plan",
-      "title": "Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
+      "title": "Chapter 2: Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Tagging Bifurcation",
       "chapter": "ch02",
       "section": "2.1",
       "seq_order": 3,
@@ -180,11 +180,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "a43fbf5c3cefb79dd8f68dcfcb5033d99dd3db62de9e26fd3eb2b53dd7dbbe32",
+      "spec_hash": "95c29602fdc706b8d6a5c9f72238afc2790195632c84cb98fc3fd5a8ea1400bb",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/1 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "11/11 deliverables CLEAN",
       "file_path": "nodes/plan/ch02_overlap_cocycles_weihrauch.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -212,7 +212,7 @@
       "spec_hash": "797a4eff69fcacacb2b565750f40a22ca0666fd832f0aad4fc40c7e6e8fe31ba",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch03_surjection_connected_conservativity.toml",
       "primary_category": "",
@@ -1081,6 +1081,405 @@
       "lean_signature": ""
     },
     {
+      "id": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "kind": "vol2_external",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Kihara-Maschio-Trotta Weihrauch-LTT Duality and Guardrail 3 Muchnik Meets (Volume II)",
+      "chapter": "ch02",
+      "section": "2.1",
+      "seq_order": 200,
+      "axis": "two_crm",
+      "grounding_tier": "pinned_vol2",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "3061e98b98fc40a7b78bc0e5156fdb28bb71888fcbc2c0be6ab54130d6f81883",
+      "body_hash": "225f2c3e5fa7f10c7d98d1bd96329ddd17f14614c49cf0c4df646650e4b0ec0d",
+      "grounding_hash": "61146482650d2156e6b52c681974b679bc5339f4098f0ac878357a7098c2d792",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/vol2/claim_kihara_ew_weihrauch_ltt_duality.toml",
+      "primary_category": "Pinned Volume II contract",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Pinned read-only Volume II contract summarizing Kihara (Trans. AMS Ser. B 10, 2023, Thms. 1.3 & 3.14, \u00a74) on LTT(Eff) ~= W_{gen,ext}, its upward Evanescent Residuum above id_Omega, and Guardrail 3 Muchnik meets j_{O_1} /\\ j_{O_2} > id_Omega, together with Maschio-Trotta (APAL 2026, \u00a74) on the extended Weihrauch tripos eW. Separates non-Brouwerian Weihrauch degrees W from Brouwerian index-tagged Medvedev mass problems M and geometric j-transparent 1-CRM topologies.\n",
+      "lean_signature": ""
+    },
+    {
+      "id": "sym:cocycle-dialectica",
+      "kind": "symbol",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Overlap 1-Cocycle, 2-Chu-Dialectica, and Weihrauch-Medvedev Notation Registry",
+      "chapter": "ch02",
+      "section": "2.1",
+      "seq_order": 205,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1dfeb301e253ee9141c19600fbd24105c43cb229ebf78022c46ccd67c1676919",
+      "body_hash": "e2ec1f2a37e07622b6057bac1a7eed4f7bf34ff2b8bcc048f88af0912db52341",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/sym/sym_cocycle_dialectica.toml",
+      "primary_category": "",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Chapter 2 Roadmap: Overlap 1-Cocycles, 2-Chu-Dialectica Pairings, and the Weihrauch-Medvedev Split",
+      "chapter": "ch02",
+      "section": "2.1",
+      "seq_order": 208,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "75ea5dce803e63446b3c39c00258b145e881521b523b5818cb906373cf8edaf3",
+      "body_hash": "b20d5c22fb3738b4323731cf8f643834ea63696f0e2c6cfb93a3787e3902bb05",
+      "grounding_hash": "781584008de85b09cb71cbbe3b916544a885b7923fd86484f1ccdbe44d51575a",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/prose_part1_ch02_cocycle_dialectica_roadmap.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Two-Cover Local Gauge Sheaf, Overlap 1-Cocycle, and 1-Coboundary Triviality",
+      "chapter": "ch02",
+      "section": "2.1",
+      "seq_order": 210,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.OverlapCocycleObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol3.UnionCover",
+        "HomotopyCRM.Vol3.OverlapCover",
+        "HomotopyCRM.Vol3.LocalGauge",
+        "HomotopyCRM.Vol3.LocalGauge.inv_cov",
+        "HomotopyCRM.Vol3.idGauge",
+        "HomotopyCRM.Vol3.invGauge",
+        "HomotopyCRM.Vol3.compGauge",
+        "HomotopyCRM.Vol3.LocalEquivSection",
+        "HomotopyCRM.Vol3.LocalEquivSection.inv_cov",
+        "HomotopyCRM.Vol3.twistEquivSection",
+        "HomotopyCRM.Vol3.overlapCocycle",
+        "HomotopyCRM.Vol3.IsOverlapCoboundary",
+        "HomotopyCRM.Vol3.overlapCocycle_gauge_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b",
+      "body_hash": "44682964a1dc5fee831ec29f90d4657063cc8b8c3018818fabdbc3dc6d40e834",
+      "grounding_hash": "657ebbc78b8b881cec07c7dfcdfc8fff7883cde8552c59c1dc2b10f329e2d986",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/def_two_cover_overlap_cocycle_and_coboundary.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Over any ModelSite / witness bundle pair B\u2081, B\u2082 : WitnessBundle Mod Hom and two-cover subtheories S\u2081, S\u2082 : TheoryPred Mod, defines UnionCover S\u2081 S\u2082 M := S\u2081 M \u2228 S\u2082 M, OverlapCover S\u2081 S\u2082 M := S\u2081 M \u2227 S\u2082 M, the local gauge group LocalGauge B S of Hom-covariant fiberwise invertible automorphisms (fwd, inv, left_inv, right_inv, cov) with group operations idGauge, invGauge, compGauge, local covariant equivalence sections LocalEquivSection B\u2081 B\u2082 S closed under right gauge twisting twistEquivSection, the transition 1-cocycle overlapCocycle e\u2081 e\u2082 : LocalGauge B\u2081 (OverlapCover S\u2081 S\u2082) given by e\u2082\u207b\u00b9 \u2218 e\u2081, and the 1-coboundary predicate IsOverlapCoboundary S\u2081 S\u2082 \u03b7. Proves constructively (Emerald, 0 axioms) inverse covariance, gauge group laws, and the pointwise cocycle-agreement equivalence.",
+      "lean_signature": "universe u v w\n/-- Union subtheory cover `S\u2081 \u222a S\u2082`. -/\ndef UnionCover {Mod : Type u} (S\u2081 S\u2082 : TheoryPred Mod) : TheoryPred Mod := fun M => S\u2081 M \u2228 S\u2082 M\n/-- Overlap subtheory locus `S\u2081 \u2229 S\u2082`. -/\ndef OverlapCover {Mod : Type u} (S\u2081 S\u2082 : TheoryPred Mod) : TheoryPred Mod := fun M => S\u2081 M \u2227 S\u2082 M\n/-- Fiberwise invertible `Hom`-covariant gauge automorphisms of `B` over `S`. -/\nstructure LocalGauge {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) where\n  fwd : \u2200 M : Mod, S M \u2192 B.Fiber M \u2192 B.Fiber M\n  inv : \u2200 M : Mod, S M \u2192 B.Fiber M \u2192 B.Fiber M\n  left_inv : \u2200 M (hM : S M) (x : B.Fiber M), inv M hM (fwd M hM x) = x\n  right_inv : \u2200 M (hM : S M) (x : B.Fiber M), fwd M hM (inv M hM x) = x\n  cov : \u2200 {M N : Mod} (\u03c6 : Hom M N) (hM : S M) (hN : S N) (x : B.Fiber M),\n    B.map \u03c6 (fwd M hM x) = fwd N hN (B.map \u03c6 x)\n/-- Inverse covariance derived from forward covariance and two-sided inverses. -/\ntheorem LocalGauge.inv_cov {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}\n    (g : LocalGauge B S) {M N : Mod} (\u03c6 : Hom M N) (hM : S M) (hN : S N)\n    (y : B.Fiber M) : B.map \u03c6 (g.inv M hM y) = g.inv N hN (B.map \u03c6 y) := by\n  have h := congrArg (g.inv N hN) (g.cov \u03c6 hM hN (g.inv M hM y))\n  rw [g.right_inv M hM y, g.left_inv N hN] at h; exact h.symm\n/-- Identity gauge automorphism over `S`. -/\ndef idGauge {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) : LocalGauge B S :=\n  \u27e8fun _ _ x => x, fun _ _ x => x, fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ => rfl\u27e9\n/-- Inverse of a local gauge automorphism. -/\ndef invGauge {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}\n    (g : LocalGauge B S) : LocalGauge B S :=\n  \u27e8g.inv, g.fwd, g.right_inv, g.left_inv, fun \u03c6 hM hN y => g.inv_cov \u03c6 hM hN y\u27e9\n/-- Composition `g\u2081 \u2218 g\u2082` of local gauge automorphisms over `S`. -/\ndef compGauge {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}\n    (g\u2081 g\u2082 : LocalGauge B S) : LocalGauge B S :=\n  \u27e8fun M hM x => g\u2081.fwd M hM (g\u2082.fwd M hM x),\n   fun M hM x => g\u2082.inv M hM (g\u2081.inv M hM x),\n   fun M hM x => by dsimp only; rw [g\u2081.left_inv M hM, g\u2082.left_inv M hM],\n   fun M hM x => by dsimp only; rw [g\u2082.right_inv M hM, g\u2081.right_inv M hM],\n   fun \u03c6 hM hN x => by dsimp only; rw [g\u2081.cov \u03c6 hM hN, g\u2082.cov \u03c6 hM hN]\u27e9\n/-- Invertible `Hom`-covariant witness equivalence section from `B\u2081` to `B\u2082` over `S`. -/\nstructure LocalEquivSection {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    (B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) where\n  fwd : \u2200 M : Mod, S M \u2192 B\u2081.Fiber M \u2192 B\u2082.Fiber M\n  inv : \u2200 M : Mod, S M \u2192 B\u2082.Fiber M \u2192 B\u2081.Fiber M\n  left_inv : \u2200 M (hM : S M) (x : B\u2081.Fiber M), inv M hM (fwd M hM x) = x\n  right_inv : \u2200 M (hM : S M) (y : B\u2082.Fiber M), fwd M hM (inv M hM y) = y\n  cov : \u2200 {M N : Mod} (\u03c6 : Hom M N) (hM : S M) (hN : S N) (x : B\u2081.Fiber M),\n    B\u2082.map \u03c6 (fwd M hM x) = fwd N hN (B\u2081.map \u03c6 x)\n/-- Inverse covariance for a local covariant equivalence section. -/\ntheorem LocalEquivSection.inv_cov {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}\n    (e : LocalEquivSection B\u2081 B\u2082 S) {M N : Mod} (\u03c6 : Hom M N)\n    (hM : S M) (hN : S N) (y : B\u2082.Fiber M) :\n    B\u2081.map \u03c6 (e.inv M hM y) = e.inv N hN (B\u2082.map \u03c6 y) := by\n  have h := congrArg (e.inv N hN) (e.cov \u03c6 hM hN (e.inv M hM y))\n  rw [e.right_inv M hM y, e.left_inv N hN] at h; exact h.symm\n/-- Right gauge-twisting `e \u2218 g` of a local equivalence section. -/\ndef twistEquivSection {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}\n    (e : LocalEquivSection B\u2081 B\u2082 S) (g : LocalGauge B\u2081 S) : LocalEquivSection B\u2081 B\u2082 S :=\n  \u27e8fun M hM x => e.fwd M hM (g.fwd M hM x),\n   fun M hM y => g.inv M hM (e.inv M hM y),\n   fun M hM x => by dsimp only; rw [e.left_inv M hM, g.left_inv M hM],\n   fun M hM y => by dsimp only; rw [g.right_inv M hM, e.right_inv M hM],\n   fun \u03c6 hM hN x => by dsimp only; rw [e.cov \u03c6 hM hN, g.cov \u03c6 hM hN]\u27e9\n/-- Two-cover \u010cech transition 1-cocycle `\u03b7\u2081\u2082 = e\u2082\u207b\u00b9 \u2218 e\u2081` on `S\u2081 \u2229 S\u2082`. -/\ndef overlapCocycle {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S\u2081 S\u2082 : TheoryPred Mod}\n    (e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081) (e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082) :\n    LocalGauge B\u2081 (OverlapCover S\u2081 S\u2082) :=\n  \u27e8fun M h x => e\u2082.inv M h.2 (e\u2081.fwd M h.1 x),\n   fun M h x => e\u2081.inv M h.1 (e\u2082.fwd M h.2 x),\n   fun M h x => by dsimp only; rw [e\u2082.right_inv M h.2, e\u2081.left_inv M h.1],\n   fun M h x => by dsimp only; rw [e\u2081.right_inv M h.1, e\u2082.left_inv M h.2],\n   fun \u03c6 hM hN x => by dsimp only; rw [e\u2082.inv_cov \u03c6 hM.2 hN.2, e\u2081.cov \u03c6 hM.1 hN.1]\u27e9\n/-- A \u010cech overlap cocycle splits as a 1-coboundary when `\u03b7\u2081\u2082 \u2218 g\u2081 = g\u2082` on `S\u2081 \u2229 S\u2082`. -/\ndef IsOverlapCoboundary {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 : WitnessBundle.{u, v, w} Mod Hom} (S\u2081 S\u2082 : TheoryPred Mod)\n    (\u03b7 : LocalGauge B\u2081 (OverlapCover S\u2081 S\u2082)) : Prop :=\n  \u2203 (g\u2081 : LocalGauge B\u2081 S\u2081) (g\u2082 : LocalGauge B\u2081 S\u2082),\n    \u2200 M (h\u2081 : S\u2081 M) (h\u2082 : S\u2082 M) (x : B\u2081.Fiber M),\n      \u03b7.fwd M \u27e8h\u2081, h\u2082\u27e9 (g\u2081.fwd M h\u2081 x) = g\u2082.fwd M h\u2082 x\n/-- Gauge group pointwise laws and cocycle-agreement equivalence under twisting. -/\ntheorem overlapCocycle_gauge_laws {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S\u2081 S\u2082 : TheoryPred Mod}\n    (e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081) (e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082)\n    (g\u2081 : LocalGauge B\u2081 S\u2081) (g\u2082 : LocalGauge B\u2081 S\u2082) :\n    (\u2200 M h\u2081 x, (compGauge (idGauge B\u2081 S\u2081) g\u2081).fwd M h\u2081 x = g\u2081.fwd M h\u2081 x) \u2227\n    (\u2200 M h\u2081 x, (compGauge (invGauge g\u2081) g\u2081).fwd M h\u2081 x = x) \u2227\n    (\u2200 M h\u2081 x, (compGauge g\u2081 (invGauge g\u2081)).fwd M h\u2081 x = x) \u2227\n    (\u2200 M (h\u2081 : S\u2081 M) (h\u2082 : S\u2082 M) x,\n      (overlapCocycle e\u2081 e\u2082).fwd M \u27e8h\u2081, h\u2082\u27e9 (g\u2081.fwd M h\u2081 x) = g\u2082.fwd M h\u2082 x \u2194\n      (twistEquivSection e\u2081 g\u2081).fwd M h\u2081 x = (twistEquivSection e\u2082 g\u2082).fwd M h\u2082 x) := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Two-Cover Gluing Exactness, Russell-Sock Non-Coboundary Rigidity, and Coboundary Controls",
+      "chapter": "ch02",
+      "section": "2.1",
+      "seq_order": 220,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.OverlapCocycleObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary",
+        "HomotopyCRM.Vol3.sockCoverS1",
+        "HomotopyCRM.Vol3.sockCoverS2",
+        "HomotopyCRM.Vol3.sockCoverS1Drop",
+        "HomotopyCRM.Vol3.sockEquivSwap",
+        "HomotopyCRM.Vol3.sockEquivId",
+        "HomotopyCRM.Vol3.sockEquivSwapDrop",
+        "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls",
+        "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+      ],
+      "spec_hash": "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525",
+      "body_hash": "64c63c43249f6f13cbb0e623c5f99bd8296716f4b0c7481000098b274b72b3b0",
+      "grounding_hash": "a359c4486b9d8dce48d615b5afb955054ef738dcdf555944e59864a6014f72e9",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/thm_gluing_iff_coboundary_and_russell_cocycle_obstruction.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness gluing_iff_coboundary_inhabited): (i) Two-cover gluing exactness (two_cover_gluing_iff_coboundary): given e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081, e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082, decidable membership \u2200 M, Decidable (S\u2081 M), and cover-respecting morphisms, gauge-twisted global gluing E : LocalEquivSection B\u2081 B\u2082 (UnionCover S\u2081 S\u2082) holds iff IsOverlapCoboundary S\u2081 S\u2082 (overlapCocycle e\u2081 e\u2082). (ii) Russell-sock non-coboundary theorem via local-gauge rigidity (W_+): on S\u2081 = {m021, m022} (sockEquivSwap) and S\u2082 = {m022, m033} (sockEquivId) colliding on {m022}, \u03b7\u2081\u2082(m022) is the nontrivial swap 0 \u2194 1; every local gauge g\u2081 on S\u2081 is forced to id on m022 by the unique right sock of m021; every local gauge g\u2082 on S\u2082 is forced to id on m022 by the (1 \u2194 2) symmetry of m033; hence \u00ac IsOverlapCoboundary and no gauge-twisted global gluing exists. (iii) Coboundary and disjoint controls (W_-): dropping m021 to S\u2081' = {m022} splits the identical swap cocycle via (swap, id) and glues globally; any disjoint cover (\u2200 M, \u00ac(S\u2081 M \u2227 S\u2082 M)) satisfies IsOverlapCoboundary trivially.",
+      "lean_signature": "private abbrev oc0 : Fin 4 := \u27e80, by decide\u27e9\nprivate abbrev oc1 : Fin 4 := \u27e81, by decide\u27e9\nprivate abbrev oc2 : Fin 4 := \u27e82, by decide\u27e9\nprivate abbrev b0 : Fin 2 := \u27e80, by decide\u27e9\nprivate abbrev b1 : Fin 2 := \u27e81, by decide\u27e9\nprivate abbrev t0 : Fin 3 := \u27e80, by decide\u27e9\nprivate abbrev t1 : Fin 3 := \u27e81, by decide\u27e9\nprivate abbrev t2 : Fin 3 := \u27e82, by decide\u27e9\nprivate def ocSwap2 : Fin 2 \u2192 Fin 2\n  | \u27e80, _\u27e9 => b1\n  | \u27e8_ + 1, _\u27e9 => b0\nprivate theorem ocFin2_cases {P : Fin 2 \u2192 Prop} (h0 : P b0) (h1 : P b1) (x : Fin 2) : P x :=\n  match xv : x.val, x.isLt with\n  | 0, _ => (show x = b0 from Fin.ext xv) \u25b8 h0\n  | 1, _ => (show x = b1 from Fin.ext xv) \u25b8 h1\n  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)\nprivate theorem ocSwap2_invol (x : Fin 2) : ocSwap2 (ocSwap2 x) = x :=\n  ocFin2_cases (P := fun z => ocSwap2 (ocSwap2 z) = z) rfl rfl x\nprivate theorem ocSwap2_ne (x : Fin 2) : ocSwap2 x \u2260 x :=\n  ocFin2_cases (P := fun z => ocSwap2 z \u2260 z)\n    (fun e => Nat.noConfusion (congrArg Fin.val e))\n    (fun e => Nat.noConfusion (congrArg Fin.val e)) x\nprivate theorem ocFin2_inj_swap {a b : Fin 2} (h : a \u2260 b) : b = ocSwap2 a := by\n  have ha := ocFin2_cases (P := fun x => x = b0 \u2228 x = b1) (Or.inl rfl) (Or.inr rfl)\n  rcases ha a with rfl | rfl <;> rcases ha b with rfl | rfl <;>\n    first | rfl | exact absurd rfl h\nprivate theorem ocRight_m021 (y : Fin 2) (hy : y = b1) : RightPred m021 y :=\n  hy \u25b8 \u27e8trivial, b0, rfl, fun e => Nat.noConfusion (congrArg Fin.val e)\u27e9\nprivate theorem ocRight_m021_uniq (y : Fin 2) (hy : RightPred m021 y) : y = b1 :=\n  let \u27e8_, z, hz, hne\u27e9 := hy\n  ocFin2_cases (P := fun w => w \u2260 z \u2192 w = b1)\n    (fun hn => absurd (Fin.ext hz.symm) hn) (fun _ => rfl) y hne\nprivate theorem ocRight_m022 (y : Fin 2) : RightPred m022 y :=\n  \u27e8trivial, ocSwap2 y, trivial, (ocSwap2_ne y).symm\u27e9\nprivate theorem ocRight_m033 (y : Fin 3) : RightPred m033 y :=\n  match yv : y.val, y.isLt with\n  | 0, _ => (show y = t0 from Fin.ext yv) \u25b8 \u27e8trivial, t1, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)\u27e9\n  | 1, _ => (show y = t1 from Fin.ext yv) \u25b8 \u27e8trivial, t0, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)\u27e9\n  | 2, _ => (show y = t2 from Fin.ext yv) \u25b8 \u27e8trivial, t0, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)\u27e9\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\nprivate def ocSwapFn (i : Fin 4) : (sockModel i).Carrier \u2192 (sockModel i).Carrier :=\n  match i with\n  | \u27e80, _\u27e9 => ocSwap2 | \u27e81, _\u27e9 => ocSwap2 | \u27e82, _\u27e9 => id | \u27e8_ + 3, _\u27e9 => id\nprivate theorem gluing_to_coboundary {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S\u2081 S\u2082 : TheoryPred Mod}\n    (e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081) (e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082) :\n    (\u2203 (g\u2081 : LocalGauge B\u2081 S\u2081) (g\u2082 : LocalGauge B\u2081 S\u2082)\n       (E : LocalEquivSection B\u2081 B\u2082 (UnionCover S\u2081 S\u2082)),\n       (\u2200 M (h\u2081 : S\u2081 M) x, E.fwd M (Or.inl h\u2081) x = (twistEquivSection e\u2081 g\u2081).fwd M h\u2081 x) \u2227\n       (\u2200 M (h\u2082 : S\u2082 M) x, E.fwd M (Or.inr h\u2082) x = (twistEquivSection e\u2082 g\u2082).fwd M h\u2082 x)) \u2192\n    IsOverlapCoboundary S\u2081 S\u2082 (overlapCocycle e\u2081 e\u2082) :=\n  fun \u27e8g\u2081, g\u2082, _, hE\u2081, hE\u2082\u27e9 => \u27e8g\u2081, g\u2082, fun M h\u2081 h\u2082 x =>\n    ((overlapCocycle_gauge_laws e\u2081 e\u2082 g\u2081 g\u2082).2.2.2 M h\u2081 h\u2082 x).mpr\n      ((hE\u2081 M h\u2081 x).symm.trans (hE\u2082 M h\u2082 x))\u27e9\n/-- Two-cover gluing exactness: gauge-twisted global gluing iff 1-coboundary splitting. -/\ntheorem two_cover_gluing_iff_coboundary {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n    {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S\u2081 S\u2082 : TheoryPred Mod}\n    (e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081) (e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082)\n    (hDec : \u2200 M : Mod, Decidable (S\u2081 M))\n    (hCovHom : \u2200 {M N : Mod}, Hom M N \u2192 UnionCover S\u2081 S\u2082 M \u2192 UnionCover S\u2081 S\u2082 N \u2192\n      (S\u2081 M \u2227 S\u2081 N) \u2228 (S\u2082 M \u2227 S\u2082 N)) :\n    (\u2203 (g\u2081 : LocalGauge B\u2081 S\u2081) (g\u2082 : LocalGauge B\u2081 S\u2082)\n       (E : LocalEquivSection B\u2081 B\u2082 (UnionCover S\u2081 S\u2082)),\n       (\u2200 M (h\u2081 : S\u2081 M) x, E.fwd M (Or.inl h\u2081) x = (twistEquivSection e\u2081 g\u2081).fwd M h\u2081 x) \u2227\n       (\u2200 M (h\u2082 : S\u2082 M) x, E.fwd M (Or.inr h\u2082) x = (twistEquivSection e\u2082 g\u2082).fwd M h\u2082 x)) \u2194\n    IsOverlapCoboundary S\u2081 S\u2082 (overlapCocycle e\u2081 e\u2082) := by\n  refine \u27e8gluing_to_coboundary e\u2081 e\u2082, fun \u27e8g\u2081, g\u2082, hAgree\u27e9 => ?_\u27e9\n  let t\u2081 := twistEquivSection e\u2081 g\u2081\n  let t\u2082 := twistEquivSection e\u2082 g\u2082\n  have hEq : \u2200 M (h\u2081 : S\u2081 M) (h\u2082 : S\u2082 M) x, t\u2081.fwd M h\u2081 x = t\u2082.fwd M h\u2082 x :=\n    fun M h\u2081 h\u2082 x => ((overlapCocycle_gauge_laws e\u2081 e\u2082 g\u2081 g\u2082).2.2.2 M h\u2081 h\u2082 x).mp (hAgree M h\u2081 h\u2082 x)\n  let pickFwd : \u2200 M, UnionCover S\u2081 S\u2082 M \u2192 B\u2081.Fiber M \u2192 B\u2082.Fiber M := fun M hM x =>\n    match hDec M with\n    | isTrue h\u2081 => t\u2081.fwd M h\u2081 x\n    | isFalse hn\u2081 => t\u2082.fwd M (hM.resolve_left hn\u2081) x\n  have hPick\u2082 : \u2200 M (hM : UnionCover S\u2081 S\u2082 M) (h\u2082 : S\u2082 M) x, pickFwd M hM x = t\u2082.fwd M h\u2082 x := by\n    intro M hM h\u2082 x; dsimp only [pickFwd]\n    cases hDec M with | isTrue h\u2081 => exact hEq M h\u2081 h\u2082 x | isFalse _ => rfl\n  let E : LocalEquivSection B\u2081 B\u2082 (UnionCover S\u2081 S\u2082) := {\n    fwd := pickFwd\n    inv := fun M hM y => match hDec M with\n      | isTrue h\u2081 => t\u2081.inv M h\u2081 y | isFalse hn\u2081 => t\u2082.inv M (hM.resolve_left hn\u2081) y\n    left_inv := fun M hM x => by\n      dsimp only [pickFwd]; cases hDec M with\n      | isTrue h\u2081 => exact t\u2081.left_inv M h\u2081 x | isFalse _ => exact t\u2082.left_inv M _ x\n    right_inv := fun M hM y => by\n      dsimp only [pickFwd]; cases hDec M with\n      | isTrue h\u2081 => exact t\u2081.right_inv M h\u2081 y | isFalse _ => exact t\u2082.right_inv M _ y\n    cov := fun {M N} \u03c6 hM hN x => by\n      rcases hCovHom \u03c6 hM hN with \u27e8hM1, hN1\u27e9 | \u27e8hM2, hN2\u27e9\n      \u00b7 dsimp only [pickFwd]\n        cases hDec M with\n        | isFalse hn => exact absurd hM1 hn\n        | isTrue _ =>\n          cases hDec N with\n          | isFalse hn => exact absurd hN1 hn | isTrue _ => exact t\u2081.cov \u03c6 hM1 hN1 x\n      \u00b7 rw [hPick\u2082 M hM hM2 x, hPick\u2082 N hN hN2 (B\u2081.map \u03c6 x)]; exact t\u2082.cov \u03c6 hM2 hN2 x\n  }\n  refine \u27e8g\u2081, g\u2082, E, fun M h\u2081 x => ?_, fun M h\u2082 x => hPick\u2082 M (Or.inr h\u2082) h\u2082 x\u27e9\n  change pickFwd M (Or.inl h\u2081) x = t\u2081.fwd M h\u2081 x; dsimp only [pickFwd]\n  cases hDec M with | isTrue _ => rfl | isFalse hn => exact absurd h\u2081 hn\n/-- Left subtheory cover `S\u2081 = {m021, m022}`. -/\ndef sockCoverS1 : TheoryPred (Fin 4) := fun i => i = oc0 \u2228 i = oc1\n/-- Right subtheory cover `S\u2082 = {m022, m033}`. -/\ndef sockCoverS2 : TheoryPred (Fin 4) := fun i => i = oc1 \u2228 i = oc2\n/-- Restricted left cover `S\u2081' = {m022}` dropping the rigid anchor `m021`. -/\ndef sockCoverS1Drop : TheoryPred (Fin 4) := fun i => i = oc1\n/-- Swap equivalence `rightBundle \u2243 leftBundle` over `S\u2081 = {m021, m022}`. -/\ndef sockEquivSwap : LocalEquivSection rightBundle leftBundle sockCoverS1 where\n  fwd i hi y := \u27e8ocSwapFn i y.1, by\n    rcases hi with rfl | rfl\n    \u00b7 change (ocSwap2 y.1).val = 0; rw [ocRight_m021_uniq y.1 y.2]; rfl\n    \u00b7 trivial\u27e9\n  inv i hi x := \u27e8ocSwapFn i x.1, by\n    rcases hi with rfl | rfl\n    \u00b7 apply ocRight_m021; change ocSwap2 x.1 = b1; rw [show x.1 = b0 from Fin.ext x.2]; rfl\n    \u00b7 exact ocRight_m022 (ocSwap2 x.1)\u27e9\n  left_inv i hi y := Subtype.ext <| by rcases hi with rfl | rfl <;> exact ocSwap2_invol y.1\n  right_inv i hi x := Subtype.ext <| by rcases hi with rfl | rfl <;> exact ocSwap2_invol x.1\n  cov \u03c6 hi hj y := Subtype.ext <| by\n    rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;>\n      exact (ocFin2_inj_swap (\u03c6.mapNeq y.1 (ocSwap2 y.1) (ocSwap2_ne y.1).symm))\n/-- Identity equivalence `rightBundle \u2243 leftBundle` over `S\u2082 = {m022, m033}`. -/\ndef sockEquivId : LocalEquivSection rightBundle leftBundle sockCoverS2 where\n  fwd i hi y := \u27e8y.1, by rcases hi with rfl | rfl <;> trivial\u27e9\n  inv i hi x := \u27e8x.1, by\n    rcases hi with rfl | rfl\n    \u00b7 exact ocRight_m022 x.1\n    \u00b7 exact ocRight_m033 x.1\u27e9\n  left_inv _ _ _ := rfl\n  right_inv _ _ _ := rfl\n  cov _ _ _ _ := rfl\n/-- Restriction of `sockEquivSwap` to `S\u2081' = {m022}`. -/\ndef sockEquivSwapDrop : LocalEquivSection rightBundle leftBundle sockCoverS1Drop where\n  fwd i hi y := sockEquivSwap.fwd i (Or.inr hi) y\n  inv i hi x := sockEquivSwap.inv i (Or.inr hi) x\n  left_inv i hi y := sockEquivSwap.left_inv i (Or.inr hi) y\n  right_inv i hi x := sockEquivSwap.right_inv i (Or.inr hi) x\n  cov \u03c6 hi hj y := sockEquivSwap.cov \u03c6 (Or.inr hi) (Or.inr hj) y\nprivate theorem ocGauge_eq_id_of_fix {S : TheoryPred (Fin 4)}\n    (g : LocalGauge rightBundle S) (h1 : S oc1) (a : Fin 2)\n    (hFix : g.fwd oc1 h1 \u27e8a, ocRight_m022 a\u27e9 = \u27e8a, ocRight_m022 a\u27e9)\n    (x : rightBundle.Fiber oc1) : g.fwd oc1 h1 x = x := by\n  cases Nat.decEq x.1.val a.val with\n  | isTrue hxa => rw [show x = \u27e8a, ocRight_m022 a\u27e9 from Subtype.ext (Fin.ext hxa)]; exact hFix\n  | isFalse hxa =>\n    have hxSwap : x = \u27e8ocSwap2 a, ocRight_m022 (ocSwap2 a)\u27e9 :=\n      Subtype.ext (ocFin2_inj_swap (fun e => hxa (congrArg Fin.val e.symm)))\n    subst hxSwap; apply Subtype.ext\n    cases Nat.decEq (g.fwd oc1 h1 \u27e8ocSwap2 a, ocRight_m022 (ocSwap2 a)\u27e9).1.val a.val with\n    | isTrue hfa =>\n      have hEq : g.fwd oc1 h1 \u27e8ocSwap2 a, ocRight_m022 (ocSwap2 a)\u27e9 =\n                 g.fwd oc1 h1 \u27e8a, ocRight_m022 a\u27e9 := by rw [hFix]; exact Subtype.ext (Fin.ext hfa)\n      have hInv := congrArg (g.inv oc1 h1) hEq\n      rw [g.left_inv, g.left_inv] at hInv\n      exact absurd (congrArg Subtype.val hInv) (ocSwap2_ne a)\n    | isFalse hfa => exact ocFin2_inj_swap (fun e => hfa (congrArg Fin.val e.symm))\n/-- Russell-sock non-coboundary theorem (`W_+`) plus coboundary and disjoint controls (`W_-`). -/\ntheorem russell_sock_noncoboundary_and_controls :\n    let \u03b7 := overlapCocycle sockEquivSwap sockEquivId\n    let z0 : rightBundle.Fiber oc1 := \u27e8b0, ocRight_m022 b0\u27e9\n    let z1 : rightBundle.Fiber oc1 := \u27e8b1, ocRight_m022 b1\u27e9\n    ((\u03b7.fwd oc1 \u27e8Or.inr rfl, Or.inl rfl\u27e9 z0).1 = b1 \u2227\n     (\u03b7.fwd oc1 \u27e8Or.inr rfl, Or.inl rfl\u27e9 z1).1 = b0) \u2227\n    (\u2200 (g\u2081 : LocalGauge rightBundle sockCoverS1) (x : rightBundle.Fiber oc1),\n      g\u2081.fwd oc1 (Or.inr rfl) x = x) \u2227\n    (\u2200 (g\u2082 : LocalGauge rightBundle sockCoverS2) (x : rightBundle.Fiber oc1),\n      g\u2082.fwd oc1 (Or.inl rfl) x = x) \u2227\n    \u00ac IsOverlapCoboundary sockCoverS1 sockCoverS2 \u03b7 \u2227\n    (\u00ac \u2203 (g\u2081 : LocalGauge rightBundle sockCoverS1) (g\u2082 : LocalGauge rightBundle sockCoverS2)\n         (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1 sockCoverS2)),\n         (\u2200 M h\u2081 x, E.fwd M (Or.inl h\u2081) x = (twistEquivSection sockEquivSwap g\u2081).fwd M h\u2081 x) \u2227\n         (\u2200 M h\u2082 x, E.fwd M (Or.inr h\u2082) x = (twistEquivSection sockEquivId g\u2082).fwd M h\u2082 x)) \u2227\n    IsOverlapCoboundary sockCoverS1Drop sockCoverS2\n      (overlapCocycle sockEquivSwapDrop sockEquivId) \u2227\n    (\u2203 (g\u2081 : LocalGauge rightBundle sockCoverS1Drop) (g\u2082 : LocalGauge rightBundle sockCoverS2)\n       (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1Drop sockCoverS2)),\n       (\u2200 M h\u2081 x, E.fwd M (Or.inl h\u2081) x = (twistEquivSection sockEquivSwapDrop g\u2081).fwd M h\u2081 x) \u2227\n       (\u2200 M h\u2082 x, E.fwd M (Or.inr h\u2082) x = (twistEquivSection sockEquivId g\u2082).fwd M h\u2082 x)) \u2227\n    (\u2200 {Mod : Type u} {Hom : Mod \u2192 Mod \u2192 Type w}\n       {B\u2081 B\u2082 : WitnessBundle.{u, v, w} Mod Hom} {S\u2081 S\u2082 : TheoryPred Mod}\n       (e\u2081 : LocalEquivSection B\u2081 B\u2082 S\u2081) (e\u2082 : LocalEquivSection B\u2081 B\u2082 S\u2082),\n       (\u2200 M : Mod, \u00ac (S\u2081 M \u2227 S\u2082 M)) \u2192\n       IsOverlapCoboundary S\u2081 S\u2082 (overlapCocycle e\u2081 e\u2082)) := by\n  {{LEAN_BODY}}\n/-- AST Gate R2 witness jointly inhabiting `W_+` (non-coboundary) and `W_-` (controls). -/\ntheorem gluing_iff_coboundary_inhabited :\n    \u00ac IsOverlapCoboundary sockCoverS1 sockCoverS2 (overlapCocycle sockEquivSwap sockEquivId) \u2227\n    IsOverlapCoboundary sockCoverS1Drop sockCoverS2\n      (overlapCocycle sockEquivSwapDrop sockEquivId) \u2227\n    (\u2203 (g\u2081 : LocalGauge rightBundle sockCoverS1Drop) (g\u2082 : LocalGauge rightBundle sockCoverS2)\n       (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1Drop sockCoverS2)),\n       (\u2200 M h\u2081 x, E.fwd M (Or.inl h\u2081) x = (twistEquivSection sockEquivSwapDrop g\u2081).fwd M h\u2081 x) \u2227\n       (\u2200 M h\u2082 x, E.fwd M (Or.inr h\u2082) x = (twistEquivSection sockEquivId g\u2082).fwd M h\u2082 x)) := by\n  have h := russell_sock_noncoboundary_and_controls.{0, 0, 0}\n  exact \u27e8h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "2-Chu-Dialectica Witness Objects, Kripke-Monotone Wires, and Quantale Enrichment",
+      "chapter": "ch02",
+      "section": "2.2",
+      "seq_order": 230,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding",
+      "decl_names": [
+        "HomotopyCRM.Vol3.DialObj",
+        "HomotopyCRM.Vol3.DialWire",
+        "HomotopyCRM.Vol3.DialValidAt",
+        "HomotopyCRM.Vol3.idDialWire",
+        "HomotopyCRM.Vol3.compDialWire",
+        "HomotopyCRM.Vol3.dialResiduum",
+        "HomotopyCRM.Vol3.dialWitnessCat",
+        "HomotopyCRM.Vol3.dialWitnessCat_basic_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51",
+      "body_hash": "f54398d31f2bdbf9c0d2056dd64e924b1891d8cda5403a7d21643c1feb710f54",
+      "grounding_hash": "bea96b3e876776ebbc1b5aa5db57257124b3c042ae53bdaa675a03037d789174",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/def_two_chu_dialectica_witness_system.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Over any theory preorder L, defines a 2-Chu-Dialectica object DialObj L (Wit, Chal : Type v, holds : L \u2192 Wit \u2192 Chal \u2192 Prop, upward-monotone in L via mono), raw Dialectica wires DialWire A B (fwd : A.Wit \u2192 B.Wit, bwd : A.Wit \u2192 B.Chal \u2192 A.Chal), Kripke-monotone validity DialValidAt t f (\u2200 t' \u2265 t, \u2200 w c, A.holds t' w (f.bwd w c) \u2192 B.holds t' (f.fwd w) c), identity idDialWire, composition compDialWire, the upper-set residuum dialResiduum A B : UpperSet L, and the enriched WitnessCat instance dialWitnessCat L over any join-semilattice with bottom. Proves identity, composition, and upward-monotonicity laws constructively (Emerald, 0 axioms).",
+      "lean_signature": "universe u v\n\n/-- A 2-Chu-Dialectica object over a theory preorder `L` with upward-monotone validity. -/\nstructure DialObj (L : Type u) [Preorder L] where\n  Wit : Type v\n  Chal : Type v\n  holds : L \u2192 Wit \u2192 Chal \u2192 Prop\n  mono : \u2200 {a b : L} {w : Wit} {c : Chal}, holds a w c \u2192 a \u2264 b \u2192 holds b w c\n\n/-- A raw Dialectica morphism carrying forward witness and backward challenge maps. -/\nstructure DialWire {L : Type u} [Preorder L] (A B : DialObj.{u, v} L) where\n  fwd : A.Wit \u2192 B.Wit\n  bwd : A.Wit \u2192 B.Chal \u2192 A.Chal\n\n/-- Kripke-monotone validity of a Dialectica wire above theory level `t`. -/\ndef DialValidAt {L : Type u} [Preorder L] {A B : DialObj.{u, v} L}\n    (t : L) (f : DialWire A B) : Prop :=\n  \u2200 t' : L, t \u2264 t' \u2192 \u2200 (w : A.Wit) (c : B.Chal),\n    A.holds t' w (f.bwd w c) \u2192 B.holds t' (f.fwd w) c\n\n/-- Identity Dialectica wire. -/\ndef idDialWire {L : Type u} [Preorder L] (A : DialObj.{u, v} L) : DialWire A A where\n  fwd w := w\n  bwd _ c := c\n\n/-- Composition `g \u2218 f` of Dialectica wires with contravariant challenge routing. -/\ndef compDialWire {L : Type u} [Preorder L] {A B C : DialObj.{u, v} L}\n    (f : DialWire A B) (g : DialWire B C) : DialWire A C where\n  fwd w := g.fwd (f.fwd w)\n  bwd w c := f.bwd w (g.bwd (f.fwd w) c)\n\n/-- Upper-set Dialectica residuum `{ t \u2208 L | \u2203 f : DialWire A B, DialValidAt t f }`. -/\ndef dialResiduum {L : Type u} [Preorder L]\n    (A B : DialObj.{u, v} L) : UpperSet L where\n  mem t := \u2203 f : DialWire A B, DialValidAt t f\n  upper := fun \u27e8f, hf\u27e9 hle => \u27e8f, fun t' h' => hf t' (le_trans hle h')\u27e9\n\n/-- `WitnessCat L` enrichment of 2-Chu-Dialectica objects over `U(L)`. -/\ndef dialWitnessCat (L : Type u) [SemilatticeSup L] [OrderBot L] :\n    WitnessCat.{u, max u (v + 1)} L where\n  Obj := DialObj.{u, v} L\n  Res := dialResiduum\n  id_mem A := \u27e8idDialWire A, fun _ _ _ _ h => h\u27e9\n  comp_le A B C t ht := by\n    rcases (minkowskiJoin_iff_inter _ _ t).mp ht with \u27e8\u27e8f, hf\u27e9, \u27e8g, hg\u27e9\u27e9\n    exact \u27e8compDialWire f g, fun t' hle w c hA => hg t' hle (f.fwd w) c (hf t' hle w _ hA)\u27e9\n\n/-- Identity, composition, upward monotonicity, and residuum laws for Dialectica wires. -/\ntheorem dialWitnessCat_basic_laws {L : Type u} [Preorder L]\n    (A B C : DialObj.{u, v} L) (t\u2081 t\u2082 : L) (hle : t\u2081 \u2264 t\u2082)\n    (f : DialWire A B) (g : DialWire B C) :\n    DialValidAt t\u2081 (idDialWire A) \u2227\n    (DialValidAt t\u2081 f \u2192 DialValidAt t\u2081 g \u2192 DialValidAt t\u2081 (compDialWire f g)) \u2227\n    (DialValidAt t\u2081 f \u2192 DialValidAt t\u2082 f) \u2227\n    (\u2200 w c, A.holds t\u2081 w c \u2192 A.holds t\u2082 w c) := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Dialectica Tensor-Hom Adjunction and Diagonal Contraction Cost Dichotomy",
+      "chapter": "ch02",
+      "section": "2.2",
+      "seq_order": 240,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding",
+      "decl_names": [
+        "HomotopyCRM.Vol3.dialTensor",
+        "HomotopyCRM.Vol3.dialInternalHom",
+        "HomotopyCRM.Vol3.curryDialWire",
+        "HomotopyCRM.Vol3.uncurryDialWire",
+        "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction",
+        "HomotopyCRM.Vol3.diagContractionWire",
+        "HomotopyCRM.Vol3.FlatBool",
+        "HomotopyCRM.Vol3.instPreorderFlatBool",
+        "HomotopyCRM.Vol3.equivArena",
+        "HomotopyCRM.Vol3.dialectica_contraction_dichotomy",
+        "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+      ],
+      "spec_hash": "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921",
+      "body_hash": "036058ea75195db4663af8bc7174087dfac0273d8013836b4801a1f44e581301",
+      "grounding_hash": "07fc35aad8877336007668a3b3e1642b35d5f4bbb73a53c0a6ed28c7b07f7da5",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/thm_dialectica_tensor_hom_adjunction_and_contraction_cost.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness dialectica_adjunction_and_contraction_inhabited): (i) Monoidal-closed currying equivalence (dialectica_tensor_hom_adjunction): defines dialTensor A B and dialInternalHom B D on DialObj L with explicit curryDialWire and uncurryDialWire, proving DialValidAt t f \u2194 DialValidAt t (curryDialWire f), DialValidAt t g \u2194 DialValidAt t (uncurryDialWire g), residuum equivalence, exact right round-trip curryDialWire (uncurryDialWire g) = g, and observational left round-trip. (ii) Diagonal contraction dichotomy (dialectica_contraction_dichotomy): under decidable holds at t (W_-), diagContractionWire realizes pointwise contraction A \u2192 A \u2297 A (and full Kripke validity whenever holds is stable above t); conversely (W_+), on equivArena over FlatBool, contraction succeeds at .bit false and .bit true yet fails at .base, and no Bool-equivariant challenge merger m : Unit \u2192 Bool \u2192 Bool \u2192 Bool is symmetric.",
+      "lean_signature": "/-- Dialectica monoidal tensor product `A \u2297 B` with dependent challenge routing. -/\ndef dialTensor {L : Type u} [Preorder L]\n    (A B : DialObj.{u, v} L) : DialObj.{u, v} L where\n  Wit := A.Wit \u00d7 B.Wit\n  Chal := (A.Wit \u2192 B.Chal) \u00d7 (B.Wit \u2192 A.Chal)\n  holds t ab ch := A.holds t ab.1 (ch.2 ab.2) \u2227 B.holds t ab.2 (ch.1 ab.1)\n  mono := fun \u27e8hA, hB\u27e9 hle => \u27e8A.mono hA hle, B.mono hB hle\u27e9\n\n/-- Dialectica internal hom `[B, D]` with Kripke-monotone validity relation. -/\ndef dialInternalHom {L : Type u} [Preorder L]\n    (B D : DialObj.{u, v} L) : DialObj.{u, v} L where\n  Wit := DialWire B D\n  Chal := B.Wit \u00d7 D.Chal\n  holds t f bd := \u2200 t' : L, t \u2264 t' \u2192 B.holds t' bd.1 (f.bwd bd.1 bd.2) \u2192\n    D.holds t' (f.fwd bd.1) bd.2\n  mono h hle t' ht' hB := h t' (le_trans hle ht') hB\n\n/-- Currying map `DialWire (A \u2297 B) D \u2192 DialWire A [B, D]`. -/\ndef curryDialWire {L : Type u} [Preorder L] {A B D : DialObj.{u, v} L}\n    (f : DialWire (dialTensor A B) D) : DialWire A (dialInternalHom B D) where\n  fwd a := {\n    fwd := fun b => f.fwd (a, b)\n    bwd := fun b d => (f.bwd (a, b) d).1 a\n  }\n  bwd a bd := (f.bwd (a, bd.1) bd.2).2 bd.1\n\n/-- Uncurrying map `DialWire A [B, D] \u2192 DialWire (A \u2297 B) D`. -/\ndef uncurryDialWire {L : Type u} [Preorder L] {A B D : DialObj.{u, v} L}\n    (g : DialWire A (dialInternalHom B D)) : DialWire (dialTensor A B) D where\n  fwd ab := (g.fwd ab.1).fwd ab.2\n  bwd ab d := (fun _ => (g.fwd ab.1).bwd ab.2 d, fun _ => g.bwd ab.1 (ab.2, d))\n\n/-- Monoidal-closed currying equivalence and round-trip identities (`0` axioms). -/\ntheorem dialectica_tensor_hom_adjunction {L : Type u} [Preorder L]\n    (A B D : DialObj.{u, v} L) (t : L) :\n    (\u2200 f : DialWire (dialTensor A B) D,\n      DialValidAt t f \u2194 DialValidAt t (curryDialWire f)) \u2227\n    (\u2200 g : DialWire A (dialInternalHom B D),\n      DialValidAt t g \u2194 DialValidAt t (uncurryDialWire g)) \u2227\n    ((dialResiduum (dialTensor A B) D).mem t \u2194\n      (dialResiduum A (dialInternalHom B D)).mem t) \u2227\n    (\u2200 g : DialWire A (dialInternalHom B D),\n      curryDialWire (uncurryDialWire g) = g) \u2227\n    (\u2200 (f : DialWire (dialTensor A B) D) (a : A.Wit) (b : B.Wit) (d : D.Chal),\n      (uncurryDialWire (curryDialWire f)).fwd (a, b) = f.fwd (a, b) \u2227\n      ((uncurryDialWire (curryDialWire f)).bwd (a, b) d).1 a = (f.bwd (a, b) d).1 a \u2227\n      ((uncurryDialWire (curryDialWire f)).bwd (a, b) d).2 b = (f.bwd (a, b) d).2 b \u2227\n      (DialValidAt t (uncurryDialWire (curryDialWire f)) \u2194 DialValidAt t f)) := by\n  {{LEAN_BODY}}\n\n/-- Diagonal contraction wire selecting between two challenges via decidable `holds`. -/\ndef diagContractionWire {L : Type u} [Preorder L]\n    (A : DialObj.{u, v} L) (t : L)\n    (hdec : \u2200 (w : A.Wit) (c : A.Chal), Decidable (A.holds t w c)) :\n    DialWire A (dialTensor A A) where\n  fwd w := (w, w)\n  bwd w ch :=\n    match hdec w (ch.2 w) with\n    | isTrue _ => ch.1 w\n    | isFalse _ => ch.2 w\n\n/-- Flat Boolean information poset `base < bit false`, `base < bit true`. -/\ninductive FlatBool where\n  | base\n  | bit (b : Bool)\n\n/-- Preorder on `FlatBool`: `base` lies below both incomparable Boolean bits. -/\ninstance instPreorderFlatBool : Preorder FlatBool where\n  le a b :=\n    match a, b with\n    | .base, .base => True\n    | .base, .bit _ => True\n    | .bit _, .base => False\n    | .bit b\u2081, .bit b\u2082 => b\u2081 = b\u2082\n  lt a b :=\n    match a, b with\n    | .base, .base => False\n    | .base, .bit _ => True\n    | .bit _, .base => False\n    | .bit _, .bit _ => False\n  le_refl a :=\n    match a with\n    | .base => trivial\n    | .bit _ => rfl\n  le_trans a b c h1 h2 := by\n    cases a <;> cases b <;> cases c\n    \u00b7 exact trivial\n    \u00b7 exact trivial\n    \u00b7 exact trivial\n    \u00b7 exact trivial\n    \u00b7 exact False.elim h1\n    \u00b7 exact False.elim h1\n    \u00b7 exact False.elim h2\n    \u00b7 exact h1.trans h2\n  lt_iff_le_not_ge a b := by\n    cases a <;> cases b\n    \u00b7 exact \u27e8False.elim, fun \u27e8_, h\u27e9 => h trivial\u27e9\n    \u00b7 exact \u27e8fun _ => \u27e8trivial, id\u27e9, fun _ => trivial\u27e9\n    \u00b7 exact \u27e8False.elim, fun \u27e8h, _\u27e9 => h\u27e9\n    \u00b7 exact \u27e8False.elim, fun \u27e8h, hn\u27e9 => hn h.symm\u27e9\n\n/-- `Bool`-equivariant challenge arena over `FlatBool` witnessing contraction failure at `base`. -/\ndef equivArena : DialObj.{0, 0} FlatBool where\n  Wit := Unit\n  Chal := Bool\n  holds t _ c := t = .bit c\n  mono := fun {a b _ c} ha hle => by\n    subst ha\n    cases b with\n    | base => exact False.elim hle\n    | bit b' => exact congrArg FlatBool.bit hle.symm\n\n/-- Contraction dichotomy: decidable backpropagation (`W_-`) vs. base and merger walls (`W_+`). -/\ntheorem dialectica_contraction_dichotomy :\n    (\u2200 {L : Type u} [Preorder L] (A : DialObj.{u, v} L) (t : L)\n       (hdec : \u2200 w c, Decidable (A.holds t w c)),\n       (\u2200 w ch, A.holds t w ((diagContractionWire A t hdec).bwd w ch) \u2192\n         (dialTensor A A).holds t ((diagContractionWire A t hdec).fwd w) ch) \u2227\n       ((\u2200 t' w c, t \u2264 t' \u2192 A.holds t' w c \u2192 A.holds t w c) \u2192\n         DialValidAt t (diagContractionWire A t hdec) \u2227\n         (dialResiduum A (dialTensor A A)).mem t)) \u2227\n    ((dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit false) \u2227\n     (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit true) \u2227\n     \u00ac (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base \u2227\n     \u00ac \u2203 m : Unit \u2192 Bool \u2192 Bool \u2192 Bool,\n         (\u2200 c\u2081 c\u2082, m () (!c\u2081) (!c\u2082) = !(m () c\u2081 c\u2082)) \u2227\n         (\u2200 c\u2081 c\u2082, m () c\u2081 c\u2082 = m () c\u2082 c\u2081)) := by\n  constructor\n  \u00b7 intro _ _ A t hdec\n    have hPt : \u2200 w ch, A.holds t w ((diagContractionWire A t hdec).bwd w ch) \u2192\n        (dialTensor A A).holds t ((diagContractionWire A t hdec).fwd w) ch := by\n      intro w ch\n      dsimp only [diagContractionWire, dialTensor]\n      cases hdec w (ch.2 w) with\n      | isTrue h2 => exact fun h => \u27e8h2, h\u27e9\n      | isFalse hn2 => exact fun h => absurd h hn2\n    refine \u27e8hPt, fun hStab => ?_\u27e9\n    have hValid : DialValidAt t (diagContractionWire A t hdec) := by\n      intro t' ht' w ch h'\n      rcases hPt w ch (hStab t' w _ ht' h') with \u27e8h1, h2\u27e9\n      exact \u27e8A.mono h1 ht', A.mono h2 ht'\u27e9\n    exact \u27e8hValid, \u27e8diagContractionWire A t hdec, hValid\u27e9\u27e9\n  \u00b7 have hDecBit : \u2200 (b : Bool) (w : Unit) (c : Bool),\n        Decidable (equivArena.holds (.bit b) w c) := fun b _ c =>\n      match b, c with\n      | false, false => isTrue rfl\n      | true, true => isTrue rfl\n      | false, true => isFalse (fun h => Bool.noConfusion (FlatBool.bit.inj h))\n      | true, false => isFalse (fun h => Bool.noConfusion (FlatBool.bit.inj h))\n    have hBitOk : \u2200 b : Bool,\n        (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit b) := by\n      intro b\n      refine \u27e8diagContractionWire equivArena (.bit b) (hDecBit b), ?_\u27e9\n      intro t' ht' w ch h'\n      cases t' with\n      | base => exact False.elim (FlatBool.noConfusion h')\n      | bit b' =>\n        have hEq : b = b' := ht'\n        subst hEq\n        revert h'\n        dsimp only [diagContractionWire, dialTensor]\n        cases hDecBit b w (ch.2 w) with\n        | isTrue h2 => exact fun h => \u27e8h2, h\u27e9\n        | isFalse hn2 => exact fun h => absurd h hn2\n    have hBaseFail : \u00ac (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base := by\n      rintro \u27e8f, hf\u27e9\n      let ch : (Unit \u2192 Bool) \u00d7 (Unit \u2192 Bool) := (fun _ => true, fun _ => false)\n      let c\u2080 : Bool := f.bwd () ch\n      rcases hf (.bit c\u2080) trivial () ch rfl with \u27e8hF, hT\u27e9\n      have h1 : c\u2080 = false := FlatBool.bit.inj hF\n      have h2 : c\u2080 = true := FlatBool.bit.inj hT\n      exact Bool.noConfusion (h1.symm.trans h2)\n    have hNoMerger : \u00ac \u2203 m : Unit \u2192 Bool \u2192 Bool \u2192 Bool,\n        (\u2200 c\u2081 c\u2082, m () (!c\u2081) (!c\u2082) = !(m () c\u2081 c\u2082)) \u2227\n        (\u2200 c\u2081 c\u2082, m () c\u2081 c\u2082 = m () c\u2082 c\u2081) := by\n      rintro \u27e8m, hEqv, hSym\u27e9\n      have h := (hSym true false).symm.trans (hEqv false true)\n      cases hm : m () false true <;> rw [hm] at h <;> exact Bool.noConfusion h\n    exact \u27e8hBitOk false, hBitOk true, hBaseFail, hNoMerger\u27e9\n\n/-- AST Gate R2 witness jointly inhabiting currying, `W_-` contraction, and `W_+` walls. -/\ntheorem dialectica_adjunction_and_contraction_inhabited :\n    ((dialResiduum (dialTensor equivArena equivArena) equivArena).mem .base \u2194\n      (dialResiduum equivArena (dialInternalHom equivArena equivArena)).mem .base) \u2227\n    (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit false) \u2227\n    (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit true) \u2227\n    \u00ac (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base := by\n  have hAdj := dialectica_tensor_hom_adjunction.{0, 0} equivArena equivArena equivArena .base\n  have hCon := dialectica_contraction_dichotomy.{0, 0}\n  exact \u27e8hAdj.2.2.1, hCon.2.1, hCon.2.2.1, hCon.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Medvedev Brouwerian Residual vs. Weihrauch Non-Idempotence and Higuchi-Pauly Split",
+      "chapter": "ch02",
+      "section": "2.3",
+      "seq_order": 250,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation",
+      "decl_names": [
+        "HomotopyCRM.Vol3.MassProb",
+        "HomotopyCRM.Vol3.MedvedevLe",
+        "HomotopyCRM.Vol3.medJoin",
+        "HomotopyCRM.Vol3.medMeet",
+        "HomotopyCRM.Vol3.medResidual",
+        "HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet",
+        "HomotopyCRM.Vol3.ScottWeihrauch",
+        "HomotopyCRM.Vol3.ScottWeihrauchLe",
+        "HomotopyCRM.Vol3.sierpLe",
+        "HomotopyCRM.Vol3.lpo1",
+        "HomotopyCRM.Vol3.scottProd",
+        "HomotopyCRM.Vol3.classify2Bits",
+        "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
+        "HomotopyCRM.Vol3.SymGrp",
+        "HomotopyCRM.Vol3.OnePtNat",
+        "HomotopyCRM.Vol3.indicatorFlip",
+        "HomotopyCRM.Vol3.TailDom",
+        "HomotopyCRM.Vol3.EquivProb",
+        "HomotopyCRM.Vol3.fInf",
+        "HomotopyCRM.Vol3.gDisc",
+        "HomotopyCRM.Vol3.rTail",
+        "HomotopyCRM.Vol3.coprodProb",
+        "HomotopyCRM.Vol3.IsContToSum",
+        "HomotopyCRM.Vol3.EquivLe",
+        "HomotopyCRM.Vol3.ContDiscLe",
+        "HomotopyCRM.Vol3.ContCoprodLe",
+        "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum",
+        "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+      ],
+      "spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
+      "body_hash": "d00b9287c541b77fbbb469c6cd982d095eeb01fcf048bd4e8a9bca1072ab14e1",
+      "grounding_hash": "8801088befa8bada8962e9b4c6ce9b8d9d85c53a6b9dd8641ee2cf5ef9631e2b",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/thm_medvedev_heyting_vs_weihrauch_nonbrouwerian_split.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Purely constructively (Emerald, 0 axioms, AST Gate R2 witness medvedev_vs_weihrauch_split_inhabited): (a) Medvedev index-tagged Brouwerian residual (W_-): for MassProb R := R \u2192 Prop with constructive operator reduction MedvedevLe, proves the exact Brouwerian adjunction MedvedevLe P (medJoin Q S) \u2194 MedvedevLe (medResidual Q P) S, Bool-tagged binary meet universal property, and join idempotence. (b) Single-call Weihrauch resource non-idempotence: for poset-monotone represented problems ScottWeihrauch with discrete outputs, proves lpo1 <_W (scottProd lpo1 lpo1) \u2261_W classify2Bits via 4-into-2 discrete output pigeonhole. (c) Higuchi-Pauly non-Brouwerian Weihrauch residuum (W_+): over SymGrp := Nat \u2192 Bool and one-point compactification OnePtNat := Option Nat with clopen-continuous maps IsContToSum, proves \u00ac ContDiscLe (fInf \u2270_W gDisc), that every tail rTail N satisfies ContCoprodLe (rTail N) and rTail (N+1) <_W rTail N strictly, and that { r | ContCoprodLe r } possesses no minimum element.",
+      "lean_signature": "universe u v w\n\n/-- A Medvedev mass problem over carrier `R`. -/\ndef MassProb (R : Type u) : Type u := R \u2192 Prop\n\n/-- Constructive Medvedev operator reduction `P \u2264_M Q`. -/\ndef MedvedevLe {R\u2081 : Type u} {R\u2082 : Type v}\n    (P : MassProb R\u2081) (Q : MassProb R\u2082) : Prop :=\n  Nonempty { \u03a6 : R\u2082 \u2192 R\u2081 // \u2200 q, Q q \u2192 P (\u03a6 q) }\n\n/-- Product join `Q \u00d7 S` in the Medvedev lattice. -/\ndef medJoin {R\u2081 : Type u} {R\u2082 : Type v}\n    (Q : MassProb R\u2081) (S : MassProb R\u2082) : MassProb (R\u2081 \u00d7 R\u2082) :=\n  fun p => Q p.1 \u2227 S p.2\n\n/-- `Bool`-tagged binary meet in the Medvedev lattice. -/\ndef medMeet {R : Type u} (S\u2081 S\u2082 : MassProb R) : MassProb (Bool \u00d7 R) :=\n  fun p =>\n    match p.1 with\n    | false => S\u2081 p.2\n    | true => S\u2082 p.2\n\n/-- Function-tagged Brouwerian residual `Q \u2192_M P` in the Medvedev lattice. -/\ndef medResidual {R\u2081 : Type u} {R\u2082 : Type v}\n    (Q : MassProb R\u2081) (P : MassProb R\u2082) : MassProb (R\u2081 \u2192 R\u2082) :=\n  fun h => \u2200 q, Q q \u2192 P (h q)\n\n/-- Part (a): Medvedev Brouwerian residual adjunction, tagged meet, and join idempotence. -/\ntheorem medvedev_brouwerian_residual_and_meet\n    {R\u2081 : Type u} {R\u2082 : Type v} {R\u2083 : Type w}\n    (P : MassProb R\u2083) (Q : MassProb R\u2081) (S : MassProb R\u2082)\n    (S\u2081 S\u2082 : MassProb R\u2082) :\n    (MedvedevLe P (medJoin Q S) \u2194 MedvedevLe (medResidual Q P) S) \u2227\n    (MedvedevLe P (medMeet S\u2081 S\u2082) \u2194 MedvedevLe P S\u2081 \u2227 MedvedevLe P S\u2082) \u2227\n    (MedvedevLe (medJoin Q Q) Q \u2227 MedvedevLe Q (medJoin Q Q)) := by\n  constructor\n  \u00b7 constructor\n    \u00b7 rintro \u27e8\u27e8\u03a6, h\u03a6\u27e9\u27e9\n      exact \u27e8\u27e8fun s q => \u03a6 (q, s), fun s hs q hq => h\u03a6 (q, s) \u27e8hq, hs\u27e9\u27e9\u27e9\n    \u00b7 rintro \u27e8\u27e8\u03a8, h\u03a8\u27e9\u27e9\n      exact \u27e8\u27e8fun qs => \u03a8 qs.2 qs.1, fun qs \u27e8hq, hs\u27e9 => h\u03a8 qs.2 hs qs.1 hq\u27e9\u27e9\n  \u00b7 constructor\n    \u00b7 constructor\n      \u00b7 rintro \u27e8\u27e8\u03a6, h\u03a6\u27e9\u27e9\n        exact \u27e8\u27e8\u27e8fun r => \u03a6 (false, r), fun r hr => h\u03a6 (false, r) hr\u27e9\u27e9,\n               \u27e8\u27e8fun r => \u03a6 (true, r), fun r hr => h\u03a6 (true, r) hr\u27e9\u27e9\u27e9\n      \u00b7 rintro \u27e8\u27e8\u27e8\u03a6\u2081, h\u2081\u27e9\u27e9, \u27e8\u27e8\u03a6\u2082, h\u2082\u27e9\u27e9\u27e9\n        refine \u27e8\u27e8fun br => match br.1 with | false => \u03a6\u2081 br.2 | true => \u03a6\u2082 br.2, ?_\u27e9\u27e9\n        intro br h\n        rcases br with \u27e8b, r\u27e9\n        cases b\n        \u00b7 exact h\u2081 r h\n        \u00b7 exact h\u2082 r h\n    \u00b7 exact \u27e8\u27e8\u27e8fun q => (q, q), fun _ h => \u27e8h, h\u27e9\u27e9\u27e9,\n             \u27e8\u27e8fun qq => qq.1, fun _ h => h.1\u27e9\u27e9\u27e9\n\n/-- Represented single-call Weihrauch problem with preordered names and discrete outputs. -/\nstructure ScottWeihrauch where\n  Name : Type\n  le : Name \u2192 Name \u2192 Prop\n  Out : Type\n  valid : Name \u2192 Out \u2192 Prop\n\n/-- Single-call monotone Weihrauch reduction `f \u2264_W g` into discrete outputs. -/\ndef ScottWeihrauchLe (f g : ScottWeihrauch) : Prop :=\n  \u2203 (fwd : f.Name \u2192 g.Name) (bwd : f.Name \u2192 g.Out \u2192 f.Out),\n    (\u2200 x\u2081 x\u2082, f.le x\u2081 x\u2082 \u2192 g.le (fwd x\u2081) (fwd x\u2082)) \u2227\n    (\u2200 x\u2081 x\u2082 o, f.le x\u2081 x\u2082 \u2192 bwd x\u2081 o = bwd x\u2082 o) \u2227\n    (\u2200 x o, g.valid (fwd x) o \u2192 f.valid x (bwd x o))\n\n/-- Sierpi\u0144ski order on `Bool`: `false \u2264 true`. -/\ndef sierpLe (a b : Bool) : Prop := a = true \u2192 b = true\n\n/-- One-call `LPO\u2081` problem on Sierpi\u0144ski `Bool`. -/\ndef lpo1 : ScottWeihrauch :=\n  \u27e8Bool, sierpLe, Bool, fun x o => x = o\u27e9\n\n/-- Parallel product `f \u00d7_W g` of single-call Weihrauch problems. -/\ndef scottProd (f g : ScottWeihrauch) : ScottWeihrauch :=\n  \u27e8f.Name \u00d7 g.Name, fun x y => f.le x.1 y.1 \u2227 g.le x.2 y.2,\n   f.Out \u00d7 g.Out, fun x o => f.valid x.1 o.1 \u2227 g.valid x.2 o.2\u27e9\n\n/-- Two-bit classification problem equivalent to `lpo1 \u00d7_W lpo1`. -/\ndef classify2Bits : ScottWeihrauch :=\n  \u27e8Bool \u00d7 Bool, fun x y => sierpLe x.1 y.1 \u2227 sierpLe x.2 y.2,\n   Bool \u00d7 Bool, fun x o => x = o\u27e9\n\n/-- Part (b): Single-call Weihrauch non-idempotence `lpo1 <_W lpo1 \u00d7_W lpo1 \u2261_W classify2Bits`. -/\ntheorem weihrauch_lpo_nonidempotent :\n    ScottWeihrauchLe lpo1 (scottProd lpo1 lpo1) \u2227\n    ScottWeihrauchLe classify2Bits (scottProd lpo1 lpo1) \u2227\n    ScottWeihrauchLe (scottProd lpo1 lpo1) classify2Bits \u2227\n    \u00ac ScottWeihrauchLe classify2Bits lpo1 \u2227\n    \u00ac ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1 := by\n  have hNotCls : \u00ac ScottWeihrauchLe classify2Bits lpo1 := by\n    rintro \u27e8fwd, bwd, _, hbwd, hval\u27e9\n    have hEq : \u2200 x : Bool \u00d7 Bool, x = bwd (false, false) (fwd x) := fun x =>\n      (hval x (fwd x) rfl).trans\n        (hbwd (false, false) x (fwd x) \u27e8fun h => Bool.noConfusion h, fun h => Bool.noConfusion h\u27e9).symm\n    let p0 : Bool \u00d7 Bool := (false, false)\n    let p1 : Bool \u00d7 Bool := (false, true)\n    let p2 : Bool \u00d7 Bool := (true, false)\n    have hP01 : fwd p0 = fwd p1 \u2192 False := fun he =>\n      Bool.noConfusion (congrArg Prod.snd ((hEq p0).trans ((congrArg _ he).trans (hEq p1).symm)))\n    have hP02 : fwd p0 = fwd p2 \u2192 False := fun he =>\n      Bool.noConfusion (congrArg Prod.fst ((hEq p0).trans ((congrArg _ he).trans (hEq p2).symm)))\n    have hP12 : fwd p1 = fwd p2 \u2192 False := fun he =>\n      Bool.noConfusion (congrArg Prod.fst ((hEq p1).trans ((congrArg _ he).trans (hEq p2).symm)))\n    cases h0 : fwd p0 <;> cases h1 : fwd p1 <;> cases h2 : fwd p2\n    \u00b7 exact hP01 (h0.trans h1.symm)\n    \u00b7 exact hP01 (h0.trans h1.symm)\n    \u00b7 exact hP02 (h0.trans h2.symm)\n    \u00b7 exact hP12 (h1.trans h2.symm)\n    \u00b7 exact hP12 (h1.trans h2.symm)\n    \u00b7 exact hP02 (h0.trans h2.symm)\n    \u00b7 exact hP01 (h0.trans h1.symm)\n    \u00b7 exact hP01 (h0.trans h1.symm)\n  have hClsToProd : ScottWeihrauchLe classify2Bits (scottProd lpo1 lpo1) :=\n    \u27e8id, fun _ o => o, fun _ _ h => h, fun _ _ _ _ => rfl,\n     fun _ _ \u27e8h1, h2\u27e9 => Prod.ext h1 h2\u27e9\n  have hProdToCls : ScottWeihrauchLe (scottProd lpo1 lpo1) classify2Bits :=\n    \u27e8id, fun _ o => o, fun _ _ h => h, fun _ _ _ _ => rfl,\n     fun _ _ h => \u27e8congrArg Prod.fst h, congrArg Prod.snd h\u27e9\u27e9\n  have hNotProd : \u00ac ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1 := by\n    rintro \u27e8fwd, bwd, hfwd, hbwd, hval\u27e9\n    exact hNotCls \u27e8fwd, bwd, hfwd, hbwd, fun x o ho => by\n      rcases hval x o ho with \u27e8h1, h2\u27e9\n      exact Prod.ext h1 h2\u27e9\n  exact \u27e8\u27e8fun x => (x, false), fun _ o => o.1,\n          fun _ _ h => \u27e8h, fun h' => h'\u27e9, fun _ _ _ _ => rfl, fun _ _ h => h.1\u27e9,\n         hClsToProd, hProdToCls, hNotCls, hNotProd\u27e9\n\n/-- Infinite Boolean coordinate-flip symmetry group `\u220f_{n \u2208 \u2115} \u2124/2\u2124`. -/\nabbrev SymGrp : Type := Nat \u2192 Bool\n\n/-- One-point compactification `\u2115 \u222a {\u221e}` with isolated `some n` and limit `none`. -/\nabbrev OnePtNat : Type := Option Nat\n\n/-- Coordinate-`k` flip generator in `SymGrp`. -/\ndef indicatorFlip (k : Nat) : SymGrp := fun n => if n = k then true else false\n\n/-- Tail domain `{\u221e} \u222a { N + k | k \u2208 \u2115 }`. -/\ninductive TailDom (N : Nat) : Type where\n  | inf\n  | pt (k : Nat)\n\n/-- `SymGrp`-equivariant single-call problem family. -/\nstructure EquivProb : Type 1 where\n  Dom : Type\n  Out : Dom \u2192 Type\n  act : \u2200 x : Dom, SymGrp \u2192 Out x \u2192 Out x\n\n/-- Limit target `fInf` on `OnePtNat` carrying coordinate torsor `U_n` at `some n`. -/\ndef fInf : EquivProb where\n  Dom := OnePtNat\n  Out := fun | none => Unit | some _ => Bool\n  act := fun\n    | none, _, u => u\n    | some n, \u03b3, b => xor (\u03b3 n) b\n\n/-- Discrete helper `gDisc` on `Nat` supplying `U_n` without a limit point. -/\ndef gDisc : EquivProb where\n  Dom := Nat\n  Out := fun _ => Bool\n  act n \u03b3 b := xor (\u03b3 n) b\n\n/-- Tail problem `rTail N` retaining coordinates `n \u2265 N` plus the limit point `inf`. -/\ndef rTail (N : Nat) : EquivProb where\n  Dom := TailDom N\n  Out := fun | .inf => Unit | .pt _ => Bool\n  act := fun\n    | .inf, _, u => u\n    | .pt k, \u03b3, b => xor (\u03b3 (N + k)) b\n\n/-- Coproduct `A \u2294_W B` of equivariant problems. -/\ndef coprodProb (A B : EquivProb) : EquivProb where\n  Dom := Sum A.Dom B.Dom\n  Out := fun | Sum.inl a => A.Out a | Sum.inr b => B.Out b\n  act := fun\n    | Sum.inl a, \u03b3, o => A.act a \u03b3 o\n    | Sum.inr b, \u03b3, o => B.act b \u03b3 o\n\n/-- Continuity of a map `OnePtNat \u2192 Nat \u2295 Y` at the limit point `none = \u221e`. -/\ndef IsContToSum {Y : Type} (H : OnePtNat \u2192 Sum Nat Y) : Prop :=\n  (\u2203 n\u2080 M : Nat, H none = Sum.inl n\u2080 \u2227 \u2200 n : Nat, M \u2264 n \u2192 H (some n) = Sum.inl n\u2080) \u2228\n  (\u2203 M : Nat, (\u2203 y : Y, H none = Sum.inr y) \u2227 \u2200 n : Nat, M \u2264 n \u2192 \u2203 y : Y, H (some n) = Sum.inr y)\n\n/-- `SymGrp`-equivariant single-call reduction `P \u2264_W Q`. -/\ndef EquivLe (P Q : EquivProb) : Prop :=\n  \u2203 (F : P.Dom \u2192 Q.Dom) (B : \u2200 x : P.Dom, Q.Out (F x) \u2192 P.Out x),\n    \u2200 (x : P.Dom) (\u03b3 : SymGrp) (o : Q.Out (F x)),\n      B x (Q.act (F x) \u03b3 o) = P.act x \u03b3 (B x o)\n\n/-- Continuous reduction `fInf \u2264_W gDisc` (requiring stabilization at `\u221e`). -/\ndef ContDiscLe : Prop :=\n  \u2203 (F : OnePtNat \u2192 Nat) (B : \u2200 x : OnePtNat, gDisc.Out (F x) \u2192 fInf.Out x),\n    (\u2203 n\u2080 M : Nat, F none = n\u2080 \u2227 \u2200 n : Nat, M \u2264 n \u2192 F (some n) = n\u2080) \u2227\n    \u2200 (x : OnePtNat) (\u03b3 : SymGrp) (o : gDisc.Out (F x)),\n      B x (gDisc.act (F x) \u03b3 o) = fInf.act x \u03b3 (B x o)\n\n/-- Continuous reduction `fInf \u2264_W (gDisc \u2294_W r)`. -/\ndef ContCoprodLe (r : EquivProb) : Prop :=\n  \u2203 (F : OnePtNat \u2192 Sum Nat r.Dom)\n    (B : \u2200 x : OnePtNat, (coprodProb gDisc r).Out (F x) \u2192 fInf.Out x),\n    IsContToSum F \u2227\n    \u2200 (x : OnePtNat) (\u03b3 : SymGrp) (o : (coprodProb gDisc r).Out (F x)),\n      B x ((coprodProb gDisc r).act (F x) \u03b3 o) = fInf.act x \u03b3 (B x o)\n\nprivate theorem nat_le_max_l (a b : Nat) : a \u2264 Nat.max a b := by\n  change a \u2264 if a \u2264 b then b else a\n  cases Nat.decLe a b with\n  | isTrue h => exact h\n  | isFalse _ => exact Nat.le_refl a\n\nprivate theorem nat_le_max_r (a b : Nat) : b \u2264 Nat.max a b := by\n  change b \u2264 if a \u2264 b then b else a\n  cases Nat.decLe a b with\n  | isTrue _ => exact Nat.le_refl b\n  | isFalse h => exact Nat.le_of_lt (Nat.lt_of_not_ge h)\n\nprivate theorem xor_true_ne (b : Bool) : b = xor true b \u2192 False := by\n  cases b <;> intro h <;> exact Bool.noConfusion h\n\nprivate theorem tail_ne (N k : Nat) : N + 1 + k \u2260 N := by\n  intro heq\n  have hlt : N < N + (1 + k) := Nat.lt_add_of_pos_right (Nat.add_comm 1 k \u25b8 Nat.succ_pos k)\n  rw [\u2190 Nat.add_assoc] at hlt\n  exact Nat.not_lt_of_le (Nat.le_of_eq heq) hlt\n\nprivate theorem indicatorFlip_self (n : Nat) : indicatorFlip n n = true := by\n  unfold indicatorFlip; exact if_pos rfl\n\nprivate theorem indicatorFlip_ne {n m : Nat} (h : m \u2260 n) : indicatorFlip n m = false := by\n  unfold indicatorFlip; exact if_neg h\n\nprivate theorem tail_act_fix {N : Nat} (z : TailDom (N + 1)) (m : Nat)\n    (hFix : \u2200 k, z = .pt k \u2192 N + 1 + k \u2260 m) (o : (rTail (N + 1)).Out z) :\n    (rTail (N + 1)).act z (indicatorFlip m) o = o := by\n  cases z with\n  | inf => rfl\n  | pt k =>\n    change xor (indicatorFlip m (N + 1 + k)) o = o\n    rw [indicatorFlip_ne (hFix k rfl)]; exact Bool.false_xor o\n\nprivate def tail_inhab (N : Nat) (z : TailDom N) : (rTail N).Out z :=\n  match z with | .inf => () | .pt _ => false\n\nprivate theorem nat_add_sub_le : \u2200 {m n : Nat}, m \u2264 n \u2192 m + (n - m) = n\n  | 0, n, _ => by rw [Nat.zero_add, Nat.sub_zero]\n  | m + 1, 0, h => False.elim (Nat.not_succ_le_zero m h)\n  | m + 1, n + 1, h => by\n    rw [Nat.succ_sub_succ, Nat.succ_add]\n    exact congrArg Nat.succ (nat_add_sub_le (Nat.le_of_succ_le_succ h))\n\nprivate theorem coprod_inl_act_fix (r : EquivProb) (z : Sum Nat r.Dom) (n\u2080 n : Nat)\n    (hz : z = Sum.inl n\u2080) (hNe : n\u2080 \u2260 n) :\n    (coprodProb gDisc r).act z (indicatorFlip n)\n      (cast (congrArg (coprodProb gDisc r).Out hz.symm) false) =\n    cast (congrArg (coprodProb gDisc r).Out hz.symm) false := by\n  subst hz\n  change xor (indicatorFlip n n\u2080) false = false\n  rw [indicatorFlip_ne hNe]; rfl\n\n/-- Part (c): Higuchi-Pauly non-existence of a minimal Weihrauch residuum (`W_+`). -/\ntheorem higuchi_pauly_nonbrouwerian_residuum :\n    \u00ac ContDiscLe \u2227\n    (\u2200 N : Nat,\n      ContCoprodLe (rTail N) \u2227\n      EquivLe (rTail (N + 1)) (rTail N) \u2227\n      \u00ac EquivLe (rTail N) (rTail (N + 1))) \u2227\n    (\u2200 r : EquivProb, ContCoprodLe r \u2192\n      \u2203 M : Nat, ContCoprodLe (rTail (M + 1)) \u2227 \u00ac EquivLe r (rTail (M + 1))) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness jointly inhabiting `W_-` (Medvedev) and `W_+` (Weihrauch). -/\ntheorem medvedev_vs_weihrauch_split_inhabited :\n    let P : MassProb Bool := fun b => b = true\n    let Q : MassProb Bool := fun b => b = false\n    (MedvedevLe P (medJoin Q P) \u2194 MedvedevLe (medResidual Q P) P) \u2227\n    (ScottWeihrauchLe lpo1 (scottProd lpo1 lpo1) \u2227\n      \u00ac ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1) \u2227\n    (\u00ac ContDiscLe \u2227 ContCoprodLe (rTail 0) \u2227 \u00ac EquivLe (rTail 0) (rTail 1)) := by\n  have hM := medvedev_brouwerian_residual_and_meet.{0, 0, 0}\n    (fun b : Bool => b = true) (fun b : Bool => b = false) (fun b : Bool => b = true)\n    (fun b : Bool => b = true) (fun b : Bool => b = false)\n  have hW := weihrauch_lpo_nonidempotent\n  have hH := higuchi_pauly_nonbrouwerian_residuum\n  exact \u27e8hM.1, \u27e8hW.1, hW.2.2.2.2\u27e9, \u27e8hH.1, (hH.2.1 0).1, (hH.2.1 0).2.2\u27e9\u27e9\n"
+    },
+    {
+      "id": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Godel, de Paiva, Kohlenbach, Shulman, Higuchi-Pauly, Sorbi, Kihara, and Maschio-Trotta",
+      "chapter": "ch02",
+      "section": "2.3",
+      "seq_order": 260,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79",
+      "body_hash": "89c14063e76e580ee1040fcdc2634ce23a82a235b9b76a25fb4a6fdcaf2896c9",
+      "grounding_hash": "98ed4e9ef276224ace47f5cab76fe314d7cdf2581bd866461788caebede0c9ed",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/claim_shulman_kohlenbach_higuchi_pauly_dialectica_weihrauch.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a72.1-2.3 across ten references: G\u00f6del (1958, Dialectica functional interpretation), de Paiva (1989, Dialectica categories), Kohlenbach (2008, Applied Proof Theory and proof mining), Shulman (2020, 2-Chu-Dialectica construction), Barbarossa-Powell (2025, Dialectica unwinding and proof mining), Higuchi-Pauly (2013, non-Brouwerian Weihrauch lattice), Brattka-Gherardi-Pauly (2021, Weihrauch complexity survey), Sorbi (1996, Brouwerian Medvedev lattice), Kihara (2023, LTT(Eff) and extended Weihrauch degrees), and Maschio-Trotta (2026, extended Weihrauch tripos eW).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 2.1: Overlap 1-Cocycles and 2-Chu-Dialectica Internal Homs in eW and LTT(Eff)",
+      "chapter": "ch02",
+      "section": "2.4",
+      "seq_order": 270,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f",
+      "body_hash": "0673e8c62c44e22e9f368623e974fdd93ab0ea3ac8ab530c54c241c0de30d186",
+      "grounding_hash": "7882e6e7f70ba905225c8e9c6be2c819d14e90f37f452ceba4f34f01584a77a8",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/prob_extended_weihrauch_tripos_2chu_cocycle_classification.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 2.1: Inside Maschio-Trotta's extended Weihrauch tripos eW and Kihara's Lawvere-Tierney topology lattice LTT(Eff), classify which non-open Pi_2-subtopos covers carry non-coboundary Cech overlap 1-cocycles eta_{12} in H^1(U, Aut) and determine when the 2-Chu-Dialectica internal hom [B, D] descends across non-trivial automorphism sheaves without introducing explicit Medvedev program-selector tags. Chapter 2 resolves finite model-site gluing, local-gauge rigidity on {m021, m022, m033}, constructive tensor-hom currying, and an equivariant Higuchi-Pauly non-Brouwerian residuum; the full realizability-topos classification over eW and LTT(Eff) remains open.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 2.1: Chapter 2 & Part I Closing Ledger \u2014 Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Split",
+      "chapter": "ch02",
+      "section": "2.4",
+      "seq_order": 280,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "8661e8c671fc39aa7cab779b4936e20fb24a1fca68af14ebc9bd454eab03adb2",
+      "body_hash": "8d79b54058f938ed8209aad5d2170a65bc486f696ba5e0adf5c537f73e8573cd",
+      "grounding_hash": "1578b3634cd10e88c533fb6bb811cd1b6be1f84cca0b7004a6844ec74bcd1834",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch02/tab_ch02_cocycle_dialectica_weihrauch_ledger.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -1100,8 +1499,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1129,8 +1528,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1187,8 +1586,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1201,7 +1600,7 @@
       "kind": "pub_target",
       "is_core": false,
       "cohort": "Publication Sink",
-      "title": "Publication Sink: Standalone Chapter 1 Course Pack PDF",
+      "title": "Publication Sink: Standalone Chapter 1 & Chapter 2 Course Pack PDFs",
       "chapter": "ch00",
       "section": "PUB.5",
       "seq_order": 905,
@@ -1213,7 +1612,7 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "da951dc4773de60ad2656c6177eac8f09328bd30359ce326269c41c61fd080f7",
+      "spec_hash": "b5efb90c462880dc58a89f2a37ddee8b96c0078304a4dadbe2cd845e71d2536c",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "taint_status": "CLEAN",
@@ -1352,6 +1751,12 @@
       "metadata": {}
     },
     {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:def:pretopos-witness-bundle-and-truncation",
       "fiber": "curriculum",
@@ -1394,6 +1799,12 @@
       "metadata": {}
     },
     {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch02:def:two-chu-dialectica-witness-system",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
       "dst": "ch01:prose:ch01-truncation-and-transparency-synthesis",
       "fiber": "curriculum",
@@ -1414,6 +1825,12 @@
     {
       "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -1496,6 +1913,18 @@
       "metadata": {}
     },
     {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
       "dst": "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
       "fiber": "curriculum",
@@ -1576,6 +2005,138 @@
     {
       "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "dst": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "dst": "pub:pdf:course-packs",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -1604,6 +2165,30 @@
       "metadata": {}
     },
     {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch01:def:upper-set-residuum-quantale",
       "fiber": "curriculum",
@@ -1622,6 +2207,12 @@
       "metadata": {}
     },
     {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
@@ -1636,6 +2227,12 @@
     {
       "src": "ch01:def:pretopos-witness-bundle-and-truncation",
       "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -1689,6 +2286,12 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch02:def:two-chu-dialectica-witness-system",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -1714,6 +2317,12 @@
     {
       "src": "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
       "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -1760,6 +2369,48 @@
       "metadata": {}
     },
     {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch01:cex:evanescent-residuum-and-pincer-sharpness",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
@@ -1786,6 +2437,12 @@
     {
       "src": "ch01:def:pretopos-witness-bundle-and-truncation",
       "dst": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1828,6 +2485,12 @@
     {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch02:def:two-chu-dialectica-witness-system",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -1845,6 +2508,12 @@
     },
     {
       "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
       "metadata": {}
@@ -1935,6 +2604,18 @@
     },
     {
       "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
       "metadata": {}
@@ -1989,6 +2670,18 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
       "metadata": {}
@@ -2008,6 +2701,108 @@
     {
       "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "dst": "pub:pdf:claims-ledger",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "pub:gh:issues-board",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -2054,6 +2849,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch02-overlap-cocycles-weihrauch",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch03-surjection-connected-conservativity",
       "dst": "plan:ch04-lax-comma-comonadic-scars",
       "fiber": "logical_dep",
@@ -2062,6 +2863,12 @@
     {
       "src": "plan:ch03-surjection-connected-conservativity",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch03-surjection-connected-conservativity",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -2192,6 +2999,30 @@
       "metadata": {}
     },
     {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch01:def:upper-set-residuum-quantale",
       "fiber": "logical_dep",
@@ -2200,6 +3031,12 @@
     {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch01:prose:vol3-2crm-overture-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -2340,6 +3177,14 @@
       }
     },
     {
+      "src": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+      }
+    },
+    {
       "src": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
       "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "fiber": "notation",
@@ -2364,11 +3209,203 @@
       }
     },
     {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      }
+    },
+    {
       "src": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "dst": "ch01:tab:ch01-complete-witness-quantale-atlas",
       "fiber": "notation",
       "metadata": {
         "ref_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+      }
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+      }
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+      }
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:def:two-chu-dialectica-witness-system"
+      }
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:def:two-chu-dialectica-witness-system"
+      }
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+      }
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+      }
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+      }
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+      }
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+      }
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+      }
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+      }
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "chu-dial"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:def:two-chu-dialectica-witness-system",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "chu-dial"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "aut-sheaf"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "overlap-cocycle"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "aut-sheaf"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "aut-sheaf"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "overlap-cocycle"
+      }
+    },
+    {
+      "src": "sym:cocycle-dialectica",
+      "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "medvedev"
       }
     },
     {
@@ -2444,11 +3481,43 @@
       }
     },
     {
+      "src": "sym:witness-quantale",
+      "dst": "ch02:def:two-chu-dialectica-witness-system",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "up-quantale"
+      }
+    },
+    {
+      "src": "sym:witness-quantale",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "ext-t0"
+      }
+    },
+    {
       "src": "vol1:def:residuum",
       "dst": "ch01:prose:vol3-2crm-overture-roadmap",
       "fiber": "notation",
       "metadata": {
         "ref_id": "vol1:def:residuum"
+      }
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:claim:kihara-ew-weihrauch-ltt-duality"
+      }
+    },
+    {
+      "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:claim:kihara-ew-weihrauch-ltt-duality"
       }
     },
     {
@@ -2854,6 +3923,177 @@
         "locked_spec_hash": "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f",
         "scope_note": "Front-door summary of upper-set quantale residuation, Kan bound, and non-Booleanness"
       }
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79",
+        "scope_note": "Roadmap summary of Dialectica and Weihrauch literature grounding"
+      }
+    },
+    {
+      "src": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79",
+        "scope_note": "Table 2.1 row for Chapter 2 literature grounding"
+      }
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51",
+        "scope_note": "Roadmap summary of 2-Chu-Dialectica witness system and WitnessCat enrichment"
+      }
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51",
+        "scope_note": "Table 2.1 row for 2-Chu-Dialectica witness system"
+      }
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51",
+        "scope_note": "Front-door summary of 2-Chu-Dialectica witness objects and quantale enrichment"
+      }
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b",
+        "scope_note": "Roadmap summary of two-cover local gauge sheaf, overlap 1-cocycle, and coboundary"
+      }
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b",
+        "scope_note": "Table 2.1 row for two-cover overlap 1-cocycle and coboundary definitions"
+      }
+    },
+    {
+      "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b",
+        "scope_note": "Front-door summary of two-cover local gauge sheaf, overlap 1-cocycle, and coboundary"
+      }
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f",
+        "scope_note": "Roadmap summary of Open Problem 2.1"
+      }
+    },
+    {
+      "src": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f",
+        "scope_note": "Table 2.1 row for Open Problem 2.1"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921",
+        "scope_note": "Roadmap summary of Dialectica tensor-hom adjunction and contraction cost dichotomy"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921",
+        "scope_note": "Table 2.1 row for Dialectica tensor-hom adjunction and contraction cost"
+      }
+    },
+    {
+      "src": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921",
+        "scope_note": "Front-door summary of Dialectica tensor-hom adjunction and contraction cost dichotomy"
+      }
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525",
+        "scope_note": "Roadmap summary of gluing iff coboundary and Russell-sock local-gauge rigidity"
+      }
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525",
+        "scope_note": "Table 2.1 row for gluing exactness and Russell-sock local-gauge rigidity"
+      }
+    },
+    {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525",
+        "scope_note": "Front-door summary of two-cover gluing exactness and Russell-sock local-gauge rigidity"
+      }
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
+        "scope_note": "Roadmap summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+      }
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
+        "scope_note": "Table 2.1 row for Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+      }
+    },
+    {
+      "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
+        "scope_note": "Front-door summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+      }
     }
   ],
   "work_items": [
@@ -2926,25 +4166,37 @@
     },
     {
       "id": "plan:ch02-overlap-cocycles-weihrauch",
-      "title": "Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
+      "title": "Chapter 2: Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Tagging Bifurcation",
       "seq_order": 3,
       "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
       "milestone_num": 2,
       "slice_code": "Ch. 2",
       "target_modules": [
-        "HomotopyCRM.Vol3.OverlapCocyclesWeihrauch"
+        "HomotopyCRM.Vol3.OverlapCocycleObstruction",
+        "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding",
+        "HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation"
       ],
       "deliverable_nodes": [
-        "ch02:thm:cech-overlap-cocycle-weihrauch-split"
+        "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+        "sym:cocycle-dialectica",
+        "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+        "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+        "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+        "ch02:def:two-chu-dialectica-witness-system",
+        "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+        "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+        "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+        "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+        "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
       ],
       "guardrails": [
         "weihrauch_vs_medvedev_tagging",
         "geometric_1crm_principality_vs_2crm_pi3"
       ],
-      "summary": "North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls).",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 1
+      "summary": "North Stars I, II, & V (Part I Complete, \u00a7\u00a72.1-2.4): two-cover Cech overlap 1-cocycles and Russell-sock local-gauge rigidity, 2-Chu-Dialectica tensor-hom adjunction and contraction cost dichotomy, Medvedev Brouwerian residual vs. Weihrauch non-idempotence and Higuchi-Pauly split, literature grounding, Open Problem 2.1, and Course Pack #2 ledger.",
+      "status": "VERIFIED",
+      "verified_deliverables": 11,
+      "total_deliverables": 11
     },
     {
       "id": "plan:ch03-surjection-connected-conservativity",
@@ -2963,7 +4215,7 @@
         "nonopen_pi2_joins_vs_etale_giraud"
       ],
       "summary": "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent.",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -3105,8 +4357,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "7758314ebde5e7834ceae1ec3f62eb58a30a4b6d4a4c606017645b664b8d6494",
-      "pub_status": "CLEAN",
+      "cone_hash": "a31315eeb832bb1950884c51a6ac0a55066ed551f6f3fb33ad3dc1ea6a920442",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -3114,8 +4366,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "17399704c872fd282f1e36118cf1e5d9210d8ad1c2397c483ef806abe98422b1",
-      "pub_status": "CLEAN",
+      "cone_hash": "86578f3fb534492fd5685e839624fa586c8f18f25615cbcdc4bd818df19d3da2",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -3134,7 +4386,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "075d978dca582d64394e31316f6aaea4ed2236bb3c60bf75356a3b69adb4792c",
+      "cone_hash": "4bf3ad928e9b2ad9568cc1bfc71e8652559383f9646b7650c4a6558e00ae8927",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -3145,21 +4397,22 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "8ae9a545ccad3d967617771d627a16494ecaec2440e9e3ee6dcbbac7ef535d9e",
-      "pub_status": "CLEAN",
+      "cone_hash": "1dc848593092a31266e9ee0eddd89228fc21ea91923639eaffa458a7f060ded7",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
     },
     {
       "id": "pub:pdf:course-packs",
-      "title": "Publication Sink: Standalone Chapter 1 Course Pack PDF",
+      "title": "Publication Sink: Standalone Chapter 1 & Chapter 2 Course Pack PDFs",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "91592ee72727fea3e1bd70570bc5b3b96f76398cd7ea2aa35d251e20fdc6688a",
+      "cone_hash": "628f72995a8d49353e221519967fe45f6aa6ea60aa45dfcb3b920ef03d784cd6",
       "pub_status": "CLEAN",
       "published_paths": [
-        "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+        "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
+        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
       ]
     },
     {
@@ -3167,7 +4420,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "8270dedc347708cc961c5fb4cfc56ec44f2981f6cfb1a5c0632c1381b10d2ade",
+      "cone_hash": "a61fbfebb9d02303a58cafe518ab06c9d1fcb98ffee2835469bfeaae68397913",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -3176,7 +4429,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "fc90504b9e5e896b37ea75b9332f70be23ce1c201627d191a539cc318e6e85da",
+      "cone_hash": "9212c870872519e3663a8911bc7c82c8831d708e7b342d752ea70904714311e7",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -3721,14 +4974,389 @@
       "decl": "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
       "node_id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
       "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.DialObj",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.DialValidAt",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.DialWire",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.compDialWire",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialResiduum",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialWitnessCat",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialWitnessCat_basic_laws",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.idDialWire",
+      "node_id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.IsOverlapCoboundary",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalEquivSection",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalEquivSection.inv_cov",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalGauge",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LocalGauge.inv_cov",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.OverlapCover",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.UnionCover",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.compGauge",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.idGauge",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.invGauge",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.overlapCocycle",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.overlapCocycle_gauge_laws",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.twistEquivSection",
+      "node_id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.FlatBool",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.curryDialWire",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diagContractionWire",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialInternalHom",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialTensor",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialectica_contraction_dichotomy",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.equivArena",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instPreorderFlatBool",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.uncurryDialWire",
+      "node_id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockCoverS1",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockCoverS1Drop",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockCoverS2",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockEquivId",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockEquivSwap",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sockEquivSwapDrop",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary",
+      "node_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ContCoprodLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ContDiscLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.EquivLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.EquivProb",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.IsContToSum",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.MassProb",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.MedvedevLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.OnePtNat",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ScottWeihrauch",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ScottWeihrauchLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SymGrp",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.TailDom",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.classify2Bits",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.coprodProb",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.fInf",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.gDisc",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.indicatorFlip",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.lpo1",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.medJoin",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.medMeet",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.medResidual",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.rTail",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.scottProd",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sierpLe",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
+      "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "lean_decl"
     }
   ],
   "symbols": [
+    {
+      "macro_key": "aut-sheaf",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
+      "description": "Sheaf of fiberwise covariant witness automorphisms (local gauge group)"
+    },
+    {
+      "macro_key": "cech-h1",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\check{H}^1}",
+      "description": "First Cech non-abelian cohomology set of overlap transition cocycles"
+    },
+    {
+      "macro_key": "chu-dial",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\mathbf{Dial}_{2\\text{-}\\mathrm{Chu}}}",
+      "description": "Shulman's 2-Chu-Dialectica category of witness-challenge pairings"
+    },
     {
       "macro_key": "ext-t0",
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{\\mathrm{Ext}(T_0)}",
       "description": "Lattice of admissible oracle/theory extensions of T_0"
+    },
+    {
+      "macro_key": "medvedev",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\mathfrak{M}}",
+      "description": "Index-tagged Brouwerian Medvedev mass-problem lattice"
+    },
+    {
+      "macro_key": "overlap-cocycle",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\eta_{12}}",
+      "description": "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2"
     },
     {
       "macro_key": "pt-t0",
@@ -3759,6 +5387,12 @@
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{\\mathcal{U}(\\mathrm{Ext}(T_0))}",
       "description": "Upper-set residuum quantale over Ext(T_0) ordered by reverse inclusion"
+    },
+    {
+      "macro_key": "weihrauch",
+      "node_id": "sym:cocycle-dialectica",
+      "latex": "\\ensuremath{\\mathcal{W}}",
+      "description": "Untagged single-call Weihrauch reducibility lattice"
     }
   ],
   "guardrails": [
@@ -3838,9 +5472,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Chapter 1 Complete (\u00a7\u00a71.1\u20131.4): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
+      "description": "Volume III Part I Complete (Chapters 1\u20132): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles and gauge rigidity, 2-Chu-Dialectica pairings, Weihrauch-Medvedev tagging split, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 505.9
+      "size_kb": 564.9
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -3848,7 +5482,7 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 315.9
+      "size_kb": 323.1
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
@@ -3857,6 +5491,14 @@
       "description": "Complete Chapter 1 (\u00a7\u00a71.1\u20131.4) curriculum-cone extract terminating at Table 1.2 (Complete Witness-Quantale Atlas).",
       "available": true,
       "size_kb": 481.6
+    },
+    {
+      "filename": "course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+      "href": "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+      "label": "Standalone Ch. 2 Course Pack",
+      "description": "Chapter 2 (\u00a7\u00a72.1\u20132.4) curriculum-cone extract terminating at Table 2.1 (Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Ledger).",
+      "available": true,
+      "size_kb": 470.7
     }
   ],
   "kernel_tomography": {
@@ -3932,14 +5574,49 @@
         "id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
         "choice_skolem_signatures": [],
         "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch02:def:two-chu-dialectica-witness-system",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 10
+    "audited_mathlib_nodes": 15
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 2,
+    "grid_count": 3,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -4513,6 +6190,288 @@
                 "refuted_candidates": [
                   "SubtermM1"
                 ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch02_cocycle_dialectica_weihrauch_grid",
+        "title": "Chapter 2 Calibration Grid #3: Overlap 1-Cocycles, Local Gauge Rigidity, 2-Chu-Dialectica, & Weihrauch-Medvedev Split",
+        "chapter": "ch02",
+        "file_path": "nodes/matrices/ch02_cocycle_dialectica_weihrauch_grid.toml",
+        "grid_hash": "0ee2a1aca6520379e5389ebb4cf73330438e48be8e8f40d5abe7c5f819ca8a0f",
+        "probes": [
+          {
+            "id": "NonEmptyOverlapLocus",
+            "label": "Non-Empty Cover Overlap Locus (S_1 \u2229 S_2 \u2260 \u2205)"
+          },
+          {
+            "id": "NontrivialOverlapAut",
+            "label": "Nontrivial Overlap Automorphism Fiber (|Aut| \u2265 2)"
+          },
+          {
+            "id": "CoboundaryTrivialCocycle",
+            "label": "Transition Cocycle Splits as a 1-Coboundary"
+          },
+          {
+            "id": "SelectorBitFreeReductions",
+            "label": "Selector-Bit-Free (Untagged) Reductions"
+          },
+          {
+            "id": "BrouwerianResidualExists",
+            "label": "Brouwerian Heyting Residual Exists"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "OpenClopenTaggedCover",
+            "k_ast": 1,
+            "label": "Disjoint Bool-Tagged Clopen Cover",
+            "sat": [
+              "CoboundaryTrivialCocycle",
+              "BrouwerianResidualExists"
+            ]
+          },
+          {
+            "id": "UntaggedDisjointPi2Cover",
+            "k_ast": 1,
+            "label": "Untagged Disjoint Pi_2 Cover (S_1 \u2229 S_2 = \u2205)",
+            "sat": [
+              "CoboundaryTrivialCocycle",
+              "SelectorBitFreeReductions",
+              "BrouwerianResidualExists"
+            ]
+          },
+          {
+            "id": "RigidOverlapWitnessCover",
+            "k_ast": 1,
+            "label": "Overlapping Cover with Rigid Target Fibers (Aut = {1})",
+            "sat": [
+              "NonEmptyOverlapLocus",
+              "CoboundaryTrivialCocycle",
+              "SelectorBitFreeReductions",
+              "BrouwerianResidualExists"
+            ]
+          },
+          {
+            "id": "CoboundaryGluedWitnessCover",
+            "k_ast": 2,
+            "label": "Overlapping Untagged Cover with Split 1-Coboundary Cocycle",
+            "sat": [
+              "NonEmptyOverlapLocus",
+              "NontrivialOverlapAut",
+              "CoboundaryTrivialCocycle",
+              "SelectorBitFreeReductions"
+            ]
+          },
+          {
+            "id": "RussellSockNonCoboundaryCover",
+            "k_ast": 2,
+            "label": "Russell-Sock Non-Coboundary Cover ({F_swap, F_id} on M_{0,2,2})",
+            "sat": [
+              "NonEmptyOverlapLocus",
+              "NontrivialOverlapAut",
+              "SelectorBitFreeReductions"
+            ]
+          },
+          {
+            "id": "MedvedevTaggedMassProblems",
+            "k_ast": 2,
+            "label": "Index-Tagged Medvedev Mass-Problem Lattice",
+            "sat": [
+              "NonEmptyOverlapLocus",
+              "NontrivialOverlapAut",
+              "CoboundaryTrivialCocycle",
+              "BrouwerianResidualExists"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "OpenClopenTaggedCover",
+            "label": "Disjoint Bool-Tagged Clopen Cover",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_brouwerian_to_selector_free"
+            ]
+          },
+          {
+            "touchstone_id": "CoboundaryGluedWitnessCover",
+            "label": "Overlapping Untagged Cover with Split 1-Coboundary Cocycle",
+            "minimal_cuts": 2,
+            "k_ast": 2,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_selector_free_to_brouwerian",
+              "imp_coboundary_to_brouwerian"
+            ]
+          },
+          {
+            "touchstone_id": "RussellSockNonCoboundaryCover",
+            "label": "Russell-Sock Non-Coboundary Cover ({F_swap, F_id} on M_{0,2,2})",
+            "minimal_cuts": 2,
+            "k_ast": 2,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_overlap_aut_to_coboundary",
+              "imp_selector_free_to_brouwerian"
+            ]
+          },
+          {
+            "touchstone_id": "MedvedevTaggedMassProblems",
+            "label": "Index-Tagged Medvedev Mass-Problem Lattice",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_brouwerian_to_selector_free"
+            ]
+          },
+          {
+            "touchstone_id": "RigidOverlapWitnessCover",
+            "label": "Overlapping Cover with Rigid Target Fibers (Aut = {1})",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "UntaggedDisjointPi2Cover",
+            "label": "Untagged Disjoint Pi_2 Cover (S_1 \u2229 S_2 = \u2205)",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_overlap_aut_to_coboundary",
+            "premises": [
+              "NonEmptyOverlapLocus",
+              "NontrivialOverlapAut"
+            ],
+            "conclusion": "CoboundaryTrivialCocycle",
+            "description": "Russell-sock non-coboundary cover separates nontrivial overlap automorphisms from coboundary splitting",
+            "core_K": [
+              "CoboundaryGluedWitnessCover",
+              "MedvedevTaggedMassProblems"
+            ],
+            "defects_W": [
+              "RussellSockNonCoboundaryCover"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "RussellSockNonCoboundaryCover",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_selector_free_to_brouwerian",
+            "premises": [
+              "SelectorBitFreeReductions"
+            ],
+            "conclusion": "BrouwerianResidualExists",
+            "description": "Coboundary-glued and Russell-sock untagged covers separate selector-free reductions from Brouwerian residual existence",
+            "core_K": [
+              "UntaggedDisjointPi2Cover",
+              "RigidOverlapWitnessCover"
+            ],
+            "defects_W": [
+              "CoboundaryGluedWitnessCover",
+              "RussellSockNonCoboundaryCover"
+            ],
+            "valid_candidate_probes": [
+              "CoboundaryTrivialCocycle"
+            ],
+            "hyperedges": [
+              {
+                "defect": "CoboundaryGluedWitnessCover",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "RussellSockNonCoboundaryCover",
+                "refuted_candidates": [
+                  "CoboundaryTrivialCocycle"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_coboundary_to_brouwerian",
+            "premises": [
+              "CoboundaryTrivialCocycle"
+            ],
+            "conclusion": "BrouwerianResidualExists",
+            "description": "Coboundary-glued untagged witness covers satisfy 1-coboundary triviality without admitting a Brouwerian residual",
+            "core_K": [
+              "OpenClopenTaggedCover",
+              "UntaggedDisjointPi2Cover",
+              "RigidOverlapWitnessCover",
+              "MedvedevTaggedMassProblems"
+            ],
+            "defects_W": [
+              "CoboundaryGluedWitnessCover"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "CoboundaryGluedWitnessCover",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_brouwerian_to_selector_free",
+            "premises": [
+              "BrouwerianResidualExists"
+            ],
+            "conclusion": "SelectorBitFreeReductions",
+            "description": "Bool-tagged clopen covers and Medvedev tagged mass problems admit Brouwerian residuals using explicit selector bits",
+            "core_K": [
+              "UntaggedDisjointPi2Cover",
+              "RigidOverlapWitnessCover"
+            ],
+            "defects_W": [
+              "OpenClopenTaggedCover",
+              "MedvedevTaggedMassProblems"
+            ],
+            "valid_candidate_probes": [
+              "CoboundaryTrivialCocycle"
+            ],
+            "hyperedges": [
+              {
+                "defect": "OpenClopenTaggedCover",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "MedvedevTaggedMassProblems",
+                "refuted_candidates": []
               }
             ],
             "prime_transversals": [],

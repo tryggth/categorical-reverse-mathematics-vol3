@@ -35,14 +35,38 @@
         "none": 9
       },
       "theme": "Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes"
+    },
+    "ch02": {
+      "axes": [
+        "two_crm"
+      ],
+      "node_count": 11,
+      "node_ids": [
+        "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+        "sym:cocycle-dialectica",
+        "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+        "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+        "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+        "ch02:def:two-chu-dialectica-witness-system",
+        "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+        "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+        "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+        "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+        "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+      ],
+      "strata": {
+        "emerald": 5,
+        "none": 6
+      },
+      "theme": "Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation"
     }
   },
   "counts": {
-    "core_nodes": 21,
+    "core_nodes": 32,
     "guardrails": 10,
-    "owned_declarations": 108,
-    "symbols": 6,
-    "touchstone_grids": 2
+    "owned_declarations": 177,
+    "symbols": 12,
+    "touchstone_grids": 3
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -123,10 +147,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 1",
+    "phase": "Phase 2",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.2.0-ch01",
+    "version": "0.3.0-ch02",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -134,15 +158,45 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "emerald": 12,
-    "none": 9
+    "emerald": 17,
+    "none": 15
   },
   "symbols": [
+    {
+      "description": "Sheaf of fiberwise covariant witness automorphisms (local gauge group)",
+      "key": "aut-sheaf",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
+      "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "First Cech non-abelian cohomology set of overlap transition cocycles",
+      "key": "cech-h1",
+      "latex": "\\ensuremath{\\check{H}^1}",
+      "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Shulman's 2-Chu-Dialectica category of witness-challenge pairings",
+      "key": "chu-dial",
+      "latex": "\\ensuremath{\\mathbf{Dial}_{2\\text{-}\\mathrm{Chu}}}",
+      "node_id": "sym:cocycle-dialectica"
+    },
     {
       "description": "Lattice of admissible oracle/theory extensions of T_0",
       "key": "ext-t0",
       "latex": "\\ensuremath{\\mathrm{Ext}(T_0)}",
       "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Index-tagged Brouwerian Medvedev mass-problem lattice",
+      "key": "medvedev",
+      "latex": "\\ensuremath{\\mathfrak{M}}",
+      "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2",
+      "key": "overlap-cocycle",
+      "latex": "\\ensuremath{\\eta_{12}}",
+      "node_id": "sym:cocycle-dialectica"
     },
     {
       "description": "Category of proof-translation / witness theories over base T_0",
@@ -173,6 +227,12 @@
       "key": "up-quantale",
       "latex": "\\ensuremath{\\mathcal{U}(\\mathrm{Ext}(T_0))}",
       "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Untagged single-call Weihrauch reducibility lattice",
+      "key": "weihrauch",
+      "latex": "\\ensuremath{\\mathcal{W}}",
+      "node_id": "sym:cocycle-dialectica"
     }
   ]
 }
