@@ -17,7 +17,7 @@
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol2_pinned_head": "f014d4ef",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
-    "lean_export_commit": "111b607f2698638da0aa06ca356fb2795c94b9d4"
+    "lean_export_commit": "a56ec25bbc5024d9fd8f95a32e8c2f1b92386f03"
   },
   "metrics": {
     "total_nodes": 38,
@@ -31,7 +31,7 @@
       "PLANNED": 7
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 4,
+    "pub_targets_clean": 7,
     "total_edges": 229,
     "edges_by_fiber": {
       "curriculum": 56,
@@ -1100,8 +1100,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1129,8 +1129,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1187,8 +1187,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -3106,7 +3106,7 @@
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "cone_hash": "7758314ebde5e7834ceae1ec3f62eb58a30a4b6d4a4c606017645b664b8d6494",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": []
     },
     {
@@ -3115,7 +3115,7 @@
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "cone_hash": "17399704c872fd282f1e36118cf1e5d9210d8ad1c2397c483ef806abe98422b1",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -3146,7 +3146,7 @@
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "cone_hash": "8ae9a545ccad3d967617771d627a16494ecaec2440e9e3ee6dcbbac7ef535d9e",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
