@@ -37,6 +37,12 @@ CHAPTER_HEADERS = {
         r"\chapterepigraph{A proof is not only a certificate of truth; it is a carrier of cohomological and quantitative structure.}{Volume~III Leitmotiv}",
         "",
     ],
+    "ch02": [
+        r"\part*{Part I: Witness Quantales, Overlap Cocycles, and Functional Unwinding}",
+        r"\chapter{Overlap \texorpdfstring{$1$}{1}-Cocycles on \texorpdfstring{$\Pi_2$}{Pi\_2}-Subtoposes, \texorpdfstring{$2$}{2}-Chu--Dialectica Pairings, and the Weihrauch--Medvedev Bifurcation}\label{ch:overlap-cocycles-dialectica}",
+        r"\chapterepigraph{Where local translations meet without a selector bit, the obstruction is a cocycle, the unwinding is a pairing, and the residuum refuses a minimum.}{Part~I Closing Leitmotiv}",
+        "",
+    ],
 }
 
 SECTION_TITLES = {
@@ -55,6 +61,22 @@ SECTION_TITLES = {
     "1.4": (
         "Open Problem 1.1, Chapter 1 Synthesis, and Complete Witness-Quantale Atlas",
         "sec:ch01-synthesis-atlas",
+    ),
+    "2.1": (
+        r"Two-Cover \texorpdfstring{\v{C}ech}{Cech} Overlap \texorpdfstring{$1$}{1}-Cocycles and Local Gauge Rigidity",
+        "sec:ch02-overlap-cocycles",
+    ),
+    "2.2": (
+        r"\texorpdfstring{$2$}{2}-Chu--Dialectica Witness Systems, Currying, and Contraction Cost",
+        "sec:ch02-two-chu-dialectica",
+    ),
+    "2.3": (
+        r"The Weihrauch--Medvedev Tagging Bifurcation and Literature Grounding",
+        "sec:ch02-weihrauch-medvedev-split",
+    ),
+    "2.4": (
+        r"Open Problem 2.1 and Chapter 2 Closing Ledger",
+        "sec:ch02-open-problem-and-ledger",
     ),
 }
 

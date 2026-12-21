@@ -1,0 +1,94 @@
+id = "ch02:prose:part1-ch02-cocycle-dialectica-roadmap"
+kind = "prose_block"
+title = "Chapter 2 Roadmap: Overlap 1-Cocycles, 2-Chu-Dialectica Pairings, and the Weihrauch-Medvedev Split"
+chapter = "ch02"
+section = "2.1"
+seq_order = 208
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "shulman2020_chu_dialectica",
+  "higuchi_pauly2013",
+  "sorbi1996_medvedev",
+  "kihara2023_ltt",
+  "maschio_trotta2026"
+]
+
+[body]
+index_entries = [
+  "Overlap 1-cocycle!Chapter 2 roadmap",
+  "2-Chu-Dialectica!Chapter 2 roadmap"
+]
+tex = """
+Chapter~2 completes \\textbf{Part~I} under \\textbf{North Stars~I, II, and~V}, lifting Chapter~1's three-route Russell-sock Pareto antichain ({{ref:ch01:thm:principality-iff-meet-closure-and-three-antichain}}, {{ref:ch01:thm:hilbert24-truncation-uniqueness-dichotomy}}) and the pinned Volume~II duality contract ({{ref:vol2:claim:kihara-ew-weihrauch-ltt-duality}})~\\cite{kihara2023_ltt,maschio_trotta2026} into three constructive, zero-axiom Lean~4 modules:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\emph{\\v{C}ech overlap $1$-cocycles and local gauge rigidity (\\S 2.1):} Definition~{{ref:ch02:def:two-cover-overlap-cocycle-and-coboundary}} builds the local gauge sheaf {{sym:aut-sheaf}}, local covariant equivalence sections, the two-cover transition cocycle {{sym:overlap-cocycle}}, and the $1$-coboundary triviality predicate underlying {{sym:cech-h1}}. Theorem~{{ref:ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction}} proves exact two-cover gluing iff coboundary triviality, establishes left and right local-gauge rigidity on $\\{\\mathcal{M}_{0,2,1}, \\mathcal{M}_{0,2,2}\\}$ and $\\{\\mathcal{M}_{0,2,2}, \\mathcal{M}_{0,3,3}\\}$ forcing a non-coboundary swap obstruction ($W_+$), and verifies both the restricted coboundary control and disjoint-cover control ($W_-$).
+  \\item \\emph{$2$-Chu--Dialectica pairings and contraction cost (\\S 2.2):} Definition~{{ref:ch02:def:two-chu-dialectica-witness-system}} equips witness-challenge pairings {{sym:chu-dial}}~\\cite{shulman2020_chu_dialectica} with Kripke-monotone validity and assembles them into a \\texttt{WitnessCat} over {{sym:ext-t0}}. Theorem~{{ref:ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost}} proves the monoidal-closed tensor--hom currying equivalence constructively and splits diagonal contraction $A \\to A \\otimes A$ into decidable challenge backpropagation ($W_-$) versus equivariant and undecided-base obstructions ($W_+$).
+  \\item \\emph{Weihrauch--Medvedev tagging bifurcation (\\S 2.3):} Theorem~{{ref:ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split}} proves the Brouwerian residual and tagged binary meet laws in {{sym:medvedev}} ($W_-$)~\\cite{sorbi1996_medvedev}, single-call resource non-idempotence $\\mathrm{LPO}_1 <_W \\mathrm{LPO}_1 \\times_W \\mathrm{LPO}_1$ in {{sym:weihrauch}}, and Higuchi--Pauly non-existence of a minimal Weihrauch residuum ($W_+$)~\\cite{higuchi_pauly2013}, grounded alongside Claim~{{ref:ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch}} and closing with Open Problem~2.1 ({{ref:ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification}}) in \\S 2.4.
+\\end{enumerate}
+"""
+
+[edges]
+logical_dep = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+]
+lean_dep = []
+curriculum = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+locked_spec_hash = "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b"
+scope_note = "Roadmap summary of two-cover local gauge sheaf, overlap 1-cocycle, and coboundary"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+locked_spec_hash = "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525"
+scope_note = "Roadmap summary of gluing iff coboundary and Russell-sock local-gauge rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-chu-dialectica-witness-system"
+locked_spec_hash = "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51"
+scope_note = "Roadmap summary of 2-Chu-Dialectica witness system and WitnessCat enrichment"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+locked_spec_hash = "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921"
+scope_note = "Roadmap summary of Dialectica tensor-hom adjunction and contraction cost dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+locked_spec_hash = "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da"
+scope_note = "Roadmap summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+locked_spec_hash = "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79"
+scope_note = "Roadmap summary of Dialectica and Weihrauch literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+locked_spec_hash = "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f"
+scope_note = "Roadmap summary of Open Problem 2.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+purpose = "Chapter 2 roadmap locked to §2.1 gluing and cocycle obstruction spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+purpose = "Chapter 2 roadmap locked to §2.3 Weihrauch-Medvedev split spec hash"

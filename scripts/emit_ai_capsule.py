@@ -13,6 +13,7 @@ TAR_PATH, HOME_NEEDLE = ROOT / "build/crm_vol3_yoneda_ai_capsule.tar.gz", "/" + 
 FIBERS = ("logical_dep", "lean_dep", "prose_paraphrase", "notation", "curriculum")
 CHAPTER_THEMES = {
     "ch01": "Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes",
+    "ch02": "Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation",
 }
 j_compact = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 j_pretty = lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False) + "\n"

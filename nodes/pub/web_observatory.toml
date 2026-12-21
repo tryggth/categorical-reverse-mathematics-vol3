@@ -45,11 +45,17 @@ outputs = [
 logical_dep = [
   "plan:vol3-p0-bootstrap",
   "plan:ch01-pretopos-witness-pareto",
+  "plan:ch02-overlap-cocycles-weihrauch",
   "ch01:prose:vol3-2crm-overture-roadmap",
   "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
   "ch01:prose:ch01-truncation-and-transparency-synthesis",
-  "ch01:tab:ch01-complete-witness-quantale-atlas"
+  "ch01:tab:ch01-complete-witness-quantale-atlas",
+  "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
 ]
 lean_dep = []
-curriculum = ["ch01:tab:ch01-complete-witness-quantale-atlas"]
+curriculum = [
+  "ch01:tab:ch01-complete-witness-quantale-atlas",
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+]
 prose_paraphrase = []

@@ -1,0 +1,83 @@
+grid_id = "ch02_cocycle_dialectica_weihrauch_grid"
+title = "Chapter 2 Calibration Grid #3: Overlap 1-Cocycles, Local Gauge Rigidity, 2-Chu-Dialectica, & Weihrauch-Medvedev Split"
+chapter = "ch02"
+
+[[probes]]
+id = "NonEmptyOverlapLocus"
+label = "Non-Empty Cover Overlap Locus (S_1 ∩ S_2 ≠ ∅)"
+
+[[probes]]
+id = "NontrivialOverlapAut"
+label = "Nontrivial Overlap Automorphism Fiber (|Aut| ≥ 2)"
+
+[[probes]]
+id = "CoboundaryTrivialCocycle"
+label = "Transition Cocycle Splits as a 1-Coboundary"
+
+[[probes]]
+id = "SelectorBitFreeReductions"
+label = "Selector-Bit-Free (Untagged) Reductions"
+
+[[probes]]
+id = "BrouwerianResidualExists"
+label = "Brouwerian Heyting Residual Exists"
+
+[[touchstones]]
+id = "OpenClopenTaggedCover"
+label = "Disjoint Bool-Tagged Clopen Cover"
+k_ast = 1
+sat = ["CoboundaryTrivialCocycle", "BrouwerianResidualExists"]
+
+[[touchstones]]
+id = "UntaggedDisjointPi2Cover"
+label = "Untagged Disjoint Pi_2 Cover (S_1 ∩ S_2 = ∅)"
+k_ast = 1
+sat = ["CoboundaryTrivialCocycle", "SelectorBitFreeReductions", "BrouwerianResidualExists"]
+
+[[touchstones]]
+id = "RigidOverlapWitnessCover"
+label = "Overlapping Cover with Rigid Target Fibers (Aut = {1})"
+k_ast = 1
+sat = ["NonEmptyOverlapLocus", "CoboundaryTrivialCocycle", "SelectorBitFreeReductions", "BrouwerianResidualExists"]
+
+[[touchstones]]
+id = "CoboundaryGluedWitnessCover"
+label = "Overlapping Untagged Cover with Split 1-Coboundary Cocycle"
+k_ast = 2
+sat = ["NonEmptyOverlapLocus", "NontrivialOverlapAut", "CoboundaryTrivialCocycle", "SelectorBitFreeReductions"]
+
+[[touchstones]]
+id = "RussellSockNonCoboundaryCover"
+label = "Russell-Sock Non-Coboundary Cover ({F_swap, F_id} on M_{0,2,2})"
+k_ast = 2
+sat = ["NonEmptyOverlapLocus", "NontrivialOverlapAut", "SelectorBitFreeReductions"]
+
+[[touchstones]]
+id = "MedvedevTaggedMassProblems"
+label = "Index-Tagged Medvedev Mass-Problem Lattice"
+k_ast = 2
+sat = ["NonEmptyOverlapLocus", "NontrivialOverlapAut", "CoboundaryTrivialCocycle", "BrouwerianResidualExists"]
+
+[[implications]]
+id = "imp_overlap_aut_to_coboundary"
+premises = ["NonEmptyOverlapLocus", "NontrivialOverlapAut"]
+conclusion = "CoboundaryTrivialCocycle"
+description = "Russell-sock non-coboundary cover separates nontrivial overlap automorphisms from coboundary splitting"
+
+[[implications]]
+id = "imp_selector_free_to_brouwerian"
+premises = ["SelectorBitFreeReductions"]
+conclusion = "BrouwerianResidualExists"
+description = "Coboundary-glued and Russell-sock untagged covers separate selector-free reductions from Brouwerian residual existence"
+
+[[implications]]
+id = "imp_coboundary_to_brouwerian"
+premises = ["CoboundaryTrivialCocycle"]
+conclusion = "BrouwerianResidualExists"
+description = "Coboundary-glued untagged witness covers satisfy 1-coboundary triviality without admitting a Brouwerian residual"
+
+[[implications]]
+id = "imp_brouwerian_to_selector_free"
+premises = ["BrouwerianResidualExists"]
+conclusion = "SelectorBitFreeReductions"
+description = "Bool-tagged clopen covers and Medvedev tagged mass problems admit Brouwerian residuals using explicit selector bits"

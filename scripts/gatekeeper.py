@@ -21,7 +21,7 @@ from compile_db import LOCK_PATH, PUB_LOCK_PATH, REPO_ROOT, compile_network
 from emit_lean import emit_all, parse_and_map_lean_diagnostics
 from emit_public_docs import check_docs_fresh
 from emit_tex import BUILD_TEX_DIR, emit_claims_ledger, emit_monograph, load_context, resolve_tex_error
-from slice_course import emit_course_pack
+from slice_course import COURSE_PACKS, emit_course_pack
 
 LOGS_DIR = REPO_ROOT / "logs"
 BUILD_DIR = REPO_ROOT / "build"
@@ -403,17 +403,18 @@ def main() -> int:
         print(f"GATEKEEPER_CHECK_ONLY ok={ok} r1={r1_ok} r2={r2_ok} r3={r3_ok} r4_partial={r4_ok} lean={lean_ok} fence={fence_ok} docs={docs_fresh_ok} ai={ai_capsule_ok}")
         return 0 if ok else 1
 
-    # Full / Publish: emit & compile all 3 Royal Octavo PDFs
+    # Full / Publish: emit & compile all 4 Royal Octavo PDFs
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_monograph(manifest, guardrails, nodes_meta, symbols)
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
-    emit_course_pack("ch01:tab:ch01-complete-witness-quantale-atlas")
-
-    pdfs = {
+    pdfs: dict[str, Any] = {
         "crm_vol3_monograph": compile_pdf("crm_vol3_monograph", "monograph.tex.map.json", run_index=True, require_zero_overfull=True),
         "crm_vol3_claims_ledger": compile_pdf("crm_vol3_claims_ledger", None, run_index=False, require_zero_overfull=True),
-        "course_pack_ch01_witness_quantales_and_atg": compile_pdf("course_pack_ch01_witness_quantales_and_atg", "course_pack_ch01_witness_quantales_and_atg.tex.map.json", run_index=False, require_zero_overfull=True),
     }
+    for pack_tid, pack_cfg in COURSE_PACKS.items():
+        emit_course_pack(pack_tid)
+        stem = pack_cfg["stem"]
+        pdfs[stem] = compile_pdf(stem, f"{stem}.tex.map.json", run_index=False, require_zero_overfull=True)
     all_pdfs_ok = all(p["passed"] for p in pdfs.values())
     r4_ok, r4_report = run_gate_r4_obligation_sieve(tomo_json, pdfs, ai_capsule_ok)
 

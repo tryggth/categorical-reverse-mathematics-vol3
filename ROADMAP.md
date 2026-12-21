@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 1`, `v0.2.0-ch01`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 2`, `v0.3.0-ch02`).
 
-- **Total Slices:** `10` · **VERIFIED:** `2` · **ACTIVE:** `1` · **PLANNED:** `7`
+- **Total Slices:** `10` · **VERIFIED:** `3` · **ACTIVE:** `1` · **PLANNED:** `6`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -16,8 +16,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 |---|---|---|---|---|---|---|
 | 1 | `Phase 0` (`plan:vol3-p0-bootstrap`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `13/13` | `HomotopyCRM.Vol3.UpperSetQuantale`, `HomotopyCRM.Vol3.RobustCutRankTouchstone`, `HomotopyCRM.Vol3.BoundarySharpness` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3`, `atg_preprint_scientific_neutrality` |
 | 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `8/8` | `HomotopyCRM.Vol3.WitnessTruncationBridge`, `HomotopyCRM.Vol3.QuantaleResiduationAndTransparency` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
-| 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
-| 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ConnectedConservativity` | `nonopen_pi2_joins_vs_etale_giraud` |
+| 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.OverlapCocycleObstruction`, `HomotopyCRM.Vol3.TwoChuDialecticaUnwinding`, `HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
+| 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.ConnectedConservativity` | `nonopen_pi2_joins_vs_etale_giraud` |
 | 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
 | 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
 | 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
@@ -39,14 +39,14 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Deliverables:** `ch01:def:pretopos-witness-bundle-and-truncation`, `ch01:thm:hilbert24-truncation-uniqueness-dichotomy`, `ch01:thm:upperset-quantale-residuation-and-kan-lifts`, `ch01:thm:j-transparency-principality-vs-nongeometric-schism`, `ch01:claim:makkai-reyes-nakata-pretopos-transparency`, `ch01:prob:pareto-antichain-width-spectrum-in-pretoposes`, `ch01:prose:ch01-truncation-and-transparency-synthesis`, `ch01:tab:ch01-complete-witness-quantale-atlas`
 - **Scope:** North Stars I & V (Part I, §§1.2-1.4): Hilbert-24 truncation uniqueness dichotomy, subterminal-target collapse boundary, upper-set quantale Heyting residuation and Kan pre-condition bounds, Nakata j-transparency principality vs. non-geometric Omega_5 schism, Open Problem 1.1, and Complete Chapter 1 Atlas.
 
-### 3. Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica (`plan:ch02-overlap-cocycles-weihrauch`)
-- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch`
-- **Deliverables:** `ch02:thm:cech-overlap-cocycle-weihrauch-split`
-- **Scope:** North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls).
+### 3. Chapter 2: Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Tagging Bifurcation (`plan:ch02-overlap-cocycles-weihrauch`)
+- **Status:** `VERIFIED` (`11/11` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.OverlapCocycleObstruction`, `HomotopyCRM.Vol3.TwoChuDialecticaUnwinding`, `HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation`
+- **Deliverables:** `vol2:claim:kihara-ew-weihrauch-ltt-duality`, `sym:cocycle-dialectica`, `ch02:prose:part1-ch02-cocycle-dialectica-roadmap`, `ch02:def:two-cover-overlap-cocycle-and-coboundary`, `ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction`, `ch02:def:two-chu-dialectica-witness-system`, `ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost`, `ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split`, `ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch`, `ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification`, `ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger`
+- **Scope:** North Stars I, II, & V (Part I Complete, §§2.1-2.4): two-cover Cech overlap 1-cocycles and Russell-sock local-gauge rigidity, 2-Chu-Dialectica tensor-hom adjunction and contraction cost dichotomy, Medvedev Brouwerian residual vs. Weihrauch non-idempotence and Higuchi-Pauly split, literature grounding, Open Problem 2.1, and Course Pack #2 ledger.
 
 ### 4. Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity (`plan:ch03-surjection-connected-conservativity`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.ConnectedConservativity`
 - **Deliverables:** `ch03:thm:pi2-glued-join-vs-etale-giraud-descent`
 - **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent.

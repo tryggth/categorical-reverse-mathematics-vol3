@@ -1,6 +1,6 @@
 id = "plan:ch02-overlap-cocycles-weihrauch"
 kind = "work_item"
-title = "Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica"
+title = "Chapter 2: Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Tagging Bifurcation"
 chapter = "ch02"
 section = "2.1"
 seq_order = 3
@@ -13,10 +13,26 @@ stratum = "none"
 milestone = "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding"
 milestone_num = 2
 slice_code = "Ch. 2"
-target_modules = ["HomotopyCRM.Vol3.OverlapCocyclesWeihrauch"]
-deliverable_nodes = ["ch02:thm:cech-overlap-cocycle-weihrauch-split"]
+target_modules = [
+  "HomotopyCRM.Vol3.OverlapCocycleObstruction",
+  "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding",
+  "HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation"
+]
+deliverable_nodes = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "sym:cocycle-dialectica",
+  "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+  "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+  "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+]
 guardrails = ["weihrauch_vs_medvedev_tagging", "geometric_1crm_principality_vs_2crm_pi3"]
-summary = "North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls)."
+summary = "North Stars I, II, & V (Part I Complete, §§2.1-2.4): two-cover Cech overlap 1-cocycles and Russell-sock local-gauge rigidity, 2-Chu-Dialectica tensor-hom adjunction and contraction cost dichotomy, Medvedev Brouwerian residual vs. Weihrauch non-idempotence and Higuchi-Pauly split, literature grounding, Open Problem 2.1, and Course Pack #2 ledger."
 
 [edges]
 logical_dep = ["plan:ch01-pretopos-witness-pareto"]

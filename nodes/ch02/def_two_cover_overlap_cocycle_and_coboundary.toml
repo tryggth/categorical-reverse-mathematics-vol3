@@ -1,0 +1,191 @@
+id = "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+kind = "definition"
+title = "Two-Cover Local Gauge Sheaf, Overlap 1-Cocycle, and 1-Coboundary Triviality"
+chapter = "ch02"
+section = "2.1"
+seq_order = 210
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "breen2006_bitorsors", "moerdijk_vermeulen2000"]
+
+[spec]
+statement = "Over any ModelSite / witness bundle pair B₁, B₂ : WitnessBundle Mod Hom and two-cover subtheories S₁, S₂ : TheoryPred Mod, defines UnionCover S₁ S₂ M := S₁ M ∨ S₂ M, OverlapCover S₁ S₂ M := S₁ M ∧ S₂ M, the local gauge group LocalGauge B S of Hom-covariant fiberwise invertible automorphisms (fwd, inv, left_inv, right_inv, cov) with group operations idGauge, invGauge, compGauge, local covariant equivalence sections LocalEquivSection B₁ B₂ S closed under right gauge twisting twistEquivSection, the transition 1-cocycle overlapCocycle e₁ e₂ : LocalGauge B₁ (OverlapCover S₁ S₂) given by e₂⁻¹ ∘ e₁, and the 1-coboundary predicate IsOverlapCoboundary S₁ S₂ η. Proves constructively (Emerald, 0 axioms) inverse covariance, gauge group laws, and the pointwise cocycle-agreement equivalence."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.OverlapCocycleObstruction"
+imports = ["HomotopyCRM.Vol3.WitnessTruncationBridge"]
+decl_names = [
+  "HomotopyCRM.Vol3.UnionCover",
+  "HomotopyCRM.Vol3.OverlapCover",
+  "HomotopyCRM.Vol3.LocalGauge",
+  "HomotopyCRM.Vol3.LocalGauge.inv_cov",
+  "HomotopyCRM.Vol3.idGauge",
+  "HomotopyCRM.Vol3.invGauge",
+  "HomotopyCRM.Vol3.compGauge",
+  "HomotopyCRM.Vol3.LocalEquivSection",
+  "HomotopyCRM.Vol3.LocalEquivSection.inv_cov",
+  "HomotopyCRM.Vol3.twistEquivSection",
+  "HomotopyCRM.Vol3.overlapCocycle",
+  "HomotopyCRM.Vol3.IsOverlapCoboundary",
+  "HomotopyCRM.Vol3.overlapCocycle_gauge_laws"
+]
+expected_axioms = []
+lean_signature = """
+universe u v w
+/-- Union subtheory cover `S₁ ∪ S₂`. -/
+def UnionCover {Mod : Type u} (S₁ S₂ : TheoryPred Mod) : TheoryPred Mod := fun M => S₁ M ∨ S₂ M
+/-- Overlap subtheory locus `S₁ ∩ S₂`. -/
+def OverlapCover {Mod : Type u} (S₁ S₂ : TheoryPred Mod) : TheoryPred Mod := fun M => S₁ M ∧ S₂ M
+/-- Fiberwise invertible `Hom`-covariant gauge automorphisms of `B` over `S`. -/
+structure LocalGauge {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) where
+  fwd : ∀ M : Mod, S M → B.Fiber M → B.Fiber M
+  inv : ∀ M : Mod, S M → B.Fiber M → B.Fiber M
+  left_inv : ∀ M (hM : S M) (x : B.Fiber M), inv M hM (fwd M hM x) = x
+  right_inv : ∀ M (hM : S M) (x : B.Fiber M), fwd M hM (inv M hM x) = x
+  cov : ∀ {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N) (x : B.Fiber M),
+    B.map φ (fwd M hM x) = fwd N hN (B.map φ x)
+/-- Inverse covariance derived from forward covariance and two-sided inverses. -/
+theorem LocalGauge.inv_cov {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}
+    (g : LocalGauge B S) {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N)
+    (y : B.Fiber M) : B.map φ (g.inv M hM y) = g.inv N hN (B.map φ y) := by
+  have h := congrArg (g.inv N hN) (g.cov φ hM hN (g.inv M hM y))
+  rw [g.right_inv M hM y, g.left_inv N hN] at h; exact h.symm
+/-- Identity gauge automorphism over `S`. -/
+def idGauge {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) : LocalGauge B S :=
+  ⟨fun _ _ x => x, fun _ _ x => x, fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+/-- Inverse of a local gauge automorphism. -/
+def invGauge {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}
+    (g : LocalGauge B S) : LocalGauge B S :=
+  ⟨g.inv, g.fwd, g.right_inv, g.left_inv, fun φ hM hN y => g.inv_cov φ hM hN y⟩
+/-- Composition `g₁ ∘ g₂` of local gauge automorphisms over `S`. -/
+def compGauge {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}
+    (g₁ g₂ : LocalGauge B S) : LocalGauge B S :=
+  ⟨fun M hM x => g₁.fwd M hM (g₂.fwd M hM x),
+   fun M hM x => g₂.inv M hM (g₁.inv M hM x),
+   fun M hM x => by dsimp only; rw [g₁.left_inv M hM, g₂.left_inv M hM],
+   fun M hM x => by dsimp only; rw [g₂.right_inv M hM, g₁.right_inv M hM],
+   fun φ hM hN x => by dsimp only; rw [g₁.cov φ hM hN, g₂.cov φ hM hN]⟩
+/-- Invertible `Hom`-covariant witness equivalence section from `B₁` to `B₂` over `S`. -/
+structure LocalEquivSection {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod) where
+  fwd : ∀ M : Mod, S M → B₁.Fiber M → B₂.Fiber M
+  inv : ∀ M : Mod, S M → B₂.Fiber M → B₁.Fiber M
+  left_inv : ∀ M (hM : S M) (x : B₁.Fiber M), inv M hM (fwd M hM x) = x
+  right_inv : ∀ M (hM : S M) (y : B₂.Fiber M), fwd M hM (inv M hM y) = y
+  cov : ∀ {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N) (x : B₁.Fiber M),
+    B₂.map φ (fwd M hM x) = fwd N hN (B₁.map φ x)
+/-- Inverse covariance for a local covariant equivalence section. -/
+theorem LocalEquivSection.inv_cov {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}
+    (e : LocalEquivSection B₁ B₂ S) {M N : Mod} (φ : Hom M N)
+    (hM : S M) (hN : S N) (y : B₂.Fiber M) :
+    B₁.map φ (e.inv M hM y) = e.inv N hN (B₂.map φ y) := by
+  have h := congrArg (e.inv N hN) (e.cov φ hM hN (e.inv M hM y))
+  rw [e.right_inv M hM y, e.left_inv N hN] at h; exact h.symm
+/-- Right gauge-twisting `e ∘ g` of a local equivalence section. -/
+def twistEquivSection {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S : TheoryPred Mod}
+    (e : LocalEquivSection B₁ B₂ S) (g : LocalGauge B₁ S) : LocalEquivSection B₁ B₂ S :=
+  ⟨fun M hM x => e.fwd M hM (g.fwd M hM x),
+   fun M hM y => g.inv M hM (e.inv M hM y),
+   fun M hM x => by dsimp only; rw [e.left_inv M hM, g.left_inv M hM],
+   fun M hM y => by dsimp only; rw [g.right_inv M hM, e.right_inv M hM],
+   fun φ hM hN x => by dsimp only; rw [e.cov φ hM hN, g.cov φ hM hN]⟩
+/-- Two-cover Čech transition 1-cocycle `η₁₂ = e₂⁻¹ ∘ e₁` on `S₁ ∩ S₂`. -/
+def overlapCocycle {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S₁ S₂ : TheoryPred Mod}
+    (e₁ : LocalEquivSection B₁ B₂ S₁) (e₂ : LocalEquivSection B₁ B₂ S₂) :
+    LocalGauge B₁ (OverlapCover S₁ S₂) :=
+  ⟨fun M h x => e₂.inv M h.2 (e₁.fwd M h.1 x),
+   fun M h x => e₁.inv M h.1 (e₂.fwd M h.2 x),
+   fun M h x => by dsimp only; rw [e₂.right_inv M h.2, e₁.left_inv M h.1],
+   fun M h x => by dsimp only; rw [e₁.right_inv M h.1, e₂.left_inv M h.2],
+   fun φ hM hN x => by dsimp only; rw [e₂.inv_cov φ hM.2 hN.2, e₁.cov φ hM.1 hN.1]⟩
+/-- A Čech overlap cocycle splits as a 1-coboundary when `η₁₂ ∘ g₁ = g₂` on `S₁ ∩ S₂`. -/
+def IsOverlapCoboundary {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ : WitnessBundle.{u, v, w} Mod Hom} (S₁ S₂ : TheoryPred Mod)
+    (η : LocalGauge B₁ (OverlapCover S₁ S₂)) : Prop :=
+  ∃ (g₁ : LocalGauge B₁ S₁) (g₂ : LocalGauge B₁ S₂),
+    ∀ M (h₁ : S₁ M) (h₂ : S₂ M) (x : B₁.Fiber M),
+      η.fwd M ⟨h₁, h₂⟩ (g₁.fwd M h₁ x) = g₂.fwd M h₂ x
+/-- Gauge group pointwise laws and cocycle-agreement equivalence under twisting. -/
+theorem overlapCocycle_gauge_laws {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S₁ S₂ : TheoryPred Mod}
+    (e₁ : LocalEquivSection B₁ B₂ S₁) (e₂ : LocalEquivSection B₁ B₂ S₂)
+    (g₁ : LocalGauge B₁ S₁) (g₂ : LocalGauge B₁ S₂) :
+    (∀ M h₁ x, (compGauge (idGauge B₁ S₁) g₁).fwd M h₁ x = g₁.fwd M h₁ x) ∧
+    (∀ M h₁ x, (compGauge (invGauge g₁) g₁).fwd M h₁ x = x) ∧
+    (∀ M h₁ x, (compGauge g₁ (invGauge g₁)).fwd M h₁ x = x) ∧
+    (∀ M (h₁ : S₁ M) (h₂ : S₂ M) x,
+      (overlapCocycle e₁ e₂).fwd M ⟨h₁, h₂⟩ (g₁.fwd M h₁ x) = g₂.fwd M h₂ x ↔
+      (twistEquivSection e₁ g₁).fwd M h₁ x = (twistEquivSection e₂ g₂).fwd M h₂ x) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.LocalGauge.inv_cov' does not depend on any axioms -/\n#guard_msgs in\n#print axioms LocalGauge.inv_cov",
+  "/-- info: 'HomotopyCRM.Vol3.LocalEquivSection.inv_cov' does not depend on any axioms -/\n#guard_msgs in\n#print axioms LocalEquivSection.inv_cov",
+  "/-- info: 'HomotopyCRM.Vol3.overlapCocycle_gauge_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms overlapCocycle_gauge_laws"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun _ _ _ => rfl, g₁.left_inv, g₁.right_inv, fun M h₁ h₂ x => ⟨?_, ?_⟩⟩
+  · intro h
+    have h' := congrArg (e₂.fwd M h₂) h
+    dsimp only [overlapCocycle, twistEquivSection] at h' ⊢
+    rwa [e₂.right_inv M h₂] at h'
+  · intro h
+    have h' := congrArg (e₂.inv M h₂) h
+    dsimp only [overlapCocycle, twistEquivSection] at h' ⊢
+    rwa [e₂.left_inv M h₂] at h'
+"""
+index_entries = [
+  "Local gauge sheaf!definition",
+  "Overlap 1-cocycle!definition",
+  "Coboundary!two-cover 1-coboundary"
+]
+tex = """
+\\begin{definition}[Two-Cover Local Gauge Sheaf, Overlap $1$-Cocycle, and $1$-Coboundary]\\label{ch02:def:two-cover-overlap-cocycle-and-coboundary}%
+\\uses{ch01:def:pretopos-witness-bundle-and-truncation,vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}%
+Let $B, B_1, B_2$ be covariant $0$-truncated witness bundles over $(\\mathrm{Mod}, \\mathrm{Hom})$ and let $S, S_1, S_2 \\in \\mathrm{TheoryPred}(\\mathrm{Mod})$~\\cite{johnstone2002,breen2006_bitorsors,moerdijk_vermeulen2000}. Write $\\mathrm{UnionCover}(S_1,S_2)(M) := S_1(M) \\vee S_2(M)$ and $\\mathrm{OverlapCover}(S_1,S_2)(M) := S_1(M) \\wedge S_2(M)$. The local gauge sheaf {{sym:aut-sheaf}} is realized by \\texttt{LocalGauge}\\,$B\\,S$, consisting of fiberwise invertible $\\mathrm{Hom}$-covariant automorphisms equipped with identity, inverse, and composition. Likewise, \\texttt{LocalEquivSection}\\,$B_1\\,B_2\\,S$ carries invertible $\\mathrm{Hom}$-covariant witness equivalences closed under right gauge twisting $e \\circ g$ (\\texttt{twistEquivSection}). Given local equivalences $e_1$ over $S_1$ and $e_2$ over $S_2$, their \\v{C}ech transition $1$-cocycle {{sym:overlap-cocycle}} is
+\\[
+  \\mathtt{overlapCocycle}(e_1, e_2) := e_2^{-1} \\circ e_1 \\in \\mathtt{LocalGauge}\\,B_1\\,(S_1 \\cap S_2),
+\\]
+and $\\eta$ splits as a $1$-coboundary in {{sym:cech-h1}} (\\texttt{IsOverlapCoboundary}) iff there exist $g_1 \\in \\mathtt{LocalGauge}\\,B_1\\,S_1$ and $g_2 \\in \\mathtt{LocalGauge}\\,B_1\\,S_2$ with $\\eta \\circ g_1 = g_2$ pointwise on $S_1 \\cap S_2$. Constructively (stratum \\textbf{Emerald}, $0$ axioms), inverse covariance, gauge group laws, and pointwise agreement $(e_1 \\circ g_1 = e_2 \\circ g_2) \\iff (\\eta_{12} \\circ g_1 = g_2)$ all hold without classical axioms.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.overlapCocycle"
+purpose = "Two-cover Cech overlap transition 1-cocycle e2^{-1} o e1"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.overlapCocycle_gauge_laws"
+purpose = "Zero-axiom gauge group laws and cocycle-agreement equivalence"
+
+[edges]
+logical_dep = [
+  "ch01:def:pretopos-witness-bundle-and-truncation",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+]
+lean_dep = ["ch01:def:pretopos-witness-bundle-and-truncation"]
+curriculum = [
+  "ch01:def:pretopos-witness-bundle-and-truncation",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+]
+prose_paraphrase = []

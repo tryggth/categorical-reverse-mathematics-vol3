@@ -1,0 +1,518 @@
+id = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+kind = "theorem"
+title = "Medvedev Brouwerian Residual vs. Weihrauch Non-Idempotence and Higuchi-Pauly Split"
+chapter = "ch02"
+section = "2.3"
+seq_order = 250
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["sorbi1996_medvedev", "higuchi_pauly2013", "brattka_gherardi_pauly2021_weihrauch", "kihara2023_ltt"]
+
+[spec]
+statement = "Purely constructively (Emerald, 0 axioms, AST Gate R2 witness medvedev_vs_weihrauch_split_inhabited): (a) Medvedev index-tagged Brouwerian residual (W_-): for MassProb R := R → Prop with constructive operator reduction MedvedevLe, proves the exact Brouwerian adjunction MedvedevLe P (medJoin Q S) ↔ MedvedevLe (medResidual Q P) S, Bool-tagged binary meet universal property, and join idempotence. (b) Single-call Weihrauch resource non-idempotence: for poset-monotone represented problems ScottWeihrauch with discrete outputs, proves lpo1 <_W (scottProd lpo1 lpo1) ≡_W classify2Bits via 4-into-2 discrete output pigeonhole. (c) Higuchi-Pauly non-Brouwerian Weihrauch residuum (W_+): over SymGrp := Nat → Bool and one-point compactification OnePtNat := Option Nat with clopen-continuous maps IsContToSum, proves ¬ ContDiscLe (fInf ≰_W gDisc), that every tail rTail N satisfies ContCoprodLe (rTail N) and rTail (N+1) <_W rTail N strictly, and that { r | ContCoprodLe r } possesses no minimum element."
+owned_declarations = [
+  "HomotopyCRM.Vol3.MassProb",
+  "HomotopyCRM.Vol3.MedvedevLe",
+  "HomotopyCRM.Vol3.medJoin",
+  "HomotopyCRM.Vol3.medMeet",
+  "HomotopyCRM.Vol3.medResidual",
+  "HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet",
+  "HomotopyCRM.Vol3.ScottWeihrauch",
+  "HomotopyCRM.Vol3.ScottWeihrauchLe",
+  "HomotopyCRM.Vol3.sierpLe",
+  "HomotopyCRM.Vol3.lpo1",
+  "HomotopyCRM.Vol3.scottProd",
+  "HomotopyCRM.Vol3.classify2Bits",
+  "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
+  "HomotopyCRM.Vol3.SymGrp",
+  "HomotopyCRM.Vol3.OnePtNat",
+  "HomotopyCRM.Vol3.indicatorFlip",
+  "HomotopyCRM.Vol3.TailDom",
+  "HomotopyCRM.Vol3.EquivProb",
+  "HomotopyCRM.Vol3.fInf",
+  "HomotopyCRM.Vol3.gDisc",
+  "HomotopyCRM.Vol3.rTail",
+  "HomotopyCRM.Vol3.coprodProb",
+  "HomotopyCRM.Vol3.IsContToSum",
+  "HomotopyCRM.Vol3.EquivLe",
+  "HomotopyCRM.Vol3.ContDiscLe",
+  "HomotopyCRM.Vol3.ContCoprodLe",
+  "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum",
+  "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.MassProb",
+  "HomotopyCRM.Vol3.MedvedevLe",
+  "HomotopyCRM.Vol3.medJoin",
+  "HomotopyCRM.Vol3.medMeet",
+  "HomotopyCRM.Vol3.medResidual",
+  "HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet",
+  "HomotopyCRM.Vol3.ScottWeihrauch",
+  "HomotopyCRM.Vol3.ScottWeihrauchLe",
+  "HomotopyCRM.Vol3.sierpLe",
+  "HomotopyCRM.Vol3.lpo1",
+  "HomotopyCRM.Vol3.scottProd",
+  "HomotopyCRM.Vol3.classify2Bits",
+  "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
+  "HomotopyCRM.Vol3.SymGrp",
+  "HomotopyCRM.Vol3.OnePtNat",
+  "HomotopyCRM.Vol3.indicatorFlip",
+  "HomotopyCRM.Vol3.TailDom",
+  "HomotopyCRM.Vol3.EquivProb",
+  "HomotopyCRM.Vol3.fInf",
+  "HomotopyCRM.Vol3.gDisc",
+  "HomotopyCRM.Vol3.rTail",
+  "HomotopyCRM.Vol3.coprodProb",
+  "HomotopyCRM.Vol3.IsContToSum",
+  "HomotopyCRM.Vol3.EquivLe",
+  "HomotopyCRM.Vol3.ContDiscLe",
+  "HomotopyCRM.Vol3.ContCoprodLe",
+  "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum",
+  "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+universe u v w
+
+/-- A Medvedev mass problem over carrier `R`. -/
+def MassProb (R : Type u) : Type u := R → Prop
+
+/-- Constructive Medvedev operator reduction `P ≤_M Q`. -/
+def MedvedevLe {R₁ : Type u} {R₂ : Type v}
+    (P : MassProb R₁) (Q : MassProb R₂) : Prop :=
+  Nonempty { Φ : R₂ → R₁ // ∀ q, Q q → P (Φ q) }
+
+/-- Product join `Q × S` in the Medvedev lattice. -/
+def medJoin {R₁ : Type u} {R₂ : Type v}
+    (Q : MassProb R₁) (S : MassProb R₂) : MassProb (R₁ × R₂) :=
+  fun p => Q p.1 ∧ S p.2
+
+/-- `Bool`-tagged binary meet in the Medvedev lattice. -/
+def medMeet {R : Type u} (S₁ S₂ : MassProb R) : MassProb (Bool × R) :=
+  fun p =>
+    match p.1 with
+    | false => S₁ p.2
+    | true => S₂ p.2
+
+/-- Function-tagged Brouwerian residual `Q →_M P` in the Medvedev lattice. -/
+def medResidual {R₁ : Type u} {R₂ : Type v}
+    (Q : MassProb R₁) (P : MassProb R₂) : MassProb (R₁ → R₂) :=
+  fun h => ∀ q, Q q → P (h q)
+
+/-- Part (a): Medvedev Brouwerian residual adjunction, tagged meet, and join idempotence. -/
+theorem medvedev_brouwerian_residual_and_meet
+    {R₁ : Type u} {R₂ : Type v} {R₃ : Type w}
+    (P : MassProb R₃) (Q : MassProb R₁) (S : MassProb R₂)
+    (S₁ S₂ : MassProb R₂) :
+    (MedvedevLe P (medJoin Q S) ↔ MedvedevLe (medResidual Q P) S) ∧
+    (MedvedevLe P (medMeet S₁ S₂) ↔ MedvedevLe P S₁ ∧ MedvedevLe P S₂) ∧
+    (MedvedevLe (medJoin Q Q) Q ∧ MedvedevLe Q (medJoin Q Q)) := by
+  constructor
+  · constructor
+    · rintro ⟨⟨Φ, hΦ⟩⟩
+      exact ⟨⟨fun s q => Φ (q, s), fun s hs q hq => hΦ (q, s) ⟨hq, hs⟩⟩⟩
+    · rintro ⟨⟨Ψ, hΨ⟩⟩
+      exact ⟨⟨fun qs => Ψ qs.2 qs.1, fun qs ⟨hq, hs⟩ => hΨ qs.2 hs qs.1 hq⟩⟩
+  · constructor
+    · constructor
+      · rintro ⟨⟨Φ, hΦ⟩⟩
+        exact ⟨⟨⟨fun r => Φ (false, r), fun r hr => hΦ (false, r) hr⟩⟩,
+               ⟨⟨fun r => Φ (true, r), fun r hr => hΦ (true, r) hr⟩⟩⟩
+      · rintro ⟨⟨⟨Φ₁, h₁⟩⟩, ⟨⟨Φ₂, h₂⟩⟩⟩
+        refine ⟨⟨fun br => match br.1 with | false => Φ₁ br.2 | true => Φ₂ br.2, ?_⟩⟩
+        intro br h
+        rcases br with ⟨b, r⟩
+        cases b
+        · exact h₁ r h
+        · exact h₂ r h
+    · exact ⟨⟨⟨fun q => (q, q), fun _ h => ⟨h, h⟩⟩⟩,
+             ⟨⟨fun qq => qq.1, fun _ h => h.1⟩⟩⟩
+
+/-- Represented single-call Weihrauch problem with preordered names and discrete outputs. -/
+structure ScottWeihrauch where
+  Name : Type
+  le : Name → Name → Prop
+  Out : Type
+  valid : Name → Out → Prop
+
+/-- Single-call monotone Weihrauch reduction `f ≤_W g` into discrete outputs. -/
+def ScottWeihrauchLe (f g : ScottWeihrauch) : Prop :=
+  ∃ (fwd : f.Name → g.Name) (bwd : f.Name → g.Out → f.Out),
+    (∀ x₁ x₂, f.le x₁ x₂ → g.le (fwd x₁) (fwd x₂)) ∧
+    (∀ x₁ x₂ o, f.le x₁ x₂ → bwd x₁ o = bwd x₂ o) ∧
+    (∀ x o, g.valid (fwd x) o → f.valid x (bwd x o))
+
+/-- Sierpiński order on `Bool`: `false ≤ true`. -/
+def sierpLe (a b : Bool) : Prop := a = true → b = true
+
+/-- One-call `LPO₁` problem on Sierpiński `Bool`. -/
+def lpo1 : ScottWeihrauch :=
+  ⟨Bool, sierpLe, Bool, fun x o => x = o⟩
+
+/-- Parallel product `f ×_W g` of single-call Weihrauch problems. -/
+def scottProd (f g : ScottWeihrauch) : ScottWeihrauch :=
+  ⟨f.Name × g.Name, fun x y => f.le x.1 y.1 ∧ g.le x.2 y.2,
+   f.Out × g.Out, fun x o => f.valid x.1 o.1 ∧ g.valid x.2 o.2⟩
+
+/-- Two-bit classification problem equivalent to `lpo1 ×_W lpo1`. -/
+def classify2Bits : ScottWeihrauch :=
+  ⟨Bool × Bool, fun x y => sierpLe x.1 y.1 ∧ sierpLe x.2 y.2,
+   Bool × Bool, fun x o => x = o⟩
+
+/-- Part (b): Single-call Weihrauch non-idempotence `lpo1 <_W lpo1 ×_W lpo1 ≡_W classify2Bits`. -/
+theorem weihrauch_lpo_nonidempotent :
+    ScottWeihrauchLe lpo1 (scottProd lpo1 lpo1) ∧
+    ScottWeihrauchLe classify2Bits (scottProd lpo1 lpo1) ∧
+    ScottWeihrauchLe (scottProd lpo1 lpo1) classify2Bits ∧
+    ¬ ScottWeihrauchLe classify2Bits lpo1 ∧
+    ¬ ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1 := by
+  have hNotCls : ¬ ScottWeihrauchLe classify2Bits lpo1 := by
+    rintro ⟨fwd, bwd, _, hbwd, hval⟩
+    have hEq : ∀ x : Bool × Bool, x = bwd (false, false) (fwd x) := fun x =>
+      (hval x (fwd x) rfl).trans
+        (hbwd (false, false) x (fwd x) ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩).symm
+    let p0 : Bool × Bool := (false, false)
+    let p1 : Bool × Bool := (false, true)
+    let p2 : Bool × Bool := (true, false)
+    have hP01 : fwd p0 = fwd p1 → False := fun he =>
+      Bool.noConfusion (congrArg Prod.snd ((hEq p0).trans ((congrArg _ he).trans (hEq p1).symm)))
+    have hP02 : fwd p0 = fwd p2 → False := fun he =>
+      Bool.noConfusion (congrArg Prod.fst ((hEq p0).trans ((congrArg _ he).trans (hEq p2).symm)))
+    have hP12 : fwd p1 = fwd p2 → False := fun he =>
+      Bool.noConfusion (congrArg Prod.fst ((hEq p1).trans ((congrArg _ he).trans (hEq p2).symm)))
+    cases h0 : fwd p0 <;> cases h1 : fwd p1 <;> cases h2 : fwd p2
+    · exact hP01 (h0.trans h1.symm)
+    · exact hP01 (h0.trans h1.symm)
+    · exact hP02 (h0.trans h2.symm)
+    · exact hP12 (h1.trans h2.symm)
+    · exact hP12 (h1.trans h2.symm)
+    · exact hP02 (h0.trans h2.symm)
+    · exact hP01 (h0.trans h1.symm)
+    · exact hP01 (h0.trans h1.symm)
+  have hClsToProd : ScottWeihrauchLe classify2Bits (scottProd lpo1 lpo1) :=
+    ⟨id, fun _ o => o, fun _ _ h => h, fun _ _ _ _ => rfl,
+     fun _ _ ⟨h1, h2⟩ => Prod.ext h1 h2⟩
+  have hProdToCls : ScottWeihrauchLe (scottProd lpo1 lpo1) classify2Bits :=
+    ⟨id, fun _ o => o, fun _ _ h => h, fun _ _ _ _ => rfl,
+     fun _ _ h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩
+  have hNotProd : ¬ ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1 := by
+    rintro ⟨fwd, bwd, hfwd, hbwd, hval⟩
+    exact hNotCls ⟨fwd, bwd, hfwd, hbwd, fun x o ho => by
+      rcases hval x o ho with ⟨h1, h2⟩
+      exact Prod.ext h1 h2⟩
+  exact ⟨⟨fun x => (x, false), fun _ o => o.1,
+          fun _ _ h => ⟨h, fun h' => h'⟩, fun _ _ _ _ => rfl, fun _ _ h => h.1⟩,
+         hClsToProd, hProdToCls, hNotCls, hNotProd⟩
+
+/-- Infinite Boolean coordinate-flip symmetry group `∏_{n ∈ ℕ} ℤ/2ℤ`. -/
+abbrev SymGrp : Type := Nat → Bool
+
+/-- One-point compactification `ℕ ∪ {∞}` with isolated `some n` and limit `none`. -/
+abbrev OnePtNat : Type := Option Nat
+
+/-- Coordinate-`k` flip generator in `SymGrp`. -/
+def indicatorFlip (k : Nat) : SymGrp := fun n => if n = k then true else false
+
+/-- Tail domain `{∞} ∪ { N + k | k ∈ ℕ }`. -/
+inductive TailDom (N : Nat) : Type where
+  | inf
+  | pt (k : Nat)
+
+/-- `SymGrp`-equivariant single-call problem family. -/
+structure EquivProb : Type 1 where
+  Dom : Type
+  Out : Dom → Type
+  act : ∀ x : Dom, SymGrp → Out x → Out x
+
+/-- Limit target `fInf` on `OnePtNat` carrying coordinate torsor `U_n` at `some n`. -/
+def fInf : EquivProb where
+  Dom := OnePtNat
+  Out := fun | none => Unit | some _ => Bool
+  act := fun
+    | none, _, u => u
+    | some n, γ, b => xor (γ n) b
+
+/-- Discrete helper `gDisc` on `Nat` supplying `U_n` without a limit point. -/
+def gDisc : EquivProb where
+  Dom := Nat
+  Out := fun _ => Bool
+  act n γ b := xor (γ n) b
+
+/-- Tail problem `rTail N` retaining coordinates `n ≥ N` plus the limit point `inf`. -/
+def rTail (N : Nat) : EquivProb where
+  Dom := TailDom N
+  Out := fun | .inf => Unit | .pt _ => Bool
+  act := fun
+    | .inf, _, u => u
+    | .pt k, γ, b => xor (γ (N + k)) b
+
+/-- Coproduct `A ⊔_W B` of equivariant problems. -/
+def coprodProb (A B : EquivProb) : EquivProb where
+  Dom := Sum A.Dom B.Dom
+  Out := fun | Sum.inl a => A.Out a | Sum.inr b => B.Out b
+  act := fun
+    | Sum.inl a, γ, o => A.act a γ o
+    | Sum.inr b, γ, o => B.act b γ o
+
+/-- Continuity of a map `OnePtNat → Nat ⊕ Y` at the limit point `none = ∞`. -/
+def IsContToSum {Y : Type} (H : OnePtNat → Sum Nat Y) : Prop :=
+  (∃ n₀ M : Nat, H none = Sum.inl n₀ ∧ ∀ n : Nat, M ≤ n → H (some n) = Sum.inl n₀) ∨
+  (∃ M : Nat, (∃ y : Y, H none = Sum.inr y) ∧ ∀ n : Nat, M ≤ n → ∃ y : Y, H (some n) = Sum.inr y)
+
+/-- `SymGrp`-equivariant single-call reduction `P ≤_W Q`. -/
+def EquivLe (P Q : EquivProb) : Prop :=
+  ∃ (F : P.Dom → Q.Dom) (B : ∀ x : P.Dom, Q.Out (F x) → P.Out x),
+    ∀ (x : P.Dom) (γ : SymGrp) (o : Q.Out (F x)),
+      B x (Q.act (F x) γ o) = P.act x γ (B x o)
+
+/-- Continuous reduction `fInf ≤_W gDisc` (requiring stabilization at `∞`). -/
+def ContDiscLe : Prop :=
+  ∃ (F : OnePtNat → Nat) (B : ∀ x : OnePtNat, gDisc.Out (F x) → fInf.Out x),
+    (∃ n₀ M : Nat, F none = n₀ ∧ ∀ n : Nat, M ≤ n → F (some n) = n₀) ∧
+    ∀ (x : OnePtNat) (γ : SymGrp) (o : gDisc.Out (F x)),
+      B x (gDisc.act (F x) γ o) = fInf.act x γ (B x o)
+
+/-- Continuous reduction `fInf ≤_W (gDisc ⊔_W r)`. -/
+def ContCoprodLe (r : EquivProb) : Prop :=
+  ∃ (F : OnePtNat → Sum Nat r.Dom)
+    (B : ∀ x : OnePtNat, (coprodProb gDisc r).Out (F x) → fInf.Out x),
+    IsContToSum F ∧
+    ∀ (x : OnePtNat) (γ : SymGrp) (o : (coprodProb gDisc r).Out (F x)),
+      B x ((coprodProb gDisc r).act (F x) γ o) = fInf.act x γ (B x o)
+
+private theorem nat_le_max_l (a b : Nat) : a ≤ Nat.max a b := by
+  change a ≤ if a ≤ b then b else a
+  cases Nat.decLe a b with
+  | isTrue h => exact h
+  | isFalse _ => exact Nat.le_refl a
+
+private theorem nat_le_max_r (a b : Nat) : b ≤ Nat.max a b := by
+  change b ≤ if a ≤ b then b else a
+  cases Nat.decLe a b with
+  | isTrue _ => exact Nat.le_refl b
+  | isFalse h => exact Nat.le_of_lt (Nat.lt_of_not_ge h)
+
+private theorem xor_true_ne (b : Bool) : b = xor true b → False := by
+  cases b <;> intro h <;> exact Bool.noConfusion h
+
+private theorem tail_ne (N k : Nat) : N + 1 + k ≠ N := by
+  intro heq
+  have hlt : N < N + (1 + k) := Nat.lt_add_of_pos_right (Nat.add_comm 1 k ▸ Nat.succ_pos k)
+  rw [← Nat.add_assoc] at hlt
+  exact Nat.not_lt_of_le (Nat.le_of_eq heq) hlt
+
+private theorem indicatorFlip_self (n : Nat) : indicatorFlip n n = true := by
+  unfold indicatorFlip; exact if_pos rfl
+
+private theorem indicatorFlip_ne {n m : Nat} (h : m ≠ n) : indicatorFlip n m = false := by
+  unfold indicatorFlip; exact if_neg h
+
+private theorem tail_act_fix {N : Nat} (z : TailDom (N + 1)) (m : Nat)
+    (hFix : ∀ k, z = .pt k → N + 1 + k ≠ m) (o : (rTail (N + 1)).Out z) :
+    (rTail (N + 1)).act z (indicatorFlip m) o = o := by
+  cases z with
+  | inf => rfl
+  | pt k =>
+    change xor (indicatorFlip m (N + 1 + k)) o = o
+    rw [indicatorFlip_ne (hFix k rfl)]; exact Bool.false_xor o
+
+private def tail_inhab (N : Nat) (z : TailDom N) : (rTail N).Out z :=
+  match z with | .inf => () | .pt _ => false
+
+private theorem nat_add_sub_le : ∀ {m n : Nat}, m ≤ n → m + (n - m) = n
+  | 0, n, _ => by rw [Nat.zero_add, Nat.sub_zero]
+  | m + 1, 0, h => False.elim (Nat.not_succ_le_zero m h)
+  | m + 1, n + 1, h => by
+    rw [Nat.succ_sub_succ, Nat.succ_add]
+    exact congrArg Nat.succ (nat_add_sub_le (Nat.le_of_succ_le_succ h))
+
+private theorem coprod_inl_act_fix (r : EquivProb) (z : Sum Nat r.Dom) (n₀ n : Nat)
+    (hz : z = Sum.inl n₀) (hNe : n₀ ≠ n) :
+    (coprodProb gDisc r).act z (indicatorFlip n)
+      (cast (congrArg (coprodProb gDisc r).Out hz.symm) false) =
+    cast (congrArg (coprodProb gDisc r).Out hz.symm) false := by
+  subst hz
+  change xor (indicatorFlip n n₀) false = false
+  rw [indicatorFlip_ne hNe]; rfl
+
+/-- Part (c): Higuchi-Pauly non-existence of a minimal Weihrauch residuum (`W_+`). -/
+theorem higuchi_pauly_nonbrouwerian_residuum :
+    ¬ ContDiscLe ∧
+    (∀ N : Nat,
+      ContCoprodLe (rTail N) ∧
+      EquivLe (rTail (N + 1)) (rTail N) ∧
+      ¬ EquivLe (rTail N) (rTail (N + 1))) ∧
+    (∀ r : EquivProb, ContCoprodLe r →
+      ∃ M : Nat, ContCoprodLe (rTail (M + 1)) ∧ ¬ EquivLe r (rTail (M + 1))) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness jointly inhabiting `W_-` (Medvedev) and `W_+` (Weihrauch). -/
+theorem medvedev_vs_weihrauch_split_inhabited :
+    let P : MassProb Bool := fun b => b = true
+    let Q : MassProb Bool := fun b => b = false
+    (MedvedevLe P (medJoin Q P) ↔ MedvedevLe (medResidual Q P) P) ∧
+    (ScottWeihrauchLe lpo1 (scottProd lpo1 lpo1) ∧
+      ¬ ScottWeihrauchLe (scottProd lpo1 lpo1) lpo1) ∧
+    (¬ ContDiscLe ∧ ContCoprodLe (rTail 0) ∧ ¬ EquivLe (rTail 0) (rTail 1)) := by
+  have hM := medvedev_brouwerian_residual_and_meet.{0, 0, 0}
+    (fun b : Bool => b = true) (fun b : Bool => b = false) (fun b : Bool => b = true)
+    (fun b : Bool => b = true) (fun b : Bool => b = false)
+  have hW := weihrauch_lpo_nonidempotent
+  have hH := higuchi_pauly_nonbrouwerian_residuum
+  exact ⟨hM.1, ⟨hW.1, hW.2.2.2.2⟩, ⟨hH.1, (hH.2.1 0).1, (hH.2.1 0).2.2⟩⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet' does not depend on any axioms -/\n#guard_msgs in\n#print axioms medvedev_brouwerian_residual_and_meet",
+  "/-- info: 'HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent' does not depend on any axioms -/\n#guard_msgs in\n#print axioms weihrauch_lpo_nonidempotent",
+  "/-- info: 'HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum' does not depend on any axioms -/\n#guard_msgs in\n#print axioms higuchi_pauly_nonbrouwerian_residuum",
+  "/-- info: 'HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms medvedev_vs_weihrauch_split_inhabited"
+]
+
+[body]
+lean_body = """
+  have hNoDisc : ¬ ContDiscLe := by
+    rintro ⟨F, B, ⟨n₀, M, _, hStab⟩, hEqv⟩
+    let n : Nat := Nat.max M (n₀ + 1)
+    have hFn : F (some n) = n₀ := hStab n (nat_le_max_l M (n₀ + 1))
+    have hNe : n₀ ≠ n := fun h => by
+      have hlt : n₀ + 1 ≤ n := nat_le_max_r M (n₀ + 1)
+      rw [← h] at hlt
+      exact Nat.not_lt_of_le hlt (Nat.lt_succ_self n₀)
+    have h := hEqv (some n) (indicatorFlip n) false
+    change B (some n) (xor (indicatorFlip n (F (some n))) false) =
+           xor (indicatorFlip n n) (B (some n) false) at h
+    rw [hFn, indicatorFlip_ne hNe, indicatorFlip_self] at h
+    exact xor_true_ne _ h
+  have hTailCover : ∀ N : Nat, ContCoprodLe (rTail N) := by
+    intro N
+    let mkF : ∀ (n : Nat), Decidable (N ≤ n) → Sum Nat (TailDom N) := fun n d =>
+      match d with | isTrue _ => Sum.inr (.pt (n - N)) | isFalse _ => Sum.inl n
+    let F : OnePtNat → Sum Nat (TailDom N) := fun
+      | none => Sum.inr .inf
+      | some n => mkF n (Nat.decLe N n)
+    let mkB : ∀ (n : Nat) (d : Decidable (N ≤ n)),
+        (coprodProb gDisc (rTail N)).Out (mkF n d) → Bool := fun _ d o =>
+      match d with | isTrue _ => o | isFalse _ => o
+    let B : ∀ x : OnePtNat, (coprodProb gDisc (rTail N)).Out (F x) → fInf.Out x := fun
+      | none, _ => ()
+      | some n, o => mkB n (Nat.decLe N n) o
+    have hCont : IsContToSum F := Or.inr ⟨N, ⟨.inf, rfl⟩, fun n hn => by
+      change ∃ y, mkF n (Nat.decLe N n) = Sum.inr y
+      cases Nat.decLe N n with
+      | isTrue _ => exact ⟨.pt (n - N), rfl⟩
+      | isFalse hf => exact absurd hn hf⟩
+    have hStep : ∀ (n : Nat) (d : Decidable (N ≤ n)) (γ : SymGrp)
+        (o : (coprodProb gDisc (rTail N)).Out (mkF n d)),
+        mkB n d ((coprodProb gDisc (rTail N)).act (mkF n d) γ o) = xor (γ n) (mkB n d o) := by
+      intro n d γ o
+      cases d with
+      | isTrue h =>
+        change xor (γ (N + (n - N))) o = xor (γ n) o
+        rw [nat_add_sub_le h]
+      | isFalse _ => rfl
+    exact ⟨F, B, hCont, fun x γ o => by
+      cases x with | none => rfl | some n => exact hStep n (Nat.decLe N n) γ o⟩
+  have hTailStep : ∀ N : Nat, EquivLe (rTail (N + 1)) (rTail N) := fun N =>
+    ⟨fun | .inf => .inf | .pt k => .pt (k + 1),
+     fun | .inf, o => o | .pt _, o => o,
+     fun x γ o => by
+       cases x with
+       | inf => rfl
+       | pt k =>
+         change xor (γ (N + (k + 1))) o = xor (γ (N + 1 + k)) o
+         rw [← Nat.add_assoc, Nat.add_right_comm N k 1]⟩
+  have hTailStrict : ∀ N : Nat, ¬ EquivLe (rTail N) (rTail (N + 1)) := by
+    intro N ⟨F, B, hEqv⟩
+    let o0 := tail_inhab (N + 1) (F (.pt 0))
+    have h := hEqv (.pt 0) (indicatorFlip N) o0
+    rw [tail_act_fix (F (.pt 0)) N (fun k _ => tail_ne N k) o0] at h
+    change B (.pt 0) o0 = xor (indicatorFlip N (N + 0)) (B (.pt 0) o0) at h
+    rw [Nat.add_zero, indicatorFlip_self] at h
+    exact xor_true_ne _ h
+  refine ⟨hNoDisc, fun N => ⟨hTailCover N, hTailStep N, hTailStrict N⟩, ?_⟩
+  intro r ⟨F, B, hCont, hEqv⟩
+  cases hCont with
+  | inl hLeft =>
+    rcases hLeft with ⟨n₀, M, _, hStab⟩
+    let n : Nat := Nat.max M (n₀ + 1)
+    have hFn : F (some n) = Sum.inl n₀ := hStab n (nat_le_max_l M (n₀ + 1))
+    have hNe : n₀ ≠ n := fun h => by
+      have hlt : n₀ + 1 ≤ n := nat_le_max_r M (n₀ + 1)
+      rw [← h] at hlt
+      exact Nat.not_lt_of_le hlt (Nat.lt_succ_self n₀)
+    let o0 : (coprodProb gDisc r).Out (F (some n)) :=
+      cast (congrArg (coprodProb gDisc r).Out hFn.symm) false
+    have h := hEqv (some n) (indicatorFlip n) o0
+    rw [coprod_inl_act_fix r (F (some n)) n₀ n hFn hNe] at h
+    change B (some n) o0 = xor (indicatorFlip n n) (B (some n) o0) at h
+    rw [indicatorFlip_self] at h; exact False.elim (xor_true_ne _ h)
+  | inr hRight =>
+    rcases hRight with ⟨M, _, hAll⟩
+    refine ⟨M, hTailCover (M + 1), ?_⟩
+    rintro ⟨G, C, hCEqv⟩
+    rcases hAll M (Nat.le_refl M) with ⟨y, hFy⟩
+    let o0 := tail_inhab (M + 1) (G y)
+    let w0 : (coprodProb gDisc r).Out (F (some M)) :=
+      cast (congrArg (coprodProb gDisc r).Out hFy.symm) (C y o0)
+    have hFixR : r.act y (indicatorFlip M) (C y o0) = C y o0 := by
+      have hc := hCEqv y (indicatorFlip M) o0
+      rw [tail_act_fix (G y) M (fun k _ => tail_ne M k) o0] at hc; exact hc.symm
+    have hActCop : (coprodProb gDisc r).act (F (some M)) (indicatorFlip M) w0 = w0 := by
+      dsimp only [w0]; generalize F (some M) = z at hFy ⊢; subst hFy; exact hFixR
+    have h := hEqv (some M) (indicatorFlip M) w0
+    rw [hActCop] at h
+    change B (some M) w0 = xor (indicatorFlip M M) (B (some M) w0) at h
+    rw [indicatorFlip_self] at h; exact xor_true_ne _ h
+"""
+index_entries = [
+  "Medvedev lattice!Brouwerian residual",
+  "Weihrauch lattice!non-Brouwerian Higuchi-Pauly split"
+]
+tex = """
+\\begin{theorem}[Medvedev Brouwerian Residual vs.\\ Weihrauch Non-Idempotence and Higuchi--Pauly Split]\\label{ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split}%
+\\uses{ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction,vol2:claim:kihara-ew-weihrauch-ltt-duality,ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{medvedev\\_vs\\_weihrauch\\_split\\_inhabited})~\\cite{sorbi1996_medvedev,higuchi_pauly2013,brattka_gherardi_pauly2021_weihrauch,kihara2023_ltt}:
+\\begin{enumerate}[label=\\textup{(\\alph*)},leftmargin=2.0em]
+  \\item \\emph{Medvedev index-tagged Brouwerian residual ($W_-$):} Over mass problems $\\mathtt{MassProb}\\,R := R \\to \\mathrm{Prop}$ with constructive operator reductions $\\le_M$ in {{sym:medvedev}}, the function-tagged residual $Q \\to_M P$ satisfies $P \\le_M Q \\times S \\iff (Q \\to_M P) \\le_M S$, the \\texttt{Bool}-tagged meet satisfies the binary meet universal property, and product join is idempotent.
+  \\item \\emph{Single-call Weihrauch resource non-idempotence:} For poset-monotone represented problems \\texttt{ScottWeihrauch} with discrete outputs in {{sym:weihrauch}}, $\\mathrm{LPO}_1 <_W \\mathrm{LPO}_1 \\times_W \\mathrm{LPO}_1 \\equiv_W \\mathtt{classify2Bits}$ by bottom-element constancy and $4$-into-$2$ discrete output pigeonhole.
+  \\item \\emph{Higuchi--Pauly non-Brouwerian residuum ($W_+$):} Over the coordinate-flip group $\\mathtt{SymGrp} = \\mathbb{N} \\to \\mathbf{2}$ and one-point compactification $\\mathbb{N} \\cup \\{\\infty\\}$ with clopen-continuous maps into $\\mathbb{N} \\oplus Y$, the limit target $f_\\infty$ fails to reduce to the discrete helper $g_{\\mathrm{disc}}$ alone, yet reduces to $g_{\\mathrm{disc}} \\sqcup_W r_N$ for every tail $r_N$ ($r_{N+1} <_W r_N$ strictly); moreover, for every $r$ with $f_\\infty \\le_W g_{\\mathrm{disc}} \\sqcup_W r$, there exists $M$ with $r \\not\\le_W r_{M+1}$, so the Weihrauch residuum set possesses no minimum.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Duality", "Topological Separation", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum"
+purpose = "Zero-axiom proof that the equivariant Weihrauch residuum set has no minimum"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+purpose = "AST Gate R2 witness jointly inhabiting Medvedev Brouwerian residual (W_-) and Higuchi-Pauly split (W_+)"
+
+[edges]
+logical_dep = [
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+]
+lean_dep = []
+curriculum = [
+  "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+]
+prose_paraphrase = []

@@ -1,9 +1,9 @@
 {
   "schema": "vol3.publication_lock.v1",
-  "updated_at_utc": "2026-12-21T00:06:10.585277+00:00",
+  "updated_at_utc": "2026-12-21T02:06:15.571830+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
-  "lean_export_commit": "a56ec25bbc5024d9fd8f95a32e8c2f1b92386f03",
+  "lean_export_commit": "1b962110477f5c8d7f281070fadc8225c935f21e",
   "milestones": {
     "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains": 1,
     "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding": 2,
@@ -16,16 +16,6 @@
     "Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule)": 9
   },
   "issues": {
-    "plan:ch02-overlap-cocycles-weihrauch": {
-      "number": 2,
-      "title": "[Ch. 2] Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/2",
-      "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "plan:ch03-surjection-connected-conservativity": {
       "number": 3,
       "title": "[Ch. 3] Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity",
@@ -33,7 +23,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/3",
       "milestone": "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity",
       "labels": [
-        "slice:planned"
+        "slice:active"
       ]
     },
     "plan:ch04-lax-comma-comonadic-scars": {
@@ -106,12 +96,22 @@
         "horizon:open-problem"
       ]
     },
-    "plan:ch01-pretopos-witness-pareto": {
-      "number": 1,
-      "title": "[Ch. 1 Full] Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0))",
+    "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification": {
+      "number": 11,
+      "title": "[Open Problem] Open Problem 2.1: Overlap 1-Cocycles and 2-Chu-Dialectica Internal Homs in eW and LTT(Eff)",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/11",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "plan:ch02-overlap-cocycles-weihrauch": {
+      "number": 2,
+      "title": "[Ch. 2] Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
       "state": "CLOSED",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/1",
-      "milestone": "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/2",
+      "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
       "labels": [
         "slice:verified"
       ]
@@ -119,7 +119,7 @@
   },
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "8270dedc347708cc961c5fb4cfc56ec44f2981f6cfb1a5c0632c1381b10d2ade",
+      "cone_hash": "a61fbfebb9d02303a58cafe518ab06c9d1fcb98ffee2835469bfeaae68397913",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -127,10 +127,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "7758314ebde5e7834ceae1ec3f62eb58a30a4b6d4a4c606017645b664b8d6494",
+      "cone_hash": "a31315eeb832bb1950884c51a6ac0a55066ed551f6f3fb33ad3dc1ea6a920442",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -141,10 +141,10 @@
         "llms.txt"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "fc90504b9e5e896b37ea75b9332f70be23ce1c201627d191a539cc318e6e85da",
+      "cone_hash": "9212c870872519e3663a8911bc7c82c8831d708e7b342d752ea70904714311e7",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -152,10 +152,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "8ae9a545ccad3d967617771d627a16494ecaec2440e9e3ee6dcbbac7ef535d9e",
+      "cone_hash": "1dc848593092a31266e9ee0eddd89228fc21ea91923639eaffa458a7f060ded7",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -165,23 +165,26 @@
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "91592ee72727fea3e1bd70570bc5b3b96f76398cd7ea2aa35d251e20fdc6688a",
+      "cone_hash": "628f72995a8d49353e221519967fe45f6aa6ea60aa45dfcb3b920ef03d784cd6",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
         "build/tex/course_pack_ch01_witness_quantales_and_atg.pdf",
-        "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+        "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
+        "build/tex/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+        "build/gh_pages/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
       ],
       "published_paths": [
-        "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+        "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
+        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
       ],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "075d978dca582d64394e31316f6aaea4ed2236bb3c60bf75356a3b69adb4792c",
+      "cone_hash": "4bf3ad928e9b2ad9568cc1bfc71e8652559383f9646b7650c4a6558e00ae8927",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -191,10 +194,10 @@
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "17399704c872fd282f1e36118cf1e5d9210d8ad1c2397c483ef806abe98422b1",
+      "cone_hash": "86578f3fb534492fd5685e839624fa586c8f18f25615cbcdc4bd818df19d3da2",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -225,7 +228,7 @@
         "ai/touchstones.yoneda.jsonl",
         "ai/croissant.json"
       ],
-      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
+      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
     }
   }
 }

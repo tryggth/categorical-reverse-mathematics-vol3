@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter 1 Course Pack PDF"
+title = "Publication Sink: Standalone Chapter 1 & Chapter 2 Course Pack PDFs"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -15,11 +15,16 @@ sensitivity = "spec_and_body"
 published_paths_source = "build/course_pack_manifest.json"
 outputs = [
   "build/tex/course_pack_ch01_witness_quantales_and_atg.pdf",
-  "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
+  "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
+  "build/tex/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+  "build/gh_pages/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
 ]
 
 [edges]
 logical_dep = []
 lean_dep = []
-curriculum = ["ch01:tab:ch01-complete-witness-quantale-atlas"]
+curriculum = [
+  "ch01:tab:ch01-complete-witness-quantale-atlas",
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+]
 prose_paraphrase = []

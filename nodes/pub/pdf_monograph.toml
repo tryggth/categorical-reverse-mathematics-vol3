@@ -23,7 +23,9 @@ logical_dep = [
   "ch01:prose:vol3-2crm-overture-roadmap",
   "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
   "ch01:prose:ch01-truncation-and-transparency-synthesis",
-  "ch01:tab:ch01-complete-witness-quantale-atlas"
+  "ch01:tab:ch01-complete-witness-quantale-atlas",
+  "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
 ]
 lean_dep = []
 curriculum = []

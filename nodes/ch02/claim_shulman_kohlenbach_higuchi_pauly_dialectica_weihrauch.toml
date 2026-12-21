@@ -1,0 +1,123 @@
+id = "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+kind = "inline_claim"
+title = "Literature Context: Godel, de Paiva, Kohlenbach, Shulman, Higuchi-Pauly, Sorbi, Kihara, and Maschio-Trotta"
+chapter = "ch02"
+section = "2.3"
+seq_order = 260
+axis = "two_crm"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "goedel1958_dialectica",
+  "depaiva1989_dialectica",
+  "kohlenbach2008_proof_mining",
+  "shulman2020_chu_dialectica",
+  "barbarossa_powell2025_dialectica",
+  "higuchi_pauly2013",
+  "brattka_gherardi_pauly2021_weihrauch",
+  "sorbi1996_medvedev",
+  "kihara2023_ltt",
+  "maschio_trotta2026"
+]
+
+[spec]
+statement = "External Cohort III literature synthesis anchoring §§2.1-2.3 across ten references: Gödel (1958, Dialectica functional interpretation), de Paiva (1989, Dialectica categories), Kohlenbach (2008, Applied Proof Theory and proof mining), Shulman (2020, 2-Chu-Dialectica construction), Barbarossa-Powell (2025, Dialectica unwinding and proof mining), Higuchi-Pauly (2013, non-Brouwerian Weihrauch lattice), Brattka-Gherardi-Pauly (2021, Weihrauch complexity survey), Sorbi (1996, Brouwerian Medvedev lattice), Kihara (2023, LTT(Eff) and extended Weihrauch degrees), and Maschio-Trotta (2026, extended Weihrauch tripos eW)."
+
+[body]
+index_entries = [
+  "Dialectica interpretation!literature context",
+  "Weihrauch reducibility!literature context"
+]
+tex = """
+\\begin{inlineclaim}[Literature Context: Dialectica Unwinding, Weihrauch Degrees, and Medvedev Lattices]\\label{ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch}%
+\\uses{vol2:claim:kihara-ew-weihrauch-ltt-duality,ch02:def:two-cover-overlap-cocycle-and-coboundary,ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction,ch02:def:two-chu-dialectica-witness-system,ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost,ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split}%
+The constructive Chapter~2 theorems interface with ten external pillars spanning functional interpretations and degree theory. On the Dialectica axis, G\\\"odel's original functional interpretation~\\cite[pp.~280--287]{goedel1958_dialectica} and de~Paiva's categorical Dialectica spaces~\\cite[pp.~47--62]{depaiva1989_dialectica} feed into Kohlenbach's proof-mining methodology~\\cite[Ch.~3--4]{kohlenbach2008_proof_mining}, Shulman's $2$-Chu--Dialectica construction {{sym:chu-dial}} for multivariable adjunctions~\\cite[\\S\\S 2--5, pp.~89--136]{shulman2020_chu_dialectica}, and Barbarossa--Powell's unwinding analysis~\\cite[\\S 2]{barbarossa_powell2025_dialectica}. On the reducibility axis, Higuchi and Pauly prove that {{sym:weihrauch}} lacks Brouwerian residuals~\\cite[Thm.~3.8 \\& \\S 4, pp.~1--17]{higuchi_pauly2013} as surveyed by Brattka, Gherardi, and Pauly~\\cite[Ch.~11, pp.~367--417]{brattka_gherardi_pauly2021_weihrauch}, contrasting with Sorbi's Brouwerian Medvedev lattice {{sym:medvedev}}~\\cite[\\S\\S 2--3, pp.~289--312]{sorbi1996_medvedev}. Finally, Kihara~\\cite[Thms.~1.3 \\&~3.14, \\S 4]{kihara2023_ltt} and Maschio--Trotta~\\cite[\\S 4]{maschio_trotta2026} connect extended Weihrauch degrees to $\\mathbf{LTT}(\\Eff)$ and the tripos $\\mathsf{eW}$.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Duality", "Categorical Equivalence", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "goedel1958_dialectica"
+locator = "pp. 280--287 (Dialectica 12)"
+purpose = "Original Dialectica functional interpretation translating proofs into witness-challenge functionals"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "depaiva1989_dialectica"
+locator = "pp. 47--62 (Contemp. Math. 92)"
+purpose = "Categorical Dialectica spaces and monoidal-closed structure"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kohlenbach2008_proof_mining"
+locator = "Ch. 3--4 (Applied Proof Theory)"
+purpose = "Proof mining extraction of uniform bounds and contraction cost via functional interpretation"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "shulman2020_chu_dialectica"
+locator = "Sec. 2--5, pp. 89--136 (TAC 35)"
+purpose = "2-Chu-Dialectica construction and tensor-hom multivariable adjunctions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "barbarossa_powell2025_dialectica"
+locator = "Sec. 2 (2025 preprint)"
+purpose = "Modern Dialectica unwinding and computational proof-mining analysis"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "higuchi_pauly2013"
+locator = "Thm. 3.8 & Sec. 4, pp. 1--17 (LMCS 9)"
+purpose = "Failure of Brouwerian residuals in the classical Weihrauch degree lattice"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "brattka_gherardi_pauly2021_weihrauch"
+locator = "Ch. 11, pp. 367--417"
+purpose = "Comprehensive survey of Weihrauch complexity and parallel products"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "sorbi1996_medvedev"
+locator = "Sec. 2--3, pp. 289--312"
+purpose = "Brouwerian algebra structure and tagged operators of the Medvedev lattice"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kihara2023_ltt"
+locator = "Thms. 1.3 & 3.14, Sec. 4 (pp. 48--85)"
+purpose = "Isomorphism between LTT(Eff) and extended generalized Weihrauch degrees"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "maschio_trotta2026"
+locator = "Sec. 4 (arXiv:2505.08697)"
+purpose = "Extended Weihrauch tripos eW and realizability subtopos semantics"
+
+[edges]
+logical_dep = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+]
+lean_dep = []
+curriculum = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+]
+prose_paraphrase = []

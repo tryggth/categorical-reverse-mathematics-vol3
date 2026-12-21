@@ -1,0 +1,105 @@
+id = "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+kind = "summary_table"
+title = "Table 2.1: Chapter 2 & Part I Closing Ledger — Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Split"
+chapter = "ch02"
+section = "2.4"
+seq_order = 280
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Overlap 1-cocycle!Table 2.1 Ch. 2 ledger}%
+\\index{Weihrauch-Medvedev split!Table 2.1 Ch. 2 ledger}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Chapter~2 \\& Part~I Closing Ledger (\\S\\S 2.1--2.4): Overlap $1$-Cocycles, Local Gauge Rigidity, $2$-Chu--Dialectica Pairings, and the Weihrauch--Medvedev Bifurcation.}\\label{ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 2.1 Vol.~II LTT Pin & Pinned Vol.~II & Kihara $\\mathbf{LTT}(\\Eff) \\cong \\mathcal{W}_{\\mathrm{gen,ext}}$, Guardrail~3 Muchnik meets, and Maschio--Trotta tripos $\\mathsf{eW}$. & {{ref:vol2:claim:kihara-ew-weihrauch-ltt-duality}} \\\\
+\\S 2.1 Gauge \\& Cocycle & Emerald ($0$ ax.) & \\texttt{LocalGauge} ({{sym:aut-sheaf}}), \\texttt{LocalEquivSection}, gauge twisting, \\texttt{overlapCocycle} ({{sym:overlap-cocycle}}), and \\texttt{IsOverlapCoboundary}. & {{ref:ch02:def:two-cover-overlap-cocycle-and-coboundary}} \\\\
+\\S 2.1 Gluing \\& Rigidity & Emerald ($0$ ax.) & Two-cover gluing iff coboundary; left/right rigidity forces non-coboundary swap ($W_+$); dropped-model \\& disjoint controls ($W_-$); \\texttt{gluing\\_iff\\_coboundary\\_inhabited}. & {{ref:ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction}} \\\\
+\\S 2.2 Dialectica System & Emerald ($0$ ax.) & Kripke-monotone \\texttt{DialObj}, \\texttt{DialWire}, \\texttt{DialValidAt}, \\texttt{dialResiduum}, and \\texttt{dialWitnessCat} in {{sym:chu-dial}}. & {{ref:ch02:def:two-chu-dialectica-witness-system}} \\\\
+\\S 2.2 Adjunction \\& Cost & Emerald ($0$ ax.) & Tensor--hom currying equivalence; decidable backpropagation ($W_-$) vs.\\ \\texttt{equivArena} base \\& symmetric merger walls ($W_+$); \\texttt{dialectica\\_adjunction\\_and\\_contraction\\_inhabited}. & {{ref:ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost}} \\\\
+\\S 2.3 $\\mathfrak{M}$ vs.\\ $\\mathcal{W}$ Split & Emerald ($0$ ax.) & Brouwerian {{sym:medvedev}} residual \\& tagged meet ($W_-$); $\\mathrm{LPO}_1 <_W \\mathrm{LPO}_1 \\times_W \\mathrm{LPO}_1$; Higuchi--Pauly no-minimum tail ($W_+$); \\texttt{medvedev\\_vs\\_weihrauch\\_split\\_inhabited}. & {{ref:ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split}} \\\\
+\\S 2.3 Literature Context & Cohort~III & Ten external citations spanning G\\\"odel, de~Paiva, Kohlenbach, Shulman, Barbarossa--Powell, Higuchi--Pauly, Brattka--Gherardi--Pauly, Sorbi, Kihara, and Maschio--Trotta. & {{ref:ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch}} \\\\
+\\S 2.4 Open Problem~2.1 & Open Problem & Classification of non-coboundary $1$-cocycles and {{sym:chu-dial}} internal homs in $\\mathsf{eW}$ and $\\mathbf{LTT}(\\Eff)$. & {{ref:ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+  "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
+  "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+locked_spec_hash = "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b"
+scope_note = "Table 2.1 row for two-cover overlap 1-cocycle and coboundary definitions"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+locked_spec_hash = "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525"
+scope_note = "Table 2.1 row for gluing exactness and Russell-sock local-gauge rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-chu-dialectica-witness-system"
+locked_spec_hash = "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51"
+scope_note = "Table 2.1 row for 2-Chu-Dialectica witness system"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+locked_spec_hash = "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921"
+scope_note = "Table 2.1 row for Dialectica tensor-hom adjunction and contraction cost"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+locked_spec_hash = "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da"
+scope_note = "Table 2.1 row for Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+locked_spec_hash = "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79"
+scope_note = "Table 2.1 row for Chapter 2 literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+locked_spec_hash = "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f"
+scope_note = "Table 2.1 row for Open Problem 2.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+purpose = "Table 2.1 locked to §2.1 gluing and cocycle obstruction spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+purpose = "Table 2.1 locked to §2.3 Weihrauch-Medvedev split spec hash"

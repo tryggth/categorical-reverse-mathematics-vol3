@@ -1,0 +1,135 @@
+id = "ch02:def:two-chu-dialectica-witness-system"
+kind = "definition"
+title = "2-Chu-Dialectica Witness Objects, Kripke-Monotone Wires, and Quantale Enrichment"
+chapter = "ch02"
+section = "2.2"
+seq_order = 230
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["shulman2020_chu_dialectica", "depaiva1989_dialectica", "goedel1958_dialectica"]
+
+[spec]
+statement = "Over any theory preorder L, defines a 2-Chu-Dialectica object DialObj L (Wit, Chal : Type v, holds : L → Wit → Chal → Prop, upward-monotone in L via mono), raw Dialectica wires DialWire A B (fwd : A.Wit → B.Wit, bwd : A.Wit → B.Chal → A.Chal), Kripke-monotone validity DialValidAt t f (∀ t' ≥ t, ∀ w c, A.holds t' w (f.bwd w c) → B.holds t' (f.fwd w) c), identity idDialWire, composition compDialWire, the upper-set residuum dialResiduum A B : UpperSet L, and the enriched WitnessCat instance dialWitnessCat L over any join-semilattice with bottom. Proves identity, composition, and upward-monotonicity laws constructively (Emerald, 0 axioms)."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale"]
+decl_names = [
+  "HomotopyCRM.Vol3.DialObj",
+  "HomotopyCRM.Vol3.DialWire",
+  "HomotopyCRM.Vol3.DialValidAt",
+  "HomotopyCRM.Vol3.idDialWire",
+  "HomotopyCRM.Vol3.compDialWire",
+  "HomotopyCRM.Vol3.dialResiduum",
+  "HomotopyCRM.Vol3.dialWitnessCat",
+  "HomotopyCRM.Vol3.dialWitnessCat_basic_laws"
+]
+expected_axioms = []
+lean_signature = """
+universe u v
+
+/-- A 2-Chu-Dialectica object over a theory preorder `L` with upward-monotone validity. -/
+structure DialObj (L : Type u) [Preorder L] where
+  Wit : Type v
+  Chal : Type v
+  holds : L → Wit → Chal → Prop
+  mono : ∀ {a b : L} {w : Wit} {c : Chal}, holds a w c → a ≤ b → holds b w c
+
+/-- A raw Dialectica morphism carrying forward witness and backward challenge maps. -/
+structure DialWire {L : Type u} [Preorder L] (A B : DialObj.{u, v} L) where
+  fwd : A.Wit → B.Wit
+  bwd : A.Wit → B.Chal → A.Chal
+
+/-- Kripke-monotone validity of a Dialectica wire above theory level `t`. -/
+def DialValidAt {L : Type u} [Preorder L] {A B : DialObj.{u, v} L}
+    (t : L) (f : DialWire A B) : Prop :=
+  ∀ t' : L, t ≤ t' → ∀ (w : A.Wit) (c : B.Chal),
+    A.holds t' w (f.bwd w c) → B.holds t' (f.fwd w) c
+
+/-- Identity Dialectica wire. -/
+def idDialWire {L : Type u} [Preorder L] (A : DialObj.{u, v} L) : DialWire A A where
+  fwd w := w
+  bwd _ c := c
+
+/-- Composition `g ∘ f` of Dialectica wires with contravariant challenge routing. -/
+def compDialWire {L : Type u} [Preorder L] {A B C : DialObj.{u, v} L}
+    (f : DialWire A B) (g : DialWire B C) : DialWire A C where
+  fwd w := g.fwd (f.fwd w)
+  bwd w c := f.bwd w (g.bwd (f.fwd w) c)
+
+/-- Upper-set Dialectica residuum `{ t ∈ L | ∃ f : DialWire A B, DialValidAt t f }`. -/
+def dialResiduum {L : Type u} [Preorder L]
+    (A B : DialObj.{u, v} L) : UpperSet L where
+  mem t := ∃ f : DialWire A B, DialValidAt t f
+  upper := fun ⟨f, hf⟩ hle => ⟨f, fun t' h' => hf t' (le_trans hle h')⟩
+
+/-- `WitnessCat L` enrichment of 2-Chu-Dialectica objects over `U(L)`. -/
+def dialWitnessCat (L : Type u) [SemilatticeSup L] [OrderBot L] :
+    WitnessCat.{u, max u (v + 1)} L where
+  Obj := DialObj.{u, v} L
+  Res := dialResiduum
+  id_mem A := ⟨idDialWire A, fun _ _ _ _ h => h⟩
+  comp_le A B C t ht := by
+    rcases (minkowskiJoin_iff_inter _ _ t).mp ht with ⟨⟨f, hf⟩, ⟨g, hg⟩⟩
+    exact ⟨compDialWire f g, fun t' hle w c hA => hg t' hle (f.fwd w) c (hf t' hle w _ hA)⟩
+
+/-- Identity, composition, upward monotonicity, and residuum laws for Dialectica wires. -/
+theorem dialWitnessCat_basic_laws {L : Type u} [Preorder L]
+    (A B C : DialObj.{u, v} L) (t₁ t₂ : L) (hle : t₁ ≤ t₂)
+    (f : DialWire A B) (g : DialWire B C) :
+    DialValidAt t₁ (idDialWire A) ∧
+    (DialValidAt t₁ f → DialValidAt t₁ g → DialValidAt t₁ (compDialWire f g)) ∧
+    (DialValidAt t₁ f → DialValidAt t₂ f) ∧
+    (∀ w c, A.holds t₁ w c → A.holds t₂ w c) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.dialWitnessCat_basic_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms dialWitnessCat_basic_laws"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun _ _ _ _ h => h, ?_, ?_, fun w c h => A.mono h hle⟩
+  · intro hf hg t' ht' w c hA
+    exact hg t' ht' (f.fwd w) c (hf t' ht' w _ hA)
+  · intro hf t' ht'
+    exact hf t' (le_trans hle ht')
+"""
+index_entries = [
+  "2-Chu-Dialectica!witness system definition",
+  "Dialectica residuum!WitnessCat enrichment"
+]
+tex = """
+\\begin{definition}[$2$-Chu--Dialectica Witness Objects and Quantale Enrichment]\\label{ch02:def:two-chu-dialectica-witness-system}%
+\\uses{ch01:def:upper-set-residuum-quantale}%
+Over a theory preorder $L$, a $2$-Chu--Dialectica object $A = (\\mathrm{Wit}, \\mathrm{Chal}, \\mathrm{holds}, \\mathrm{mono})$ in {{sym:chu-dial}} assigns witness and challenge types together with a relation $\\mathrm{holds}_t(w, c)$ upward-monotone in $t \\in L$~\\cite{goedel1958_dialectica,depaiva1989_dialectica,shulman2020_chu_dialectica}. A raw wire $f : A \\to B$ pairs $f^+ : A.\\mathrm{Wit} \\to B.\\mathrm{Wit}$ with $f^- : A.\\mathrm{Wit} \\times B.\\mathrm{Chal} \\to A.\\mathrm{Chal}$, and $f$ is Kripke-valid at $t$ (\\texttt{DialValidAt}\\,$t\\,f$) iff
+\\[
+  \\forall t' \\ge t,\\; \\forall w, c,\\quad A.\\mathrm{holds}_{t'}(w, f^-(w, c)) \\to B.\\mathrm{holds}_{t'}(f^+(w), c).
+\\]
+This defines the upper-set Dialectica residuum $\\mathtt{dialResiduum}(A, B) \\in \\mathcal{U}(L)$ and assembles \\texttt{DialObj}\\,$L$ into an enriched witness category \\texttt{dialWitnessCat}\\,$L$ over {{sym:up-quantale}} constructively (stratum \\textbf{Emerald}, $0$ axioms).
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.dialWitnessCat"
+purpose = "Zero-axiom WitnessCat enrichment of 2-Chu-Dialectica pairings over UpperSet L"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.dialWitnessCat_basic_laws"
+purpose = "Identity, composition, and Kripke monotonicity laws for DialWire"
+
+[edges]
+logical_dep = ["ch01:def:upper-set-residuum-quantale"]
+lean_dep = ["ch01:def:upper-set-residuum-quantale"]
+curriculum = ["ch01:def:upper-set-residuum-quantale"]
+prose_paraphrase = []

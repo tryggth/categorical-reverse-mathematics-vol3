@@ -1,0 +1,55 @@
+id = "sym:cocycle-dialectica"
+kind = "symbol"
+title = "Overlap 1-Cocycle, 2-Chu-Dialectica, and Weihrauch-Medvedev Notation Registry"
+chapter = "ch02"
+section = "2.1"
+seq_order = 205
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "aut-sheaf"
+latex = "\\ensuremath{\\underline{\\mathrm{Aut}}}"
+description = "Sheaf of fiberwise covariant witness automorphisms (local gauge group)"
+
+[[spec.exports]]
+key = "overlap-cocycle"
+latex = "\\ensuremath{\\eta_{12}}"
+description = "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2"
+
+[[spec.exports]]
+key = "cech-h1"
+latex = "\\ensuremath{\\check{H}^1}"
+description = "First Cech non-abelian cohomology set of overlap transition cocycles"
+
+[[spec.exports]]
+key = "chu-dial"
+latex = "\\ensuremath{\\mathbf{Dial}_{2\\text{-}\\mathrm{Chu}}}"
+description = "Shulman's 2-Chu-Dialectica category of witness-challenge pairings"
+
+[[spec.exports]]
+key = "weihrauch"
+latex = "\\ensuremath{\\mathcal{W}}"
+description = "Untagged single-call Weihrauch reducibility lattice"
+
+[[spec.exports]]
+key = "medvedev"
+latex = "\\ensuremath{\\mathfrak{M}}"
+description = "Index-tagged Brouwerian Medvedev mass-problem lattice"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Overlap Cocycles, $2$-Chu--Dialectica, \\& Weihrauch--Medvedev]\\label{sym:cocycle-dialectica}%
+Registers Chapter~2 notation: automorphism sheaf {{sym:aut-sheaf}}, two-cover transition $1$-cocycle {{sym:overlap-cocycle}}, first \\v{C}ech cohomology {{sym:cech-h1}}, $2$-Chu--Dialectica category {{sym:chu-dial}}, untagged Weihrauch lattice {{sym:weihrauch}}, and index-tagged Medvedev lattice {{sym:medvedev}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

@@ -1,0 +1,364 @@
+id = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+kind = "theorem"
+title = "Two-Cover Gluing Exactness, Russell-Sock Non-Coboundary Rigidity, and Coboundary Controls"
+chapter = "ch02"
+section = "2.1"
+seq_order = 220
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "breen2006_bitorsors", "moerdijk_vermeulen2000"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness gluing_iff_coboundary_inhabited): (i) Two-cover gluing exactness (two_cover_gluing_iff_coboundary): given e₁ : LocalEquivSection B₁ B₂ S₁, e₂ : LocalEquivSection B₁ B₂ S₂, decidable membership ∀ M, Decidable (S₁ M), and cover-respecting morphisms, gauge-twisted global gluing E : LocalEquivSection B₁ B₂ (UnionCover S₁ S₂) holds iff IsOverlapCoboundary S₁ S₂ (overlapCocycle e₁ e₂). (ii) Russell-sock non-coboundary theorem via local-gauge rigidity (W_+): on S₁ = {m021, m022} (sockEquivSwap) and S₂ = {m022, m033} (sockEquivId) colliding on {m022}, η₁₂(m022) is the nontrivial swap 0 ↔ 1; every local gauge g₁ on S₁ is forced to id on m022 by the unique right sock of m021; every local gauge g₂ on S₂ is forced to id on m022 by the (1 ↔ 2) symmetry of m033; hence ¬ IsOverlapCoboundary and no gauge-twisted global gluing exists. (iii) Coboundary and disjoint controls (W_-): dropping m021 to S₁' = {m022} splits the identical swap cocycle via (swap, id) and glues globally; any disjoint cover (∀ M, ¬(S₁ M ∧ S₂ M)) satisfies IsOverlapCoboundary trivially."
+owned_declarations = [
+  "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary",
+  "HomotopyCRM.Vol3.sockCoverS1",
+  "HomotopyCRM.Vol3.sockCoverS2",
+  "HomotopyCRM.Vol3.sockCoverS1Drop",
+  "HomotopyCRM.Vol3.sockEquivSwap",
+  "HomotopyCRM.Vol3.sockEquivId",
+  "HomotopyCRM.Vol3.sockEquivSwapDrop",
+  "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls",
+  "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.OverlapCocycleObstruction"
+imports = ["HomotopyCRM.Vol3.WitnessTruncationBridge"]
+decl_names = [
+  "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary",
+  "HomotopyCRM.Vol3.sockCoverS1",
+  "HomotopyCRM.Vol3.sockCoverS2",
+  "HomotopyCRM.Vol3.sockCoverS1Drop",
+  "HomotopyCRM.Vol3.sockEquivSwap",
+  "HomotopyCRM.Vol3.sockEquivId",
+  "HomotopyCRM.Vol3.sockEquivSwapDrop",
+  "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls",
+  "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+private abbrev oc0 : Fin 4 := ⟨0, by decide⟩
+private abbrev oc1 : Fin 4 := ⟨1, by decide⟩
+private abbrev oc2 : Fin 4 := ⟨2, by decide⟩
+private abbrev b0 : Fin 2 := ⟨0, by decide⟩
+private abbrev b1 : Fin 2 := ⟨1, by decide⟩
+private abbrev t0 : Fin 3 := ⟨0, by decide⟩
+private abbrev t1 : Fin 3 := ⟨1, by decide⟩
+private abbrev t2 : Fin 3 := ⟨2, by decide⟩
+private def ocSwap2 : Fin 2 → Fin 2
+  | ⟨0, _⟩ => b1
+  | ⟨_ + 1, _⟩ => b0
+private theorem ocFin2_cases {P : Fin 2 → Prop} (h0 : P b0) (h1 : P b1) (x : Fin 2) : P x :=
+  match xv : x.val, x.isLt with
+  | 0, _ => (show x = b0 from Fin.ext xv) ▸ h0
+  | 1, _ => (show x = b1 from Fin.ext xv) ▸ h1
+  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)
+private theorem ocSwap2_invol (x : Fin 2) : ocSwap2 (ocSwap2 x) = x :=
+  ocFin2_cases (P := fun z => ocSwap2 (ocSwap2 z) = z) rfl rfl x
+private theorem ocSwap2_ne (x : Fin 2) : ocSwap2 x ≠ x :=
+  ocFin2_cases (P := fun z => ocSwap2 z ≠ z)
+    (fun e => Nat.noConfusion (congrArg Fin.val e))
+    (fun e => Nat.noConfusion (congrArg Fin.val e)) x
+private theorem ocFin2_inj_swap {a b : Fin 2} (h : a ≠ b) : b = ocSwap2 a := by
+  have ha := ocFin2_cases (P := fun x => x = b0 ∨ x = b1) (Or.inl rfl) (Or.inr rfl)
+  rcases ha a with rfl | rfl <;> rcases ha b with rfl | rfl <;>
+    first | rfl | exact absurd rfl h
+private theorem ocRight_m021 (y : Fin 2) (hy : y = b1) : RightPred m021 y :=
+  hy ▸ ⟨trivial, b0, rfl, fun e => Nat.noConfusion (congrArg Fin.val e)⟩
+private theorem ocRight_m021_uniq (y : Fin 2) (hy : RightPred m021 y) : y = b1 :=
+  let ⟨_, z, hz, hne⟩ := hy
+  ocFin2_cases (P := fun w => w ≠ z → w = b1)
+    (fun hn => absurd (Fin.ext hz.symm) hn) (fun _ => rfl) y hne
+private theorem ocRight_m022 (y : Fin 2) : RightPred m022 y :=
+  ⟨trivial, ocSwap2 y, trivial, (ocSwap2_ne y).symm⟩
+private theorem ocRight_m033 (y : Fin 3) : RightPred m033 y :=
+  match yv : y.val, y.isLt with
+  | 0, _ => (show y = t0 from Fin.ext yv) ▸ ⟨trivial, t1, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)⟩
+  | 1, _ => (show y = t1 from Fin.ext yv) ▸ ⟨trivial, t0, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)⟩
+  | 2, _ => (show y = t2 from Fin.ext yv) ▸ ⟨trivial, t0, trivial, fun e => Nat.noConfusion (congrArg Fin.val e)⟩
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+private def ocSwapFn (i : Fin 4) : (sockModel i).Carrier → (sockModel i).Carrier :=
+  match i with
+  | ⟨0, _⟩ => ocSwap2 | ⟨1, _⟩ => ocSwap2 | ⟨2, _⟩ => id | ⟨_ + 3, _⟩ => id
+private theorem gluing_to_coboundary {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S₁ S₂ : TheoryPred Mod}
+    (e₁ : LocalEquivSection B₁ B₂ S₁) (e₂ : LocalEquivSection B₁ B₂ S₂) :
+    (∃ (g₁ : LocalGauge B₁ S₁) (g₂ : LocalGauge B₁ S₂)
+       (E : LocalEquivSection B₁ B₂ (UnionCover S₁ S₂)),
+       (∀ M (h₁ : S₁ M) x, E.fwd M (Or.inl h₁) x = (twistEquivSection e₁ g₁).fwd M h₁ x) ∧
+       (∀ M (h₂ : S₂ M) x, E.fwd M (Or.inr h₂) x = (twistEquivSection e₂ g₂).fwd M h₂ x)) →
+    IsOverlapCoboundary S₁ S₂ (overlapCocycle e₁ e₂) :=
+  fun ⟨g₁, g₂, _, hE₁, hE₂⟩ => ⟨g₁, g₂, fun M h₁ h₂ x =>
+    ((overlapCocycle_gauge_laws e₁ e₂ g₁ g₂).2.2.2 M h₁ h₂ x).mpr
+      ((hE₁ M h₁ x).symm.trans (hE₂ M h₂ x))⟩
+/-- Two-cover gluing exactness: gauge-twisted global gluing iff 1-coboundary splitting. -/
+theorem two_cover_gluing_iff_coboundary {Mod : Type u} {Hom : Mod → Mod → Type w}
+    {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S₁ S₂ : TheoryPred Mod}
+    (e₁ : LocalEquivSection B₁ B₂ S₁) (e₂ : LocalEquivSection B₁ B₂ S₂)
+    (hDec : ∀ M : Mod, Decidable (S₁ M))
+    (hCovHom : ∀ {M N : Mod}, Hom M N → UnionCover S₁ S₂ M → UnionCover S₁ S₂ N →
+      (S₁ M ∧ S₁ N) ∨ (S₂ M ∧ S₂ N)) :
+    (∃ (g₁ : LocalGauge B₁ S₁) (g₂ : LocalGauge B₁ S₂)
+       (E : LocalEquivSection B₁ B₂ (UnionCover S₁ S₂)),
+       (∀ M (h₁ : S₁ M) x, E.fwd M (Or.inl h₁) x = (twistEquivSection e₁ g₁).fwd M h₁ x) ∧
+       (∀ M (h₂ : S₂ M) x, E.fwd M (Or.inr h₂) x = (twistEquivSection e₂ g₂).fwd M h₂ x)) ↔
+    IsOverlapCoboundary S₁ S₂ (overlapCocycle e₁ e₂) := by
+  refine ⟨gluing_to_coboundary e₁ e₂, fun ⟨g₁, g₂, hAgree⟩ => ?_⟩
+  let t₁ := twistEquivSection e₁ g₁
+  let t₂ := twistEquivSection e₂ g₂
+  have hEq : ∀ M (h₁ : S₁ M) (h₂ : S₂ M) x, t₁.fwd M h₁ x = t₂.fwd M h₂ x :=
+    fun M h₁ h₂ x => ((overlapCocycle_gauge_laws e₁ e₂ g₁ g₂).2.2.2 M h₁ h₂ x).mp (hAgree M h₁ h₂ x)
+  let pickFwd : ∀ M, UnionCover S₁ S₂ M → B₁.Fiber M → B₂.Fiber M := fun M hM x =>
+    match hDec M with
+    | isTrue h₁ => t₁.fwd M h₁ x
+    | isFalse hn₁ => t₂.fwd M (hM.resolve_left hn₁) x
+  have hPick₂ : ∀ M (hM : UnionCover S₁ S₂ M) (h₂ : S₂ M) x, pickFwd M hM x = t₂.fwd M h₂ x := by
+    intro M hM h₂ x; dsimp only [pickFwd]
+    cases hDec M with | isTrue h₁ => exact hEq M h₁ h₂ x | isFalse _ => rfl
+  let E : LocalEquivSection B₁ B₂ (UnionCover S₁ S₂) := {
+    fwd := pickFwd
+    inv := fun M hM y => match hDec M with
+      | isTrue h₁ => t₁.inv M h₁ y | isFalse hn₁ => t₂.inv M (hM.resolve_left hn₁) y
+    left_inv := fun M hM x => by
+      dsimp only [pickFwd]; cases hDec M with
+      | isTrue h₁ => exact t₁.left_inv M h₁ x | isFalse _ => exact t₂.left_inv M _ x
+    right_inv := fun M hM y => by
+      dsimp only [pickFwd]; cases hDec M with
+      | isTrue h₁ => exact t₁.right_inv M h₁ y | isFalse _ => exact t₂.right_inv M _ y
+    cov := fun {M N} φ hM hN x => by
+      rcases hCovHom φ hM hN with ⟨hM1, hN1⟩ | ⟨hM2, hN2⟩
+      · dsimp only [pickFwd]
+        cases hDec M with
+        | isFalse hn => exact absurd hM1 hn
+        | isTrue _ =>
+          cases hDec N with
+          | isFalse hn => exact absurd hN1 hn | isTrue _ => exact t₁.cov φ hM1 hN1 x
+      · rw [hPick₂ M hM hM2 x, hPick₂ N hN hN2 (B₁.map φ x)]; exact t₂.cov φ hM2 hN2 x
+  }
+  refine ⟨g₁, g₂, E, fun M h₁ x => ?_, fun M h₂ x => hPick₂ M (Or.inr h₂) h₂ x⟩
+  change pickFwd M (Or.inl h₁) x = t₁.fwd M h₁ x; dsimp only [pickFwd]
+  cases hDec M with | isTrue _ => rfl | isFalse hn => exact absurd h₁ hn
+/-- Left subtheory cover `S₁ = {m021, m022}`. -/
+def sockCoverS1 : TheoryPred (Fin 4) := fun i => i = oc0 ∨ i = oc1
+/-- Right subtheory cover `S₂ = {m022, m033}`. -/
+def sockCoverS2 : TheoryPred (Fin 4) := fun i => i = oc1 ∨ i = oc2
+/-- Restricted left cover `S₁' = {m022}` dropping the rigid anchor `m021`. -/
+def sockCoverS1Drop : TheoryPred (Fin 4) := fun i => i = oc1
+/-- Swap equivalence `rightBundle ≃ leftBundle` over `S₁ = {m021, m022}`. -/
+def sockEquivSwap : LocalEquivSection rightBundle leftBundle sockCoverS1 where
+  fwd i hi y := ⟨ocSwapFn i y.1, by
+    rcases hi with rfl | rfl
+    · change (ocSwap2 y.1).val = 0; rw [ocRight_m021_uniq y.1 y.2]; rfl
+    · trivial⟩
+  inv i hi x := ⟨ocSwapFn i x.1, by
+    rcases hi with rfl | rfl
+    · apply ocRight_m021; change ocSwap2 x.1 = b1; rw [show x.1 = b0 from Fin.ext x.2]; rfl
+    · exact ocRight_m022 (ocSwap2 x.1)⟩
+  left_inv i hi y := Subtype.ext <| by rcases hi with rfl | rfl <;> exact ocSwap2_invol y.1
+  right_inv i hi x := Subtype.ext <| by rcases hi with rfl | rfl <;> exact ocSwap2_invol x.1
+  cov φ hi hj y := Subtype.ext <| by
+    rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;>
+      exact (ocFin2_inj_swap (φ.mapNeq y.1 (ocSwap2 y.1) (ocSwap2_ne y.1).symm))
+/-- Identity equivalence `rightBundle ≃ leftBundle` over `S₂ = {m022, m033}`. -/
+def sockEquivId : LocalEquivSection rightBundle leftBundle sockCoverS2 where
+  fwd i hi y := ⟨y.1, by rcases hi with rfl | rfl <;> trivial⟩
+  inv i hi x := ⟨x.1, by
+    rcases hi with rfl | rfl
+    · exact ocRight_m022 x.1
+    · exact ocRight_m033 x.1⟩
+  left_inv _ _ _ := rfl
+  right_inv _ _ _ := rfl
+  cov _ _ _ _ := rfl
+/-- Restriction of `sockEquivSwap` to `S₁' = {m022}`. -/
+def sockEquivSwapDrop : LocalEquivSection rightBundle leftBundle sockCoverS1Drop where
+  fwd i hi y := sockEquivSwap.fwd i (Or.inr hi) y
+  inv i hi x := sockEquivSwap.inv i (Or.inr hi) x
+  left_inv i hi y := sockEquivSwap.left_inv i (Or.inr hi) y
+  right_inv i hi x := sockEquivSwap.right_inv i (Or.inr hi) x
+  cov φ hi hj y := sockEquivSwap.cov φ (Or.inr hi) (Or.inr hj) y
+private theorem ocGauge_eq_id_of_fix {S : TheoryPred (Fin 4)}
+    (g : LocalGauge rightBundle S) (h1 : S oc1) (a : Fin 2)
+    (hFix : g.fwd oc1 h1 ⟨a, ocRight_m022 a⟩ = ⟨a, ocRight_m022 a⟩)
+    (x : rightBundle.Fiber oc1) : g.fwd oc1 h1 x = x := by
+  cases Nat.decEq x.1.val a.val with
+  | isTrue hxa => rw [show x = ⟨a, ocRight_m022 a⟩ from Subtype.ext (Fin.ext hxa)]; exact hFix
+  | isFalse hxa =>
+    have hxSwap : x = ⟨ocSwap2 a, ocRight_m022 (ocSwap2 a)⟩ :=
+      Subtype.ext (ocFin2_inj_swap (fun e => hxa (congrArg Fin.val e.symm)))
+    subst hxSwap; apply Subtype.ext
+    cases Nat.decEq (g.fwd oc1 h1 ⟨ocSwap2 a, ocRight_m022 (ocSwap2 a)⟩).1.val a.val with
+    | isTrue hfa =>
+      have hEq : g.fwd oc1 h1 ⟨ocSwap2 a, ocRight_m022 (ocSwap2 a)⟩ =
+                 g.fwd oc1 h1 ⟨a, ocRight_m022 a⟩ := by rw [hFix]; exact Subtype.ext (Fin.ext hfa)
+      have hInv := congrArg (g.inv oc1 h1) hEq
+      rw [g.left_inv, g.left_inv] at hInv
+      exact absurd (congrArg Subtype.val hInv) (ocSwap2_ne a)
+    | isFalse hfa => exact ocFin2_inj_swap (fun e => hfa (congrArg Fin.val e.symm))
+/-- Russell-sock non-coboundary theorem (`W_+`) plus coboundary and disjoint controls (`W_-`). -/
+theorem russell_sock_noncoboundary_and_controls :
+    let η := overlapCocycle sockEquivSwap sockEquivId
+    let z0 : rightBundle.Fiber oc1 := ⟨b0, ocRight_m022 b0⟩
+    let z1 : rightBundle.Fiber oc1 := ⟨b1, ocRight_m022 b1⟩
+    ((η.fwd oc1 ⟨Or.inr rfl, Or.inl rfl⟩ z0).1 = b1 ∧
+     (η.fwd oc1 ⟨Or.inr rfl, Or.inl rfl⟩ z1).1 = b0) ∧
+    (∀ (g₁ : LocalGauge rightBundle sockCoverS1) (x : rightBundle.Fiber oc1),
+      g₁.fwd oc1 (Or.inr rfl) x = x) ∧
+    (∀ (g₂ : LocalGauge rightBundle sockCoverS2) (x : rightBundle.Fiber oc1),
+      g₂.fwd oc1 (Or.inl rfl) x = x) ∧
+    ¬ IsOverlapCoboundary sockCoverS1 sockCoverS2 η ∧
+    (¬ ∃ (g₁ : LocalGauge rightBundle sockCoverS1) (g₂ : LocalGauge rightBundle sockCoverS2)
+         (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1 sockCoverS2)),
+         (∀ M h₁ x, E.fwd M (Or.inl h₁) x = (twistEquivSection sockEquivSwap g₁).fwd M h₁ x) ∧
+         (∀ M h₂ x, E.fwd M (Or.inr h₂) x = (twistEquivSection sockEquivId g₂).fwd M h₂ x)) ∧
+    IsOverlapCoboundary sockCoverS1Drop sockCoverS2
+      (overlapCocycle sockEquivSwapDrop sockEquivId) ∧
+    (∃ (g₁ : LocalGauge rightBundle sockCoverS1Drop) (g₂ : LocalGauge rightBundle sockCoverS2)
+       (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1Drop sockCoverS2)),
+       (∀ M h₁ x, E.fwd M (Or.inl h₁) x = (twistEquivSection sockEquivSwapDrop g₁).fwd M h₁ x) ∧
+       (∀ M h₂ x, E.fwd M (Or.inr h₂) x = (twistEquivSection sockEquivId g₂).fwd M h₂ x)) ∧
+    (∀ {Mod : Type u} {Hom : Mod → Mod → Type w}
+       {B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom} {S₁ S₂ : TheoryPred Mod}
+       (e₁ : LocalEquivSection B₁ B₂ S₁) (e₂ : LocalEquivSection B₁ B₂ S₂),
+       (∀ M : Mod, ¬ (S₁ M ∧ S₂ M)) →
+       IsOverlapCoboundary S₁ S₂ (overlapCocycle e₁ e₂)) := by
+  {{LEAN_BODY}}
+/-- AST Gate R2 witness jointly inhabiting `W_+` (non-coboundary) and `W_-` (controls). -/
+theorem gluing_iff_coboundary_inhabited :
+    ¬ IsOverlapCoboundary sockCoverS1 sockCoverS2 (overlapCocycle sockEquivSwap sockEquivId) ∧
+    IsOverlapCoboundary sockCoverS1Drop sockCoverS2
+      (overlapCocycle sockEquivSwapDrop sockEquivId) ∧
+    (∃ (g₁ : LocalGauge rightBundle sockCoverS1Drop) (g₂ : LocalGauge rightBundle sockCoverS2)
+       (E : LocalEquivSection rightBundle leftBundle (UnionCover sockCoverS1Drop sockCoverS2)),
+       (∀ M h₁ x, E.fwd M (Or.inl h₁) x = (twistEquivSection sockEquivSwapDrop g₁).fwd M h₁ x) ∧
+       (∀ M h₂ x, E.fwd M (Or.inr h₂) x = (twistEquivSection sockEquivId g₂).fwd M h₂ x)) := by
+  have h := russell_sock_noncoboundary_and_controls.{0, 0, 0}
+  exact ⟨h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary' does not depend on any axioms -/\n#guard_msgs in\n#print axioms two_cover_gluing_iff_coboundary",
+  "/-- info: 'HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls' does not depend on any axioms -/\n#guard_msgs in\n#print axioms russell_sock_noncoboundary_and_controls",
+  "/-- info: 'HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms gluing_iff_coboundary_inhabited"
+]
+
+[body]
+lean_body = """
+  dsimp only
+  have hRigL : ∀ (g₁ : LocalGauge rightBundle sockCoverS1) (x : rightBundle.Fiber oc1),
+      g₁.fwd oc1 (Or.inr rfl) x = x := by
+    intro g₁ x
+    let id01 : Sock4Hom oc0 oc1 :=
+      ⟨id, fun _ h => h, fun _ h => h, fun _ _ => trivial, fun _ _ h => h⟩
+    let y1 : rightBundle.Fiber oc0 := ⟨b1, ocRight_m021 b1 rfl⟩
+    have hc := g₁.cov id01 (Or.inl rfl) (Or.inr rfl) y1
+    rw [show g₁.fwd oc0 (Or.inl rfl) y1 = y1 from
+      Subtype.ext (ocRight_m021_uniq _ (g₁.fwd oc0 (Or.inl rfl) y1).2)] at hc
+    exact ocGauge_eq_id_of_fix g₁ (Or.inr rfl) b1 hc.symm x
+  have hRigR : ∀ (g₂ : LocalGauge rightBundle sockCoverS2) (x : rightBundle.Fiber oc1),
+      g₂.fwd oc1 (Or.inl rfl) x = x := by
+    intro g₂ x
+    let inc12 : Sock4Hom oc1 oc2 :=
+      ⟨Fin.castSucc, fun _ h => h, fun _ _ => trivial, fun _ _ => trivial,
+       fun _ _ h e => h (Fin.ext (congrArg (Fin.val (n := 3)) e))⟩
+    let sw12Fn : Fin 3 → Fin 3 | ⟨0, _⟩ => t0 | ⟨1, _⟩ => t2 | ⟨_ + 2, _⟩ => t1
+    have sw12Inv : ∀ a : Fin 3, sw12Fn (sw12Fn a) = a := fun a =>
+      match av : a.val, a.isLt with
+      | 0, _ => by rw [show a = t0 from Fin.ext av]
+      | 1, _ => by rw [show a = t1 from Fin.ext av]
+      | 2, _ => by rw [show a = t2 from Fin.ext av]
+      | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+    let sw12 : Sock4Hom oc2 oc2 :=
+      ⟨sw12Fn, fun _ h => h, fun _ _ => trivial, fun _ _ => trivial,
+       fun a b h e => h ((sw12Inv a).symm.trans ((congrArg sw12Fn e).trans (sw12Inv b)))⟩
+    let z0 : rightBundle.Fiber oc1 := ⟨b0, ocRight_m022 b0⟩
+    have hc1 := g₂.cov inc12 (Or.inl rfl) (Or.inr rfl) z0
+    have hc2 := g₂.cov sw12 (Or.inr rfl) (Or.inr rfl) (rightBundle.map inc12 z0)
+    have hFix : sw12Fn (Fin.castSucc (g₂.fwd oc1 (Or.inl rfl) z0).1) =
+                Fin.castSucc (g₂.fwd oc1 (Or.inl rfl) z0).1 := by
+      have h := congrArg (rightBundle.map sw12) hc1
+      rw [hc2, show rightBundle.map sw12 (rightBundle.map inc12 z0) = rightBundle.map inc12 z0 from rfl,
+          ← hc1] at h
+      exact congrArg Subtype.val h
+    have hFix0 : g₂.fwd oc1 (Or.inl rfl) z0 = z0 :=
+      Subtype.ext <| ocFin2_cases (P := fun w => sw12Fn (Fin.castSucc w) = Fin.castSucc w → w = b0)
+        (fun _ => rfl) (fun e => False.elim (Nat.noConfusion (Nat.succ.inj (congrArg Fin.val e))))
+        (g₂.fwd oc1 (Or.inl rfl) z0).1 hFix
+    exact ocGauge_eq_id_of_fix g₂ (Or.inl rfl) b0 hFix0 x
+  have hNoCob : ¬ IsOverlapCoboundary sockCoverS1 sockCoverS2
+      (overlapCocycle sockEquivSwap sockEquivId) := by
+    rintro ⟨g₁, g₂, hAgree⟩
+    let z0 : rightBundle.Fiber oc1 := ⟨b0, ocRight_m022 b0⟩
+    have h := hAgree oc1 (Or.inr rfl) (Or.inl rfl) z0
+    rw [hRigL g₁ z0, hRigR g₂ z0] at h
+    exact Nat.noConfusion (congrArg Fin.val (congrArg Subtype.val h))
+  let swapGauge22 : LocalGauge rightBundle sockCoverS1Drop := {
+    fwd := fun i hi y => ⟨ocSwapFn i y.1, by rcases hi with rfl; exact ocRight_m022 _⟩
+    inv := fun i hi y => ⟨ocSwapFn i y.1, by rcases hi with rfl; exact ocRight_m022 _⟩
+    left_inv := fun i hi y => Subtype.ext <| by rcases hi with rfl; exact ocSwap2_invol y.1
+    right_inv := fun i hi y => Subtype.ext <| by rcases hi with rfl; exact ocSwap2_invol y.1
+    cov := fun φ hi hj y => Subtype.ext <| by
+      rcases hi with rfl; rcases hj with rfl
+      exact ocFin2_inj_swap (φ.mapNeq y.1 (ocSwap2 y.1) (ocSwap2_ne y.1).symm)
+  }
+  have hCobDrop : IsOverlapCoboundary sockCoverS1Drop sockCoverS2
+      (overlapCocycle sockEquivSwapDrop sockEquivId) :=
+    ⟨swapGauge22, idGauge rightBundle sockCoverS2, fun i hi _ y => by
+      rcases hi with rfl; exact Subtype.ext (ocSwap2_invol y.1)⟩
+  have hGlueDrop := (two_cover_gluing_iff_coboundary sockEquivSwapDrop sockEquivId
+    (fun i => match Nat.decEq i.val 1 with
+      | isTrue h => isTrue (Fin.ext h) | isFalse h => isFalse (fun e => h (congrArg Fin.val e)))
+    (fun _ hi hj => Or.inr ⟨hi.elim Or.inl id, hj.elim Or.inl id⟩)).mpr hCobDrop
+  exact ⟨⟨rfl, rfl⟩, hRigL, hRigR, hNoCob,
+    fun h => hNoCob (gluing_to_coboundary sockEquivSwap sockEquivId h), hCobDrop, hGlueDrop,
+    fun _ _ hDisj => ⟨idGauge _ _, idGauge _ _, fun M h₁ h₂ _ => False.elim (hDisj M ⟨h₁, h₂⟩)⟩⟩
+"""
+index_entries = [
+  "Gluing exactness!two-cover theorem",
+  "Local gauge rigidity!Russell-sock cover"
+]
+tex = """
+\\begin{theorem}[Two-Cover Gluing Exactness, Russell-Sock Non-Coboundary Rigidity, and Controls]\\label{ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction}%
+\\uses{ch02:def:two-cover-overlap-cocycle-and-coboundary,ch01:thm:hilbert24-truncation-uniqueness-dichotomy,ch01:thm:principality-iff-meet-closure-and-three-antichain}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{gluing\\_iff\\_coboundary\\_inhabited})~\\cite{johnstone2002,breen2006_bitorsors,moerdijk_vermeulen2000}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{Two-cover gluing exactness:} Given $e_1 \\in \\mathtt{LocalEquivSection}\\,B_1\\,B_2\\,S_1$, $e_2 \\in \\mathtt{LocalEquivSection}\\,B_1\\,B_2\\,S_2$, decidable membership on $S_1$, and cover-respecting morphisms, there exist local gauges $g_1, g_2$ and a global equivalence $E$ over $S_1 \\cup S_2$ restricting to $e_1 \\circ g_1$ and $e_2 \\circ g_2$ if and only if $\\mathtt{IsOverlapCoboundary}\\,S_1\\,S_2\\,(\\mathtt{overlapCocycle}\\,e_1\\,e_2)$ holds.
+  \\item \\emph{Russell-sock non-coboundary obstruction ($W_+$):} Over $S_1 = \\{\\mathcal{M}_{0,2,1}, \\mathcal{M}_{0,2,2}\\}$ (\\texttt{sockEquivSwap}) and $S_2 = \\{\\mathcal{M}_{0,2,2}, \\mathcal{M}_{0,3,3}\\}$ (\\texttt{sockEquivId}) colliding on $\\mathcal{M}_{0,2,2}$, the cocycle {{sym:overlap-cocycle}} acts on $\\mathtt{RightPred}(\\mathcal{M}_{0,2,2})$ as the swap $0 \\leftrightarrow 1$. Every local gauge $g_1$ over $S_1$ is forced to $\\mathrm{id}$ on $\\mathcal{M}_{0,2,2}$ by the unique right sock of $\\mathcal{M}_{0,2,1}$, and every local gauge $g_2$ over $S_2$ is forced to $\\mathrm{id}$ on $\\mathcal{M}_{0,2,2}$ by the $(1 \\leftrightarrow 2)$ automorphism of $\\mathcal{M}_{0,3,3}$; consequently {{sym:overlap-cocycle}} is not a $1$-coboundary and no gauge-twisted global gluing exists.
+  \\item \\emph{Coboundary and disjoint controls ($W_-$):} Restricting $S_1$ to $S_1' = \\{\\mathcal{M}_{0,2,2}\\}$ (dropping $\\mathcal{M}_{0,2,1}$) splits the identical swap cocycle via $(\\mathrm{swap}, \\mathrm{id})$ and glues globally; any disjoint cover ($\\forall M,\\, \\neg(S_1(M) \\wedge S_2(M))$) satisfies \\texttt{IsOverlapCoboundary} trivially.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Categorical Equivalence", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary"
+purpose = "Zero-axiom equivalence between two-cover gauge-twisted gluing and 1-coboundary splitting"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+purpose = "AST Gate R2 witness jointly inhabiting W_+ (Russell-sock non-coboundary) and W_- (restricted coboundary gluing)"
+
+[edges]
+logical_dep = [
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+]
+lean_dep = [
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+]
+curriculum = [
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+]
+prose_paraphrase = []

@@ -29,7 +29,12 @@ lean_dep = [
   "ch01:def:pretopos-witness-bundle-and-truncation",
   "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
   "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
-  "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+  "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+  "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
 ]
 curriculum = []
 prose_paraphrase = []

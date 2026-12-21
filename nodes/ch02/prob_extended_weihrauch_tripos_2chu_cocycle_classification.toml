@@ -1,0 +1,65 @@
+id = "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+kind = "problem"
+title = "Open Problem 2.1: Overlap 1-Cocycles and 2-Chu-Dialectica Internal Homs in eW and LTT(Eff)"
+chapter = "ch02"
+section = "2.4"
+seq_order = 270
+axis = "two_crm"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "maschio_trotta2026",
+  "kihara2023_ltt",
+  "shulman2020_chu_dialectica",
+  "higuchi_pauly2013"
+]
+
+[spec]
+statement = "Open Problem 2.1: Inside Maschio-Trotta's extended Weihrauch tripos eW and Kihara's Lawvere-Tierney topology lattice LTT(Eff), classify which non-open Pi_2-subtopos covers carry non-coboundary Cech overlap 1-cocycles eta_{12} in H^1(U, Aut) and determine when the 2-Chu-Dialectica internal hom [B, D] descends across non-trivial automorphism sheaves without introducing explicit Medvedev program-selector tags. Chapter 2 resolves finite model-site gluing, local-gauge rigidity on {m021, m022, m033}, constructive tensor-hom currying, and an equivariant Higuchi-Pauly non-Brouwerian residuum; the full realizability-topos classification over eW and LTT(Eff) remains open."
+
+[body]
+index_entries = [
+  "Open Problem 2.1",
+  "Extended Weihrauch tripos!overlap cocycle classification"
+]
+tex = """
+\\begin{problem}[Overlap $1$-Cocycles and $2$-Chu--Dialectica Internal Homs in $\\mathsf{eW}$ and $\\mathbf{LTT}(\\Eff)$]\\label{ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification}%
+\\uses{vol2:claim:kihara-ew-weihrauch-ltt-duality,ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction,ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost,ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split,ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch}%
+Classify the non-coboundary \\v{C}ech overlap $1$-cocycles {{sym:overlap-cocycle}} in {{sym:cech-h1}} with coefficients in {{sym:aut-sheaf}} arising from non-open $\\Pi_2$-subtopos covers inside Maschio--Trotta's extended Weihrauch tripos $\\mathsf{eW}$~\\cite{maschio_trotta2026} and Kihara's lattice $\\mathbf{LTT}(\\Eff)$~\\cite{kihara2023_ltt}. In particular: (1)~characterize which pairs of extended Weihrauch predicates admit a $2$-Chu--Dialectica internal hom in {{sym:chu-dial}}~\\cite{shulman2020_chu_dialectica} that descends along non-trivial local automorphism sheaves without introducing Medvedev selector tags {{sym:medvedev}}; (2)~relate the absence of minimal Brouwerian residuals in {{sym:weihrauch}}~\\cite{higuchi_pauly2013} to infinite descending chains of non-coboundary overlap cocycles over $\\mathbf{LTT}(\\Eff)$; and (3)~determine how the contraction-cost boundary of Theorem~{{ref:ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost}} lifts to sequential and parallel products in $\\mathsf{eW}$.
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls"
+purpose = "Finite model-site non-coboundary overlap 1-cocycle baseline motivating the eW / LTT(Eff) classification"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum"
+purpose = "Constructive non-existence of a minimal Weihrauch residuum motivating infinite cocycle chains in LTT(Eff)"
+
+[edges]
+logical_dep = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+  "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+]
+lean_dep = []
+curriculum = [
+  "vol2:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+  "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+  "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
+]
+prose_paraphrase = []

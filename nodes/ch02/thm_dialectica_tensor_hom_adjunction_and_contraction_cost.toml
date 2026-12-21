@@ -1,0 +1,307 @@
+id = "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+kind = "theorem"
+title = "Dialectica Tensor-Hom Adjunction and Diagonal Contraction Cost Dichotomy"
+chapter = "ch02"
+section = "2.2"
+seq_order = 240
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["shulman2020_chu_dialectica", "kohlenbach2008_proof_mining", "barbarossa_powell2025_dialectica"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness dialectica_adjunction_and_contraction_inhabited): (i) Monoidal-closed currying equivalence (dialectica_tensor_hom_adjunction): defines dialTensor A B and dialInternalHom B D on DialObj L with explicit curryDialWire and uncurryDialWire, proving DialValidAt t f ↔ DialValidAt t (curryDialWire f), DialValidAt t g ↔ DialValidAt t (uncurryDialWire g), residuum equivalence, exact right round-trip curryDialWire (uncurryDialWire g) = g, and observational left round-trip. (ii) Diagonal contraction dichotomy (dialectica_contraction_dichotomy): under decidable holds at t (W_-), diagContractionWire realizes pointwise contraction A → A ⊗ A (and full Kripke validity whenever holds is stable above t); conversely (W_+), on equivArena over FlatBool, contraction succeeds at .bit false and .bit true yet fails at .base, and no Bool-equivariant challenge merger m : Unit → Bool → Bool → Bool is symmetric."
+owned_declarations = [
+  "HomotopyCRM.Vol3.dialTensor",
+  "HomotopyCRM.Vol3.dialInternalHom",
+  "HomotopyCRM.Vol3.curryDialWire",
+  "HomotopyCRM.Vol3.uncurryDialWire",
+  "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction",
+  "HomotopyCRM.Vol3.diagContractionWire",
+  "HomotopyCRM.Vol3.FlatBool",
+  "HomotopyCRM.Vol3.instPreorderFlatBool",
+  "HomotopyCRM.Vol3.equivArena",
+  "HomotopyCRM.Vol3.dialectica_contraction_dichotomy",
+  "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale"]
+decl_names = [
+  "HomotopyCRM.Vol3.dialTensor",
+  "HomotopyCRM.Vol3.dialInternalHom",
+  "HomotopyCRM.Vol3.curryDialWire",
+  "HomotopyCRM.Vol3.uncurryDialWire",
+  "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction",
+  "HomotopyCRM.Vol3.diagContractionWire",
+  "HomotopyCRM.Vol3.FlatBool",
+  "HomotopyCRM.Vol3.instPreorderFlatBool",
+  "HomotopyCRM.Vol3.equivArena",
+  "HomotopyCRM.Vol3.dialectica_contraction_dichotomy",
+  "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Dialectica monoidal tensor product `A ⊗ B` with dependent challenge routing. -/
+def dialTensor {L : Type u} [Preorder L]
+    (A B : DialObj.{u, v} L) : DialObj.{u, v} L where
+  Wit := A.Wit × B.Wit
+  Chal := (A.Wit → B.Chal) × (B.Wit → A.Chal)
+  holds t ab ch := A.holds t ab.1 (ch.2 ab.2) ∧ B.holds t ab.2 (ch.1 ab.1)
+  mono := fun ⟨hA, hB⟩ hle => ⟨A.mono hA hle, B.mono hB hle⟩
+
+/-- Dialectica internal hom `[B, D]` with Kripke-monotone validity relation. -/
+def dialInternalHom {L : Type u} [Preorder L]
+    (B D : DialObj.{u, v} L) : DialObj.{u, v} L where
+  Wit := DialWire B D
+  Chal := B.Wit × D.Chal
+  holds t f bd := ∀ t' : L, t ≤ t' → B.holds t' bd.1 (f.bwd bd.1 bd.2) →
+    D.holds t' (f.fwd bd.1) bd.2
+  mono h hle t' ht' hB := h t' (le_trans hle ht') hB
+
+/-- Currying map `DialWire (A ⊗ B) D → DialWire A [B, D]`. -/
+def curryDialWire {L : Type u} [Preorder L] {A B D : DialObj.{u, v} L}
+    (f : DialWire (dialTensor A B) D) : DialWire A (dialInternalHom B D) where
+  fwd a := {
+    fwd := fun b => f.fwd (a, b)
+    bwd := fun b d => (f.bwd (a, b) d).1 a
+  }
+  bwd a bd := (f.bwd (a, bd.1) bd.2).2 bd.1
+
+/-- Uncurrying map `DialWire A [B, D] → DialWire (A ⊗ B) D`. -/
+def uncurryDialWire {L : Type u} [Preorder L] {A B D : DialObj.{u, v} L}
+    (g : DialWire A (dialInternalHom B D)) : DialWire (dialTensor A B) D where
+  fwd ab := (g.fwd ab.1).fwd ab.2
+  bwd ab d := (fun _ => (g.fwd ab.1).bwd ab.2 d, fun _ => g.bwd ab.1 (ab.2, d))
+
+/-- Monoidal-closed currying equivalence and round-trip identities (`0` axioms). -/
+theorem dialectica_tensor_hom_adjunction {L : Type u} [Preorder L]
+    (A B D : DialObj.{u, v} L) (t : L) :
+    (∀ f : DialWire (dialTensor A B) D,
+      DialValidAt t f ↔ DialValidAt t (curryDialWire f)) ∧
+    (∀ g : DialWire A (dialInternalHom B D),
+      DialValidAt t g ↔ DialValidAt t (uncurryDialWire g)) ∧
+    ((dialResiduum (dialTensor A B) D).mem t ↔
+      (dialResiduum A (dialInternalHom B D)).mem t) ∧
+    (∀ g : DialWire A (dialInternalHom B D),
+      curryDialWire (uncurryDialWire g) = g) ∧
+    (∀ (f : DialWire (dialTensor A B) D) (a : A.Wit) (b : B.Wit) (d : D.Chal),
+      (uncurryDialWire (curryDialWire f)).fwd (a, b) = f.fwd (a, b) ∧
+      ((uncurryDialWire (curryDialWire f)).bwd (a, b) d).1 a = (f.bwd (a, b) d).1 a ∧
+      ((uncurryDialWire (curryDialWire f)).bwd (a, b) d).2 b = (f.bwd (a, b) d).2 b ∧
+      (DialValidAt t (uncurryDialWire (curryDialWire f)) ↔ DialValidAt t f)) := by
+  {{LEAN_BODY}}
+
+/-- Diagonal contraction wire selecting between two challenges via decidable `holds`. -/
+def diagContractionWire {L : Type u} [Preorder L]
+    (A : DialObj.{u, v} L) (t : L)
+    (hdec : ∀ (w : A.Wit) (c : A.Chal), Decidable (A.holds t w c)) :
+    DialWire A (dialTensor A A) where
+  fwd w := (w, w)
+  bwd w ch :=
+    match hdec w (ch.2 w) with
+    | isTrue _ => ch.1 w
+    | isFalse _ => ch.2 w
+
+/-- Flat Boolean information poset `base < bit false`, `base < bit true`. -/
+inductive FlatBool where
+  | base
+  | bit (b : Bool)
+
+/-- Preorder on `FlatBool`: `base` lies below both incomparable Boolean bits. -/
+instance instPreorderFlatBool : Preorder FlatBool where
+  le a b :=
+    match a, b with
+    | .base, .base => True
+    | .base, .bit _ => True
+    | .bit _, .base => False
+    | .bit b₁, .bit b₂ => b₁ = b₂
+  lt a b :=
+    match a, b with
+    | .base, .base => False
+    | .base, .bit _ => True
+    | .bit _, .base => False
+    | .bit _, .bit _ => False
+  le_refl a :=
+    match a with
+    | .base => trivial
+    | .bit _ => rfl
+  le_trans a b c h1 h2 := by
+    cases a <;> cases b <;> cases c
+    · exact trivial
+    · exact trivial
+    · exact trivial
+    · exact trivial
+    · exact False.elim h1
+    · exact False.elim h1
+    · exact False.elim h2
+    · exact h1.trans h2
+  lt_iff_le_not_ge a b := by
+    cases a <;> cases b
+    · exact ⟨False.elim, fun ⟨_, h⟩ => h trivial⟩
+    · exact ⟨fun _ => ⟨trivial, id⟩, fun _ => trivial⟩
+    · exact ⟨False.elim, fun ⟨h, _⟩ => h⟩
+    · exact ⟨False.elim, fun ⟨h, hn⟩ => hn h.symm⟩
+
+/-- `Bool`-equivariant challenge arena over `FlatBool` witnessing contraction failure at `base`. -/
+def equivArena : DialObj.{0, 0} FlatBool where
+  Wit := Unit
+  Chal := Bool
+  holds t _ c := t = .bit c
+  mono := fun {a b _ c} ha hle => by
+    subst ha
+    cases b with
+    | base => exact False.elim hle
+    | bit b' => exact congrArg FlatBool.bit hle.symm
+
+/-- Contraction dichotomy: decidable backpropagation (`W_-`) vs. base and merger walls (`W_+`). -/
+theorem dialectica_contraction_dichotomy :
+    (∀ {L : Type u} [Preorder L] (A : DialObj.{u, v} L) (t : L)
+       (hdec : ∀ w c, Decidable (A.holds t w c)),
+       (∀ w ch, A.holds t w ((diagContractionWire A t hdec).bwd w ch) →
+         (dialTensor A A).holds t ((diagContractionWire A t hdec).fwd w) ch) ∧
+       ((∀ t' w c, t ≤ t' → A.holds t' w c → A.holds t w c) →
+         DialValidAt t (diagContractionWire A t hdec) ∧
+         (dialResiduum A (dialTensor A A)).mem t)) ∧
+    ((dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit false) ∧
+     (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit true) ∧
+     ¬ (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base ∧
+     ¬ ∃ m : Unit → Bool → Bool → Bool,
+         (∀ c₁ c₂, m () (!c₁) (!c₂) = !(m () c₁ c₂)) ∧
+         (∀ c₁ c₂, m () c₁ c₂ = m () c₂ c₁)) := by
+  constructor
+  · intro _ _ A t hdec
+    have hPt : ∀ w ch, A.holds t w ((diagContractionWire A t hdec).bwd w ch) →
+        (dialTensor A A).holds t ((diagContractionWire A t hdec).fwd w) ch := by
+      intro w ch
+      dsimp only [diagContractionWire, dialTensor]
+      cases hdec w (ch.2 w) with
+      | isTrue h2 => exact fun h => ⟨h2, h⟩
+      | isFalse hn2 => exact fun h => absurd h hn2
+    refine ⟨hPt, fun hStab => ?_⟩
+    have hValid : DialValidAt t (diagContractionWire A t hdec) := by
+      intro t' ht' w ch h'
+      rcases hPt w ch (hStab t' w _ ht' h') with ⟨h1, h2⟩
+      exact ⟨A.mono h1 ht', A.mono h2 ht'⟩
+    exact ⟨hValid, ⟨diagContractionWire A t hdec, hValid⟩⟩
+  · have hDecBit : ∀ (b : Bool) (w : Unit) (c : Bool),
+        Decidable (equivArena.holds (.bit b) w c) := fun b _ c =>
+      match b, c with
+      | false, false => isTrue rfl
+      | true, true => isTrue rfl
+      | false, true => isFalse (fun h => Bool.noConfusion (FlatBool.bit.inj h))
+      | true, false => isFalse (fun h => Bool.noConfusion (FlatBool.bit.inj h))
+    have hBitOk : ∀ b : Bool,
+        (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit b) := by
+      intro b
+      refine ⟨diagContractionWire equivArena (.bit b) (hDecBit b), ?_⟩
+      intro t' ht' w ch h'
+      cases t' with
+      | base => exact False.elim (FlatBool.noConfusion h')
+      | bit b' =>
+        have hEq : b = b' := ht'
+        subst hEq
+        revert h'
+        dsimp only [diagContractionWire, dialTensor]
+        cases hDecBit b w (ch.2 w) with
+        | isTrue h2 => exact fun h => ⟨h2, h⟩
+        | isFalse hn2 => exact fun h => absurd h hn2
+    have hBaseFail : ¬ (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base := by
+      rintro ⟨f, hf⟩
+      let ch : (Unit → Bool) × (Unit → Bool) := (fun _ => true, fun _ => false)
+      let c₀ : Bool := f.bwd () ch
+      rcases hf (.bit c₀) trivial () ch rfl with ⟨hF, hT⟩
+      have h1 : c₀ = false := FlatBool.bit.inj hF
+      have h2 : c₀ = true := FlatBool.bit.inj hT
+      exact Bool.noConfusion (h1.symm.trans h2)
+    have hNoMerger : ¬ ∃ m : Unit → Bool → Bool → Bool,
+        (∀ c₁ c₂, m () (!c₁) (!c₂) = !(m () c₁ c₂)) ∧
+        (∀ c₁ c₂, m () c₁ c₂ = m () c₂ c₁) := by
+      rintro ⟨m, hEqv, hSym⟩
+      have h := (hSym true false).symm.trans (hEqv false true)
+      cases hm : m () false true <;> rw [hm] at h <;> exact Bool.noConfusion h
+    exact ⟨hBitOk false, hBitOk true, hBaseFail, hNoMerger⟩
+
+/-- AST Gate R2 witness jointly inhabiting currying, `W_-` contraction, and `W_+` walls. -/
+theorem dialectica_adjunction_and_contraction_inhabited :
+    ((dialResiduum (dialTensor equivArena equivArena) equivArena).mem .base ↔
+      (dialResiduum equivArena (dialInternalHom equivArena equivArena)).mem .base) ∧
+    (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit false) ∧
+    (dialResiduum equivArena (dialTensor equivArena equivArena)).mem (.bit true) ∧
+    ¬ (dialResiduum equivArena (dialTensor equivArena equivArena)).mem .base := by
+  have hAdj := dialectica_tensor_hom_adjunction.{0, 0} equivArena equivArena equivArena .base
+  have hCon := dialectica_contraction_dichotomy.{0, 0}
+  exact ⟨hAdj.2.2.1, hCon.2.1, hCon.2.2.1, hCon.2.2.2.1⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction' does not depend on any axioms -/\n#guard_msgs in\n#print axioms dialectica_tensor_hom_adjunction",
+  "/-- info: 'HomotopyCRM.Vol3.dialectica_contraction_dichotomy' does not depend on any axioms -/\n#guard_msgs in\n#print axioms dialectica_contraction_dichotomy",
+  "/-- info: 'HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms dialectica_adjunction_and_contraction_inhabited"
+]
+
+[body]
+lean_body = """
+  have hF : ∀ f : DialWire (dialTensor A B) D,
+      DialValidAt t f ↔ DialValidAt t (curryDialWire f) := by
+    intro f
+    constructor
+    · intro hf t' ht' a bd hA t'' ht'' hB
+      exact hf t'' (le_trans ht' ht'') (a, bd.1) bd.2 ⟨A.mono hA ht'', hB⟩
+    · intro hg t' ht' ab d ⟨hA, hB⟩
+      exact hg t' ht' ab.1 (ab.2, d) hA t' le_rfl hB
+  have hG : ∀ g : DialWire A (dialInternalHom B D),
+      DialValidAt t g ↔ DialValidAt t (uncurryDialWire g) := by
+    intro g
+    constructor
+    · intro hg t' ht' ab d ⟨hA, hB⟩
+      exact hg t' ht' ab.1 (ab.2, d) hA t' le_rfl hB
+    · intro hf t' ht' a bd hA t'' ht'' hB
+      exact hf t'' (le_trans ht' ht'') (a, bd.1) bd.2 ⟨A.mono hA ht'', hB⟩
+  refine ⟨hF, hG, ?_, fun _ => rfl, ?_⟩
+  · constructor
+    · rintro ⟨f, hf⟩
+      exact ⟨curryDialWire f, (hF f).mp hf⟩
+    · rintro ⟨g, hg⟩
+      exact ⟨uncurryDialWire g, (hG g).mp hg⟩
+  · intro f a b d
+    exact ⟨rfl, rfl, rfl, (hG (curryDialWire f)).symm.trans (hF f).symm⟩
+"""
+index_entries = [
+  "2-Chu-Dialectica!tensor-hom adjunction",
+  "Diagonal contraction!decidable vs. equivariant cost"
+]
+tex = """
+\\begin{theorem}[Dialectica Tensor--Hom Adjunction and Diagonal Contraction Dichotomy]\\label{ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost}%
+\\uses{ch02:def:two-chu-dialectica-witness-system}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{dialectica\\_adjunction\\_and\\_contraction\\_inhabited})~\\cite{shulman2020_chu_dialectica,kohlenbach2008_proof_mining,barbarossa_powell2025_dialectica}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{Monoidal-closed currying equivalence:} Equip \\texttt{DialObj}\\,$L$ with tensor product $A \\otimes B$ (\\texttt{dialTensor}, challenges $(A.\\mathrm{Wit} \\to B.\\mathrm{Chal}) \\times (B.\\mathrm{Wit} \\to A.\\mathrm{Chal})$) and internal hom $[B, D]$ (\\texttt{dialInternalHom}). Explicit maps \\texttt{curryDialWire} and \\texttt{uncurryDialWire} satisfy $\\mathtt{DialValidAt}\\,t\\,f \\iff \\mathtt{DialValidAt}\\,t\\,(\\mathtt{curry}\\,f)$, residuum equivalence, exact right round-trip $\\mathtt{curry}(\\mathtt{uncurry}\\,g) = g$, and observational left round-trip.
+  \\item \\emph{Diagonal contraction dichotomy:} Whenever $A.\\mathrm{holds}_t$ is decidable ($W_-$), \\texttt{diagContractionWire} performs backward case selection to witness pointwise contraction $A \\to A \\otimes A$, upgrading to full Kripke validity whenever holds is stable above $t$. Conversely ($W_+$), on the \\texttt{Bool}-equivariant arena \\texttt{equivArena} over \\texttt{FlatBool}, contraction succeeds at $\\mathtt{bit}\\,\\mathrm{false}$ and $\\mathtt{bit}\\,\\mathrm{true}$ yet fails at $\\mathtt{base}$, and no $\\mathtt{Bool}$-equivariant merger $m : \\mathbf{1} \\to \\mathbf{2} \\to \\mathbf{2} \\to \\mathbf{2}$ is symmetric.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Duality", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction"
+purpose = "Zero-axiom monoidal-closed currying equivalence in 2-Chu-Dialectica"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+purpose = "AST Gate R2 witness jointly inhabiting currying, W_- decidable contraction, and W_+ base obstruction"
+
+[edges]
+logical_dep = ["ch02:def:two-chu-dialectica-witness-system"]
+lean_dep = ["ch02:def:two-chu-dialectica-witness-system"]
+curriculum = ["ch02:def:two-chu-dialectica-witness-system"]
+prose_paraphrase = []

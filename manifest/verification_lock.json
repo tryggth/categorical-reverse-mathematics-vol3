@@ -1,6 +1,6 @@
 {
   "schema": "vol3.verification_lock.v1",
-  "updated_at_utc": "2026-12-20T23:45:55.374103+00:00",
+  "updated_at_utc": "2026-12-21T00:36:57.859513+00:00",
   "nodes": {
     "ch01:cex:evanescent-residuum-and-pincer-sharpness": {
       "spec_hash": "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c",
@@ -8,7 +8,7 @@
       "grounding_hash": "fb4c66a8e67b678eae84972f5b069b6496fa9395799da721e90e1f11a80b0225",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:cex:rational-similarity-scotoma-vs-integral-smith": {
@@ -17,7 +17,7 @@
       "grounding_hash": "173ee4417c1ade574c1cafae51c7718987a6d9bed011a2e32d52958f36b05cd4",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:claim:atg-strassen-smith-quantitative-currency": {
@@ -26,7 +26,7 @@
       "grounding_hash": "943842c579489abb8d3493fe7514ae93103f4f841f5f938f10385044afb23b19",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:claim:caramello-nakata-higuchi-pauly-principality-split": {
@@ -35,7 +35,7 @@
       "grounding_hash": "d3cdcdc9183d22646cba5edb60e73c0a9870af5c6ead2598859e070e91dd84e8",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:claim:makkai-reyes-nakata-pretopos-transparency": {
@@ -44,7 +44,7 @@
       "grounding_hash": "ea0e2cbed3ae6783f043db8182c064bcfaf6a933183f81e088ab756cd05b1189",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:def:pretopos-witness-bundle-and-truncation": {
@@ -53,7 +53,7 @@
       "grounding_hash": "fd0c1ba2a9f599cde8f477edd950abfc1ed7f9d1f01878c7e7812b8c6090f20c",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:def:upper-set-residuum-quantale": {
@@ -62,7 +62,7 @@
       "grounding_hash": "3472708beb5f7ccc6a058bc81a9c694cd54af147015f8e746e1bf7a6effa07c7",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes": {
@@ -71,7 +71,7 @@
       "grounding_hash": "b8678af379e0bff5b27cc64a410630d392a7f43f5c28993ec8847a4841ba3294",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction": {
@@ -80,7 +80,7 @@
       "grounding_hash": "a2fe99909eb3558c373c822e6b9c1eee473e69370145b76be367f0cb4dadcef1",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:prose:ch01-truncation-and-transparency-synthesis": {
@@ -89,7 +89,7 @@
       "grounding_hash": "63d4d19118121546abae9e529cb9c467b650f5f30415a65109f27df1640697a1",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:prose:vol3-2crm-overture-roadmap": {
@@ -98,7 +98,7 @@
       "grounding_hash": "93b06a67b818c396d5e6b7b18d65eaf3e8d9c8f0e02f751afe89f8ab8efea8c0",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger": {
@@ -107,7 +107,7 @@
       "grounding_hash": "771856fd57dfd989c58ec78b77600104e4df62ec3a6a8705b99c963c4615b43c",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:tab:ch01-complete-witness-quantale-atlas": {
@@ -116,7 +116,7 @@
       "grounding_hash": "279c437c6994c19ff82b35686f27b7f7b7785ce5f4e26a3af5f895603dc6d8fc",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:thm:atg-robust-cut-rank-divisibility-pincer": {
@@ -125,7 +125,7 @@
       "grounding_hash": "e9cf81b049b990b896287162190b64913165c67cc67509a2eefe1db2eb5fab9a",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:thm:hilbert24-truncation-uniqueness-dichotomy": {
@@ -134,7 +134,7 @@
       "grounding_hash": "a2d83dd298e1a1213be0071056d19574124faa1deb798600efc7b6ba46fe069b",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:thm:j-transparency-principality-vs-nongeometric-schism": {
@@ -143,7 +143,7 @@
       "grounding_hash": "59ccfb6095bec2063740394e0df1d4749f3620c3bc908bb0f3e474020300233e",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:thm:principality-iff-meet-closure-and-three-antichain": {
@@ -152,7 +152,7 @@
       "grounding_hash": "d94c4c38b675ce635da0beccb4b087bb63225f1c2b880855baec8f7ba876aadf",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "ch01:thm:upperset-quantale-residuation-and-kan-lifts": {
@@ -161,7 +161,97 @@
       "grounding_hash": "0ff0d5d13954626fd5244129238babcc4326d50ba06a272d9ce484a823ab33e4",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch": {
+      "spec_hash": "93bdada64d3133f1d528de8ffc4d3f34715620838737b25d76b089c6aabe0c79",
+      "body_hash": "89c14063e76e580ee1040fcdc2634ce23a82a235b9b76a25fb4a6fdcaf2896c9",
+      "grounding_hash": "98ed4e9ef276224ace47f5cab76fe314d7cdf2581bd866461788caebede0c9ed",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:def:two-chu-dialectica-witness-system": {
+      "spec_hash": "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51",
+      "body_hash": "f54398d31f2bdbf9c0d2056dd64e924b1891d8cda5403a7d21643c1feb710f54",
+      "grounding_hash": "bea96b3e876776ebbc1b5aa5db57257124b3c042ae53bdaa675a03037d789174",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:def:two-cover-overlap-cocycle-and-coboundary": {
+      "spec_hash": "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b",
+      "body_hash": "44682964a1dc5fee831ec29f90d4657063cc8b8c3018818fabdbc3dc6d40e834",
+      "grounding_hash": "657ebbc78b8b881cec07c7dfcdfc8fff7883cde8552c59c1dc2b10f329e2d986",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification": {
+      "spec_hash": "7b44ad6fd8085d5d34299da6e46222219ee55cf4f7b562f9349cf7b91c785a4f",
+      "body_hash": "0673e8c62c44e22e9f368623e974fdd93ab0ea3ac8ab530c54c241c0de30d186",
+      "grounding_hash": "7882e6e7f70ba905225c8e9c6be2c819d14e90f37f452ceba4f34f01584a77a8",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:prose:part1-ch02-cocycle-dialectica-roadmap": {
+      "spec_hash": "75ea5dce803e63446b3c39c00258b145e881521b523b5818cb906373cf8edaf3",
+      "body_hash": "b20d5c22fb3738b4323731cf8f643834ea63696f0e2c6cfb93a3787e3902bb05",
+      "grounding_hash": "781584008de85b09cb71cbbe3b916544a885b7923fd86484f1ccdbe44d51575a",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger": {
+      "spec_hash": "8661e8c671fc39aa7cab779b4936e20fb24a1fca68af14ebc9bd454eab03adb2",
+      "body_hash": "8d79b54058f938ed8209aad5d2170a65bc486f696ba5e0adf5c537f73e8573cd",
+      "grounding_hash": "1578b3634cd10e88c533fb6bb811cd1b6be1f84cca0b7004a6844ec74bcd1834",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost": {
+      "spec_hash": "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921",
+      "body_hash": "036058ea75195db4663af8bc7174087dfac0273d8013836b4801a1f44e581301",
+      "grounding_hash": "07fc35aad8877336007668a3b3e1642b35d5f4bbb73a53c0a6ed28c7b07f7da5",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction": {
+      "spec_hash": "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525",
+      "body_hash": "64c63c43249f6f13cbb0e623c5f99bd8296716f4b0c7481000098b274b72b3b0",
+      "grounding_hash": "a359c4486b9d8dce48d615b5afb955054ef738dcdf555944e59864a6014f72e9",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split": {
+      "spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
+      "body_hash": "d00b9287c541b77fbbb469c6cd982d095eeb01fcf048bd4e8a9bca1072ab14e1",
+      "grounding_hash": "8801088befa8bada8962e9b4c6ce9b8d9d85c53a6b9dd8641ee2cf5ef9631e2b",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "sym:cocycle-dialectica": {
+      "spec_hash": "1dfeb301e253ee9141c19600fbd24105c43cb229ebf78022c46ccd67c1676919",
+      "body_hash": "e2ec1f2a37e07622b6057bac1a7eed4f7bf34ff2b8bcc048f88af0912db52341",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "sym:witness-quantale": {
@@ -170,7 +260,7 @@
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "stratum": "none",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "vol1:def:residuum": {
@@ -179,7 +269,16 @@
       "grounding_hash": "78685a51884cc295b0258e87c74cdcabf93d1cbae8e1dee5aa38800846dc6d35",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
+      "passed": true
+    },
+    "vol2:claim:kihara-ew-weihrauch-ltt-duality": {
+      "spec_hash": "3061e98b98fc40a7b78bc0e5156fdb28bb71888fcbc2c0be6ab54130d6f81883",
+      "body_hash": "225f2c3e5fa7f10c7d98d1bd96329ddd17f14614c49cf0c4df646650e4b0ec0d",
+      "grounding_hash": "61146482650d2156e6b52c681974b679bc5339f4098f0ac878357a7098c2d792",
+      "stratum": "none",
+      "actual_axioms": [],
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     },
     "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis": {
@@ -188,7 +287,7 @@
       "grounding_hash": "385aa9d1bf77fd4d6a1e222834f042f6a208e65dec9957b1c87553d926325304",
       "stratum": "emerald",
       "actual_axioms": [],
-      "verified_at_utc": "2026-12-20T23:45:55.374103+00:00",
+      "verified_at_utc": "2026-12-21T00:36:57.859513+00:00",
       "passed": true
     }
   }

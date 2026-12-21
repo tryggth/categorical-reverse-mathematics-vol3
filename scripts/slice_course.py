@@ -22,6 +22,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Complete Chapter~1 Curriculum Cone (\S\S 1.1--1.4)",
         "extra_note": r" (complete Chapter~1 \S\S 1.1--1.4 standalone course pack)",
     },
+    "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger": {
+        "stem": "course_pack_ch02_overlap_cocycles_and_dialectica",
+        "subtitle": r"Standalone Course Pack: Chapter~2 Overlap $1$-Cocycles, $2$-Chu--Dialectica Pairings, \& Weihrauch--Medvedev Bifurcation",
+        "chapter_title": r"Overlap $1$-Cocycles, $2$-Chu--Dialectica, and the Weihrauch--Medvedev Split (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch02-cocycles-dialectica",
+        "section_title": r"Chapter~2 Curriculum Cone (\S\S 2.1--2.4)",
+        "extra_note": r" (standalone Chapter~2 \S\S 2.1--2.4 course pack)",
+    },
 }
 
 
@@ -109,9 +117,16 @@ def emit_course_pack(target_id: str) -> Path:
 
     manifest_path = REPO_ROOT / "build" / "course_pack_manifest.json"
     manifest_data = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    manifest_data["packs"] = {
-        target_id: {"target_id": target_id, "stem": stem, "cone_hash": cone_hash, "included_nodes": ordered_ids, "excluded_nodes": excluded_ids}
+    packs = manifest_data.get("packs") if isinstance(manifest_data.get("packs"), dict) else {}
+    packs = {k: v for k, v in packs.items() if k in COURSE_PACKS}
+    packs[target_id] = {
+        "target_id": target_id,
+        "stem": stem,
+        "cone_hash": cone_hash,
+        "included_nodes": ordered_ids,
+        "excluded_nodes": excluded_ids,
     }
+    manifest_data["packs"] = packs
     manifest_data["target_id"] = target_id
     manifest_data["cone_hash"] = cone_hash
     manifest_path.write_text(json.dumps(manifest_data, indent=2) + "\n", encoding="utf-8")

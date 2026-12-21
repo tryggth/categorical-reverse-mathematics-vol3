@@ -83,3 +83,28 @@ scope_note = "Front-door summary of upper-set quantale residuation, Kan bound, a
 target_id = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
 locked_spec_hash = "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6"
 scope_note = "Front-door summary of geometric j-transparency vs. non-geometric Omega_5 schism"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+locked_spec_hash = "e6fe2cb5202893218dec04d998844e67debd51436890863720955ea89f79cf7b"
+scope_note = "Front-door summary of two-cover local gauge sheaf, overlap 1-cocycle, and coboundary"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+locked_spec_hash = "ab5a5c3938d857faa3d28396a1a215abbe28ffe6b53c9d65e855fe1597df7525"
+scope_note = "Front-door summary of two-cover gluing exactness and Russell-sock local-gauge rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:two-chu-dialectica-witness-system"
+locked_spec_hash = "73308e7737193df5271ea173f46992c3e3ab033d1e01af1b952c3b9d570d3e51"
+scope_note = "Front-door summary of 2-Chu-Dialectica witness objects and quantale enrichment"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+locked_spec_hash = "3d5b132585db9e7bf93c4eb4ec570bd60126ed3d0754b8db90ba111939d67921"
+scope_note = "Front-door summary of Dialectica tensor-hom adjunction and contraction cost dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+locked_spec_hash = "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da"
+scope_note = "Front-door summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
