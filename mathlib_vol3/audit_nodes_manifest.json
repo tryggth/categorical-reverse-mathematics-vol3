@@ -268,6 +268,156 @@
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
       ]
+    },
+    {
+      "id": "ch02:def:two-chu-dialectica-witness-system",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.DialObj",
+        "HomotopyCRM.Vol3.DialWire",
+        "HomotopyCRM.Vol3.DialValidAt",
+        "HomotopyCRM.Vol3.idDialWire",
+        "HomotopyCRM.Vol3.compDialWire",
+        "HomotopyCRM.Vol3.dialResiduum",
+        "HomotopyCRM.Vol3.dialWitnessCat",
+        "HomotopyCRM.Vol3.dialWitnessCat_basic_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch02:def:two-chu-dialectica-witness-system"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.UnionCover",
+        "HomotopyCRM.Vol3.OverlapCover",
+        "HomotopyCRM.Vol3.LocalGauge",
+        "HomotopyCRM.Vol3.LocalGauge.inv_cov",
+        "HomotopyCRM.Vol3.idGauge",
+        "HomotopyCRM.Vol3.invGauge",
+        "HomotopyCRM.Vol3.compGauge",
+        "HomotopyCRM.Vol3.LocalEquivSection",
+        "HomotopyCRM.Vol3.LocalEquivSection.inv_cov",
+        "HomotopyCRM.Vol3.twistEquivSection",
+        "HomotopyCRM.Vol3.overlapCocycle",
+        "HomotopyCRM.Vol3.IsOverlapCoboundary",
+        "HomotopyCRM.Vol3.overlapCocycle_gauge_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch02:def:two-cover-overlap-cocycle-and-coboundary"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.dialTensor",
+        "HomotopyCRM.Vol3.dialInternalHom",
+        "HomotopyCRM.Vol3.curryDialWire",
+        "HomotopyCRM.Vol3.uncurryDialWire",
+        "HomotopyCRM.Vol3.dialectica_tensor_hom_adjunction",
+        "HomotopyCRM.Vol3.diagContractionWire",
+        "HomotopyCRM.Vol3.FlatBool",
+        "HomotopyCRM.Vol3.instPreorderFlatBool",
+        "HomotopyCRM.Vol3.equivArena",
+        "HomotopyCRM.Vol3.dialectica_contraction_dichotomy",
+        "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch02:def:two-chu-dialectica-witness-system",
+        "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.dialectica_adjunction_and_contraction_inhabited"
+      ]
+    },
+    {
+      "id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.two_cover_gluing_iff_coboundary",
+        "HomotopyCRM.Vol3.sockCoverS1",
+        "HomotopyCRM.Vol3.sockCoverS2",
+        "HomotopyCRM.Vol3.sockCoverS1Drop",
+        "HomotopyCRM.Vol3.sockEquivSwap",
+        "HomotopyCRM.Vol3.sockEquivId",
+        "HomotopyCRM.Vol3.sockEquivSwapDrop",
+        "HomotopyCRM.Vol3.russell_sock_noncoboundary_and_controls",
+        "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+        "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+        "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.gluing_iff_coboundary_inhabited"
+      ]
+    },
+    {
+      "id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.MassProb",
+        "HomotopyCRM.Vol3.MedvedevLe",
+        "HomotopyCRM.Vol3.medJoin",
+        "HomotopyCRM.Vol3.medMeet",
+        "HomotopyCRM.Vol3.medResidual",
+        "HomotopyCRM.Vol3.medvedev_brouwerian_residual_and_meet",
+        "HomotopyCRM.Vol3.ScottWeihrauch",
+        "HomotopyCRM.Vol3.ScottWeihrauchLe",
+        "HomotopyCRM.Vol3.sierpLe",
+        "HomotopyCRM.Vol3.lpo1",
+        "HomotopyCRM.Vol3.scottProd",
+        "HomotopyCRM.Vol3.classify2Bits",
+        "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
+        "HomotopyCRM.Vol3.SymGrp",
+        "HomotopyCRM.Vol3.OnePtNat",
+        "HomotopyCRM.Vol3.indicatorFlip",
+        "HomotopyCRM.Vol3.TailDom",
+        "HomotopyCRM.Vol3.EquivProb",
+        "HomotopyCRM.Vol3.fInf",
+        "HomotopyCRM.Vol3.gDisc",
+        "HomotopyCRM.Vol3.rTail",
+        "HomotopyCRM.Vol3.coprodProb",
+        "HomotopyCRM.Vol3.IsContToSum",
+        "HomotopyCRM.Vol3.EquivLe",
+        "HomotopyCRM.Vol3.ContDiscLe",
+        "HomotopyCRM.Vol3.ContCoprodLe",
+        "HomotopyCRM.Vol3.higuchi_pauly_nonbrouwerian_residuum",
+        "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.medvedev_vs_weihrauch_split_inhabited"
+      ]
     }
   ]
 }
