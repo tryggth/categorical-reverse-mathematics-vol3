@@ -1,6 +1,6 @@
 # Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography
 
-> Machine-verified 5-fiber 2-CRM formal mathematics corpus (`v0.4.0-ch03`, `2026-12-20`): `43` core nodes, `249` owned Lean 4 declarations (`mathlib_vol3`, AST Gate R2 `_inhabited` witnesses), `4` hypergraph grid(s), `0` cycles. Upstream Vol. I DOI: https://doi.org/10.5281/zenodo.24238086 (`61de48cd`) · Vol. II DOI: https://doi.org/10.5281/zenodo.25460784 (`f014d4ef`).
+> Machine-verified 5-fiber 2-CRM formal mathematics corpus (`v0.5.0-ch04`, `2026-12-20`): `54` core nodes, `327` owned Lean 4 declarations (`mathlib_vol3`, AST Gate R2 `_inhabited` witnesses), `5` hypergraph grid(s), `0` cycles. Upstream Vol. I DOI: https://doi.org/10.5281/zenodo.24238086 (`61de48cd`) · Vol. II DOI: https://doi.org/10.5281/zenodo.25460784 (`f014d4ef`).
 
 ## Five Celestial North Stars
 - **North Star I — Hilbert's Unpublished 24th Problem (1900):** Refuting uniqueness prior to `(-1)`-truncation (Part I, Chs. 1–2 Pareto antichains in `U(Ext(T_0))`), isolating *variant aids* via cut-elimination `H^1` ghost scars (Part II, Chs. 3–4), and reifying *the area lying between two routes* via `Isom_(E_0)(U_1, U_2)` and degree-2 Baer sums `U_1 ⊞ U_2` (Part III, Chs. 5–6).
@@ -23,9 +23,9 @@
 
 ## Machine-Readable Yoneda AI Capsule Endpoints
 - [CAPSULE_INDEX.json (progressive-disclosure router)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json)
-- [claims.skeleton.jsonl (43 prose-stripped skeletons F(X))](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl)
-- [declarations.lean4.jsonl (249 Lean 4 index rows)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl)
-- [touchstones.yoneda.jsonl (4 separation matrix & prime transversals)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl)
+- [claims.skeleton.jsonl (54 prose-stripped skeletons F(X))](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl)
+- [declarations.lean4.jsonl (327 Lean 4 index rows)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl)
+- [touchstones.yoneda.jsonl (5 separation matrix & prime transversals)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl)
 - [croissant.json (MLCommons Croissant 1.0 / Schema.org JSON-LD)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json)
 - [Glass-Box Interactive Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol3/)
 
@@ -36,3 +36,4 @@
 - **`ch01`** (21 nodes; axes: atg_probes, meta_crm, two_crm; strata: emerald=12, none=9) — Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes
 - **`ch02`** (11 nodes; axes: two_crm; strata: emerald=5, none=6) — Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation
 - **`ch03`** (11 nodes; axes: two_crm; strata: emerald=6, none=5) — Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split
+- **`ch04`** (11 nodes; axes: two_crm; strata: emerald=5, none=6) — Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)

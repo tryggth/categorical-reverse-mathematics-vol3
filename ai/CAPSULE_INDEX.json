@@ -1,4 +1,5 @@
 {
+  "capsule_schema_version": "2.0-geometric-cue",
   "chapters": {
     "ch01": {
       "axes": [
@@ -83,14 +84,38 @@
         "none": 5
       },
       "theme": "Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split"
+    },
+    "ch04": {
+      "axes": [
+        "two_crm"
+      ],
+      "node_count": 11,
+      "node_ids": [
+        "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+        "sym:lax-comonadic-scars",
+        "ch04:prose:part2-ch04-lax-comma-roadmap",
+        "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+        "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+        "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+        "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+        "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+        "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
+      ],
+      "strata": {
+        "emerald": 5,
+        "none": 6
+      },
+      "theme": "Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)"
     }
   },
   "counts": {
-    "core_nodes": 43,
+    "core_nodes": 54,
     "guardrails": 10,
-    "owned_declarations": 249,
-    "symbols": 18,
-    "touchstone_grids": 4
+    "owned_declarations": 327,
+    "symbols": 23,
+    "touchstone_grids": 5
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -171,10 +196,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 3",
+    "phase": "Phase 4",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.4.0-ch03",
+    "version": "0.5.0-ch04",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -182,8 +207,8 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "emerald": 23,
-    "none": 20
+    "emerald": 28,
+    "none": 26
   },
   "symbols": [
     {
@@ -203,6 +228,12 @@
       "key": "chu-dial",
       "latex": "\\ensuremath{\\mathbf{Dial}_{2\\text{-}\\mathrm{Chu}}}",
       "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Universal comonadic Giraud kernel quotient measuring degree-1 torsor scars annihilated by p^*",
+      "key": "comonad-ker",
+      "latex": "\\ensuremath{H^0(\\mathcal{E}_0, (p_* p^* G)/G)/H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)}",
+      "node_id": "sym:lax-comonadic-scars"
     },
     {
       "description": "Base deck automorphism group acting on implicit witness fibers",
@@ -235,16 +266,34 @@
       "node_id": "sym:conservativity-scars"
     },
     {
+      "description": "Directed lax comma nerve capturing non-invertible specialization 1-cells and cocycle 2-cells",
+      "key": "lax-comma",
+      "latex": "\\ensuremath{(p \\downarrow p)}",
+      "node_id": "sym:lax-comonadic-scars"
+    },
+    {
       "description": "Index-tagged Brouwerian Medvedev mass-problem lattice",
       "key": "medvedev",
       "latex": "\\ensuremath{\\mathfrak{M}}",
       "node_id": "sym:cocycle-dialectica"
     },
     {
+      "description": "Countably infinite descending poset site witnessing OC-5 finite-prefix vs. global-section escape",
+      "key": "nat-op-tower",
+      "latex": "\\ensuremath{(\\mathbb{N}^{\\mathrm{op}}, \\le)}",
+      "node_id": "sym:lax-comonadic-scars"
+    },
+    {
       "description": "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2",
       "key": "overlap-cocycle",
       "latex": "\\ensuremath{\\eta_{12}}",
       "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Four-point poset circle (b0, b1 <= t0, t1) modeling non-open stalk evaluation and Mobius holonomy",
+      "key": "poset-circle",
+      "latex": "\\ensuremath{Y_4}",
+      "node_id": "sym:lax-comonadic-scars"
     },
     {
       "description": "Presheaf topos over the walking arrow (0 -> 1)",
@@ -275,6 +324,12 @@
       "key": "smith-probe",
       "latex": "\\ensuremath{L_p}",
       "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Symmetric 2-pullback kernel pair collapsing on non-open stalk evaluations",
+      "key": "sym-pullback",
+      "latex": "\\ensuremath{(\\mathcal{E}_{\\mathrm{aux}} \\times_{\\mathcal{E}_0} \\mathcal{E}_{\\mathrm{aux}})}",
+      "node_id": "sym:lax-comonadic-scars"
     },
     {
       "description": "Propositional (-1)-truncation operator",

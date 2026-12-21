@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.4.0-ch03",
-    "phase": "Phase 3",
-    "active_slice": "Chapter 3 Complete \u2014 Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split (v0.4.0-ch03)",
+    "version": "0.5.0-ch04",
+    "phase": "Phase 4",
+    "active_slice": "Part II & Chapter 4 Complete \u2014 4-Point Poset Circle, Lax Comma Nerves, Infinite Tower Escape, & Comonadic Kernels + Capsule Cue v2 (v0.5.0-ch04)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,31 +20,31 @@
     "lean_export_commit": "c29815bc7e1e821710bceed829ab0efd99f04b5e"
   },
   "metrics": {
-    "total_nodes": 60,
-    "core_nodes": 43,
-    "core_clean": 43,
+    "total_nodes": 71,
+    "core_nodes": 54,
+    "core_clean": 54,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 4,
+      "VERIFIED": 5,
       "ACTIVE": 1,
-      "PLANNED": 5
+      "PLANNED": 4
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 462,
+    "pub_targets_clean": 4,
+    "total_edges": 582,
     "edges_by_fiber": {
-      "curriculum": 115,
-      "lean_dep": 41,
-      "logical_dep": 135,
-      "notation": 89,
-      "prose_paraphrase": 82
+      "curriculum": 142,
+      "lean_dep": 54,
+      "logical_dep": 168,
+      "notation": 117,
+      "prose_paraphrase": 101
     },
     "strata": {
-      "emerald": 23,
-      "none": 20
+      "emerald": 28,
+      "none": 26
     },
-    "decl_ownership_count": 249
+    "decl_ownership_count": 327
   },
   "nodes": [
     {
@@ -238,11 +238,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "00f81c662da1fd40d9768294b668b588cab757bc4df99ad95a595bb23f747473",
+      "spec_hash": "9cfc8bf03814929a364b5bd29307f6ff66bed49ca21166dd10dd0f93a1f371e6",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/1 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "11/11 deliverables CLEAN",
       "file_path": "nodes/plan/ch04_lax_comma_comonadic_scars.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -299,7 +299,7 @@
       "spec_hash": "a095aab1b5fec443981f6bafb2c5da7da49ff65acfefcb5125323686847d2aa3",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch05_degree2_baer_borromean.toml",
       "primary_category": "",
@@ -1884,6 +1884,414 @@
       "lean_signature": ""
     },
     {
+      "id": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "kind": "vol2_external",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 9.4: Proper-Class 2-CRM Unraveling and Directed Lax-Comma Descent (Volume II)",
+      "chapter": "ch04",
+      "section": "4.1",
+      "seq_order": 400,
+      "axis": "two_crm",
+      "grounding_tier": "pinned_vol2",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "81f564601657048e026ecf40149d8388d9cd362d7ab5a8b018beabd7a86bea32",
+      "body_hash": "507697e9dd5c2ddf41157b5833bff67fe8fd3b635895cfcda46aafe01b6fbd9b",
+      "grounding_hash": "d79fee6d37c422f3eb85b035eb688e210536f6e7222b7f728829a50903d897fc",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/vol2/prob_two_crm_class_unraveling_and_lax_descent.toml",
+      "primary_category": "Pinned Volume II contract",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Pinned read-only Volume II open problem (ch09:prob:two-crm-class-unraveling-and-lax-descent, tag v1.0.2 / commit f014d4ef, DOI 10.5281/zenodo.25460784, spec8 7ce5254a) posing three objectives seeding Volume III Chapter 4: (1) lifting directed lax-comma descent (p downarrow p) and the universal comonadic Giraud kernel H^0(E_0, (p_* p^* G)/G) / H^0(E_aux, p^* G) to proper-class AST extensions and pi_Set transgression; (2) classifying higher anima gerbe and degree-n >= 3 inner-twisted bitorsor scars beyond degree-2 Baer groups; and (3) establishing proof-mining extraction bounds calibrating off-diagonal Conf_2(U) counting against diagonal Delta_U Sigma^0_1-LEM ineffectivity.\n",
+      "lean_signature": ""
+    },
+    {
+      "id": "sym:lax-comonadic-scars",
+      "kind": "symbol",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Four-Point Poset Circle, Directed Lax Comma Nerves, Infinite Tower, and Comonadic Kernel Notation Registry",
+      "chapter": "ch04",
+      "section": "4.1",
+      "seq_order": 405,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "0556fcae6b3f1638bffa40029783ba0f131bc1324f9661377fe409e5f59e465d",
+      "body_hash": "845f5ffbab50dc0b1d6ddbeb6dfbfa17b640b92915495cbe615f915ed649d6b9",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/sym/sym_lax_comonadic_scars.toml",
+      "primary_category": "",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Chapter 4 Roadmap: Four-Point Poset Circle, Directed Lax Comma Nerves, Infinite Tower Escape, and Universal Comonadic Kernels",
+      "chapter": "ch04",
+      "section": "4.1",
+      "seq_order": 408,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1d3fc16f87064d166848ba83a228488e7bcb96f4652e6ac3b736902b32296a68",
+      "body_hash": "02933c1238be6750e0b4b88e3feb852e7f0201a83fdfabd968495529a8747055",
+      "grounding_hash": "e1b324c4dfbdd8fe28aa9360a64afa7c6df29125bded922015f24165b0844287",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/prose_part2_ch04_lax_comma_roadmap.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Four-Point Poset Circle, Covariant Specialization Sheaves, Stalk Evaluation, and Symmetric Pullback Data",
+      "chapter": "ch04",
+      "section": "4.1",
+      "seq_order": 410,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CirclePt",
+        "HomotopyCRM.Vol3.circleLe",
+        "HomotopyCRM.Vol3.circleLe_poset_laws",
+        "HomotopyCRM.Vol3.CircleSheaf",
+        "HomotopyCRM.Vol3.CircleHom",
+        "HomotopyCRM.Vol3.CircleIso",
+        "HomotopyCRM.Vol3.CircleSub",
+        "HomotopyCRM.Vol3.CircleGlobalSec",
+        "HomotopyCRM.Vol3.StalkQuad",
+        "HomotopyCRM.Vol3.stalkEval",
+        "HomotopyCRM.Vol3.stalkEvalHom",
+        "HomotopyCRM.Vol3.stalkEvalSub",
+        "HomotopyCRM.Vol3.SymPointPair",
+        "HomotopyCRM.Vol3.SymBijCircleDatum"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d",
+      "body_hash": "7b5ab31273fe46cfa28ebc445f04894d1904cfe6ee8e66e7c2b1ee969bbb1b68",
+      "grounding_hash": "eec51d96b29ffa92b468c56896f45715ff4ccf41acb3c15e33b40843cc4e4b62",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/def_poset_circle_sheaves_and_stalk_surjection.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms) defines the four-point poset circle CirclePt = {b0, b1, t0, t1} with specialization order circleLe (x = y or x in {b0, b1} and y in {t0, t1}), verifying reflexivity, transitivity, and antisymmetry in circleLe_poset_laws. Defines covariant specialization sheaves CircleSheaf, natural transformations CircleHom, isomorphisms CircleIso, Boolean subsheaves CircleSub, global sections CircleGlobalSec, discrete 4-stalk evaluation stalkEval into StalkQuad := CirclePt -> Type (with stalkEvalHom and stalkEvalSub), diagonal symmetric pullback pairs SymPointPair := { p : CirclePt x CirclePt // p.1 = p.2 }, and symmetric bijective graph data SymBijCircleDatum requiring invertible bijections on all four specialization edges.",
+      "lean_signature": "/-- Four-point poset circle `Y_4`: two open/bottom points below two closed/top points. -/\ninductive CirclePt : Type where\n  | b0\n  | b1\n  | t0\n  | t1\n\n/-- Specialization partial order on `CirclePt`: `x = y` or `x \u2208 {b0, b1} \u2227 y \u2208 {t0, t1}`. -/\ndef circleLe (x y : CirclePt) : Prop :=\n  match x, y with\n  | .b0, .b0 => True | .b0, .b1 => False | .b0, .t0 => True | .b0, .t1 => True\n  | .b1, .b0 => False | .b1, .b1 => True | .b1, .t0 => True | .b1, .t1 => True\n  | .t0, .b0 => False | .t0, .b1 => False | .t0, .t0 => True | .t0, .t1 => False\n  | .t1, .b0 => False | .t1, .b1 => False | .t1, .t0 => False | .t1, .t1 => True\n\n/-- Reflexivity, transitivity, and antisymmetry of `circleLe` (`0` axioms). -/\ntheorem circleLe_poset_laws :\n    (\u2200 x : CirclePt, circleLe x x) \u2227\n    (\u2200 x y z : CirclePt, circleLe x y \u2192 circleLe y z \u2192 circleLe x z) \u2227\n    (\u2200 x y : CirclePt, circleLe x y \u2192 circleLe y x \u2192 x = y) := by\n  {{LEAN_BODY}}\n\n/-- Covariant specialization sheaf on the four-point poset circle `Y_4`. -/\nstructure CircleSheaf : Type 1 where\n  Stalk : CirclePt \u2192 Type\n  map00 : Stalk .b0 \u2192 Stalk .t0\n  map01 : Stalk .b0 \u2192 Stalk .t1\n  map10 : Stalk .b1 \u2192 Stalk .t0\n  map11 : Stalk .b1 \u2192 Stalk .t1\n\n/-- Natural transformation between specialization sheaves on `Y_4`. -/\nstructure CircleHom (F G : CircleSheaf) : Type where\n  fn : \u2200 p : CirclePt, F.Stalk p \u2192 G.Stalk p\n  comm00 : \u2200 x : F.Stalk .b0, fn .t0 (F.map00 x) = G.map00 (fn .b0 x)\n  comm01 : \u2200 x : F.Stalk .b0, fn .t1 (F.map01 x) = G.map01 (fn .b0 x)\n  comm10 : \u2200 x : F.Stalk .b1, fn .t0 (F.map10 x) = G.map10 (fn .b1 x)\n  comm11 : \u2200 x : F.Stalk .b1, fn .t1 (F.map11 x) = G.map11 (fn .b1 x)\n\n/-- Pointwise isomorphism between specialization sheaves on `Y_4`. -/\nstructure CircleIso (F G : CircleSheaf) : Type where\n  fwd : CircleHom F G\n  inv : CircleHom G F\n  left_inv : \u2200 (p : CirclePt) (x : F.Stalk p), inv.fn p (fwd.fn p x) = x\n  right_inv : \u2200 (p : CirclePt) (y : G.Stalk p), fwd.fn p (inv.fn p y) = y\n\n/-- Upward-closed Boolean subsheaf of a `CircleSheaf`. -/\nstructure CircleSub (F : CircleSheaf) : Type where\n  pred : \u2200 p : CirclePt, F.Stalk p \u2192 Bool\n  mono00 : \u2200 x : F.Stalk .b0, pred .b0 x = true \u2192 pred .t0 (F.map00 x) = true\n  mono01 : \u2200 x : F.Stalk .b0, pred .b0 x = true \u2192 pred .t1 (F.map01 x) = true\n  mono10 : \u2200 x : F.Stalk .b1, pred .b1 x = true \u2192 pred .t0 (F.map10 x) = true\n  mono11 : \u2200 x : F.Stalk .b1, pred .b1 x = true \u2192 pred .t1 (F.map11 x) = true\n\n/-- Compatible global section across all four stalks and four specialization arrows. -/\nstructure CircleGlobalSec (F : CircleSheaf) : Type where\n  val : \u2200 p : CirclePt, F.Stalk p\n  eq00 : F.map00 (val .b0) = val .t0\n  eq01 : F.map01 (val .b0) = val .t1\n  eq10 : F.map10 (val .b1) = val .t0\n  eq11 : F.map11 (val .b1) = val .t1\n\n/-- Discrete four-stalk family `CirclePt \u2192 Type`. -/\nabbrev StalkQuad : Type 1 := CirclePt \u2192 Type\n\n/-- Four-stalk evaluation functor `Fun(Y_4, Set) \u2192 Set^4`. -/\ndef stalkEval (F : CircleSheaf) : StalkQuad := F.Stalk\n\n/-- Action of four-stalk evaluation on natural transformations. -/\ndef stalkEvalHom {F G : CircleSheaf} (\u03b1 : CircleHom F G) :\n    \u2200 p : CirclePt, stalkEval F p \u2192 stalkEval G p := \u03b1.fn\n\n/-- Action of four-stalk evaluation on Boolean subsheaves. -/\ndef stalkEvalSub {F : CircleSheaf} (S : CircleSub F) :\n    \u2200 p : CirclePt, stalkEval F p \u2192 Bool := S.pred\n\n/-- Discrete-point symmetric pullback pairs `{(x, y) | x = y}` (strictly diagonal). -/\ndef SymPointPair : Type := { p : CirclePt \u00d7 CirclePt // p.1 = p.2 }\n\n/-- Symmetric bijective descent datum requiring invertible maps along all four edges. -/\nstructure SymBijCircleDatum (F : CircleSheaf) : Type where\n  inv00 : F.Stalk .t0 \u2192 F.Stalk .b0\n  inv01 : F.Stalk .t1 \u2192 F.Stalk .b0\n  inv10 : F.Stalk .t0 \u2192 F.Stalk .b1\n  inv11 : F.Stalk .t1 \u2192 F.Stalk .b1\n  left00 : \u2200 x, inv00 (F.map00 x) = x\n  right00 : \u2200 y, F.map00 (inv00 y) = y\n  left01 : \u2200 x, inv01 (F.map01 x) = x\n  right01 : \u2200 y, F.map01 (inv01 y) = y\n  left10 : \u2200 x, inv10 (F.map10 x) = x\n  right10 : \u2200 y, F.map10 (inv10 y) = y\n  left11 : \u2200 x, inv11 (F.map11 x) = x\n  right11 : \u2200 y, F.map11 (inv11 y) = y\n"
+    },
+    {
+      "id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Symmetric Point-Pullback Collapse and Bijective Refutation vs. Open 2-Star Joyal-Tierney Gluing on Y_4",
+      "chapter": "ch04",
+      "section": "4.1",
+      "seq_order": 420,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse",
+      "decl_names": [
+        "HomotopyCRM.Vol3.constBoolSheaf",
+        "HomotopyCRM.Vol3.mobiusCircleSheaf",
+        "HomotopyCRM.Vol3.skyTopSheaf",
+        "HomotopyCRM.Vol3.StarT0Datum",
+        "HomotopyCRM.Vol3.StarT1Datum",
+        "HomotopyCRM.Vol3.OpenStarGlueDatum",
+        "HomotopyCRM.Vol3.StarT0Sec",
+        "HomotopyCRM.Vol3.StarT1Sec",
+        "HomotopyCRM.Vol3.restrictToOpenStars",
+        "HomotopyCRM.Vol3.glueOpenStars",
+        "HomotopyCRM.Vol3.glueOpenStars_iso",
+        "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover",
+        "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+      ],
+      "spec_hash": "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29",
+      "body_hash": "5a3943877928caf782a7958b861bd7510e8c6fe2a8411e5a731428893811ae82",
+      "grounding_hash": "229b5f7a4609376274daab53802f7b334bc213d4b0c8e4dbd171066138c07d40",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/thm_symmetric_point_pullback_collapse_vs_open_cover.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness symmetric_collapse_vs_open_cover_inhabited) establishes three exact contrasts on the four-point poset circle Y_4: (i) 4-stalk evaluation stalkEval is 1-conservative (pointwise faithful on CircleHom, reflects CircleSub order, and reflects stalk inhabitation); (ii) symmetric discrete-point pullback SymPointPair collapses strictly to the diagonal, so stalkEval assigns identical discrete stalks to constBoolSheaf (2 distinct global sections) and the Mobius Z/2Z holonomy torsor mobiusCircleSheaf (0 global sections, no CircleIso to constBoolSheaf), while skyTopSheaf (Empty -> Unit) refutes SymBijCircleDatum; and (iii) open 2-star Joyal-Tierney symmetric gluing over U_{t0} = {b0, b1, t0} and U_{t1} = {b0, b1, t1} reconstructs every CircleSheaf up to CircleIso (explicitly recovering skyTopSheaf and mobiusCircleSheaf, with mobiusCircleSheaf trivialized on each open star).",
+      "lean_signature": "/-- Constant Boolean sheaf on `Y_4` with identity specialization maps. -/\ndef constBoolSheaf : CircleSheaf where\n  Stalk _ := Bool\n  map00 := id\n  map01 := id\n  map10 := id\n  map11 := id\n\n/-- M\u00f6bius `Z/2Z` holonomy torsor on `Y_4`: identity on three edges, `Bool.not` on `b0 \u2264 t1`. -/\ndef mobiusCircleSheaf : CircleSheaf where\n  Stalk _ := Bool\n  map00 := id\n  map01 := Bool.not\n  map10 := id\n  map11 := id\n\n/-- Skyscraper sheaf on `Y_4` with non-invertible specialization `Empty \u2192 Unit`. -/\ndef skyTopSheaf : CircleSheaf where\n  Stalk\n    | .b0 => Empty\n    | .b1 => Empty\n    | .t0 => Unit\n    | .t1 => Unit\n  map00 := Empty.elim\n  map01 := Empty.elim\n  map10 := Empty.elim\n  map11 := Empty.elim\n\n/-- Restriction datum over the open star `U_{t0} = {b0, b1, t0}`. -/\nstructure StarT0Datum : Type 1 where\n  sb0 : Type\n  sb1 : Type\n  st0 : Type\n  m00 : sb0 \u2192 st0\n  m10 : sb1 \u2192 st0\n\n/-- Restriction datum over the open star `U_{t1} = {b0, b1, t1}`. -/\nstructure StarT1Datum : Type 1 where\n  sb0 : Type\n  sb1 : Type\n  st1 : Type\n  m01 : sb0 \u2192 st1\n  m11 : sb1 \u2192 st1\n\n/-- Open 2-star Joyal-Tierney gluing datum with overlap isomorphisms on `{b0, b1}`. -/\nstructure OpenStarGlueDatum : Type 1 where\n  u0 : StarT0Datum\n  u1 : StarT1Datum\n  gb0 : u0.sb0 \u2192 u1.sb0\n  gb1 : u0.sb1 \u2192 u1.sb1\n  gb0Inv : u1.sb0 \u2192 u0.sb0\n  gb1Inv : u1.sb1 \u2192 u0.sb1\n  left_b0 : \u2200 x, gb0Inv (gb0 x) = x\n  right_b0 : \u2200 y, gb0 (gb0Inv y) = y\n  left_b1 : \u2200 x, gb1Inv (gb1 x) = x\n  right_b1 : \u2200 y, gb1 (gb1Inv y) = y\n\n/-- Compatible section over the open star `U_{t0}`. -/\nstructure StarT0Sec (F : CircleSheaf) : Type where\n  vb0 : F.Stalk .b0\n  vb1 : F.Stalk .b1\n  vt0 : F.Stalk .t0\n  eq00 : F.map00 vb0 = vt0\n  eq10 : F.map10 vb1 = vt0\n\n/-- Compatible section over the open star `U_{t1}`. -/\nstructure StarT1Sec (F : CircleSheaf) : Type where\n  vb0 : F.Stalk .b0\n  vb1 : F.Stalk .b1\n  vt1 : F.Stalk .t1\n  eq01 : F.map01 vb0 = vt1\n  eq11 : F.map11 vb1 = vt1\n\n/-- Restrict any `CircleSheaf` to the open 2-star cover `{U_{t0}, U_{t1}}`. -/\ndef restrictToOpenStars (F : CircleSheaf) : OpenStarGlueDatum where\n  u0 := \u27e8F.Stalk .b0, F.Stalk .b1, F.Stalk .t0, F.map00, F.map10\u27e9\n  u1 := \u27e8F.Stalk .b0, F.Stalk .b1, F.Stalk .t1, F.map01, F.map11\u27e9\n  gb0 := id\n  gb1 := id\n  gb0Inv := id\n  gb1Inv := id\n  left_b0 _ := rfl\n  right_b0 _ := rfl\n  left_b1 _ := rfl\n  right_b1 _ := rfl\n\n/-- Glue an open 2-star cover datum back into a `CircleSheaf`. -/\ndef glueOpenStars (D : OpenStarGlueDatum) : CircleSheaf where\n  Stalk\n    | .b0 => D.u0.sb0\n    | .b1 => D.u0.sb1\n    | .t0 => D.u0.st0\n    | .t1 => D.u1.st1\n  map00 := D.u0.m00\n  map01 x := D.u1.m01 (D.gb0 x)\n  map10 := D.u0.m10\n  map11 x := D.u1.m11 (D.gb1 x)\n\n/-- Open 2-star gluing reconstructs every `CircleSheaf` up to `CircleIso`. -/\ndef glueOpenStars_iso (F : CircleSheaf) :\n    CircleIso (glueOpenStars (restrictToOpenStars F)) F where\n  fwd :=\n    { fn := fun p =>\n        match p with\n        | .b0 => id\n        | .b1 => id\n        | .t0 => id\n        | .t1 => id\n      comm00 := fun _ => rfl\n      comm01 := fun _ => rfl\n      comm10 := fun _ => rfl\n      comm11 := fun _ => rfl }\n  inv :=\n    { fn := fun p =>\n        match p with\n        | .b0 => id\n        | .b1 => id\n        | .t0 => id\n        | .t1 => id\n      comm00 := fun _ => rfl\n      comm01 := fun _ => rfl\n      comm10 := fun _ => rfl\n      comm11 := fun _ => rfl }\n  left_inv := fun p _ => by\n    cases p <;> rfl\n  right_inv := fun p _ => by\n    cases p <;> rfl\n\n/-- Main \u00a74.1 separation: 1-conservativity, symmetric collapse (`W_+`), and 2-star control (`W_-`). -/\ntheorem symmetric_point_pullback_collapse_vs_open_cover :\n    ((\u2200 {F G : CircleSheaf} (\u03b1 \u03b2 : CircleHom F G),\n        (\u2200 p x, stalkEvalHom \u03b1 p x = stalkEvalHom \u03b2 p x) \u2192\n        \u2200 p x, \u03b1.fn p x = \u03b2.fn p x) \u2227\n     (\u2200 {F : CircleSheaf} (S\u2081 S\u2082 : CircleSub F),\n        (\u2200 p x, stalkEvalSub S\u2081 p x = true \u2192 stalkEvalSub S\u2082 p x = true) \u2192\n        \u2200 p x, S\u2081.pred p x = true \u2192 S\u2082.pred p x = true) \u2227\n     (\u2200 (F : CircleSheaf) (p : CirclePt),\n        Nonempty (stalkEval F p) \u2194 Nonempty (F.Stalk p))) \u2227\n    ((\u2200 e : SymPointPair, e.val.1 = e.val.2) \u2227\n     (\u2200 p : CirclePt, stalkEval constBoolSheaf p = stalkEval mobiusCircleSheaf p) \u2227\n     (\u2203 s\u2080 s\u2081 : CircleGlobalSec constBoolSheaf, s\u2080.val .b0 \u2260 s\u2081.val .b0) \u2227\n     \u00ac Nonempty (CircleGlobalSec mobiusCircleSheaf) \u2227\n     \u00ac Nonempty (CircleIso constBoolSheaf mobiusCircleSheaf) \u2227\n     \u00ac Nonempty (SymBijCircleDatum skyTopSheaf)) \u2227\n    ((\u2200 F : CircleSheaf,\n        Nonempty (CircleIso (glueOpenStars (restrictToOpenStars F)) F)) \u2227\n     Nonempty (StarT0Sec mobiusCircleSheaf) \u2227\n     Nonempty (StarT1Sec mobiusCircleSheaf) \u2227\n     Nonempty (CircleIso (glueOpenStars (restrictToOpenStars skyTopSheaf)) skyTopSheaf) \u2227\n     Nonempty (CircleIso (glueOpenStars (restrictToOpenStars mobiusCircleSheaf))\n       mobiusCircleSheaf)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness jointly inhabiting M\u00f6bius obstruction and open 2-star reconstruction. -/\ntheorem symmetric_collapse_vs_open_cover_inhabited :\n    Nonempty (CircleGlobalSec constBoolSheaf) \u2227\n    \u00ac Nonempty (CircleGlobalSec mobiusCircleSheaf) \u2227\n    \u00ac Nonempty (CircleIso constBoolSheaf mobiusCircleSheaf) \u2227\n    \u00ac Nonempty (SymBijCircleDatum skyTopSheaf) \u2227\n    Nonempty (CircleIso (glueOpenStars (restrictToOpenStars skyTopSheaf)) skyTopSheaf) \u2227\n    Nonempty (CircleIso (glueOpenStars (restrictToOpenStars mobiusCircleSheaf))\n      mobiusCircleSheaf) := by\n  have h := symmetric_point_pullback_collapse_vs_open_cover\n  rcases h.2.1.2.2.1 with \u27e8s\u2080, _, _\u27e9\n  exact \u27e8\u27e8s\u2080\u27e9, h.2.1.2.2.2.1, h.2.1.2.2.2.2.1, h.2.1.2.2.2.2.2,\n    h.2.2.2.2.2.1, h.2.2.2.2.2.2\u27e9\n"
+    },
+    {
+      "id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Directed Lax-Comma Codescent Equivalence and Countable N^op Infinite Tower Escape (OC-5)",
+      "chapter": "ch04",
+      "section": "4.2",
+      "seq_order": 430,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.DirectedLaxCommaDescent",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PosetSite",
+        "HomotopyCRM.Vol3.SiteSheaf",
+        "HomotopyCRM.Vol3.SiteIso",
+        "HomotopyCRM.Vol3.SiteGlobalSec",
+        "HomotopyCRM.Vol3.Comma1",
+        "HomotopyCRM.Vol3.Comma2",
+        "HomotopyCRM.Vol3.LaxCommaDatum",
+        "HomotopyCRM.Vol3.LaxCommaIso",
+        "HomotopyCRM.Vol3.LaxGlobalSec",
+        "HomotopyCRM.Vol3.sheafToLax",
+        "HomotopyCRM.Vol3.laxToSheaf",
+        "HomotopyCRM.Vol3.siteSecToLax",
+        "HomotopyCRM.Vol3.laxSecToSite",
+        "HomotopyCRM.Vol3.siteIsoToLax",
+        "HomotopyCRM.Vol3.laxIsoToSite",
+        "HomotopyCRM.Vol3.circleSite",
+        "HomotopyCRM.Vol3.circleSheafMap",
+        "HomotopyCRM.Vol3.circleSheafToSite",
+        "HomotopyCRM.Vol3.natOpSite",
+        "HomotopyCRM.Vol3.natCofinalTailSheaf",
+        "HomotopyCRM.Vol3.FinitePrefixSec",
+        "HomotopyCRM.Vol3.natPrefixSection",
+        "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape",
+        "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+      ],
+      "spec_hash": "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939",
+      "body_hash": "f76d6d0073b7c36fc6442845a571627ab8d2c220a7aaf4ed67baa365d399e0c2",
+      "grounding_hash": "b4ca1b1d39727d725600a34ff8fc18430165b1836a7c22559239b3eefe41d9cf",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/thm_directed_lax_comma_codescent_and_infinite_tower_escape.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness lax_comma_and_infinite_escape_inhabited): (i) For any preorder PosetSite P, defines SiteSheaf P and directed lax comma descent data LaxCommaDatum P over Comma1 P (directed 1-cells x <= y) and Comma2 P (composable triples x <= y <= z) with identity and cocycle laws; proves exact round-trip equivalence sheafToLax / laxToSheaf preserving and reflecting global sections and isomorphisms, and instantiates on CirclePt (circleSite) to separate mobiusCircleSheaf from constBoolSheaf via directed zig-zag holonomy. (ii) OC-5 Finiteness-Escape Theorem on countably infinite (N^op, <=) (natOpSite, natCofinalTailSheaf with Stalk n := { k : Nat // n <= k }): proves every stalk is inhabited, every finite prefix [0..N] admits an explicit compatible section natPrefixSection N (W_-), yet global sections over all Nat are empty in both SiteSheaf and LaxCommaDatum forms (W_+).",
+      "lean_signature": "/-- Lightweight preorder site for directed lax comma codescent. -/\nstructure PosetSite : Type 1 where\n  Pt : Type\n  le : Pt \u2192 Pt \u2192 Prop\n  le_refl : \u2200 x, le x x\n  le_trans : \u2200 {x y z}, le x y \u2192 le y z \u2192 le x z\n\n/-- Covariant specialization sheaf over a `PosetSite`. -/\nstructure SiteSheaf (P : PosetSite) : Type 1 where\n  Stalk : P.Pt \u2192 Type\n  map : \u2200 {x y}, P.le x y \u2192 Stalk x \u2192 Stalk y\n  map_id : \u2200 x s, map (P.le_refl x) s = s\n  map_comp : \u2200 {x y z} (h1 : P.le x y) (h2 : P.le y z) s,\n    map (P.le_trans h1 h2) s = map h2 (map h1 s)\n\n/-- Pointwise isomorphism between `SiteSheaf` objects. -/\nstructure SiteIso {P : PosetSite} (F G : SiteSheaf P) : Type where\n  fwd : \u2200 p, F.Stalk p \u2192 G.Stalk p\n  inv : \u2200 p, G.Stalk p \u2192 F.Stalk p\n  fwd_comm : \u2200 {x y} (h : P.le x y) s, fwd y (F.map h s) = G.map h (fwd x s)\n  inv_comm : \u2200 {x y} (h : P.le x y) s, inv y (G.map h s) = F.map h (inv x s)\n  left_inv : \u2200 p s, inv p (fwd p s) = s\n  right_inv : \u2200 p s, fwd p (inv p s) = s\n\n/-- Global section of a `SiteSheaf`. -/\nstructure SiteGlobalSec {P : PosetSite} (F : SiteSheaf P) : Type where\n  sec : \u2200 p, F.Stalk p\n  compat : \u2200 {x y} (h : P.le x y), F.map h (sec x) = sec y\n\n/-- Directed 1-cells of the lax comma nerve `(p \u2193 p)`. -/\ndef Comma1 (P : PosetSite) : Type := { p : P.Pt \u00d7 P.Pt // P.le p.1 p.2 }\n\n/-- Composable 2-cells of the lax comma nerve `(p \u2193 p)`. -/\ndef Comma2 (P : PosetSite) : Type :=\n  { t : P.Pt \u00d7 P.Pt \u00d7 P.Pt // P.le t.1 t.2.1 \u2227 P.le t.2.1 t.2.2 }\n\n/-- Directed lax comma codescent datum over `Comma1 P` and `Comma2 P`. -/\nstructure LaxCommaDatum (P : PosetSite) : Type 1 where\n  Stalk : P.Pt \u2192 Type\n  \u03b8 : \u2200 e : Comma1 P, Stalk e.val.1 \u2192 Stalk e.val.2\n  id_law : \u2200 x s, \u03b8 \u27e8(x, x), P.le_refl x\u27e9 s = s\n  comp_law : \u2200 (t : Comma2 P) s,\n    \u03b8 \u27e8(t.val.1, t.val.2.2), P.le_trans t.property.1 t.property.2\u27e9 s =\n      \u03b8 \u27e8(t.val.2.1, t.val.2.2), t.property.2\u27e9\n        (\u03b8 \u27e8(t.val.1, t.val.2.1), t.property.1\u27e9 s)\n\n/-- Isomorphism between directed lax comma codescent data. -/\nstructure LaxCommaIso {P : PosetSite} (D E : LaxCommaDatum P) : Type where\n  fwd : \u2200 p, D.Stalk p \u2192 E.Stalk p\n  inv : \u2200 p, E.Stalk p \u2192 D.Stalk p\n  fwd_comm : \u2200 (e : Comma1 P) s, fwd e.val.2 (D.\u03b8 e s) = E.\u03b8 e (fwd e.val.1 s)\n  inv_comm : \u2200 (e : Comma1 P) s, inv e.val.2 (E.\u03b8 e s) = D.\u03b8 e (inv e.val.1 s)\n  left_inv : \u2200 p s, inv p (fwd p s) = s\n  right_inv : \u2200 p s, fwd p (inv p s) = s\n\n/-- Global section of a directed lax comma codescent datum. -/\nstructure LaxGlobalSec {P : PosetSite} (D : LaxCommaDatum P) : Type where\n  sec : \u2200 p, D.Stalk p\n  compat : \u2200 e : Comma1 P, D.\u03b8 e (sec e.val.1) = sec e.val.2\n\n/-- Forward functor from `SiteSheaf P` to `LaxCommaDatum P`. -/\ndef sheafToLax {P : PosetSite} (F : SiteSheaf P) : LaxCommaDatum P where\n  Stalk := F.Stalk\n  \u03b8 e := F.map e.property\n  id_law x s := F.map_id x s\n  comp_law t s := F.map_comp t.property.1 t.property.2 s\n\n/-- Backward functor from `LaxCommaDatum P` to `SiteSheaf P`. -/\ndef laxToSheaf {P : PosetSite} (D : LaxCommaDatum P) : SiteSheaf P where\n  Stalk := D.Stalk\n  map {x y} h := D.\u03b8 \u27e8(x, y), h\u27e9\n  map_id x s := D.id_law x s\n  map_comp {x y z} h1 h2 s := D.comp_law \u27e8(x, y, z), \u27e8h1, h2\u27e9\u27e9 s\n\n/-- Map a `SiteGlobalSec` to a `LaxGlobalSec`. -/\ndef siteSecToLax {P : PosetSite} {F : SiteSheaf P} (s : SiteGlobalSec F) :\n    LaxGlobalSec (sheafToLax F) where\n  sec := s.sec\n  compat e := s.compat e.property\n\n/-- Map a `LaxGlobalSec` back to a `SiteGlobalSec`. -/\ndef laxSecToSite {P : PosetSite} {D : LaxCommaDatum P} (s : LaxGlobalSec D) :\n    SiteGlobalSec (laxToSheaf D) where\n  sec := s.sec\n  compat h := s.compat \u27e8(_, _), h\u27e9\n\n/-- Map a `SiteIso` to a `LaxCommaIso`. -/\ndef siteIsoToLax {P : PosetSite} {F G : SiteSheaf P} (e : SiteIso F G) :\n    LaxCommaIso (sheafToLax F) (sheafToLax G) where\n  fwd := e.fwd\n  inv := e.inv\n  fwd_comm c s := e.fwd_comm c.property s\n  inv_comm c s := e.inv_comm c.property s\n  left_inv := e.left_inv\n  right_inv := e.right_inv\n\n/-- Map a `LaxCommaIso` back to a `SiteIso`. -/\ndef laxIsoToSite {P : PosetSite} {D E : LaxCommaDatum P} (e : LaxCommaIso D E) :\n    SiteIso (laxToSheaf D) (laxToSheaf E) where\n  fwd := e.fwd\n  inv := e.inv\n  fwd_comm h s := e.fwd_comm \u27e8(_, _), h\u27e9 s\n  inv_comm h s := e.inv_comm \u27e8(_, _), h\u27e9 s\n  left_inv := e.left_inv\n  right_inv := e.right_inv\n\n/-- Four-point poset circle `Y_4` as a `PosetSite`. -/\ndef circleSite : PosetSite where\n  Pt := CirclePt\n  le := circleLe\n  le_refl := circleLe_poset_laws.1\n  le_trans h1 h2 := circleLe_poset_laws.2.1 _ _ _ h1 h2\n\n/-- Specialization transition map of a `CircleSheaf` along `circleLe`. -/\ndef circleSheafMap (F : CircleSheaf) {x y : CirclePt} (h : circleLe x y) :\n    F.Stalk x \u2192 F.Stalk y :=\n  match x, y, h with\n  | .b0, .b0, _ => id\n  | .b1, .b1, _ => id\n  | .t0, .t0, _ => id\n  | .t1, .t1, _ => id\n  | .b0, .t0, _ => F.map00\n  | .b0, .t1, _ => F.map01\n  | .b1, .t0, _ => F.map10\n  | .b1, .t1, _ => F.map11\n  | .t0, .b0, h => False.elim h\n  | .t0, .b1, h => False.elim h\n  | .t1, .b0, h => False.elim h\n  | .t1, .b1, h => False.elim h\n  | .b0, .b1, h => False.elim h\n  | .b1, .b0, h => False.elim h\n  | .t0, .t1, h => False.elim h\n  | .t1, .t0, h => False.elim h\n\n/-- Embed any `CircleSheaf` into `SiteSheaf circleSite`. -/\ndef circleSheafToSite (F : CircleSheaf) : SiteSheaf circleSite where\n  Stalk := F.Stalk\n  map h := circleSheafMap F h\n  map_id x s := by\n    cases x <;> rfl\n  map_comp {x y z} h1 h2 s := by\n    cases x <;> cases y <;> cases z <;> first | rfl | exact False.elim h1 | exact False.elim h2\n\n/-- Countably infinite descending poset site `(N^op, \u2264)` (`OC-5`). -/\ndef natOpSite : PosetSite where\n  Pt := Nat\n  le m n := n \u2264 m\n  le_refl n := Nat.le_refl n\n  le_trans h1 h2 := Nat.le_trans h2 h1\n\n/-- Cofinal tail sheaf on `(N^op, \u2264)`: `Stalk n = { k : Nat // n \u2264 k }`. -/\ndef natCofinalTailSheaf : SiteSheaf natOpSite where\n  Stalk (n : Nat) := { k : Nat // n \u2264 k }\n  map {m n : Nat} (h : n \u2264 m) (s : { k : Nat // m \u2264 k }) := \u27e8s.val, Nat.le_trans h s.property\u27e9\n  map_id _ _ := rfl\n  map_comp _ _ _ := rfl\n\n/-- Compatible section over the finite prefix `[0..N]` of `natCofinalTailSheaf`. -/\nstructure FinitePrefixSec (N : Nat) : Type where\n  sec : \u2200 n : Nat, n \u2264 N \u2192 { k : Nat // n \u2264 k }\n  compat : \u2200 (m n : Nat) (hnm : n \u2264 m) (hmN : m \u2264 N),\n    (natCofinalTailSheaf.map (x := m) (y := n) hnm (sec m hmN) : { k : Nat // n \u2264 k }).val =\n      (sec n (Nat.le_trans hnm hmN)).val\n\n/-- Explicit compatible finite-prefix section returning `N` at every level `n \u2264 N` (`W_-`). -/\ndef natPrefixSection (N : Nat) : FinitePrefixSec N where\n  sec _ hn := \u27e8N, hn\u27e9\n  compat _ _ _ _ := rfl\n\n/-- Main \u00a74.2 theorem: directed lax comma codescent equivalence & `OC-5` tower escape. -/\ntheorem directed_lax_comma_codescent_and_infinite_tower_escape :\n    (\u2200 (P : PosetSite) (F : SiteSheaf P), laxToSheaf (sheafToLax F) = F) \u2227\n    (\u2200 (P : PosetSite) (D : LaxCommaDatum P), sheafToLax (laxToSheaf D) = D) \u2227\n    (\u2200 (P : PosetSite) (F G : SiteSheaf P),\n      (Nonempty (SiteGlobalSec F) \u2194 Nonempty (LaxGlobalSec (sheafToLax F))) \u2227\n      (Nonempty (SiteIso F G) \u2194 Nonempty (LaxCommaIso (sheafToLax F) (sheafToLax G)))) \u2227\n    (Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite constBoolSheaf))) \u2227\n     \u00ac Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf))) \u2227\n     \u00ac Nonempty (LaxCommaIso (sheafToLax (circleSheafToSite constBoolSheaf))\n       (sheafToLax (circleSheafToSite mobiusCircleSheaf)))) \u2227\n    ((\u2200 n : Nat, Nonempty (natCofinalTailSheaf.Stalk n)) \u2227\n     (\u2200 N : Nat, Nonempty (FinitePrefixSec N)) \u2227\n     \u00ac Nonempty (SiteGlobalSec natCofinalTailSheaf) \u2227\n     \u00ac Nonempty (LaxGlobalSec (sheafToLax natCofinalTailSheaf))) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting lax comma M\u00f6bius separation and `OC-5` tower escape. -/\ntheorem lax_comma_and_infinite_escape_inhabited :\n    Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite constBoolSheaf))) \u2227\n    \u00ac Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf))) \u2227\n    \u00ac Nonempty (LaxCommaIso (sheafToLax (circleSheafToSite constBoolSheaf))\n      (sheafToLax (circleSheafToSite mobiusCircleSheaf))) \u2227\n    (\u2200 N : Nat, Nonempty (FinitePrefixSec N)) \u2227\n    \u00ac Nonempty (SiteGlobalSec natCofinalTailSheaf) := by\n  have h := directed_lax_comma_codescent_and_infinite_tower_escape\n  exact \u27e8h.2.2.2.1.1, h.2.2.2.1.2.1, h.2.2.2.1.2.2, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "ScarGroup, AuxCover, Invariant Coset Sections, and Comonadic Giraud Scar Orbits",
+      "chapter": "ch04",
+      "section": "4.3",
+      "seq_order": 440,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.UniversalComonadicKernel",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ScarGroup",
+        "HomotopyCRM.Vol3.scarGroup_inv_mul_rev",
+        "HomotopyCRM.Vol3.AuxCover",
+        "HomotopyCRM.Vol3.CoverHom",
+        "HomotopyCRM.Vol3.GroupCocycle",
+        "HomotopyCRM.Vol3.oneCocycle",
+        "HomotopyCRM.Vol3.CocycleCohomologous",
+        "HomotopyCRM.Vol3.TrivializedOnCover",
+        "HomotopyCRM.Vol3.InvariantCosetSection",
+        "HomotopyCRM.Vol3.extractedCocycle",
+        "HomotopyCRM.Vol3.constCosetSection",
+        "HomotopyCRM.Vol3.CosetOrbitEq",
+        "HomotopyCRM.Vol3.comonadic_coset_section_basic_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940",
+      "body_hash": "19b1a726e063035bd8b72b6c2a56b65d24b5d63acb01ae81852c51b6dc448f42",
+      "grounding_hash": "0942ffbdb062b977e018e88b2210752918ecaa0f570f7768b47b0218324850c8",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/def_coset_section_and_comonadic_scar_orbit.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms) defines a 0-axiom group interface ScarGroup (with inverse-of-product law scarGroup_inv_mul_rev), pointed Gamma-covers AuxCover, equivariant cover maps CoverHom, trivial-action non-abelian 1-cocycles GroupCocycle (with trivial cocycle oneCocycle and conjugacy equivalence CocycleCohomologous), cover trivialization TrivializedOnCover, and Gamma-invariant coset sections InvariantCosetSection representing H^0(E_0, (p_* p^* H)/H). Defines extractedCocycle, constant coset sections constCosetSection, and the Giraud double-orbit equivalence CosetOrbitEq modulo left H-conjugation and right Gamma-invariant H^0(E_aux, p^* H) gauge action. Proves comonadic_coset_section_basic_laws.",
+      "lean_signature": "/-- Lightweight zero-axiom group interface for comonadic Giraud kernels. -/\nstructure ScarGroup : Type 1 where\n  G : Type\n  mul : G \u2192 G \u2192 G\n  one : G\n  inv : G \u2192 G\n  mul_assoc : \u2200 a b c, mul (mul a b) c = mul a (mul b c)\n  one_mul : \u2200 a, mul one a = a\n  mul_one : \u2200 a, mul a one = a\n  inv_mul : \u2200 a, mul (inv a) a = one\n  mul_inv : \u2200 a, mul a (inv a) = one\n\n/-- Reversal law `(a * b)^{-1} = b^{-1} * a^{-1}` in any `ScarGroup`. -/\ntheorem scarGroup_inv_mul_rev (H : ScarGroup) (a b : H.G) :\n    H.inv (H.mul a b) = H.mul (H.inv b) (H.inv a) := by\n  have hL : H.mul (H.inv (H.mul a b)) (H.mul a b) = H.one := H.inv_mul (H.mul a b)\n  rw [\u2190 H.mul_one (H.inv (H.mul a b))]\n  have hR : H.mul (H.mul a b) (H.mul (H.inv b) (H.inv a)) = H.one := by\n    rw [H.mul_assoc a b, \u2190 H.mul_assoc b (H.inv b), H.mul_inv, H.one_mul, H.mul_inv]\n  rw [\u2190 hR, \u2190 H.mul_assoc, hL, H.one_mul]\n\n/-- Pointed left `\u0393`-set modeling an auxiliary cover `p : E_aux \u2192 B\u0393`. -/\nstructure AuxCover (\u0393 : ScarGroup) : Type 1 where\n  U : Type\n  u0 : U\n  act : \u0393.G \u2192 U \u2192 U\n  act_one : \u2200 u, act \u0393.one u = u\n  act_mul : \u2200 g\u2081 g\u2082 u, act (\u0393.mul g\u2081 g\u2082) u = act g\u2081 (act g\u2082 u)\n\n/-- `\u0393`-equivariant cover morphism `U \u2192_\u0393 V`. -/\nstructure CoverHom {\u0393 : ScarGroup} (U V : AuxCover \u0393) : Type where\n  fn : U.U \u2192 V.U\n  equiv : \u2200 g u, fn (U.act g u) = V.act g (fn u)\n\n/-- Non-abelian 1-cocycle with trivial action (group homomorphism `\u0393 \u2192 H`). -/\nstructure GroupCocycle (\u0393 H : ScarGroup) : Type where\n  c : \u0393.G \u2192 H.G\n  map_one : c \u0393.one = H.one\n  map_mul : \u2200 g\u2081 g\u2082, c (\u0393.mul g\u2081 g\u2082) = H.mul (c g\u2081) (c g\u2082)\n\n/-- Trivial constant-`1` cocycle. -/\ndef oneCocycle (\u0393 H : ScarGroup) : GroupCocycle \u0393 H where\n  c _ := H.one\n  map_one := rfl\n  map_mul _ _ := (H.one_mul H.one).symm\n\n/-- Non-abelian 1-cocycle cohomology: conjugation by `h \u2208 H`. -/\ndef CocycleCohomologous {\u0393 H : ScarGroup} (c\u2081 c\u2082 : GroupCocycle \u0393 H) : Prop :=\n  \u2203 h : H.G, \u2200 g, c\u2082.c g = H.mul h (H.mul (c\u2081.c g) (H.inv h))\n\n/-- A 1-cocycle `c` lies in `ker(p^*)` when it splits equivariantly on cover `U`. -/\ndef TrivializedOnCover {\u0393 H : ScarGroup} (U : AuxCover \u0393) (c : GroupCocycle \u0393 H) : Prop :=\n  \u2203 \u03c8 : U.U \u2192 H.G, \u2200 g u, \u03c8 (U.act g u) = H.mul (c.c g) (\u03c8 u)\n\n/-- `\u0393`-invariant coset section representing `H^0(E_0, (p_* p^* H)/H)`. -/\nstructure InvariantCosetSection {\u0393 : ScarGroup} (U : AuxCover \u0393) (H : ScarGroup) : Type where\n  \u03c8 : U.U \u2192 H.G\n  constRatio : \u2200 g u\u2081 u\u2082,\n    H.mul (\u03c8 (U.act g u\u2081)) (H.inv (\u03c8 u\u2081)) = H.mul (\u03c8 (U.act g u\u2082)) (H.inv (\u03c8 u\u2082))\n\n/-- Extract the 1-cocycle `g \u21a6 \u03c8(g \u2022 u0) * (\u03c8 u0)^{-1}` from an invariant coset section. -/\ndef extractedCocycle {\u0393 H : ScarGroup} (U : AuxCover \u0393)\n    (\u03c8 : InvariantCosetSection U H) : GroupCocycle \u0393 H where\n  c g := H.mul (\u03c8.\u03c8 (U.act g U.u0)) (H.inv (\u03c8.\u03c8 U.u0))\n  map_one := by\n    rw [U.act_one U.u0, H.mul_inv]\n  map_mul g\u2081 g\u2082 := by\n    rw [U.act_mul g\u2081 g\u2082 U.u0, \u2190 H.mul_one (\u03c8.\u03c8 (U.act g\u2081 (U.act g\u2082 U.u0)))]\n    rw [\u2190 H.inv_mul (\u03c8.\u03c8 (U.act g\u2082 U.u0))]\n    rw [\u2190 H.mul_assoc (\u03c8.\u03c8 (U.act g\u2081 (U.act g\u2082 U.u0))), H.mul_assoc]\n    rw [\u03c8.constRatio g\u2081 (U.act g\u2082 U.u0) U.u0]\n\n/-- Constant invariant coset section `u \u21a6 h\u2080`. -/\ndef constCosetSection {\u0393 : ScarGroup} (U : AuxCover \u0393) (H : ScarGroup)\n    (h\u2080 : H.G) : InvariantCosetSection U H where\n  \u03c8 _ := h\u2080\n  constRatio _ _ _ := rfl\n\n/-- Giraud orbit equivalence: left `H`-shift times right `\u0393`-invariant `H^0(E_aux, p^* H)`. -/\ndef CosetOrbitEq {\u0393 H : ScarGroup} {U : AuxCover \u0393}\n    (\u03c8\u2081 \u03c8\u2082 : InvariantCosetSection U H) : Prop :=\n  \u2203 (h : H.G) (\u03b1 : U.U \u2192 H.G),\n    (\u2200 g u, \u03b1 (U.act g u) = \u03b1 u) \u2227\n    (\u2200 u, \u03c8\u2082.\u03c8 u = H.mul h (H.mul (\u03c8\u2081.\u03c8 u) (\u03b1 u)))\n\n/-- Basic laws for `extractedCocycle`, cover trivialization, and `ScarGroup` inverses. -/\ntheorem comonadic_coset_section_basic_laws (\u0393 H : ScarGroup) (U : AuxCover \u0393)\n    (\u03c8 : InvariantCosetSection U H) :\n    (\u2200 g u, \u03c8.\u03c8 (U.act g u) = H.mul ((extractedCocycle U \u03c8).c g) (\u03c8.\u03c8 u)) \u2227\n    (\u2200 g : \u0393.G, (extractedCocycle U \u03c8).c (\u0393.inv g) =\n      H.inv ((extractedCocycle U \u03c8).c g)) \u2227\n    (\u2200 g : \u0393.G, \u0393.mul g (\u0393.inv g) = \u0393.one \u2227 \u0393.mul (\u0393.inv g) g = \u0393.one \u2227\n      \u0393.mul \u0393.one g = g \u2227 \u0393.mul g \u0393.one = g \u2227\n      \u0393.mul (\u0393.mul g \u0393.one) \u0393.one = \u0393.mul g (\u0393.mul \u0393.one \u0393.one)) := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Universal Comonadic Giraud Kernel Bijection and OC-4 Cross-Part Unification Bridge (Chapters 1-4)",
+      "chapter": "ch04",
+      "section": "4.3",
+      "seq_order": 450,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.UniversalComonadicKernel",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CoverTower",
+        "HomotopyCRM.Vol3.scarBaseDialObj",
+        "HomotopyCRM.Vol3.comonadicScarDialObj",
+        "HomotopyCRM.Vol3.z2ScarGrp",
+        "HomotopyCRM.Vol3.z2TrivCover",
+        "HomotopyCRM.Vol3.z2SwapCover",
+        "HomotopyCRM.Vol3.z2IdCocycle",
+        "HomotopyCRM.Vol3.z2SwapCosetSec",
+        "HomotopyCRM.Vol3.CoverStage",
+        "HomotopyCRM.Vol3.instSemilatticeSupCoverStage",
+        "HomotopyCRM.Vol3.instOrderBotCoverStage",
+        "HomotopyCRM.Vol3.z2CoverTower",
+        "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge",
+        "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+      ],
+      "spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
+      "body_hash": "1f1c9e36bf89fc75dda30c79498dcbf352e1feaed5419d58dd2b20b1f8dc0991",
+      "grounding_hash": "ad95e181ea37fe7f5f70dfa1b3f34fae57424df9f3d2dd68a6f9c7ac8b104919",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/thm_universal_comonadic_kernel_and_part1_part2_bridge.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness comonadic_kernel_and_bridge_inhabited): (i) Universal Comonadic Kernel Bijection: for any ScarGroup pair (Gamma, H) and pointed cover U, every trivialized 1-cocycle (c, TrivializedOnCover U c) lifts to an InvariantCosetSection recovering c pointwise; two invariant coset sections extract CocycleCohomologous 1-cocycles iff they are CosetOrbitEq; an extracted cocycle is cohomologous to oneCocycle iff the section is Gamma-invariant (equivalently CosetOrbitEq to constCosetSection U H H.one). Separates z2SwapCover (W_+, nontrivial z2IdCocycle scar) from z2TrivCover (W_-, every section extracts a trivial cocycle). (ii) OC-4 Cross-Part Bridge joining Chapters 1-4: constructs comonadicScarDialObj : DialObj L over any CoverTower L Gamma so Chapter 1/2 dialWitnessCat residuum equals universal trivialization over L (and equals principalUpper CoverStage.split on z2CoverTower), and couples Chapter 3 is2Conservative_no_torsor_scar with forgetZ2Pullback.",
+      "lean_signature": "/-- Contravariantly refined tower of pointed `\u0393`-covers indexed by a join-semilattice `L`. -/\nstructure CoverTower (L : Type) [SemilatticeSup L] [OrderBot L] (\u0393 : ScarGroup) : Type 1 where\n  cover : L \u2192 AuxCover \u0393\n  refine : \u2200 {t\u2081 t\u2082 : L}, t\u2081 \u2264 t\u2082 \u2192 CoverHom (cover t\u2082) (cover t\u2081)\n\n/-- Constant unit `2`-Chu-Dialectica object serving as base probe source. -/\ndef scarBaseDialObj (L : Type) [Preorder L] : DialObj.{0, 0} L where\n  Wit := Unit\n  Chal := Unit\n  holds _ _ _ := True\n  mono _ _ := trivial\n\n/-- `2`-Chu-Dialectica object whose challenges are `1`-cocycles split along `CoverTower`. -/\ndef comonadicScarDialObj {L : Type} [SemilatticeSup L] [OrderBot L]\n    {\u0393 : ScarGroup} (T : CoverTower L \u0393) (H : ScarGroup) : DialObj.{0, 0} L where\n  Wit := Unit\n  Chal := GroupCocycle \u0393 H\n  holds t _ c := TrivializedOnCover (T.cover t) c\n  mono := fun {t\u2081 t\u2082 _ c} \u27e8\u03c8, h\u03c8\u27e9 hle =>\n    let f := T.refine hle\n    \u27e8fun u => \u03c8 (f.fn u), fun g u => by dsimp only; rw [f.equiv g u]; exact h\u03c8 g (f.fn u)\u27e9\n\n/-- Concrete cyclic group `Z/2Z` as a `ScarGroup`. -/\ndef z2ScarGrp : ScarGroup where\n  G := Bool\n  mul := Bool.xor\n  one := false\n  inv := id\n  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl\n  one_mul a := by cases a <;> rfl\n  mul_one a := by cases a <;> rfl\n  inv_mul a := by cases a <;> rfl\n  mul_inv a := by cases a <;> rfl\n\n/-- Split trivial `Z/2Z`-cover (`W_-`, fixed point `()`). -/\ndef z2TrivCover : AuxCover z2ScarGrp where\n  U := Unit\n  u0 := ()\n  act _ _ := ()\n  act_one _ := rfl\n  act_mul _ _ _ := rfl\n\n/-- Unsplit regular `Z/2Z`-torsor cover (`W_+`, free swap action). -/\ndef z2SwapCover : AuxCover z2ScarGrp where\n  U := Bool\n  u0 := false\n  act := Bool.xor\n  act_one a := by cases a <;> rfl\n  act_mul g\u2081 g\u2082 a := by cases g\u2081 <;> cases g\u2082 <;> cases a <;> rfl\n\n/-- Non-trivial identity `1`-cocycle `Z/2Z \u2192 Z/2Z`. -/\ndef z2IdCocycle : GroupCocycle z2ScarGrp z2ScarGrp where\n  c := id\n  map_one := rfl\n  map_mul _ _ := rfl\n\n/-- Invariant coset section on `z2SwapCover` realizing `z2IdCocycle`. -/\ndef z2SwapCosetSec : InvariantCosetSection z2SwapCover z2ScarGrp where\n  \u03c8 := id\n  constRatio g u\u2081 u\u2082 := by cases g <;> cases u\u2081 <;> cases u\u2082 <;> rfl\n\n/-- Two-stage cover refinement lattice `base < split`. -/\ninductive CoverStage : Type where\n  | base\n  | split\n\n/-- Join-semilattice structure on `CoverStage`. -/\ninstance instSemilatticeSupCoverStage : SemilatticeSup CoverStage where\n  le\n    | .base, .base => True\n    | .base, .split => True\n    | .split, .split => True\n    | .split, .base => False\n  lt\n    | .base, .base => False\n    | .base, .split => True\n    | .split, .base => False\n    | .split, .split => False\n  sup\n    | .base, b => b\n    | .split, _ => .split\n  le_refl a := by cases a <;> trivial\n  le_trans a b c h1 h2 :=\n    match a, b, c, h1, h2 with\n    | .base, _, .base, _, _ => trivial\n    | .base, _, .split, _, _ => trivial\n    | .split, .base, _, h, _ => False.elim h\n    | .split, .split, .base, _, h => False.elim h\n    | .split, .split, .split, _, _ => trivial\n  le_antisymm a b h1 h2 :=\n    match a, b, h1, h2 with\n    | .base, .base, _, _ => rfl\n    | .base, .split, _, h => False.elim h\n    | .split, .base, h, _ => False.elim h\n    | .split, .split, _, _ => rfl\n  le_sup_left a b := by cases a <;> cases b <;> trivial\n  le_sup_right a b := by cases a <;> cases b <;> trivial\n  sup_le a b c h1 h2 :=\n    match a, b, c, h1, h2 with\n    | .base, .base, .base, _, _ => trivial\n    | .base, .base, .split, _, _ => trivial\n    | .base, .split, .base, _, h => False.elim h\n    | .base, .split, .split, _, _ => trivial\n    | .split, _, .base, h, _ => False.elim h\n    | .split, _, .split, _, _ => trivial\n  lt_iff_le_not_ge a b := by\n    cases a <;> cases b\n    \u00b7 exact \u27e8False.elim, fun \u27e8_, hn\u27e9 => hn trivial\u27e9\n    \u00b7 exact \u27e8fun _ => \u27e8trivial, id\u27e9, fun _ => trivial\u27e9\n    \u00b7 exact \u27e8False.elim, fun \u27e8h, _\u27e9 => h\u27e9\n    \u00b7 exact \u27e8False.elim, fun \u27e8_, hn\u27e9 => hn trivial\u27e9\n\n/-- Bottom element `CoverStage.base` on `CoverStage`. -/\ninstance instOrderBotCoverStage : OrderBot CoverStage where\n  bot := .base\n  bot_le a := by cases a <;> trivial\n\n/-- Two-stage `Z/2Z` cover tower refining `z2TrivCover` to `z2SwapCover`. -/\ndef z2CoverTower : CoverTower CoverStage z2ScarGrp where\n  cover\n    | .base => z2TrivCover\n    | .split => z2SwapCover\n  refine {t\u2081 t\u2082} h :=\n    match t\u2081, t\u2082, h with\n    | .base, .base, _ => \u27e8id, fun _ _ => rfl\u27e9\n    | .base, .split, _ => \u27e8fun _ => (), fun _ _ => rfl\u27e9\n    | .split, .split, _ => \u27e8id, fun _ _ => rfl\u27e9\n    | .split, .base, h => False.elim h\n\n/-- Main \u00a74.3 theorem: universal comonadic kernel bijection & `OC-4` Part I\u2013II bridge. -/\ntheorem universal_comonadic_kernel_and_part1_part2_bridge :\n    (\u2200 (\u0393 H : ScarGroup) (U : AuxCover \u0393) (c : GroupCocycle \u0393 H),\n      TrivializedOnCover U c \u2192\n      \u2203 \u03c8 : InvariantCosetSection U H, \u2200 g, (extractedCocycle U \u03c8).c g = c.c g) \u2227\n    (\u2200 (\u0393 H : ScarGroup) (U : AuxCover \u0393) (\u03c8\u2081 \u03c8\u2082 : InvariantCosetSection U H),\n      CocycleCohomologous (extractedCocycle U \u03c8\u2081) (extractedCocycle U \u03c8\u2082) \u2194\n        CosetOrbitEq \u03c8\u2081 \u03c8\u2082) \u2227\n    (\u2200 (\u0393 H : ScarGroup) (U : AuxCover \u0393) (\u03c8 : InvariantCosetSection U H),\n      (CocycleCohomologous (extractedCocycle U \u03c8) (oneCocycle \u0393 H) \u2194\n        \u2200 g u, \u03c8.\u03c8 (U.act g u) = \u03c8.\u03c8 u) \u2227\n      (CocycleCohomologous (extractedCocycle U \u03c8) (oneCocycle \u0393 H) \u2194\n        CosetOrbitEq \u03c8 (constCosetSection U H H.one))) \u2227\n    ((TrivializedOnCover z2SwapCover z2IdCocycle \u2227\n      \u00ac CocycleCohomologous z2IdCocycle (oneCocycle z2ScarGrp z2ScarGrp)) \u2227\n     (\u2200 \u03c8 : InvariantCosetSection z2TrivCover z2ScarGrp,\n      CocycleCohomologous (extractedCocycle z2TrivCover \u03c8)\n        (oneCocycle z2ScarGrp z2ScarGrp))) \u2227\n    ((\u2200 (L : Type) [SemilatticeSup L] [OrderBot L] (\u0393 H : ScarGroup)\n        (T : CoverTower L \u0393) (t : L),\n        ((dialWitnessCat L).Res (scarBaseDialObj L) (comonadicScarDialObj T H)).mem t \u2194\n          \u2200 c : GroupCocycle \u0393 H, TrivializedOnCover (T.cover t) c) \u2227\n     (\u2200 t : CoverStage,\n        ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)\n          (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem t \u2194\n          (principalUpper CoverStage.split).mem t) \u2227\n     (\u2200 P : PullbackSystem, Is2Conservative P \u2192 \u00ac HasTorsorScar P) \u2227\n     (Is1Conservative forgetZ2Pullback \u2227 HasTorsorScar forgetZ2Pullback \u2227\n      \u00ac Is2Conservative forgetZ2Pullback)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting the comonadic kernel bijection and Part I\u2013II bridge. -/\ntheorem comonadic_kernel_and_bridge_inhabited :\n    TrivializedOnCover z2SwapCover z2IdCocycle \u2227\n    \u00ac CocycleCohomologous z2IdCocycle (oneCocycle z2ScarGrp z2ScarGrp) \u2227\n    (\u2200 \u03c8 : InvariantCosetSection z2TrivCover z2ScarGrp,\n      CocycleCohomologous (extractedCocycle z2TrivCover \u03c8)\n        (oneCocycle z2ScarGrp z2ScarGrp)) \u2227\n    ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)\n      (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem .split \u2227\n    \u00ac ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)\n      (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem .base \u2227\n    HasTorsorScar forgetZ2Pullback := by\n  have h := universal_comonadic_kernel_and_part1_part2_bridge\n  refine \u27e8h.2.2.2.1.1.1, h.2.2.2.1.1.2, h.2.2.2.1.2,\n    (h.2.2.2.2.2.1 .split).mpr trivial,\n    fun hb => (h.2.2.2.2.2.1 .base).mp hb,\n    h.2.2.2.2.2.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Joyal-Tierney, Moerdijk, Janelidze-Tholen, Giraud, and Johnstone on Lax-Comma Descent",
+      "chapter": "ch04",
+      "section": "4.3",
+      "seq_order": 460,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "742088d39f907d92747488e941f52e4db1f36efd69a56318bd305c0d720cb3db",
+      "body_hash": "b0e96918653e9b2564140b498df73372c9099ecf9a0c68c0a2dc6c1e1fdb724e",
+      "grounding_hash": "1bfbb2056104356200a333740039da8cd6178d3f1f5f4e78536025ff254f4c7b",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/claim_joyal_tierney_moerdijk_giraud_lax_descent.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a74.1-4.3 across five foundational references: Joyal-Tierney (1984, open surjection Galois descent and symmetric pullback codescent for open covers), Moerdijk (1989, descent theory for toposes via localic groupoids and directed cocycles), Janelidze-Tholen (1994, facets of descent separating conservative from effective descent morphisms), Giraud (1971, non-abelian cohomology, torsors, and comonadic descent kernels), and Johnstone (2002, Sketches of an Elephant Vol. 1 \u00a7B3.4 and Vol. 2 \u00a7\u00a7C3.1-C3.5, C5.1 on open/effective descent and non-open geometric surjections).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 4.1: Derived lim^1 Lax-Comma Obstructions and Giraud 2-Gerbe Comonadic Kernels",
+      "chapter": "ch04",
+      "section": "4.4",
+      "seq_order": 470,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "10d98bd922e966b7866d6d4891a6addde499ab1c60ac899b917462c22928dec0",
+      "body_hash": "9473fcf916f062452cef068ef09533619438ee5cbff995bf2a1b88d82b7a010a",
+      "grounding_hash": "7cd1d5518963aedef4c498cf32241e14556c6b69fc71c6672baf251b1eeaea8c",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/prob_profinite_lax_comma_lim1_and_2gerbe_codescent.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 4.1: Across non-compact sequential towers of conservative coherent surjections (generalizing the countable descending poset site (N^op, <=) and natCofinalTailSheaf where directed lax-comma (p downarrow p) codescent holds and every finite prefix [0..N] splits while global sections vanish), characterize (1) the derived lim^1 obstructions preventing compatible finite-stage lax-comma descent data from assembling into a global section; (2) higher Giraud 2-gerbe comonadic scar kernels ker(p^*) beyond 0-truncated degree-1 coset quotients H^0(E_0, (p_* p^* G)/G) / H^0(E_aux, p^* G); and (3) exact compactness criteria restoring finite-prefix-to-global ascent across sequential coherent covers.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 4.1: Chapter 4 & Part II Closing Ledger \u2014 Poset Circle, Lax Comma Nerves, Tower Escape, & Comonadic Kernels",
+      "chapter": "ch04",
+      "section": "4.4",
+      "seq_order": 480,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "017f44c192aa8d1e51475890011013b97d75a2dfc92184e199e8e306d63fdccc",
+      "body_hash": "33698fc2cedc89e966dd1c7241d473ee6dc119b20a39e879cdfd326c2938300c",
+      "grounding_hash": "2769181325093511b7268021af46d7fe83f394c269e9eee4e4403244e3dacc32",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch04/tab_ch04_lax_comma_and_comonadic_scars_ledger.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -1903,8 +2311,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1932,8 +2340,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1990,8 +2398,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2004,7 +2412,7 @@
       "kind": "pub_target",
       "is_core": false,
       "cohort": "Publication Sink",
-      "title": "Publication Sink: Standalone Chapter 1, Chapter 2, & Chapter 3 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-4 Course Pack PDFs",
       "chapter": "ch00",
       "section": "PUB.5",
       "seq_order": 905,
@@ -2016,7 +2424,7 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "db862a1e92e53e514b156a6a23cfb3d68772dc03376b0a94c4f8ec66b751dd95",
+      "spec_hash": "b9c4c6b62123486222cd145ade134fe8bf7f62d55e9f66f7d1a5f9c0c475ebc4",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "taint_status": "CLEAN",
@@ -2689,6 +3097,150 @@
       "metadata": {}
     },
     {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "dst": "pub:pdf:course-packs",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "sym:witness-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -2733,6 +3285,24 @@
     {
       "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
       "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -2858,6 +3428,12 @@
     },
     {
       "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -2948,6 +3524,12 @@
     },
     {
       "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -2990,6 +3572,12 @@
     },
     {
       "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -2997,6 +3585,12 @@
     {
       "src": "ch03:prop:group-free-permutation-frame-scar-s3",
       "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -3020,6 +3614,60 @@
     },
     {
       "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -3105,6 +3753,12 @@
     {
       "src": "ch01:def:upper-set-residuum-quantale",
       "dst": "ch02:def:two-chu-dialectica-witness-system",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:def:upper-set-residuum-quantale",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -3343,6 +3997,12 @@
       "metadata": {}
     },
     {
+      "src": "ch02:def:two-chu-dialectica-witness-system",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
       "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
       "fiber": "logical_dep",
@@ -3457,6 +4117,18 @@
       "metadata": {}
     },
     {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
       "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
@@ -3523,6 +4195,18 @@
       "metadata": {}
     },
     {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
       "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
       "fiber": "logical_dep",
@@ -3555,6 +4239,132 @@
     {
       "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
       "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "pub:gh:issues-board",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -3649,6 +4459,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch04-lax-comma-comonadic-scars",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch05-degree2-baer-borromean",
       "dst": "plan:ch06-higher-bitorsors-discriminants",
       "fiber": "logical_dep",
@@ -3657,6 +4473,12 @@
     {
       "src": "plan:ch05-degree2-baer-borromean",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch05-degree2-baer-borromean",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -3787,6 +4609,24 @@
       "metadata": {}
     },
     {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
       "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
       "fiber": "logical_dep",
@@ -3831,6 +4671,12 @@
     {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch03:def:inverse-image-conservativity-ladder",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -4267,6 +5113,134 @@
       }
     },
     {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+      }
+    },
+    {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+      }
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:def:coset-section-and-comonadic-scar-orbit"
+      }
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:def:coset-section-and-comonadic-scar-orbit"
+      }
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+      }
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+      }
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+      }
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+      }
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+      }
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+      }
+    },
+    {
       "src": "sym:cocycle-dialectica",
       "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
       "fiber": "notation",
@@ -4411,6 +5385,86 @@
       }
     },
     {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "sym-pullback"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "comonad-ker"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "poset-circle"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "nat-op-tower"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "poset-circle"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "lax-comma"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "lax-comma"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "poset-circle"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "comonad-ker"
+      }
+    },
+    {
+      "src": "sym:lax-comonadic-scars",
+      "dst": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "lax-comma"
+      }
+    },
+    {
       "src": "sym:witness-quantale",
       "dst": "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
       "fiber": "notation",
@@ -4520,6 +5574,22 @@
       "fiber": "notation",
       "metadata": {
         "ref_id": "vol2:claim:kihara-ew-weihrauch-ltt-duality"
+      }
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:prob:two-crm-class-unraveling-and-lax-descent"
+      }
+    },
+    {
+      "src": "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:prob:two-crm-class-unraveling-and-lax-descent"
       }
     },
     {
@@ -5283,6 +6353,177 @@
         "locked_spec_hash": "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5",
         "scope_note": "Front-door summary of split vs. unsplit etale cut-elimination scars"
       }
+    },
+    {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "742088d39f907d92747488e941f52e4db1f36efd69a56318bd305c0d720cb3db",
+        "scope_note": "Roadmap summary of Chapter 4 literature grounding"
+      }
+    },
+    {
+      "src": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "742088d39f907d92747488e941f52e4db1f36efd69a56318bd305c0d720cb3db",
+        "scope_note": "Table 4.1 row for Chapter 4 literature grounding"
+      }
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940",
+        "scope_note": "Roadmap summary of ScarGroup, invariant coset sections, and Giraud scar orbits"
+      }
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940",
+        "scope_note": "Table 4.1 row for ScarGroup, coset sections, and Giraud scar orbits"
+      }
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940",
+        "scope_note": "Front-door summary of ScarGroup, invariant coset sections, and Giraud scar orbits"
+      }
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d",
+        "scope_note": "Roadmap summary of four-point poset circle sheaves and stalk evaluation"
+      }
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d",
+        "scope_note": "Table 4.1 row for poset circle sheaves and stalk evaluation definition"
+      }
+    },
+    {
+      "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d",
+        "scope_note": "Front-door summary of four-point poset circle sheaves and stalk evaluation"
+      }
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "10d98bd922e966b7866d6d4891a6addde499ab1c60ac899b917462c22928dec0",
+        "scope_note": "Roadmap summary of Open Problem 4.1"
+      }
+    },
+    {
+      "src": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "10d98bd922e966b7866d6d4891a6addde499ab1c60ac899b917462c22928dec0",
+        "scope_note": "Table 4.1 row for Open Problem 4.1"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939",
+        "scope_note": "Roadmap summary of directed lax comma codescent and OC-5 tower escape"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939",
+        "scope_note": "Table 4.1 row for directed lax comma codescent and OC-5 tower escape"
+      }
+    },
+    {
+      "src": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939",
+        "scope_note": "Front-door summary of directed lax comma codescent and OC-5 tower escape"
+      }
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29",
+        "scope_note": "Roadmap summary of symmetric point-pullback collapse vs. open 2-star control"
+      }
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29",
+        "scope_note": "Table 4.1 row for symmetric point-pullback collapse vs. open 2-star control"
+      }
+    },
+    {
+      "src": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29",
+        "scope_note": "Front-door summary of symmetric point-pullback collapse vs. open 2-star control"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:prose:part2-ch04-lax-comma-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
+        "scope_note": "Roadmap summary of universal comonadic kernel bijection and OC-4 bridge"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
+        "scope_note": "Table 4.1 row for universal comonadic kernel bijection and OC-4 bridge"
+      }
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
+        "scope_note": "Front-door summary of universal comonadic kernel bijection and OC-4 bridge"
+      }
     }
   ],
   "work_items": [
@@ -5429,18 +6670,30 @@
       "milestone_num": 4,
       "slice_code": "Ch. 4",
       "target_modules": [
-        "HomotopyCRM.Vol3.LaxCommaGiraudKernel"
+        "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse",
+        "HomotopyCRM.Vol3.DirectedLaxCommaDescent",
+        "HomotopyCRM.Vol3.UniversalComonadicKernel"
       ],
       "deliverable_nodes": [
-        "ch04:thm:comonadic-giraud-kernel-cut-scars"
+        "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+        "sym:lax-comonadic-scars",
+        "ch04:prose:part2-ch04-lax-comma-roadmap",
+        "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+        "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+        "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+        "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+        "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+        "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
       ],
       "guardrails": [
         "lax_comma_comonadic_vs_symmetric_pullback"
       ],
-      "summary": "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks.",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 1
+      "summary": "North Stars I & V (Part II / Ch. 4 Complete, \u00a7\u00a74.1-4.4 + OC-2/OC-4/OC-5): four-point poset circle symmetric pullback collapse vs. open 2-star Joyal-Tierney gluing; directed lax comma (p downarrow p) codescent equivalence and countable N^op infinite tower escape; universal comonadic Giraud kernel bijection and OC-4 bridge joining Chapters 1-4; Capsule Schema v2 geometric_cue backfill; literature grounding, Open Problem 4.1, and Course Pack #4 ledger.",
+      "status": "VERIFIED",
+      "verified_deliverables": 11,
+      "total_deliverables": 11
     },
     {
       "id": "plan:ch05-degree2-baer-borromean",
@@ -5460,7 +6713,7 @@
         "global_section_dc"
       ],
       "summary": "North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 \u229e U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls.",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -5559,8 +6812,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "025634760115d7e44cdf9423e30b4c196750628fffb687b5822803bc2320b94f",
-      "pub_status": "CLEAN",
+      "cone_hash": "ec6834b6fe9dce5be8427f57360653590d7e798544cbc8c27953d1d07db60684",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -5568,8 +6821,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "8b35bbe929f2c7e82c8748ee4f3e0ca99fb231682837e5e11670615ce1844a56",
-      "pub_status": "CLEAN",
+      "cone_hash": "942e664aa25ce49149f3020c1db8732667a831cd382a93f3368a1be52783cd9b",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -5588,7 +6841,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "e3ee341bb8bfbef75113a001c148eb8a434995cd99f75bc7ca3e38b755c20b70",
+      "cone_hash": "153e0aea2ac7e23940c215c487fa7c61a357430944f60231a19c752527037dec",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -5599,23 +6852,24 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "547831fc84f637e4dda54e3da28dcea9873d341ed385aa41af503b8c756e496d",
-      "pub_status": "CLEAN",
+      "cone_hash": "3f6b6f1d79f500e0857ef8048c48716d90fdcc3d83d7cbf764f7b84e2e3923d8",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
     },
     {
       "id": "pub:pdf:course-packs",
-      "title": "Publication Sink: Standalone Chapter 1, Chapter 2, & Chapter 3 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-4 Course Pack PDFs",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "337bcfb03f2e26486752ff5bce4bd80f77fb2b351b3e8859b64bb94c26d48f97",
+      "cone_hash": "0519b34dfeb2b46de01a58a35ef3dfcf136c0a4868d234e294d756b7fc339f68",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
         "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
-        "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf"
+        "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
+        "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf"
       ]
     },
     {
@@ -5623,7 +6877,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "3dbd15595c0e5987f106a739239c19c548b497b1e9f1ee1bed261f81a99da93e",
+      "cone_hash": "d49079023a32cad331c4264f72356351a840db139150bf0ce330be94bb70e5ec",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -5632,7 +6886,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "6e8a292e5d7fadeabe094c94b7e4f5e27d79f5b703b259a712a64c5baf5c8f9a",
+      "cone_hash": "9c40c2efe372ab9e0967d278051d29a44928b340e6834774cad84a58cb6b2808",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -6882,6 +8136,396 @@
       "decl": "HomotopyCRM.Vol3.z2TrivUnit",
       "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
       "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.AuxCover",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CocycleCohomologous",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CosetOrbitEq",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverHom",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.GroupCocycle",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.InvariantCosetSection",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ScarGroup",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.TrivializedOnCover",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.comonadic_coset_section_basic_laws",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.constCosetSection",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.extractedCocycle",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.oneCocycle",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.scarGroup_inv_mul_rev",
+      "node_id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CircleGlobalSec",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CircleHom",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CircleIso",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CirclePt",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CircleSheaf",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CircleSub",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StalkQuad",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SymBijCircleDatum",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SymPointPair",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.circleLe",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.circleLe_poset_laws",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.stalkEval",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.stalkEvalHom",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.stalkEvalSub",
+      "node_id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Comma1",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Comma2",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.FinitePrefixSec",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LaxCommaDatum",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LaxCommaIso",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.LaxGlobalSec",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.PosetSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SiteGlobalSec",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SiteIso",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SiteSheaf",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.circleSheafMap",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.circleSheafToSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.circleSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.laxIsoToSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.laxSecToSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.laxToSheaf",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.natCofinalTailSheaf",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.natOpSite",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.natPrefixSection",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.sheafToLax",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.siteIsoToLax",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.siteSecToLax",
+      "node_id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.OpenStarGlueDatum",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StarT0Datum",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StarT0Sec",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StarT1Datum",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StarT1Sec",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.constBoolSheaf",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.glueOpenStars",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.glueOpenStars_iso",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.mobiusCircleSheaf",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.restrictToOpenStars",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.skyTopSheaf",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover",
+      "node_id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverStage",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverTower",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.comonadicScarDialObj",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instOrderBotCoverStage",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.instSemilatticeSupCoverStage",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.scarBaseDialObj",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2CoverTower",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2IdCocycle",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2ScarGrp",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2SwapCosetSec",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2SwapCover",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2TrivCover",
+      "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "kind": "lean_decl"
     }
   ],
   "symbols": [
@@ -6902,6 +8546,12 @@
       "node_id": "sym:cocycle-dialectica",
       "latex": "\\ensuremath{\\mathbf{Dial}_{2\\text{-}\\mathrm{Chu}}}",
       "description": "Shulman's 2-Chu-Dialectica category of witness-challenge pairings"
+    },
+    {
+      "macro_key": "comonad-ker",
+      "node_id": "sym:lax-comonadic-scars",
+      "latex": "\\ensuremath{H^0(\\mathcal{E}_0, (p_* p^* G)/G)/H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)}",
+      "description": "Universal comonadic Giraud kernel quotient measuring degree-1 torsor scars annihilated by p^*"
     },
     {
       "macro_key": "deck-aut",
@@ -6934,16 +8584,34 @@
       "description": "Inverse-image pullback functor along a geometric morphism p"
     },
     {
+      "macro_key": "lax-comma",
+      "node_id": "sym:lax-comonadic-scars",
+      "latex": "\\ensuremath{(p \\downarrow p)}",
+      "description": "Directed lax comma nerve capturing non-invertible specialization 1-cells and cocycle 2-cells"
+    },
+    {
       "macro_key": "medvedev",
       "node_id": "sym:cocycle-dialectica",
       "latex": "\\ensuremath{\\mathfrak{M}}",
       "description": "Index-tagged Brouwerian Medvedev mass-problem lattice"
     },
     {
+      "macro_key": "nat-op-tower",
+      "node_id": "sym:lax-comonadic-scars",
+      "latex": "\\ensuremath{(\\mathbb{N}^{\\mathrm{op}}, \\le)}",
+      "description": "Countably infinite descending poset site witnessing OC-5 finite-prefix vs. global-section escape"
+    },
+    {
       "macro_key": "overlap-cocycle",
       "node_id": "sym:cocycle-dialectica",
       "latex": "\\ensuremath{\\eta_{12}}",
       "description": "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2"
+    },
+    {
+      "macro_key": "poset-circle",
+      "node_id": "sym:lax-comonadic-scars",
+      "latex": "\\ensuremath{Y_4}",
+      "description": "Four-point poset circle (b0, b1 <= t0, t1) modeling non-open stalk evaluation and Mobius holonomy"
     },
     {
       "macro_key": "psh-arrow",
@@ -6974,6 +8642,12 @@
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{L_p}",
       "description": "Local p-adic Smith invariant probe"
+    },
+    {
+      "macro_key": "sym-pullback",
+      "node_id": "sym:lax-comonadic-scars",
+      "latex": "\\ensuremath{(\\mathcal{E}_{\\mathrm{aux}} \\times_{\\mathcal{E}_0} \\mathcal{E}_{\\mathrm{aux}})}",
+      "description": "Symmetric 2-pullback kernel pair collapsing on non-open stalk evaluations"
     },
     {
       "macro_key": "trunc-m1",
@@ -7071,9 +8745,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Part I & Chapter 3 (Part II Opening): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
+      "description": "Volume III Parts I & II Complete (Chs. 1\u20134): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p \u2193 p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 605.5
+      "size_kb": 655.6
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -7081,7 +8755,7 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 329.0
+      "size_kb": 335.1
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
@@ -7106,6 +8780,14 @@
       "description": "Chapter 3 (\u00a7\u00a73.1\u20133.4) curriculum-cone extract terminating at Table 3.1 (Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split Ledger).",
       "available": true,
       "size_kb": 418.5
+    },
+    {
+      "filename": "course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
+      "href": "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
+      "label": "Standalone Ch. 4 Course Pack",
+      "description": "Chapter 4 (\u00a7\u00a74.1\u20134.4) curriculum-cone extract terminating at Table 4.1 (Poset Circle, Directed Lax Comma Nerves, Infinite Tower Escape, & Universal Comonadic Kernels Ledger).",
+      "available": true,
+      "size_kb": 385.2
     }
   ],
   "kernel_tomography": {
@@ -7251,14 +8933,49 @@
         "id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
         "choice_skolem_signatures": [],
         "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 20
+    "audited_mathlib_nodes": 25
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 4,
+    "grid_count": 5,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -8408,6 +10125,380 @@
             "hyperedges": [
               {
                 "defect": "SplitEtaleSkolemSlice",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch04_codescent_and_comonadic_kernels_grid",
+        "title": "Chapter 4 Calibration Grid #5: Directed Lax-Comma Codescent, Infinite Tower Escape, & Comonadic H^1 Kernels",
+        "chapter": "ch04",
+        "file_path": "nodes/matrices/ch04_codescent_and_comonadic_kernels_grid.toml",
+        "grid_hash": "5877fcea39a52e8e44ddf6aa10b6fb76dc89d50c2130aeee9312feb007a1cff7",
+        "probes": [
+          {
+            "id": "Faithful1Conservative",
+            "label": "Faithful 1-Conservative Surjection / Stalk Evaluation"
+          },
+          {
+            "id": "SymmetricPullbackCodescentExact",
+            "label": "Symmetric 2-Pullback Codescent Exact"
+          },
+          {
+            "id": "DirectedLaxCommaCodescentExact",
+            "label": "Directed Lax-Comma (p downarrow p) Codescent Exact"
+          },
+          {
+            "id": "FinitePrefixImpliesGlobalSection",
+            "label": "Compatible Finite Prefixes Extend to Global Section"
+          },
+          {
+            "id": "NontrivialComonadicH1Scar",
+            "label": "Nontrivial Comonadic H^1 Scar Kernel (ker(p^*) != {*})"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "SplitEtaleBaseCover",
+            "k_ast": 1,
+            "label": "Split Etale Cover 1 + 1 ->> 1 (Global Base Section, Vanishing ker(p^*))",
+            "sat": [
+              "Faithful1Conservative",
+              "SymmetricPullbackCodescentExact",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection"
+            ]
+          },
+          {
+            "id": "OpenStarCircleCover",
+            "k_ast": 1,
+            "label": "Open 2-Star Cover U_{t_0} + U_{t_1} ->> Y_4 (Joyal-Tierney Exact, Mobius Scar)",
+            "sat": [
+              "Faithful1Conservative",
+              "SymmetricPullbackCodescentExact",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection",
+              "NontrivialComonadicH1Scar"
+            ]
+          },
+          {
+            "id": "StalkPointCircleSurjection",
+            "k_ast": 2,
+            "label": "Non-Open 4-Stalk Evaluation Set^4 ->> Fun(Y_4, Set) (Mobius Holonomy Scar)",
+            "sat": [
+              "Faithful1Conservative",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection",
+              "NontrivialComonadicH1Scar"
+            ]
+          },
+          {
+            "id": "RigidSpecializationArrowStalks",
+            "k_ast": 1,
+            "label": "Stalk Evaluation Set^2 ->> Fun(0 -> 1, Set) (Empty -> Unit, Contractible)",
+            "sat": [
+              "Faithful1Conservative",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection"
+            ]
+          },
+          {
+            "id": "InfiniteCofinalTailPosetStalks",
+            "k_ast": 2,
+            "label": "Countably Infinite Stalk Evaluation Over (N^op, <=) (OC-5 Tower Escape)",
+            "sat": [
+              "Faithful1Conservative",
+              "DirectedLaxCommaCodescentExact",
+              "NontrivialComonadicH1Scar"
+            ]
+          },
+          {
+            "id": "NonSurjectiveSubsiteInclusion",
+            "k_ast": 1,
+            "label": "Proper Subsite Inclusion Missing Stalks (Not 1-Conservative)",
+            "sat": [
+              "FinitePrefixImpliesGlobalSection"
+            ]
+          },
+          {
+            "id": "NonEffectiveConservativeDescent",
+            "k_ast": 2,
+            "label": "Non-Effective Conservative Descent Morphism (Janelidze-Tholen 1994)",
+            "sat": [
+              "Faithful1Conservative",
+              "FinitePrefixImpliesGlobalSection"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "InfiniteCofinalTailPosetStalks",
+            "label": "Countably Infinite Stalk Evaluation Over (N^op, <=) (OC-5 Tower Escape)",
+            "minimal_cuts": 3,
+            "k_ast": 2,
+            "sg_exact": "3/2",
+            "sg_float": 1.5,
+            "cut_implications": [
+              "imp_lax_comma_to_sym_pullback",
+              "imp_lax_comma_to_finite_prefix",
+              "imp_scar_to_sym"
+            ]
+          },
+          {
+            "touchstone_id": "NonSurjectiveSubsiteInclusion",
+            "label": "Proper Subsite Inclusion Missing Stalks (Not 1-Conservative)",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_finite_prefix_to_1cons"
+            ]
+          },
+          {
+            "touchstone_id": "RigidSpecializationArrowStalks",
+            "label": "Stalk Evaluation Set^2 ->> Fun(0 -> 1, Set) (Empty -> Unit, Contractible)",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_lax_comma_to_sym_pullback"
+            ]
+          },
+          {
+            "touchstone_id": "SplitEtaleBaseCover",
+            "label": "Split Etale Cover 1 + 1 ->> 1 (Global Base Section, Vanishing ker(p^*))",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_sym_to_scar"
+            ]
+          },
+          {
+            "touchstone_id": "StalkPointCircleSurjection",
+            "label": "Non-Open 4-Stalk Evaluation Set^4 ->> Fun(Y_4, Set) (Mobius Holonomy Scar)",
+            "minimal_cuts": 2,
+            "k_ast": 2,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_lax_comma_to_sym_pullback",
+              "imp_scar_to_sym"
+            ]
+          },
+          {
+            "touchstone_id": "NonEffectiveConservativeDescent",
+            "label": "Non-Effective Conservative Descent Morphism (Janelidze-Tholen 1994)",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_1cons_to_lax_comma"
+            ]
+          },
+          {
+            "touchstone_id": "OpenStarCircleCover",
+            "label": "Open 2-Star Cover U_{t_0} + U_{t_1} ->> Y_4 (Joyal-Tierney Exact, Mobius Scar)",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_1cons_to_lax_comma",
+            "premises": [
+              "Faithful1Conservative"
+            ],
+            "conclusion": "DirectedLaxCommaCodescentExact",
+            "description": "Non-effective conservative descent morphisms separate 1-conservativity from exact directed lax-comma codescent",
+            "core_K": [
+              "SplitEtaleBaseCover",
+              "OpenStarCircleCover",
+              "StalkPointCircleSurjection",
+              "RigidSpecializationArrowStalks",
+              "InfiniteCofinalTailPosetStalks"
+            ],
+            "defects_W": [
+              "NonEffectiveConservativeDescent"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "NonEffectiveConservativeDescent",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_lax_comma_to_sym_pullback",
+            "premises": [
+              "DirectedLaxCommaCodescentExact"
+            ],
+            "conclusion": "SymmetricPullbackCodescentExact",
+            "description": "Non-open stalk evaluations on Y_4, (0 -> 1), and N^op separate lax-comma codescent from symmetric 2-pullback codescent",
+            "core_K": [
+              "SplitEtaleBaseCover",
+              "OpenStarCircleCover"
+            ],
+            "defects_W": [
+              "StalkPointCircleSurjection",
+              "RigidSpecializationArrowStalks",
+              "InfiniteCofinalTailPosetStalks"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative",
+              "FinitePrefixImpliesGlobalSection"
+            ],
+            "hyperedges": [
+              {
+                "defect": "StalkPointCircleSurjection",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "RigidSpecializationArrowStalks",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "InfiniteCofinalTailPosetStalks",
+                "refuted_candidates": [
+                  "FinitePrefixImpliesGlobalSection"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_lax_comma_to_finite_prefix",
+            "premises": [
+              "DirectedLaxCommaCodescentExact"
+            ],
+            "conclusion": "FinitePrefixImpliesGlobalSection",
+            "description": "natCofinalTailSheaf over (N^op, <=) splits every finite prefix while having empty global sections (OC-5)",
+            "core_K": [
+              "SplitEtaleBaseCover",
+              "OpenStarCircleCover",
+              "StalkPointCircleSurjection",
+              "RigidSpecializationArrowStalks"
+            ],
+            "defects_W": [
+              "InfiniteCofinalTailPosetStalks"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative"
+            ],
+            "hyperedges": [
+              {
+                "defect": "InfiniteCofinalTailPosetStalks",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_sym_to_scar",
+            "premises": [
+              "SymmetricPullbackCodescentExact"
+            ],
+            "conclusion": "NontrivialComonadicH1Scar",
+            "description": "Split etale cover 1 + 1 ->> 1 satisfies symmetric codescent with vanishing comonadic kernel",
+            "core_K": [
+              "OpenStarCircleCover"
+            ],
+            "defects_W": [
+              "SplitEtaleBaseCover"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection"
+            ],
+            "hyperedges": [
+              {
+                "defect": "SplitEtaleBaseCover",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_scar_to_sym",
+            "premises": [
+              "NontrivialComonadicH1Scar"
+            ],
+            "conclusion": "SymmetricPullbackCodescentExact",
+            "description": "4-stalk evaluation on Y_4 and (N^op, <=) carry nontrivial scars while refuting symmetric pullback codescent",
+            "core_K": [
+              "OpenStarCircleCover"
+            ],
+            "defects_W": [
+              "StalkPointCircleSurjection",
+              "InfiniteCofinalTailPosetStalks"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative",
+              "DirectedLaxCommaCodescentExact",
+              "FinitePrefixImpliesGlobalSection"
+            ],
+            "hyperedges": [
+              {
+                "defect": "StalkPointCircleSurjection",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "InfiniteCofinalTailPosetStalks",
+                "refuted_candidates": [
+                  "FinitePrefixImpliesGlobalSection"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_finite_prefix_to_1cons",
+            "premises": [
+              "FinitePrefixImpliesGlobalSection"
+            ],
+            "conclusion": "Faithful1Conservative",
+            "description": "Proper subsite inclusion misses stalks and fails 1-conservativity",
+            "core_K": [
+              "SplitEtaleBaseCover",
+              "OpenStarCircleCover",
+              "StalkPointCircleSurjection",
+              "RigidSpecializationArrowStalks",
+              "NonEffectiveConservativeDescent"
+            ],
+            "defects_W": [
+              "NonSurjectiveSubsiteInclusion"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "NonSurjectiveSubsiteInclusion",
                 "refuted_candidates": []
               }
             ],
