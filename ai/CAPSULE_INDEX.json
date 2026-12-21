@@ -59,14 +59,38 @@
         "none": 6
       },
       "theme": "Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation"
+    },
+    "ch03": {
+      "axes": [
+        "two_crm"
+      ],
+      "node_count": 11,
+      "node_ids": [
+        "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+        "sym:conservativity-scars",
+        "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+        "ch03:def:inverse-image-conservativity-ladder",
+        "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+        "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+        "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+        "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
+      ],
+      "strata": {
+        "emerald": 6,
+        "none": 5
+      },
+      "theme": "Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split"
     }
   },
   "counts": {
-    "core_nodes": 32,
+    "core_nodes": 43,
     "guardrails": 10,
-    "owned_declarations": 177,
-    "symbols": 12,
-    "touchstone_grids": 3
+    "owned_declarations": 249,
+    "symbols": 18,
+    "touchstone_grids": 4
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -147,10 +171,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 2",
+    "phase": "Phase 3",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.3.0-ch02",
+    "version": "0.4.0-ch03",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -158,8 +182,8 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "emerald": 17,
-    "none": 15
+    "emerald": 23,
+    "none": 20
   },
   "symbols": [
     {
@@ -181,10 +205,34 @@
       "node_id": "sym:cocycle-dialectica"
     },
     {
+      "description": "Base deck automorphism group acting on implicit witness fibers",
+      "key": "deck-aut",
+      "latex": "\\ensuremath{\\mathrm{Aut}_{\\mathcal{E}_0}}",
+      "node_id": "sym:conservativity-scars"
+    },
+    {
       "description": "Lattice of admissible oracle/theory extensions of T_0",
       "key": "ext-t0",
       "latex": "\\ensuremath{\\mathrm{Ext}(T_0)}",
       "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Principal S_n frame torsor of orderings on an n-element cover",
+      "key": "frame-torsor",
+      "latex": "\\ensuremath{\\mathrm{Fr}_n}",
+      "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "1-conservative geometric surjection of toposes or witness sites",
+      "key": "geom-surj",
+      "latex": "\\ensuremath{\\twoheadrightarrow_{\\mathrm{geom}}}",
+      "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "Inverse-image pullback functor along a geometric morphism p",
+      "key": "inv-img",
+      "latex": "\\ensuremath{p^*}",
+      "node_id": "sym:conservativity-scars"
     },
     {
       "description": "Index-tagged Brouwerian Medvedev mass-problem lattice",
@@ -199,6 +247,12 @@
       "node_id": "sym:cocycle-dialectica"
     },
     {
+      "description": "Presheaf topos over the walking arrow (0 -> 1)",
+      "key": "psh-arrow",
+      "latex": "\\ensuremath{\\mathbf{PSh}(0 \\to 1)}",
+      "node_id": "sym:conservativity-scars"
+    },
+    {
       "description": "Category of proof-translation / witness theories over base T_0",
       "key": "pt-t0",
       "latex": "\\ensuremath{\\mathbf{PT}_{T_0}}",
@@ -209,6 +263,12 @@
       "key": "res-2crm",
       "latex": "\\ensuremath{\\mathcal{R}_{T_0}}",
       "node_id": "sym:witness-quantale"
+    },
+    {
+      "description": "Cut-elimination ghost scar kernel (non-trivial torsor classes annihilated by p^*)",
+      "key": "scar-ker",
+      "latex": "\\ensuremath{\\ker(p^*)}",
+      "node_id": "sym:conservativity-scars"
     },
     {
       "description": "Local p-adic Smith invariant probe",

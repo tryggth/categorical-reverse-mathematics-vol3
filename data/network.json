@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.3.0-ch02",
-    "phase": "Phase 2",
-    "active_slice": "Part I & Chapter 2 Complete \u2014 Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Split (v0.3.0-ch02)",
+    "version": "0.4.0-ch03",
+    "phase": "Phase 3",
+    "active_slice": "Chapter 3 Complete \u2014 Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split (v0.4.0-ch03)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,31 +20,31 @@
     "lean_export_commit": "1b962110477f5c8d7f281070fadc8225c935f21e"
   },
   "metrics": {
-    "total_nodes": 49,
-    "core_nodes": 32,
-    "core_clean": 32,
+    "total_nodes": 60,
+    "core_nodes": 43,
+    "core_clean": 43,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 3,
+      "VERIFIED": 4,
       "ACTIVE": 1,
-      "PLANNED": 6
+      "PLANNED": 5
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 350,
+    "pub_targets_clean": 4,
+    "total_edges": 462,
     "edges_by_fiber": {
-      "curriculum": 88,
-      "lean_dep": 33,
-      "logical_dep": 105,
-      "notation": 61,
-      "prose_paraphrase": 63
+      "curriculum": 115,
+      "lean_dep": 41,
+      "logical_dep": 135,
+      "notation": 89,
+      "prose_paraphrase": 82
     },
     "strata": {
-      "emerald": 17,
-      "none": 15
+      "emerald": 23,
+      "none": 20
     },
-    "decl_ownership_count": 177
+    "decl_ownership_count": 249
   },
   "nodes": [
     {
@@ -209,11 +209,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "797a4eff69fcacacb2b565750f40a22ca0666fd832f0aad4fc40c7e6e8fe31ba",
+      "spec_hash": "e8bc6a0a94fa3655113b3c9035e0f170448fb53f39383424f7d14c2ec6ac5010",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/1 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "11/11 deliverables CLEAN",
       "file_path": "nodes/plan/ch03_surjection_connected_conservativity.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -241,7 +241,7 @@
       "spec_hash": "00f81c662da1fd40d9768294b668b588cab757bc4df99ad95a595bb23f747473",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch04_lax_comma_comonadic_scars.toml",
       "primary_category": "",
@@ -1480,6 +1480,410 @@
       "lean_signature": ""
     },
     {
+      "id": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "kind": "vol2_external",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Choiceless Saturated Anafunctoriality vs. Functorial Global Choice Splitting (Volume II)",
+      "chapter": "ch03",
+      "section": "3.1",
+      "seq_order": 300,
+      "axis": "two_crm",
+      "grounding_tier": "pinned_vol2",
+      "formal_pkg": "none",
+      "stratum": "emerald",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1b4a29f58d10a8674e51f78bf25d48621a8e97236d3b4bbe2f67e311b032ea97",
+      "body_hash": "f4e5d07b9266ac583682fe13a0107bfb85df96b335a2b1cbe992454469f3523f",
+      "grounding_hash": "ca847a411977bdac89b5ba6404b49aa98888b707bbc3ada3f32ad84367eabd2d",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/vol2/thm_anafunctor_vs_functorial_gc_splitting.toml",
+      "primary_category": "Pinned Volume II contract",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Pinned read-only Volume II theorem establishing that over any equipollence groupoid projection skel : S -> C surjective up to internal equivalences Eqv s1 s2, (1) Makkai's relational anafunctor inverse span R(c, s) := (skel s = c) is unconditionally total, equipollence-saturated, single-orbit fiber-transitive, and base-coherent with zero choice axioms; (2) functorial splitting (sec : C -> S with coherent transport eta : Eqv (sec (skel s)) s) is bi-definably equivalent to uniform fiberwise Global Choice; and (3) any two splittings differ by a unique vertical gauge torsor of fiberwise automorphisms.\n",
+      "lean_signature": ""
+    },
+    {
+      "id": "sym:conservativity-scars",
+      "kind": "symbol",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Conservativity Ladder, Cut-Elimination Scars, Frame Torsors, and Arrow-Presheaf Notation Registry",
+      "chapter": "ch03",
+      "section": "3.1",
+      "seq_order": 305,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "842dec09282dc994d9f1540b93e506b1456196cb5bd6e5b6a3e91206a62607b3",
+      "body_hash": "9236d02a5bdfaf047a87fb1288fc6b17b5b135ed3249cf1560a832bd5d250775",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/sym/sym_conservativity_scars.toml",
+      "primary_category": "",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Part II Opening & Chapter 3 Roadmap: Surjective vs. Connected Conservativity and Cut-Elimination Scars",
+      "chapter": "ch03",
+      "section": "3.1",
+      "seq_order": 308,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "b14f265221796d71fe1a6a86e799a80912900cda79c53f98c667c53c40e82f50",
+      "body_hash": "92e4066e863ff958df7eaf047876c7393af1718e809b243d298fb49d66ab50ed",
+      "grounding_hash": "e59c866a5aa07b05e1b1443775b25611a8aef547a92e4554c47e6c573dcd8fd6",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/prose_part2_ch03_conservativity_scars_roadmap.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Pointwise-Equational PullbackSystem and the Four-Rung Inverse-Image Conservativity Ladder",
+      "chapter": "ch03",
+      "section": "3.1",
+      "seq_order": 310,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.SurjectionConnectedConservativity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PullbackSystem",
+        "HomotopyCRM.Vol3.BaseIso",
+        "HomotopyCRM.Vol3.AuxIso",
+        "HomotopyCRM.Vol3.Is1Conservative",
+        "HomotopyCRM.Vol3.Is2Conservative",
+        "HomotopyCRM.Vol3.IsHyperconnected",
+        "HomotopyCRM.Vol3.HasTorsorScar",
+        "HomotopyCRM.Vol3.is2Conservative_no_torsor_scar"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e",
+      "body_hash": "00cacab3baea09889eaa38786070536b5dd91f96cda4c80f654b56eea6e04a7b",
+      "grounding_hash": "b491aa1f64d860a573cd6ec3dbd2e1abf00901066743d89314e2d203f5cfe27f",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/def_inverse_image_conservativity_ladder.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Defines a lightweight universe-monomorphic PullbackSystem equipped with explicit pointwise hom-equivalence relations (baseHomEq, auxHomEq) and subobject preorders (BaseSub, AuxSub, pullSub) so zero funext/propext axioms are required. Defines BaseIso, AuxIso, Is1Conservative (faithful on BaseHom and order-reflecting on BaseSub), Is2Conservative (1-conservative and full on pullObj homs), IsHyperconnected (2-conservative and subobject-surjective up to auxSubLe bi-equivalence), and HasTorsorScar (existence of non-isomorphic base objects whose pullbacks become isomorphic). Proves is2Conservative_no_torsor_scar (Emerald, 0 axioms): every 2-conservative pullback annihilates degree-1 torsor scars.",
+      "lean_signature": "/-- Lightweight inverse-image pullback system with explicit pointwise hom-equivalences. -/\nstructure PullbackSystem : Type 2 where\n  BaseObj : Type 1\n  AuxObj : Type 1\n  BaseHom : BaseObj \u2192 BaseObj \u2192 Type\n  AuxHom : AuxObj \u2192 AuxObj \u2192 Type\n  baseHomEq : \u2200 {X Y : BaseObj}, BaseHom X Y \u2192 BaseHom X Y \u2192 Prop\n  auxHomEq : \u2200 {A B : AuxObj}, AuxHom A B \u2192 AuxHom A B \u2192 Prop\n  baseId : \u2200 X : BaseObj, BaseHom X X\n  baseComp : \u2200 {X Y Z : BaseObj}, BaseHom Y Z \u2192 BaseHom X Y \u2192 BaseHom X Z\n  auxId : \u2200 A : AuxObj, AuxHom A A\n  auxComp : \u2200 {A B C : AuxObj}, AuxHom B C \u2192 AuxHom A B \u2192 AuxHom A C\n  pullObj : BaseObj \u2192 AuxObj\n  pullHom : \u2200 {X Y : BaseObj}, BaseHom X Y \u2192 AuxHom (pullObj X) (pullObj Y)\n  pullId : \u2200 X : BaseObj, auxHomEq (pullHom (baseId X)) (auxId (pullObj X))\n  pullComp : \u2200 {X Y Z : BaseObj} (g : BaseHom Y Z) (f : BaseHom X Y),\n    auxHomEq (pullHom (baseComp g f)) (auxComp (pullHom g) (pullHom f))\n  auxHomEq_symm : \u2200 {A B : AuxObj} {u v : AuxHom A B}, auxHomEq u v \u2192 auxHomEq v u\n  auxHomEq_trans : \u2200 {A B : AuxObj} {u v w : AuxHom A B},\n    auxHomEq u v \u2192 auxHomEq v w \u2192 auxHomEq u w\n  auxComp_congr : \u2200 {A B C : AuxObj} {g\u2081 g\u2082 : AuxHom B C} {f\u2081 f\u2082 : AuxHom A B},\n    auxHomEq g\u2081 g\u2082 \u2192 auxHomEq f\u2081 f\u2082 \u2192 auxHomEq (auxComp g\u2081 f\u2081) (auxComp g\u2082 f\u2082)\n  BaseSub : BaseObj \u2192 Type\n  AuxSub : AuxObj \u2192 Type\n  baseSubLe : \u2200 {X : BaseObj}, BaseSub X \u2192 BaseSub X \u2192 Prop\n  auxSubLe : \u2200 {A : AuxObj}, AuxSub A \u2192 AuxSub A \u2192 Prop\n  pullSub : \u2200 {X : BaseObj}, BaseSub X \u2192 AuxSub (pullObj X)\n\n/-- Isomorphism in the base category up to `baseHomEq`. -/\nstructure BaseIso (P : PullbackSystem) (X Y : P.BaseObj) : Type where\n  fwd : P.BaseHom X Y\n  inv : P.BaseHom Y X\n  left_inv : P.baseHomEq (P.baseComp inv fwd) (P.baseId X)\n  right_inv : P.baseHomEq (P.baseComp fwd inv) (P.baseId Y)\n\n/-- Isomorphism in the auxiliary category up to `auxHomEq`. -/\nstructure AuxIso (P : PullbackSystem) (A B : P.AuxObj) : Type where\n  fwd : P.AuxHom A B\n  inv : P.AuxHom B A\n  left_inv : P.auxHomEq (P.auxComp inv fwd) (P.auxId A)\n  right_inv : P.auxHomEq (P.auxComp fwd inv) (P.auxId B)\n\n/-- Rung 1: Faithful on `BaseHom` and order-reflecting on `BaseSub`. -/\ndef Is1Conservative (P : PullbackSystem) : Prop :=\n  (\u2200 {X Y : P.BaseObj} (f g : P.BaseHom X Y),\n    P.auxHomEq (P.pullHom f) (P.pullHom g) \u2192 P.baseHomEq f g) \u2227\n  (\u2200 (X : P.BaseObj) (S\u2081 S\u2082 : P.BaseSub X) (T\u2081 T\u2082 : P.AuxSub (P.pullObj X)),\n    T\u2081 = P.pullSub S\u2081 \u2192 T\u2082 = P.pullSub S\u2082 \u2192 P.auxSubLe T\u2081 T\u2082 \u2192 P.baseSubLe S\u2081 S\u2082)\n\n/-- Rung 2: 1-conservative and full on pulled-back hom-sets (connected). -/\ndef Is2Conservative (P : PullbackSystem) : Prop :=\n  Is1Conservative P \u2227\n  \u2200 {X Y : P.BaseObj} (u : P.AuxHom (P.pullObj X) (P.pullObj Y)),\n    \u2203 f : P.BaseHom X Y, P.auxHomEq (P.pullHom f) u\n\n/-- Rung 3: 2-conservative and subobject-surjective up to `auxSubLe` bi-equivalence. -/\ndef IsHyperconnected (P : PullbackSystem) : Prop :=\n  Is2Conservative P \u2227\n  \u2200 (X : P.BaseObj) (T : P.AuxSub (P.pullObj X)),\n    \u2203 S : P.BaseSub X, P.auxSubLe T (P.pullSub S) \u2227 P.auxSubLe (P.pullSub S) T\n\n/-- Non-empty degree-1 torsor scar: non-isomorphic base objects unified after pullback. -/\ndef HasTorsorScar (P : PullbackSystem) : Prop :=\n  \u2203 U\u2081 U\u2082 : P.BaseObj, Nonempty (AuxIso P (P.pullObj U\u2081) (P.pullObj U\u2082)) \u2227\n    \u00ac Nonempty (BaseIso P U\u2081 U\u2082)\n\n/-- Every 2-conservative pullback annihilates degree-1 torsor scars (`0` axioms). -/\ntheorem is2Conservative_no_torsor_scar (P : PullbackSystem) :\n    Is2Conservative P \u2192 \u00ac HasTorsorScar P := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Strict Separation of the Four Conservativity Rungs: Connected, Hyperconnected Unsplit, and Torsor-Scarred Covers",
+      "chapter": "ch03",
+      "section": "3.1",
+      "seq_order": 320,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.SurjectionConnectedConservativity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ArrowCarrier",
+        "HomotopyCRM.Vol3.ArrowMap",
+        "HomotopyCRM.Vol3.ArrowSub",
+        "HomotopyCRM.Vol3.arrowConstPullback",
+        "HomotopyCRM.Vol3.Z2Act",
+        "HomotopyCRM.Vol3.Z2Hom",
+        "HomotopyCRM.Vol3.Z2Sub",
+        "HomotopyCRM.Vol3.Z4Act",
+        "HomotopyCRM.Vol3.Z4Hom",
+        "HomotopyCRM.Vol3.Z4Sub",
+        "HomotopyCRM.Vol3.z4Add",
+        "HomotopyCRM.Vol3.z4Mod2",
+        "HomotopyCRM.Vol3.z4ToZ2Pullback",
+        "HomotopyCRM.Vol3.forgetZ2Pullback",
+        "HomotopyCRM.Vol3.four_rung_conservativity_and_hyperconnected_separation",
+        "HomotopyCRM.Vol3.four_rung_conservativity_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.four_rung_conservativity_inhabited"
+      ],
+      "spec_hash": "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5",
+      "body_hash": "1a2141f8a55177365409377099a8ad69d53870abdfa6d1c7d558a535e3cae266",
+      "grounding_hash": "694660b9a1395cf03d61885e12026ffb1308be180e1df886e02357d87b498742",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/thm_four_rung_conservativity_and_hyperconnected_separation.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness four_rung_conservativity_inhabited) constructs three concrete PullbackSystem instances strictly separating all four rungs of the conservativity ladder: (i) arrowConstPullback (W_{-,1}, Set_Bool -> PSh(0 -> 1)) is 2-conservative and scar-free yet fails IsHyperconnected via the upward-closed subpresheaf (false, true) on Unit; (ii) z4ToZ2Pullback (W_{-,2}, B(Z/2Z) -> B(Z/4Z) along parity mod 2) is hyperconnected and scar-free yet admits no group homomorphism section s : Bool -> Fin 4 splitting z4Mod2; and (iii) forgetZ2Pullback (W_+, B(Z/2Z) -> Set) is 1-conservative yet fails Is2Conservative and exhibits a non-empty degree-1 torsor scar separating U_triv = (Bool, id) from U_swap = (Bool, Bool.not).",
+      "lean_signature": "/-- Object of `PSh(0 -> 1)`: two sets with a restriction map `res : X0 \u2192 X1`. -/\nstructure ArrowCarrier : Type 1 where\n  X0 : Type\n  X1 : Type\n  res : X0 \u2192 X1\n\n/-- Morphism in `PSh(0 -> 1)` commuting with restriction. -/\nstructure ArrowMap (A B : ArrowCarrier) : Type where\n  f0 : A.X0 \u2192 B.X0\n  f1 : A.X1 \u2192 B.X1\n  comm : \u2200 x : A.X0, B.res (f0 x) = f1 (A.res x)\n\n/-- Upward-closed Boolean subpresheaf of an `ArrowCarrier`. -/\nstructure ArrowSub (A : ArrowCarrier) : Type where\n  p0 : A.X0 \u2192 Bool\n  p1 : A.X1 \u2192 Bool\n  mono : \u2200 x : A.X0, p0 x = true \u2192 p1 (A.res x) = true\n\n/-- Constant-presheaf pullback `Set_Bool \u2192 PSh(0 -> 1)` (`W_{-,1}`). -/\ndef arrowConstPullback : PullbackSystem where\n  BaseObj := Type\n  AuxObj := ArrowCarrier\n  BaseHom X Y := X \u2192 Y\n  AuxHom A B := ArrowMap A B\n  baseHomEq f g := \u2200 x, f x = g x\n  auxHomEq u v := (\u2200 x, u.f0 x = v.f0 x) \u2227 (\u2200 y, u.f1 y = v.f1 y)\n  baseId _ := id\n  baseComp g f := fun x => g (f x)\n  auxId A := \u27e8id, id, fun _ => rfl\u27e9\n  auxComp v u := \u27e8fun x => v.f0 (u.f0 x), fun y => v.f1 (u.f1 y), fun x => by\n    dsimp only; rw [v.comm (u.f0 x), u.comm x]\u27e9\n  pullObj X := \u27e8X, X, id\u27e9\n  pullHom f := \u27e8f, f, fun _ => rfl\u27e9\n  pullId _ := \u27e8fun _ => rfl, fun _ => rfl\u27e9\n  pullComp _ _ := \u27e8fun _ => rfl, fun _ => rfl\u27e9\n  auxHomEq_symm h := \u27e8fun x => (h.1 x).symm, fun y => (h.2 y).symm\u27e9\n  auxHomEq_trans h1 h2 := \u27e8fun x => (h1.1 x).trans (h2.1 x), fun y => (h1.2 y).trans (h2.2 y)\u27e9\n  auxComp_congr hg hf :=\n    \u27e8fun x => by dsimp only; rw [hf.1 x, hg.1 _], fun y => by dsimp only; rw [hf.2 y, hg.2 _]\u27e9\n  BaseSub X := X \u2192 Bool\n  AuxSub A := ArrowSub A\n  baseSubLe S\u2081 S\u2082 := \u2200 x, S\u2081 x = true \u2192 S\u2082 x = true\n  auxSubLe T\u2081 T\u2082 := (\u2200 x, T\u2081.p0 x = true \u2192 T\u2082.p0 x = true) \u2227\n    (\u2200 y, T\u2081.p1 y = true \u2192 T\u2082.p1 y = true)\n  pullSub S := \u27e8S, S, fun _ hx => hx\u27e9\n\n/-- Set equipped with a `Z/2Z`-involution. -/\nstructure Z2Act : Type 1 where\n  Carrier : Type\n  inv : Carrier \u2192 Carrier\n  inv_inv : \u2200 x, inv (inv x) = x\n\n/-- `Z/2Z`-equivariant map. -/\nstructure Z2Hom (X Y : Z2Act) : Type where\n  fn : X.Carrier \u2192 Y.Carrier\n  equiv : \u2200 x, fn (X.inv x) = Y.inv (fn x)\n\n/-- `Z/2Z`-invariant Boolean predicate. -/\nstructure Z2Sub (X : Z2Act) : Type where\n  pred : X.Carrier \u2192 Bool\n  invar : \u2200 x, pred (X.inv x) = pred x\n\n/-- Set equipped with a `Z/4Z`-action generated by `step`. -/\nstructure Z4Act : Type 1 where\n  Carrier : Type\n  step : Carrier \u2192 Carrier\n  step4 : \u2200 x, step (step (step (step x))) = x\n\n/-- `Z/4Z`-equivariant map. -/\nstructure Z4Hom (A B : Z4Act) : Type where\n  fn : A.Carrier \u2192 B.Carrier\n  equiv : \u2200 x, fn (A.step x) = B.step (fn x)\n\n/-- `Z/4Z`-invariant Boolean predicate. -/\nstructure Z4Sub (A : Z4Act) : Type where\n  pred : A.Carrier \u2192 Bool\n  invar : \u2200 x, pred (A.step x) = pred x\n\n/-- Addition modulo 4 on `Fin 4`. -/\ndef z4Add (a b : Fin 4) : Fin 4 :=\n  \u27e8(a.val + b.val) % 4, Nat.mod_lt _ (Nat.succ_pos 3)\u27e9\n\n/-- Surjective parity homomorphism `Z/4Z \u2192 Z/2Z`. -/\ndef z4Mod2 (a : Fin 4) : Bool :=\n  match a.val % 2 with\n  | 0 => false\n  | _ => true\n\n/-- Hyperconnected inflation `B(Z/2Z) \u2192 B(Z/4Z)` along parity mod 2 (`W_{-,2}`). -/\ndef z4ToZ2Pullback : PullbackSystem where\n  BaseObj := Z2Act\n  AuxObj := Z4Act\n  BaseHom X Y := Z2Hom X Y\n  AuxHom A B := Z4Hom A B\n  baseHomEq f g := \u2200 x, f.fn x = g.fn x\n  auxHomEq u v := \u2200 x, u.fn x = v.fn x\n  baseId X := \u27e8id, fun _ => rfl\u27e9\n  baseComp g f := \u27e8fun x => g.fn (f.fn x), fun x => by dsimp only; rw [f.equiv x, g.equiv _]\u27e9\n  auxId A := \u27e8id, fun _ => rfl\u27e9\n  auxComp v u := \u27e8fun x => v.fn (u.fn x), fun x => by dsimp only; rw [u.equiv x, v.equiv _]\u27e9\n  pullObj X := \u27e8X.Carrier, X.inv, fun x => by rw [X.inv_inv x, X.inv_inv x]\u27e9\n  pullHom f := \u27e8f.fn, f.equiv\u27e9\n  pullId _ := fun _ => rfl\n  pullComp _ _ := fun _ => rfl\n  auxHomEq_symm h := fun x => (h x).symm\n  auxHomEq_trans h1 h2 := fun x => (h1 x).trans (h2 x)\n  auxComp_congr hg hf := fun x => (congrArg _ (hf x)).trans (hg _)\n  BaseSub X := Z2Sub X\n  AuxSub A := Z4Sub A\n  baseSubLe S\u2081 S\u2082 := \u2200 x, S\u2081.pred x = true \u2192 S\u2082.pred x = true\n  auxSubLe T\u2081 T\u2082 := \u2200 x, T\u2081.pred x = true \u2192 T\u2082.pred x = true\n  pullSub S := \u27e8S.pred, S.invar\u27e9\n\n/-- Forgetful pullback `B(Z/2Z) \u2192 Set` exhibiting a degree-1 torsor scar (`W_+`). -/\ndef forgetZ2Pullback : PullbackSystem where\n  BaseObj := Z2Act\n  AuxObj := Type\n  BaseHom X Y := Z2Hom X Y\n  AuxHom A B := A \u2192 B\n  baseHomEq f g := \u2200 x, f.fn x = g.fn x\n  auxHomEq u v := \u2200 x, u x = v x\n  baseId X := \u27e8id, fun _ => rfl\u27e9\n  baseComp g f := \u27e8fun x => g.fn (f.fn x), fun x => by dsimp only; rw [f.equiv x, g.equiv _]\u27e9\n  auxId _ := id\n  auxComp v u := fun x => v (u x)\n  pullObj X := X.Carrier\n  pullHom f := f.fn\n  pullId _ := fun _ => rfl\n  pullComp _ _ := fun _ => rfl\n  auxHomEq_symm h := fun x => (h x).symm\n  auxHomEq_trans h1 h2 := fun x => (h1 x).trans (h2 x)\n  auxComp_congr hg hf := fun x => (congrArg _ (hf x)).trans (hg _)\n  BaseSub X := Z2Sub X\n  AuxSub A := A \u2192 Bool\n  baseSubLe S\u2081 S\u2082 := \u2200 x, S\u2081.pred x = true \u2192 S\u2082.pred x = true\n  auxSubLe T\u2081 T\u2082 := \u2200 x, T\u2081 x = true \u2192 T\u2082 x = true\n  pullSub S := S.pred\n\n/-- Strict separation of all four conservativity rungs (`W_{-,1}`, `W_{-,2}`, `W_+`). -/\ntheorem four_rung_conservativity_and_hyperconnected_separation :\n    (Is2Conservative arrowConstPullback \u2227\n      \u00ac HasTorsorScar arrowConstPullback \u2227\n      \u00ac IsHyperconnected arrowConstPullback) \u2227\n    (IsHyperconnected z4ToZ2Pullback \u2227\n      \u00ac HasTorsorScar z4ToZ2Pullback \u2227\n      \u00ac \u2203 s : Bool \u2192 Fin 4,\n          s false = \u27e80, by decide\u27e9 \u2227\n          (\u2200 a b : Bool, s (Bool.xor a b) = z4Add (s a) (s b)) \u2227\n          z4Mod2 (s true) = true) \u2227\n    (Is1Conservative forgetZ2Pullback \u2227\n      HasTorsorScar forgetZ2Pullback \u2227\n      \u00ac Is2Conservative forgetZ2Pullback) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting all three separating pullback systems. -/\ntheorem four_rung_conservativity_inhabited :\n    Is2Conservative arrowConstPullback \u2227\n    IsHyperconnected z4ToZ2Pullback \u2227\n    HasTorsorScar forgetZ2Pullback := by\n  have h := four_rung_conservativity_and_hyperconnected_separation\n  exact \u27e8h.1.1, h.2.1.1, h.2.2.2.1\u27e9\n"
+    },
+    {
+      "id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Split \u00c9tale Scar Effacement vs. Unsplit Cut-Elimination Exponential Currying Scars",
+      "chapter": "ch03",
+      "section": "3.2",
+      "seq_order": 330,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.SplitVsUnsplitCutScars",
+      "decl_names": [
+        "HomotopyCRM.Vol3.SimpleGrp",
+        "HomotopyCRM.Vol3.GrpAction",
+        "HomotopyCRM.Vol3.EquivMap",
+        "HomotopyCRM.Vol3.EquivIso",
+        "HomotopyCRM.Vol3.SliceEquivMap",
+        "HomotopyCRM.Vol3.SliceIso",
+        "HomotopyCRM.Vol3.ExpEquivMap",
+        "HomotopyCRM.Vol3.retractSliceMap",
+        "HomotopyCRM.Vol3.retractSliceIso",
+        "HomotopyCRM.Vol3.pullSliceMap",
+        "HomotopyCRM.Vol3.currySliceMap",
+        "HomotopyCRM.Vol3.uncurrySliceMap",
+        "HomotopyCRM.Vol3.boolGrp",
+        "HomotopyCRM.Vol3.z2TrivUnit",
+        "HomotopyCRM.Vol3.z2SwapAct",
+        "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars",
+        "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+      ],
+      "spec_hash": "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5",
+      "body_hash": "c384ac3b47480d00e52e33c79e1ee899664724ab8ab67bb4414e037776823180",
+      "grounding_hash": "41d615e35d3ee485b8b8dc160cbb1828c6b66aa912c6add12e40cc4c1b808e6d",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/thm_split_vs_unsplit_etale_cut_elimination_scars.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Over any group G (SimpleGrp) and G-actions (GrpAction G) with equivariant maps EquivMap and etale slice maps SliceEquivMap U X Y (avoiding funext via pointwise-equivariant exponential maps ExpEquivMap U X Y): (i) Split surjection scar effacement (W_-): if U admits a G-fixed global section u_0 (act g u_0 = u_0), retractSliceMap retracts every SliceEquivMap U X Y to EquivMap X Y (left-inverse to pullSliceMap), and retractSliceIso restricts every fiberwise SliceIso U U_1 U_2 to a base EquivIso U_1 U_2 (zero H^1 scars). (ii) Unsplit cut-elimination currying scar (W_+): for any inhabited u_wit : U.Carrier, pullSliceMap is pointwise faithful (1-conservative); currySliceMap and uncurrySliceMap form an exact pointwise bijection SliceEquivMap U X Y <-> ExpEquivMap U X Y; a cut-eliminated witness Phi factors through constant maps iff a direct scar-free EquivMap X Y realizes Phi; and on G = boolGrp, X = z2TrivUnit, Y = U = z2SwapAct, an exponential witness exists (Phi () u = u) yet no EquivMap z2TrivUnit z2SwapAct exists and every exponential witness obeys Phi () (!u) != Phi () u.",
+      "lean_signature": "/-- Lightweight group interface for equivariant \u00e9tale slice models. -/\nstructure SimpleGrp : Type 1 where\n  Carrier : Type\n  one : Carrier\n  mul : Carrier \u2192 Carrier \u2192 Carrier\n  inv : Carrier \u2192 Carrier\n  inv_one : inv one = one\n  mul_inv : \u2200 g, mul g (inv g) = one\n  inv_mul : \u2200 g, mul (inv g) g = one\n  inv_mul_rev : \u2200 g h, inv (mul g h) = mul (inv h) (inv g)\n\n/-- Left `G`-action on a carrier type. -/\nstructure GrpAction (G : SimpleGrp) : Type 1 where\n  Carrier : Type\n  act : G.Carrier \u2192 Carrier \u2192 Carrier\n  act_one : \u2200 x, act G.one x = x\n  act_mul : \u2200 g h x, act (G.mul g h) x = act g (act h x)\n\n/-- `G`-equivariant map `X \u2192 Y`. -/\nstructure EquivMap {G : SimpleGrp} (X Y : GrpAction G) : Type where\n  fn : X.Carrier \u2192 Y.Carrier\n  equiv : \u2200 g x, fn (X.act g x) = Y.act g (fn x)\n\n/-- `G`-equivariant isomorphism `X \u2243_G Y`. -/\nstructure EquivIso {G : SimpleGrp} (X Y : GrpAction G) : Type where\n  fwd : EquivMap X Y\n  inv : EquivMap Y X\n  left_inv : \u2200 x, inv.fn (fwd.fn x) = x\n  right_inv : \u2200 y, fwd.fn (inv.fn y) = y\n\n/-- \u00c9tale slice morphism `U \u00d7 X \u2192 Y` (equivariant under diagonal action). -/\nstructure SliceEquivMap {G : SimpleGrp} (U X Y : GrpAction G) : Type where\n  fn : U.Carrier \u00d7 X.Carrier \u2192 Y.Carrier\n  equiv : \u2200 g u x, fn (U.act g u, X.act g x) = Y.act g (fn (u, x))\n\n/-- Fiberwise `G`-equivariant slice isomorphism `U \u00d7 U\u2081 \u2243_U U \u00d7 U\u2082`. -/\nstructure SliceIso {G : SimpleGrp} (U U\u2081 U\u2082 : GrpAction G) : Type where\n  fwd : SliceEquivMap U U\u2081 U\u2082\n  inv : SliceEquivMap U U\u2082 U\u2081\n  left_inv : \u2200 u x, inv.fn (u, fwd.fn (u, x)) = x\n  right_inv : \u2200 u y, fwd.fn (u, inv.fn (u, y)) = y\n\n/-- Pointwise-equivariant exponential witness `X \u2192 Y^U` avoiding `funext`. -/\nstructure ExpEquivMap {G : SimpleGrp} (U X Y : GrpAction G) : Type where\n  fn : X.Carrier \u2192 U.Carrier \u2192 Y.Carrier\n  equiv : \u2200 g x u, fn (X.act g x) u = Y.act g (fn x (U.act (G.inv g) u))\n\n/-- Retract a slice morphism along a `G`-fixed global point `u\u2080`. -/\ndef retractSliceMap {G : SimpleGrp} {U X Y : GrpAction G}\n    (u\u2080 : U.Carrier) (hFix : \u2200 g, U.act g u\u2080 = u\u2080)\n    (f : SliceEquivMap U X Y) : EquivMap X Y where\n  fn x := f.fn (u\u2080, x)\n  equiv g x := by\n    have h := f.equiv g u\u2080 x\n    rw [hFix g] at h\n    exact h\n\n/-- Retract a fiberwise slice isomorphism along a `G`-fixed global point `u\u2080`. -/\ndef retractSliceIso {G : SimpleGrp} {U U\u2081 U\u2082 : GrpAction G}\n    (u\u2080 : U.Carrier) (hFix : \u2200 g, U.act g u\u2080 = u\u2080)\n    (e : SliceIso U U\u2081 U\u2082) : EquivIso U\u2081 U\u2082 where\n  fwd := retractSliceMap u\u2080 hFix e.fwd\n  inv := retractSliceMap u\u2080 hFix e.inv\n  left_inv x := e.left_inv u\u2080 x\n  right_inv y := e.right_inv u\u2080 y\n\n/-- Pull back a base equivariant map to the \u00e9tale slice over `U`. -/\ndef pullSliceMap {G : SimpleGrp} (U : GrpAction G) {X Y : GrpAction G}\n    (f : EquivMap X Y) : SliceEquivMap U X Y where\n  fn p := f.fn p.2\n  equiv g _ x := f.equiv g x\n\n/-- Curry an \u00e9tale slice map into an exponential cut-elimination witness `X \u2192 Y^U`. -/\ndef currySliceMap {G : SimpleGrp} {U X Y : GrpAction G}\n    (f : SliceEquivMap U X Y) : ExpEquivMap U X Y where\n  fn x u := f.fn (u, x)\n  equiv g x u := by\n    have h := f.equiv g (U.act (G.inv g) u) x\n    rw [\u2190 U.act_mul g (G.inv g) u, G.mul_inv g, U.act_one u] at h\n    exact h\n\n/-- Uncurry an exponential witness `X \u2192 Y^U` back to an \u00e9tale slice map. -/\ndef uncurrySliceMap {G : SimpleGrp} {U X Y : GrpAction G}\n    (\u03a6 : ExpEquivMap U X Y) : SliceEquivMap U X Y where\n  fn p := \u03a6.fn p.2 p.1\n  equiv g u x := by\n    have h := \u03a6.equiv g x (U.act g u)\n    rw [\u2190 U.act_mul (G.inv g) g u, G.inv_mul g, U.act_one u] at h\n    exact h\n\n/-- Concrete cyclic group `Z/2Z` on `Bool`. -/\ndef boolGrp : SimpleGrp where\n  Carrier := Bool\n  one := false\n  mul := Bool.xor\n  inv := id\n  inv_one := rfl\n  mul_inv g := by cases g <;> rfl\n  inv_mul g := by cases g <;> rfl\n  inv_mul_rev g h := by cases g <;> cases h <;> rfl\n\n/-- Trivial `Z/2Z`-action on `Unit`. -/\ndef z2TrivUnit : GrpAction boolGrp where\n  Carrier := Unit\n  act _ _ := ()\n  act_one _ := rfl\n  act_mul _ _ _ := rfl\n\n/-- Free swap `Z/2Z`-action on `Bool`. -/\ndef z2SwapAct : GrpAction boolGrp where\n  Carrier := Bool\n  act := Bool.xor\n  act_one x := by cases x <;> rfl\n  act_mul g h x := by cases g <;> cases h <;> cases x <;> rfl\n\n/-- Split scar effacement (`W_-`) vs. unsplit cut-elimination currying scar (`W_+`). -/\ntheorem split_vs_unsplit_etale_cut_elimination_scars :\n    (\u2200 (G : SimpleGrp) (U X Y : GrpAction G) (u\u2080 : U.Carrier) (hFix : \u2200 g, U.act g u\u2080 = u\u2080),\n      (\u2200 f : EquivMap X Y, \u2200 x, (retractSliceMap u\u2080 hFix (pullSliceMap U f)).fn x = f.fn x) \u2227\n      (\u2200 U\u2081 U\u2082 : GrpAction G, SliceIso U U\u2081 U\u2082 \u2192 Nonempty (EquivIso U\u2081 U\u2082))) \u2227\n    (\u2200 (G : SimpleGrp) (U X Y : GrpAction G),\n      (U.Carrier \u2192 \u2200 f g : EquivMap X Y,\n        (\u2200 u x, (pullSliceMap U f).fn (u, x) = (pullSliceMap U g).fn (u, x)) \u2192\n        \u2200 x, f.fn x = g.fn x) \u2227\n      (\u2200 f : SliceEquivMap U X Y, \u2200 u x,\n        (uncurrySliceMap (currySliceMap f)).fn (u, x) = f.fn (u, x)) \u2227\n      (\u2200 \u03a6 : ExpEquivMap U X Y, \u2200 x u,\n        (currySliceMap (uncurrySliceMap \u03a6)).fn x u = \u03a6.fn x u) \u2227\n      (U.Carrier \u2192 \u2200 (\u03a6 : ExpEquivMap U X Y),\n        (\u2200 x u\u2081 u\u2082, \u03a6.fn x u\u2081 = \u03a6.fn x u\u2082) \u2194\n        \u2203 f : EquivMap X Y, \u2200 x u, \u03a6.fn x u = f.fn x) \u2227\n      (\u2200 (\u03c6 : U.Carrier \u2192 Y.Carrier) u,\n        Y.act G.one (\u03c6 (U.act (G.inv G.one) u)) = \u03c6 u) \u2227\n      (\u2200 g h (\u03c6 : U.Carrier \u2192 Y.Carrier) u,\n        Y.act (G.mul g h) (\u03c6 (U.act (G.inv (G.mul g h)) u)) =\n        Y.act g (Y.act h (\u03c6 (U.act (G.inv h) (U.act (G.inv g) u)))))) \u2227\n    (Nonempty (ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct) \u2227\n      \u00ac Nonempty (EquivMap z2TrivUnit z2SwapAct) \u2227\n      \u2200 (\u03a6 : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct) (u : Bool),\n        \u03a6.fn () (!u) \u2260 \u03a6.fn () u) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting the permanent `Z/2Z` cut-elimination cocycle scar. -/\ntheorem split_vs_unsplit_cut_scars_inhabited :\n    (\u2203 \u03a6 : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct, \u03a6.fn () true \u2260 \u03a6.fn () false) \u2227\n    \u00ac Nonempty (EquivMap z2TrivUnit z2SwapAct) := by\n  have h := split_vs_unsplit_etale_cut_elimination_scars.2.2\n  rcases h.1 with \u27e8\u03a6\u27e9\n  exact \u27e8\u27e8\u03a6, h.2.2 \u03a6 false\u27e9, h.2.1\u27e9\n"
+    },
+    {
+      "id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "proposition",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Non-Torsor S_3 Base Cover, Principal Frame Torsor Scar, and Ordered-Pair \u00c9tale Trivialization",
+      "chapter": "ch03",
+      "section": "3.2",
+      "seq_order": 340,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.SplitVsUnsplitCutScars",
+      "decl_names": [
+        "HomotopyCRM.Vol3.Perm3",
+        "HomotopyCRM.Vol3.perm3Act",
+        "HomotopyCRM.Vol3.permOfPair",
+        "HomotopyCRM.Vol3.perm3Mul",
+        "HomotopyCRM.Vol3.perm3Inv",
+        "HomotopyCRM.Vol3.Frame3",
+        "HomotopyCRM.Vol3.idFrame3",
+        "HomotopyCRM.Vol3.actFrame3",
+        "HomotopyCRM.Vol3.OrdPair3",
+        "HomotopyCRM.Vol3.actOrdPair3",
+        "HomotopyCRM.Vol3.ordPairToFrame3",
+        "HomotopyCRM.Vol3.frameToOrdPair3",
+        "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3",
+        "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+      ],
+      "spec_hash": "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c",
+      "body_hash": "bf8dec728f26f79f6a935541fcb2a6e26eb9f8689a4dfec31b8d3d5aa5aca358",
+      "grounding_hash": "b82871a28e86c4e4e662e1972151a5e30a244fc22b7463f0a18839f01a18d6b7",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/prop_group_free_permutation_frame_scar_s3.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness permutation_frame_scar_s3_inhabited) using the explicit 6-element symmetric group Perm3 acting on Fin 3: (a) the base cover U_3 = Fin 3 has no Perm3-fixed point and admits no surjection Fin 3 -> Perm3 (4-into-3 pigeonhole), hence is not a principal Perm3-torsor; (b) the 6-element bijective frame bundle Frame3 under post-composition actFrame3 is a free and transitive principal Perm3-torsor with zero base section; and (c) the 2-step ordered-pair etale cover OrdPair3 admits an explicit Perm3-equivariant bijection ordPairToFrame3 / frameToOrdPair3 with Frame3, trivializing the principal S_3 frame scar over OrdPair3.",
+      "lean_signature": "/-- Explicit 6-element symmetric group `S\u2083`. -/\ninductive Perm3 : Type where\n  | id | s01 | s12 | s02 | c012 | c021\n  deriving DecidableEq\n\nprivate abbrev s3f0 : Fin 3 := \u27e80, Nat.zero_lt_succ 2\u27e9\nprivate abbrev s3f1 : Fin 3 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 1)\u27e9\nprivate abbrev s3f2 : Fin 3 := \u27e82, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))\u27e9\n\n/-- Natural permutation action of `Perm3` on `Fin 3`. -/\ndef perm3Act (\u03c3 : Perm3) (i : Fin 3) : Fin 3 :=\n  match \u03c3, i.val with\n  | .id, _ => i\n  | .s01, 0 => s3f1 | .s01, 1 => s3f0 | .s01, _ => s3f2\n  | .s12, 0 => s3f0 | .s12, 1 => s3f2 | .s12, _ => s3f1\n  | .s02, 0 => s3f2 | .s02, 1 => s3f1 | .s02, _ => s3f0\n  | .c012, 0 => s3f1 | .c012, 1 => s3f2 | .c012, _ => s3f0\n  | .c021, 0 => s3f2 | .c021, 1 => s3f0 | .c021, _ => s3f1\n\n/-- Unique `Perm3` element mapping `(0, 1)` to distinct `(i, j)`. -/\ndef permOfPair (i j : Fin 3) : Perm3 :=\n  match i.val, j.val with\n  | 0, 1 => .id   | 0, 2 => .s12\n  | 1, 0 => .s01  | 1, 2 => .c012\n  | 2, 0 => .c021 | 2, 1 => .s02\n  | _, _ => .id\n\n/-- Group multiplication on `Perm3`. -/\ndef perm3Mul (\u03c3 \u03c4 : Perm3) : Perm3 :=\n  permOfPair (perm3Act \u03c3 (perm3Act \u03c4 s3f0)) (perm3Act \u03c3 (perm3Act \u03c4 s3f1))\n\n/-- Group inverse on `Perm3`. -/\ndef perm3Inv : Perm3 \u2192 Perm3\n  | .id => .id | .s01 => .s01 | .s12 => .s12\n  | .s02 => .s02 | .c012 => .c021 | .c021 => .c012\n\n/-- Frame bundle `Fr\u2083` of ordered triples of distinct elements of `Fin 3`. -/\nstructure Frame3 : Type where\n  f0 : Fin 3\n  f1 : Fin 3\n  f2 : Fin 3\n  ne01 : f0 \u2260 f1\n  ne02 : f0 \u2260 f2\n  ne12 : f1 \u2260 f2\n\nprivate theorem s3_fin3_eq (i : Fin 3) : i = s3f0 \u2228 i = s3f1 \u2228 i = s3f2 :=\n  match iv : i.val, i.isLt with\n  | 0, _ => Or.inl (Fin.ext iv)\n  | 1, _ => Or.inr (Or.inl (Fin.ext iv))\n  | 2, _ => Or.inr (Or.inr (Fin.ext iv))\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\n\nprivate theorem perm3Act_inj (\u03c3 : Perm3) {a b : Fin 3}\n    (h : perm3Act \u03c3 a = perm3Act \u03c3 b) : a = b := by\n  have hv : (perm3Act \u03c3 a).val = (perm3Act \u03c3 b).val := congrArg Fin.val h\n  rcases s3_fin3_eq a with rfl | rfl | rfl <;>\n  rcases s3_fin3_eq b with rfl | rfl | rfl <;>\n  cases \u03c3 <;>\n  first\n  | rfl\n  | exact False.elim (Nat.noConfusion hv)\n  | exact False.elim (Nat.noConfusion (Nat.succ.inj hv))\n\n/-- Identity frame `(0, 1, 2)`. -/\ndef idFrame3 : Frame3 :=\n  \u27e8s3f0, s3f1, s3f2,\n   fun h => Nat.noConfusion (congrArg Fin.val h),\n   fun h => Nat.noConfusion (congrArg Fin.val h),\n   fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))\u27e9\n\n/-- Left `Perm3`-action on `Frame3` by post-composition. -/\ndef actFrame3 (\u03c3 : Perm3) (fr : Frame3) : Frame3 :=\n  \u27e8perm3Act \u03c3 fr.f0, perm3Act \u03c3 fr.f1, perm3Act \u03c3 fr.f2,\n   fun h => fr.ne01 (perm3Act_inj \u03c3 h),\n   fun h => fr.ne02 (perm3Act_inj \u03c3 h),\n   fun h => fr.ne12 (perm3Act_inj \u03c3 h)\u27e9\n\n/-- Ordered-pair 2-step \u00e9tale cover `{(i, j) \u2208 Fin 3 \u00d7 Fin 3 | i \u2260 j}`. -/\nstructure OrdPair3 : Type where\n  i : Fin 3\n  j : Fin 3\n  ne : i \u2260 j\n\n/-- Left `Perm3`-action on `OrdPair3`. -/\ndef actOrdPair3 (\u03c3 : Perm3) (p : OrdPair3) : OrdPair3 :=\n  \u27e8perm3Act \u03c3 p.i, perm3Act \u03c3 p.j, fun h => p.ne (perm3Act_inj \u03c3 h)\u27e9\n\n/-- Map an ordered pair `(i, j)` to the unique frame `(i, j, k)`. -/\ndef ordPairToFrame3 (p : OrdPair3) : Frame3 :=\n  actFrame3 (permOfPair p.i p.j) idFrame3\n\n/-- Forget the third entry of a frame to obtain an ordered pair `(f0, f1)`. -/\ndef frameToOrdPair3 (fr : Frame3) : OrdPair3 :=\n  \u27e8fr.f0, fr.f1, fr.ne01\u27e9\n\n/-- Non-torsor `S\u2083` base cover, principal `Frame3` torsor, and `OrdPair3` trivialization. -/\ntheorem group_free_permutation_frame_scar_s3 :\n    (\u2200 \u03c3 \u03c4 i, perm3Act (perm3Mul \u03c3 \u03c4) i = perm3Act \u03c3 (perm3Act \u03c4 i)) \u2227\n    (\u2200 i : Fin 3, \u2203 \u03c3 : Perm3, perm3Act \u03c3 i \u2260 i) \u2227\n    (\u00ac \u2203 f : Fin 3 \u2192 Perm3, \u2200 \u03c3 : Perm3, \u2203 i : Fin 3, f i = \u03c3) \u2227\n    (\u2200 (\u03c3 : Perm3) (fr : Frame3), actFrame3 \u03c3 fr = fr \u2192 \u03c3 = .id) \u2227\n    (\u2200 fr\u2081 fr\u2082 : Frame3, \u2203 \u03c3 : Perm3, actFrame3 \u03c3 fr\u2081 = fr\u2082) \u2227\n    (\u2200 fr : Frame3, \u2203 \u03c3 : Perm3, actFrame3 \u03c3 fr \u2260 fr) \u2227\n    (\u2200 p : OrdPair3, frameToOrdPair3 (ordPairToFrame3 p) = p) \u2227\n    (\u2200 fr : Frame3, ordPairToFrame3 (frameToOrdPair3 fr) = fr) \u2227\n    (\u2200 \u03c3 p, ordPairToFrame3 (actOrdPair3 \u03c3 p) = actFrame3 \u03c3 (ordPairToFrame3 p)) \u2227\n    (\u2200 \u03c3 fr, frameToOrdPair3 (actFrame3 \u03c3 fr) = actOrdPair3 \u03c3 (frameToOrdPair3 fr)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `Frame3`, `OrdPair3`, and the non-trivial `S\u2083` action. -/\ntheorem permutation_frame_scar_s3_inhabited :\n    ordPairToFrame3 \u27e8s3f1, s3f2, fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))\u27e9 =\n      actFrame3 .c012 idFrame3 \u2227\n    actFrame3 .s01 idFrame3 \u2260 idFrame3 := by\n  refine \u27e8rfl, fun h => ?_\u27e9\n  exact Nat.noConfusion (congrArg Fin.val (congrArg Frame3.f0 h))\n"
+    },
+    {
+      "id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Relative Beth Obstruction via Deck Automorphisms and the External-vs.-Internal Diaconescu Choice Split",
+      "chapter": "ch03",
+      "section": "3.3",
+      "seq_order": 350,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.RelativeBethAndChoiceScars",
+      "decl_names": [
+        "HomotopyCRM.Vol3.StrictSockOrder",
+        "HomotopyCRM.Vol3.ord01M021",
+        "HomotopyCRM.Vol3.ord01M022",
+        "HomotopyCRM.Vol3.ord10M022",
+        "HomotopyCRM.Vol3.ord01M121",
+        "HomotopyCRM.Vol3.swap01M022",
+        "HomotopyCRM.Vol3.ArrowPSh",
+        "HomotopyCRM.Vol3.ArrowHom",
+        "HomotopyCRM.Vol3.ArrowEpi",
+        "HomotopyCRM.Vol3.HasArrowSection",
+        "HomotopyCRM.Vol3.ArrowOmega3",
+        "HomotopyCRM.Vol3.finiteStageSection",
+        "HomotopyCRM.Vol3.diaconescuTot",
+        "HomotopyCRM.Vol3.diaconescuBase",
+        "HomotopyCRM.Vol3.diaconescuArrowEpi",
+        "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split",
+        "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+      ],
+      "spec_hash": "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52",
+      "body_hash": "c18a74a27d3a41394457246594fdcef420883f397b7428ea183c41d9e797988d",
+      "grounding_hash": "472292326817ca79bc4608a0f306d4fe6b1c1878f440b9bc8b92fdf0c30c8e13",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/thm_relative_beth_obstruction_and_diaconescu_choice_split.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness beth_and_diaconescu_split_inhabited): (i) Relative Beth obstruction via deck automorphisms (W_+ vs. W_-): defines strict linear sock orders StrictSockOrder M on LitSockStruct; proves 1-conservativity over {m021, m022, m121} (every model admits a StrictSockOrder while Left separates m021 from m022); proves explicit Sigma_0-definability and PosLitHom-invariance on the rigid models m021 and m121 (W_-); proves exact fiber size 2 ({ord01M022, ord10M022}) on m022 permuted fixed-point-freely by swap01M022, so no swap01M022-invariant binary predicate D : Fin 2 -> Fin 2 -> Bool agrees with either order (W_+). (ii) External 1-conservative point-cover choice vs. internal Diaconescu collapse on PSh(0 -> 1): defines ArrowPSh, ArrowHom, stagewise ArrowEpi, HasArrowSection, and the 3-element truth object ArrowOmega3; proves external point evaluation (f0, f1) in Set x Set is faithful (1-conservative) yet non-full and every finite-enumerable decidable ArrowEpi admits constructive stagewise sections in Set x Set; proves the Diaconescu pushout cover diaconescuArrowEpi : (Bool, Bool, id) ->> (Bool, Unit, const) is an ArrowEpi with explicit stagewise sections (id, const false) yet admits no internal ArrowHom section, so internal global choice (even restricted to finite decidable ArrowPSh) derives False.",
+      "lean_signature": "/-- Strict linear order on the `Sock` elements of a `LitSockStruct`. -/\nstructure StrictSockOrder (M : LitSockStruct) : Type where\n  lt : M.Carrier \u2192 M.Carrier \u2192 Bool\n  irrefl : \u2200 x, lt x x = false\n  asym : \u2200 x y, lt x y = true \u2192 lt y x = false\n  trich : \u2200 x y, M.Sock x \u2192 M.Sock y \u2192 x \u2260 y \u2192 lt x y = true \u2228 lt y x = true\n\nprivate abbrev rb0 : Fin 2 := \u27e80, Nat.zero_lt_succ 1\u27e9\nprivate abbrev rb1 : Fin 2 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 0)\u27e9\nprivate abbrev rt0 : Fin 3 := \u27e80, Nat.zero_lt_succ 2\u27e9\nprivate abbrev rt1 : Fin 3 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 1)\u27e9\nprivate abbrev rt2 : Fin 3 := \u27e82, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))\u27e9\n\nprivate def lt01 : Fin 2 \u2192 Fin 2 \u2192 Bool\n  | \u27e80, _\u27e9, \u27e81, _\u27e9 => true\n  | _, _ => false\n\nprivate def lt10 : Fin 2 \u2192 Fin 2 \u2192 Bool\n  | \u27e81, _\u27e9, \u27e80, _\u27e9 => true\n  | _, _ => false\n\nprivate def lt01M3 : Fin 3 \u2192 Fin 3 \u2192 Bool\n  | \u27e80, _\u27e9, \u27e81, _\u27e9 => true\n  | _, _ => false\n\nprivate theorem rbFin2_eq (x : Fin 2) : x = rb0 \u2228 x = rb1 :=\n  match xv : x.val, x.isLt with\n  | 0, _ => Or.inl (Fin.ext xv)\n  | 1, _ => Or.inr (Fin.ext xv)\n  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)\n\nprivate theorem rbFin3_eq (x : Fin 3) : x = rt0 \u2228 x = rt1 \u2228 x = rt2 :=\n  match xv : x.val, x.isLt with\n  | 0, _ => Or.inl (Fin.ext xv)\n  | 1, _ => Or.inr (Or.inl (Fin.ext xv))\n  | 2, _ => Or.inr (Or.inr (Fin.ext xv))\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\n\n/-- Canonical `0 < 1` order on `m021`. -/\ndef ord01M021 : StrictSockOrder m021 where\n  lt := lt01\n  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl\n  asym x y h := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | rfl | cases h\n  trich x y _ _ hne := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne\n\n/-- First order `0 < 1` on `m022`. -/\ndef ord01M022 : StrictSockOrder m022 where\n  lt := lt01\n  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl\n  asym x y h := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | rfl | cases h\n  trich x y _ _ hne := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne\n\n/-- Second order `1 < 0` on `m022`. -/\ndef ord10M022 : StrictSockOrder m022 where\n  lt := lt10\n  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl\n  asym x y h := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | rfl | cases h\n  trich x y _ _ hne := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne\n\n/-- Canonical `0 < 1` order on `m121`. -/\ndef ord01M121 : StrictSockOrder m121 where\n  lt := lt01M3\n  irrefl x := by rcases rbFin3_eq x with rfl | rfl | rfl <;> rfl\n  asym x y h := by\n    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl <;>\n      first | rfl | cases h\n  trich x y hx hy hne := by\n    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl <;>\n      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne\n            | exact absurd rfl hx | exact absurd rfl hy\n\n/-- Non-trivial deck involution `0 \u2194 1` on `m022`. -/\ndef swap01M022 : PosLitHom m022 m022 where\n  fn | \u27e80, _\u27e9 => rb1 | \u27e8_ + 1, _\u27e9 => rb0\n  mapBoot _ h := False.elim h\n  mapSock _ _ := trivial\n  mapLeft _ _ := trivial\n  mapNeq x y h := by\n    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>\n      first | exact absurd rfl h | exact fun e => by cases e\n\n/-- Object of the walking-arrow presheaf topos `PSh(0 \u2192 1)`. -/\nstructure ArrowPSh : Type 1 where\n  X0 : Type\n  X1 : Type\n  res : X0 \u2192 X1\n\n/-- Morphism in `PSh(0 \u2192 1)`. -/\nstructure ArrowHom (E F : ArrowPSh) : Type where\n  f0 : E.X0 \u2192 F.X0\n  f1 : E.X1 \u2192 F.X1\n  comm : \u2200 x : E.X0, F.res (f0 x) = f1 (E.res x)\n\n/-- Stagewise epimorphism in `PSh(0 \u2192 1)`. -/\ndef ArrowEpi {E F : ArrowPSh} (\u03c0 : ArrowHom E F) : Prop :=\n  (\u2200 y0 : F.X0, \u2203 x0 : E.X0, \u03c0.f0 x0 = y0) \u2227\n  (\u2200 y1 : F.X1, \u2203 x1 : E.X1, \u03c0.f1 x1 = y1)\n\n/-- Internal splitting section of an arrow morphism. -/\ndef HasArrowSection {E F : ArrowPSh} (\u03c0 : ArrowHom E F) : Prop :=\n  \u2203 s : ArrowHom F E, (\u2200 y0, \u03c0.f0 (s.f0 y0) = y0) \u2227 (\u2200 y1, \u03c0.f1 (s.f1 y1) = y1)\n\n/-- Three-element truth value object of `PSh(0 \u2192 1)` showing non-Booleanness. -/\ninductive ArrowOmega3 : Type where\n  | falseVal | midVal | trueVal\n  deriving DecidableEq\n\nprivate def findPreimg {A B : Type} (f : A \u2192 B) (hDec : \u2200 b\u2081 b\u2082 : B, Decidable (b\u2081 = b\u2082))\n    (b : B) : List A \u2192 Option A\n  | [] => none\n  | a :: as => match hDec (f a) b with | isTrue _ => some a | isFalse _ => findPreimg f hDec b as\n\nprivate theorem findPreimg_sound {A B : Type} (f : A \u2192 B)\n    (hDec : \u2200 b\u2081 b\u2082 : B, Decidable (b\u2081 = b\u2082)) (b : B) :\n    \u2200 (xs : List A) (a : A), findPreimg f hDec b xs = some a \u2192 f a = b\n  | [], _, h => by cases h\n  | x :: xs, a, h => by\n    dsimp only [findPreimg] at h\n    cases hd : hDec (f x) b with\n    | isTrue heq =>\n      rw [hd] at h\n      cases h\n      exact heq\n    | isFalse _ =>\n      rw [hd] at h\n      exact findPreimg_sound f hDec b xs a h\n\nprivate theorem findPreimg_complete {A B : Type} (f : A \u2192 B)\n    (hDec : \u2200 b\u2081 b\u2082 : B, Decidable (b\u2081 = b\u2082)) (b : B) :\n    \u2200 (xs : List A), (\u2203 a, a \u2208 xs \u2227 f a = b) \u2192 \u2203 a, findPreimg f hDec b xs = some a\n  | [], \u27e8_, hmem, _\u27e9 => by cases hmem\n  | x :: xs, \u27e8a, hmem, hfa\u27e9 => by\n    dsimp only [findPreimg]\n    cases hDec (f x) b with\n    | isTrue _ => exact \u27e8x, rfl\u27e9\n    | isFalse hne =>\n      cases hmem with\n      | head => exact absurd hfa hne\n      | tail _ htail => exact findPreimg_complete f hDec b xs \u27e8a, htail, hfa\u27e9\n\n/-- Constructive stagewise section on finite-enumerable decidable surjections (`0` axioms). -/\ntheorem finiteStageSection {A0 B0 A1 B1 : Type} (f0 : A0 \u2192 B0) (f1 : A1 \u2192 B1)\n    (hS0 : \u2200 y0, \u2203 x0, f0 x0 = y0) (hS1 : \u2200 y1, \u2203 x1, f1 x1 = y1)\n    (e0 : List A0) (he0 : \u2200 x, x \u2208 e0) (d0 : \u2200 a b : B0, Decidable (a = b))\n    (e1 : List A1) (he1 : \u2200 x, x \u2208 e1) (d1 : \u2200 a b : B1, Decidable (a = b)) :\n    \u2203 (s0 : B0 \u2192 A0) (s1 : B1 \u2192 A1),\n      (\u2200 y0, f0 (s0 y0) = y0) \u2227 (\u2200 y1, f1 (s1 y1) = y1) := by\n  let s0 : B0 \u2192 A0 := fun y0 =>\n    match hf : findPreimg f0 d0 y0 e0 with\n    | some x0 => x0\n    | none =>\n      let h := findPreimg_complete f0 d0 y0 e0\n        (let \u27e8x, hx\u27e9 := hS0 y0; \u27e8x, he0 x, hx\u27e9)\n      False.elim (by rcases h with \u27e8a, ha\u27e9; rw [hf] at ha; cases ha)\n  let s1 : B1 \u2192 A1 := fun y1 =>\n    match hf : findPreimg f1 d1 y1 e1 with\n    | some x1 => x1\n    | none =>\n      let h := findPreimg_complete f1 d1 y1 e1\n        (let \u27e8x, hx\u27e9 := hS1 y1; \u27e8x, he1 x, hx\u27e9)\n      False.elim (by rcases h with \u27e8a, ha\u27e9; rw [hf] at ha; cases ha)\n  refine \u27e8s0, s1, fun y0 => ?_, fun y1 => ?_\u27e9\n  \u00b7 dsimp only [s0]\n    split\n    \u00b7 rename_i x0 hf; exact findPreimg_sound f0 d0 y0 e0 x0 hf\n    \u00b7 rename_i hf\n      rcases findPreimg_complete f0 d0 y0 e0 (let \u27e8x, hx\u27e9 := hS0 y0; \u27e8x, he0 x, hx\u27e9) with \u27e8a, ha\u27e9\n      rw [hf] at ha; cases ha\n  \u00b7 dsimp only [s1]\n    split\n    \u00b7 rename_i x1 hf; exact findPreimg_sound f1 d1 y1 e1 x1 hf\n    \u00b7 rename_i hf\n      rcases findPreimg_complete f1 d1 y1 e1 (let \u27e8x, hx\u27e9 := hS1 y1; \u27e8x, he1 x, hx\u27e9) with \u27e8a, ha\u27e9\n      rw [hf] at ha; cases ha\n\n/-- Total presheaf `(Bool, Bool, id)` in the Diaconescu pushout cover. -/\ndef diaconescuTot : ArrowPSh := \u27e8Bool, Bool, id\u27e9\n\n/-- Base presheaf `(Bool, Unit, const)` in the Diaconescu pushout cover. -/\ndef diaconescuBase : ArrowPSh := \u27e8Bool, Unit, fun _ => ()\u27e9\n\n/-- Unsplit finite epimorphism `(Bool, Bool, id) ->> (Bool, Unit, const)`. -/\ndef diaconescuArrowEpi : ArrowHom diaconescuTot diaconescuBase :=\n  \u27e8id, fun _ => (), fun _ => rfl\u27e9\n\n/-- Relative Beth obstruction (`W_+` vs. `W_-`) and external-vs.-internal choice split. -/\ntheorem relative_beth_obstruction_and_diaconescu_choice_split :\n    (Nonempty (StrictSockOrder m021) \u2227 Nonempty (StrictSockOrder m022) \u2227\n      Nonempty (StrictSockOrder m121) \u2227 \u00ac m021.Left rb1 \u2227 m022.Left rb1) \u2227\n    (\u2200 x y : Fin 2, ord01M021.lt x y = true \u2194 m021.Left x \u2227 m021.Sock y \u2227 m021.Neq x y) \u2227\n    (\u2200 x y : Fin 3, ord01M121.lt x y = true \u2194 m121.Left x \u2227 m121.Sock y \u2227 m121.Neq x y) \u2227\n    (\u2200 (\u03c6 : PosLitHom m021 m021) x y, ord01M021.lt (\u03c6.fn x) (\u03c6.fn y) = ord01M021.lt x y) \u2227\n    (\u2200 (\u03c6 : PosLitHom m121 m121) x y, ord01M121.lt (\u03c6.fn x) (\u03c6.fn y) = ord01M121.lt x y) \u2227\n    (\u2200 o : StrictSockOrder m022,\n      (\u2200 x y, o.lt x y = ord01M022.lt x y) \u2228 (\u2200 x y, o.lt x y = ord10M022.lt x y)) \u2227\n    (\u2200 x y, ord01M022.lt (swap01M022.fn x) (swap01M022.fn y) = ord10M022.lt x y) \u2227\n    (\u00ac \u2203 D : Fin 2 \u2192 Fin 2 \u2192 Bool,\n      (\u2200 x y, D (swap01M022.fn x) (swap01M022.fn y) = D x y) \u2227\n      ((\u2200 x y, D x y = ord01M022.lt x y) \u2228 (\u2200 x y, D x y = ord10M022.lt x y))) \u2227\n    (\u2203 (g0 : diaconescuBase.X0 \u2192 diaconescuTot.X0) (g1 : diaconescuBase.X1 \u2192 diaconescuTot.X1),\n      (\u2200 b, diaconescuArrowEpi.f0 (g0 b) = b) \u2227\n      (\u2200 u, diaconescuArrowEpi.f1 (g1 u) = u) \u2227\n      \u00ac \u2203 h : ArrowHom diaconescuBase diaconescuTot,\n        (\u2200 b, h.f0 b = g0 b) \u2227 (\u2200 u, h.f1 u = g1 u)) \u2227\n    (ArrowEpi diaconescuArrowEpi \u2227\n      (\u2203 (s0 : Bool \u2192 Bool) (s1 : Unit \u2192 Bool),\n        (\u2200 b, diaconescuArrowEpi.f0 (s0 b) = b) \u2227\n        (\u2200 u, diaconescuArrowEpi.f1 (s1 u) = u)) \u2227\n      \u00ac HasArrowSection diaconescuArrowEpi \u2227\n      ((\u2200 (E F : ArrowPSh) (\u03c0 : ArrowHom E F), ArrowEpi \u03c0 \u2192 HasArrowSection \u03c0) \u2192 False) \u2227\n      (ArrowOmega3.midVal \u2260 ArrowOmega3.falseVal \u2227\n        ArrowOmega3.midVal \u2260 ArrowOmega3.trueVal)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `swap01M022`, `diaconescuArrowEpi`, and `ArrowOmega3`. -/\ntheorem beth_and_diaconescu_split_inhabited :\n    ord01M022.lt (swap01M022.fn rb0) (swap01M022.fn rb1) = ord10M022.lt rb0 rb1 \u2227\n    ArrowEpi diaconescuArrowEpi \u2227\n    \u00ac HasArrowSection diaconescuArrowEpi \u2227\n    ArrowOmega3.midVal \u2260 ArrowOmega3.falseVal := by\n  have h := relative_beth_obstruction_and_diaconescu_choice_split\n  rcases h with \u27e8_, _, _, _, _, _, hSwap, _, _, hEpi, _, hNoSec, _, hOmega, _\u27e9\n  exact \u27e8hSwap rb0 rb1, hEpi, hNoSec, hOmega\u27e9\n"
+    },
+    {
+      "id": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Makkai-Reyes, Pitts, Barr, Diaconescu, Johnstone, and Rathjen on Conservativity, Beth, and Choice",
+      "chapter": "ch03",
+      "section": "3.3",
+      "seq_order": 360,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "28f9fe5523c51860c6f071022d442193177636f43de29c90a7c4ca58095b162f",
+      "body_hash": "0d65a5a88b57f13f26649bfbb3fd2a691f598997474cab5a730640a73a73e682",
+      "grounding_hash": "cb691dcaa0bd8df73dcef88a5cb8b3555ebea52ec6c4b233fa3c42fea503ba62",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/claim_makkai_reyes_pitts_rathjen_conservativity_beth.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a73.1-3.3 across six references: Makkai-Reyes (1977, conceptual completeness and conservative inverse images), Pitts (1983, open maps, amalgamation, and categorical Beth definability), Barr (1974, covering geometric surjections from Boolean toposes), Diaconescu (1975, internal choice implies Boolean complementation), Johnstone (2002, geometric surjections, connected, and hyperconnected morphisms in Sketches of an Elephant Vol. 1 \u00a7A4.6), and Rathjen (2005, constructive disjunction, choice, and conservativity in CZF).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 3.1: Degree-2 Giraud 1-Gerbe Scars Across Unsplit Hyperconnected Extensions",
+      "chapter": "ch03",
+      "section": "3.4",
+      "seq_order": 370,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "e50f98833af4f0b2c278e02141167e73e8373f2008f5aa98f6233b0937716f96",
+      "body_hash": "7935069a0303eb9cca4673366611993ca625726d156a4d95d89a3b4e2cd17f44",
+      "grounding_hash": "bb8d59ac137cf05208e3c6556e2870bcc778d730018124645df19982c2e317b0",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/prob_hyperconnected_gerbe_scars_beyond_0_truncated_witnesses.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 3.1: Across an unsplit hyperconnected geometric morphism p : E_aux -> E_0 (such as the groupoid inflation B(Z/4Z) -> B(Z/2Z) where p^* is full, faithful, and subobject-surjective so every 0-truncated degree-1 witness torsor scar in ker(p^* : H^1(E_0, G) -> H^1(E_aux, p^* G)) vanishes), calibrate the residual degree-2 Giraud 1-gerbe scar kernel ker(p^* : H^2_gerbe(E_0, L) -> H^2_gerbe(E_aux, p^* L)) banded by a local abelian sheaf L. In particular, characterize when the central extension class 0 -> Z/2Z -> Z/4Z -> Z/2Z -> 0 forces a non-trivial 1-gerbe scar invisible to both 1-conservative and 2-conservative 0-truncated probes.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 3.1: Chapter 3 Closing Ledger \u2014 Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split",
+      "chapter": "ch03",
+      "section": "3.4",
+      "seq_order": 380,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "33cd31c93fa3d92a75270989d969ceb0516f5c80d6c4b3bda5e85aec07c9611f",
+      "body_hash": "54932a6c46e24cd48555b8a82963ca40e868567d5a5e225601441e2a90bf1083",
+      "grounding_hash": "ca57612b0a720e39818873392e9283a960294df965a855f95ea1b3b167303a60",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch03/tab_ch03_conservativity_beth_and_choice_scars_ledger.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -1499,8 +1903,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1528,8 +1932,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1586,8 +1990,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -1600,7 +2004,7 @@
       "kind": "pub_target",
       "is_core": false,
       "cohort": "Publication Sink",
-      "title": "Publication Sink: Standalone Chapter 1 & Chapter 2 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1, Chapter 2, & Chapter 3 Course Pack PDFs",
       "chapter": "ch00",
       "section": "PUB.5",
       "seq_order": 905,
@@ -1612,7 +2016,7 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "b5efb90c462880dc58a89f2a37ddee8b96c0078304a4dadbe2cd845e71d2536c",
+      "spec_hash": "db862a1e92e53e514b156a6a23cfb3d68772dc03376b0a94c4f8ec66b751dd95",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "taint_status": "CLEAN",
@@ -2141,6 +2545,150 @@
       "metadata": {}
     },
     {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "dst": "pub:pdf:course-packs",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "sym:witness-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -2185,6 +2733,24 @@
     {
       "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
       "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:def:inverse-image-conservativity-ladder",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -2352,6 +2918,12 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -2406,6 +2978,48 @@
     },
     {
       "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -2682,6 +3296,12 @@
     },
     {
       "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "dst": "pub:pdf:claims-ledger",
       "fiber": "logical_dep",
       "metadata": {}
@@ -2795,6 +3415,12 @@
       "metadata": {}
     },
     {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
       "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
       "fiber": "logical_dep",
@@ -2803,6 +3429,132 @@
     {
       "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
       "dst": "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "pub:gh:issues-board",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -2873,6 +3625,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch03-surjection-connected-conservativity",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch04-lax-comma-comonadic-scars",
       "dst": "plan:ch05-degree2-baer-borromean",
       "fiber": "logical_dep",
@@ -2881,6 +3639,12 @@
     {
       "src": "plan:ch04-lax-comma-comonadic-scars",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch04-lax-comma-comonadic-scars",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -3023,6 +3787,30 @@
       "metadata": {}
     },
     {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:def:inverse-image-conservativity-ladder",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch01:def:upper-set-residuum-quantale",
       "fiber": "logical_dep",
@@ -3037,6 +3825,12 @@
     {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch02:def:two-cover-overlap-cocycle-and-coboundary",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch03:def:inverse-image-conservativity-ladder",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -3329,6 +4123,14 @@
       }
     },
     {
+      "src": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+      }
+    },
+    {
       "src": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
       "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
       "fiber": "notation",
@@ -3342,6 +4144,126 @@
       "fiber": "notation",
       "metadata": {
         "ref_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+      }
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+      }
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+      }
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:def:inverse-image-conservativity-ladder"
+      }
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:def:inverse-image-conservativity-ladder"
+      }
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+      }
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+      }
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:prop:group-free-permutation-frame-scar-s3"
+      }
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:prop:group-free-permutation-frame-scar-s3"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+      }
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+      }
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+      }
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+      }
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
       }
     },
     {
@@ -3406,6 +4328,86 @@
       "fiber": "notation",
       "metadata": {
         "macro_key": "medvedev"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "inv-img"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:def:inverse-image-conservativity-ladder",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "inv-img"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "scar-ker"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "frame-torsor"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "geom-surj"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "psh-arrow"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "psh-arrow"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "deck-aut"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "scar-ker"
+      }
+    },
+    {
+      "src": "sym:conservativity-scars",
+      "dst": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "deck-aut"
       }
     },
     {
@@ -3518,6 +4520,22 @@
       "fiber": "notation",
       "metadata": {
         "ref_id": "vol2:claim:kihara-ew-weihrauch-ltt-duality"
+      }
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:thm:anafunctor-vs-functorial-gc-splitting"
+      }
+    },
+    {
+      "src": "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:thm:anafunctor-vs-functorial-gc-splitting"
       }
     },
     {
@@ -4094,6 +5112,177 @@
         "locked_spec_hash": "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da",
         "scope_note": "Front-door summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
       }
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "28f9fe5523c51860c6f071022d442193177636f43de29c90a7c4ca58095b162f",
+        "scope_note": "Roadmap summary of Chapter 3 literature grounding"
+      }
+    },
+    {
+      "src": "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "28f9fe5523c51860c6f071022d442193177636f43de29c90a7c4ca58095b162f",
+        "scope_note": "Table 3.1 row for Chapter 3 literature grounding"
+      }
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e",
+        "scope_note": "Roadmap summary of PullbackSystem and four-rung conservativity ladder"
+      }
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e",
+        "scope_note": "Table 3.1 row for inverse-image conservativity ladder definition"
+      }
+    },
+    {
+      "src": "ch03:def:inverse-image-conservativity-ladder",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e",
+        "scope_note": "Front-door summary of PullbackSystem and four-rung conservativity ladder"
+      }
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e50f98833af4f0b2c278e02141167e73e8373f2008f5aa98f6233b0937716f96",
+        "scope_note": "Roadmap summary of Open Problem 3.1"
+      }
+    },
+    {
+      "src": "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e50f98833af4f0b2c278e02141167e73e8373f2008f5aa98f6233b0937716f96",
+        "scope_note": "Table 3.1 row for Open Problem 3.1"
+      }
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c",
+        "scope_note": "Roadmap summary of S_3 non-torsor cover and principal frame torsor scar"
+      }
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c",
+        "scope_note": "Table 3.1 row for S_3 non-torsor cover and frame torsor scar"
+      }
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c",
+        "scope_note": "Front-door summary of S_3 non-torsor cover and principal frame torsor scar"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5",
+        "scope_note": "Roadmap summary of four-rung conservativity and hyperconnected separation"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5",
+        "scope_note": "Table 3.1 row for four-rung conservativity and hyperconnected separation"
+      }
+    },
+    {
+      "src": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5",
+        "scope_note": "Front-door summary of four-rung conservativity and hyperconnected separation"
+      }
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52",
+        "scope_note": "Roadmap summary of relative Beth obstruction and Diaconescu choice split"
+      }
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52",
+        "scope_note": "Table 3.1 row for relative Beth obstruction and Diaconescu choice split"
+      }
+    },
+    {
+      "src": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52",
+        "scope_note": "Front-door summary of relative Beth obstruction and Diaconescu choice split"
+      }
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5",
+        "scope_note": "Roadmap summary of split vs. unsplit etale cut-elimination scars"
+      }
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5",
+        "scope_note": "Table 3.1 row for split vs. unsplit etale cut-elimination scars"
+      }
+    },
+    {
+      "src": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5",
+        "scope_note": "Front-door summary of split vs. unsplit etale cut-elimination scars"
+      }
     }
   ],
   "work_items": [
@@ -4206,18 +5395,31 @@
       "milestone_num": 3,
       "slice_code": "Ch. 3",
       "target_modules": [
-        "HomotopyCRM.Vol3.ConnectedConservativity"
+        "HomotopyCRM.Vol3.SurjectionConnectedConservativity",
+        "HomotopyCRM.Vol3.SplitVsUnsplitCutScars",
+        "HomotopyCRM.Vol3.RelativeBethAndChoiceScars"
       ],
       "deliverable_nodes": [
-        "ch03:thm:pi2-glued-join-vs-etale-giraud-descent"
+        "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+        "sym:conservativity-scars",
+        "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+        "ch03:def:inverse-image-conservativity-ladder",
+        "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+        "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+        "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+        "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
       ],
       "guardrails": [
-        "nonopen_pi2_joins_vs_etale_giraud"
+        "nonopen_pi2_joins_vs_etale_giraud",
+        "nom_not_iac"
       ],
-      "summary": "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent.",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 1
+      "summary": "North Stars I & V (Part II / Ch. 3, \u00a7\u00a73.1-3.4): four-rung conservativity ladder separating connected, hyperconnected unsplit, and torsor-scarred pullbacks; split vs. unsplit etale cut-elimination H^1 scars and principal S_3 frame torsors; relative Beth obstruction and external-vs.-internal Diaconescu choice split; literature grounding, Open Problem 3.1, and Course Pack #3 ledger.",
+      "status": "VERIFIED",
+      "verified_deliverables": 11,
+      "total_deliverables": 11
     },
     {
       "id": "plan:ch04-lax-comma-comonadic-scars",
@@ -4236,7 +5438,7 @@
         "lax_comma_comonadic_vs_symmetric_pullback"
       ],
       "summary": "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks.",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -4357,8 +5559,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "a31315eeb832bb1950884c51a6ac0a55066ed551f6f3fb33ad3dc1ea6a920442",
-      "pub_status": "CLEAN",
+      "cone_hash": "025634760115d7e44cdf9423e30b4c196750628fffb687b5822803bc2320b94f",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -4366,8 +5568,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "86578f3fb534492fd5685e839624fa586c8f18f25615cbcdc4bd818df19d3da2",
-      "pub_status": "CLEAN",
+      "cone_hash": "8b35bbe929f2c7e82c8748ee4f3e0ca99fb231682837e5e11670615ce1844a56",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -4386,7 +5588,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "4bf3ad928e9b2ad9568cc1bfc71e8652559383f9646b7650c4a6558e00ae8927",
+      "cone_hash": "e3ee341bb8bfbef75113a001c148eb8a434995cd99f75bc7ca3e38b755c20b70",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -4397,22 +5599,23 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "1dc848593092a31266e9ee0eddd89228fc21ea91923639eaffa458a7f060ded7",
-      "pub_status": "CLEAN",
+      "cone_hash": "547831fc84f637e4dda54e3da28dcea9873d341ed385aa41af503b8c756e496d",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
     },
     {
       "id": "pub:pdf:course-packs",
-      "title": "Publication Sink: Standalone Chapter 1 & Chapter 2 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1, Chapter 2, & Chapter 3 Course Pack PDFs",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "628f72995a8d49353e221519967fe45f6aa6ea60aa45dfcb3b920ef03d784cd6",
+      "cone_hash": "337bcfb03f2e26486752ff5bce4bd80f77fb2b351b3e8859b64bb94c26d48f97",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
-        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
+        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+        "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf"
       ]
     },
     {
@@ -4420,7 +5623,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "a61fbfebb9d02303a58cafe518ab06c9d1fcb98ffee2835469bfeaae68397913",
+      "cone_hash": "3dbd15595c0e5987f106a739239c19c548b497b1e9f1ee1bed261f81a99da93e",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -4429,7 +5632,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "9212c870872519e3663a8911bc7c82c8831d708e7b342d752ea70904714311e7",
+      "cone_hash": "6e8a292e5d7fadeabe094c94b7e4f5e27d79f5b703b259a712a64c5baf5c8f9a",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -5319,6 +6522,366 @@
       "decl": "HomotopyCRM.Vol3.weihrauch_lpo_nonidempotent",
       "node_id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
       "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.AuxIso",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.BaseIso",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.HasTorsorScar",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Is1Conservative",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Is2Conservative",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.IsHyperconnected",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.PullbackSystem",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.is2Conservative_no_torsor_scar",
+      "node_id": "ch03:def:inverse-image-conservativity-ladder",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Frame3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.OrdPair3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Perm3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.actFrame3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.actOrdPair3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.frameToOrdPair3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.idFrame3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ordPairToFrame3",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3Act",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3Inv",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3Mul",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.permOfPair",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited",
+      "node_id": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowCarrier",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowMap",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowSub",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2Act",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2Hom",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2Sub",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z4Act",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z4Hom",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z4Sub",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.arrowConstPullback",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.forgetZ2Pullback",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.four_rung_conservativity_and_hyperconnected_separation",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.four_rung_conservativity_inhabited",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z4Add",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z4Mod2",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z4ToZ2Pullback",
+      "node_id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowEpi",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowHom",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowOmega3",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ArrowPSh",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.HasArrowSection",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.StrictSockOrder",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diaconescuArrowEpi",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diaconescuBase",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diaconescuTot",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.finiteStageSection",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ord01M021",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ord01M022",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ord01M121",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ord10M022",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.swap01M022",
+      "node_id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.EquivIso",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.EquivMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ExpEquivMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.GrpAction",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SimpleGrp",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SliceEquivMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.SliceIso",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.boolGrp",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.currySliceMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.pullSliceMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.retractSliceIso",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.retractSliceMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.uncurrySliceMap",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2SwapAct",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2TrivUnit",
+      "node_id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+      "kind": "lean_decl"
     }
   ],
   "symbols": [
@@ -5341,10 +6904,34 @@
       "description": "Shulman's 2-Chu-Dialectica category of witness-challenge pairings"
     },
     {
+      "macro_key": "deck-aut",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{\\mathrm{Aut}_{\\mathcal{E}_0}}",
+      "description": "Base deck automorphism group acting on implicit witness fibers"
+    },
+    {
       "macro_key": "ext-t0",
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{\\mathrm{Ext}(T_0)}",
       "description": "Lattice of admissible oracle/theory extensions of T_0"
+    },
+    {
+      "macro_key": "frame-torsor",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{\\mathrm{Fr}_n}",
+      "description": "Principal S_n frame torsor of orderings on an n-element cover"
+    },
+    {
+      "macro_key": "geom-surj",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{\\twoheadrightarrow_{\\mathrm{geom}}}",
+      "description": "1-conservative geometric surjection of toposes or witness sites"
+    },
+    {
+      "macro_key": "inv-img",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{p^*}",
+      "description": "Inverse-image pullback functor along a geometric morphism p"
     },
     {
       "macro_key": "medvedev",
@@ -5359,6 +6946,12 @@
       "description": "Cech two-cover overlap transition 1-cocycle on S_1 intersect S_2"
     },
     {
+      "macro_key": "psh-arrow",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{\\mathbf{PSh}(0 \\to 1)}",
+      "description": "Presheaf topos over the walking arrow (0 -> 1)"
+    },
+    {
       "macro_key": "pt-t0",
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{\\mathbf{PT}_{T_0}}",
@@ -5369,6 +6962,12 @@
       "node_id": "sym:witness-quantale",
       "latex": "\\ensuremath{\\mathcal{R}_{T_0}}",
       "description": "Non-principal 2-CRM upper-set residuum"
+    },
+    {
+      "macro_key": "scar-ker",
+      "node_id": "sym:conservativity-scars",
+      "latex": "\\ensuremath{\\ker(p^*)}",
+      "description": "Cut-elimination ghost scar kernel (non-trivial torsor classes annihilated by p^*)"
     },
     {
       "macro_key": "smith-probe",
@@ -5472,9 +7071,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Part I Complete (Chapters 1\u20132): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles and gauge rigidity, 2-Chu-Dialectica pairings, Weihrauch-Medvedev tagging split, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
+      "description": "Volume III Part I & Chapter 3 (Part II Opening): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 564.9
+      "size_kb": 605.5
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -5482,7 +7081,7 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 323.1
+      "size_kb": 329.0
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
@@ -5499,6 +7098,14 @@
       "description": "Chapter 2 (\u00a7\u00a72.1\u20132.4) curriculum-cone extract terminating at Table 2.1 (Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Ledger).",
       "available": true,
       "size_kb": 470.7
+    },
+    {
+      "filename": "course_pack_ch03_conservativity_and_choice_scars.pdf",
+      "href": "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
+      "label": "Standalone Ch. 3 Course Pack",
+      "description": "Chapter 3 (\u00a7\u00a73.1\u20133.4) curriculum-cone extract terminating at Table 3.1 (Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split Ledger).",
+      "available": true,
+      "size_kb": 418.5
     }
   ],
   "kernel_tomography": {
@@ -5609,14 +7216,49 @@
         "id": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
         "choice_skolem_signatures": [],
         "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch03:def:inverse-image-conservativity-ladder",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch03:prop:group-free-permutation-frame-scar-s3",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 15
+    "audited_mathlib_nodes": 20
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 3,
+    "grid_count": 4,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -6471,6 +8113,301 @@
               },
               {
                 "defect": "MedvedevTaggedMassProblems",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch03_conservativity_and_choice_scars_grid",
+        "title": "Chapter 3 Calibration Grid #4: Surjective vs. Connected Conservativity, Split vs. Unsplit Cut Scars, & Beth/Diaconescu Choice Split",
+        "chapter": "ch03",
+        "file_path": "nodes/matrices/ch03_conservativity_and_choice_scars_grid.toml",
+        "grid_hash": "ebb61af4b66707361bbf11b1c9cd1e9ca2b44b320ad81f0d428a3b88f562a074",
+        "probes": [
+          {
+            "id": "Faithful1Conservative",
+            "label": "Faithful 1-Conservative Pullback (p^* faithful & subobject-reflecting)"
+          },
+          {
+            "id": "Full2Conservative",
+            "label": "Full & Faithful 2-Conservative Connected Pullback"
+          },
+          {
+            "id": "SubobjectHyperconnected",
+            "label": "Subobject-Surjective Hyperconnected Pullback"
+          },
+          {
+            "id": "BaseSectionSplit",
+            "label": "Admits Global Base Section (s splitting p)"
+          },
+          {
+            "id": "NonEmptyH1GhostScar",
+            "label": "Non-Empty Degree-1 H^1 Torsor / Ghost Scar (ker(p^*) != {*})"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "InternalDiaconescuChoice",
+            "k_ast": 1,
+            "label": "Internal Epimorphism-Splitting in PSh(0 -> 1) (Diaconescu Collapse)",
+            "sat": []
+          },
+          {
+            "id": "UnsplitEtaleTorsorSlice",
+            "k_ast": 2,
+            "label": "Unsplit Etale Slice B(Z/2Z)/U_swap ->> B(Z/2Z)",
+            "sat": [
+              "Faithful1Conservative",
+              "NonEmptyH1GhostScar"
+            ]
+          },
+          {
+            "id": "SplitEtaleSkolemSlice",
+            "k_ast": 1,
+            "label": "Split Etale Slice E_0/(1 + 1) ->> E_0",
+            "sat": [
+              "Faithful1Conservative",
+              "BaseSectionSplit"
+            ]
+          },
+          {
+            "id": "ConnectedArrowPullback",
+            "k_ast": 1,
+            "label": "Connected Constant-Presheaf Pullback Set -> PSh(0 -> 1)",
+            "sat": [
+              "Faithful1Conservative",
+              "Full2Conservative",
+              "BaseSectionSplit"
+            ]
+          },
+          {
+            "id": "HyperconnectedQuotientGroupoid",
+            "k_ast": 2,
+            "label": "Hyperconnected Inflation B(Z/2Z) -> B(Z/4Z)",
+            "sat": [
+              "Faithful1Conservative",
+              "Full2Conservative",
+              "SubobjectHyperconnected"
+            ]
+          },
+          {
+            "id": "IdentityBaseEquivalence",
+            "k_ast": 1,
+            "label": "Trivial Identity Equivalence id : E_0 -> E_0",
+            "sat": [
+              "Faithful1Conservative",
+              "Full2Conservative",
+              "SubobjectHyperconnected",
+              "BaseSectionSplit"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "SplitEtaleSkolemSlice",
+            "label": "Split Etale Slice E_0/(1 + 1) ->> E_0",
+            "minimal_cuts": 2,
+            "k_ast": 1,
+            "sg_exact": "2/1",
+            "sg_float": 2.0,
+            "cut_implications": [
+              "imp_1cons_to_2cons",
+              "imp_split_to_2cons"
+            ]
+          },
+          {
+            "touchstone_id": "ConnectedArrowPullback",
+            "label": "Connected Constant-Presheaf Pullback Set -> PSh(0 -> 1)",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_2cons_to_hyperconnected"
+            ]
+          },
+          {
+            "touchstone_id": "InternalDiaconescuChoice",
+            "label": "Internal Epimorphism-Splitting in PSh(0 -> 1) (Diaconescu Collapse)",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_ext_to_1cons"
+            ]
+          },
+          {
+            "touchstone_id": "HyperconnectedQuotientGroupoid",
+            "label": "Hyperconnected Inflation B(Z/2Z) -> B(Z/4Z)",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_hyperconnected_to_split"
+            ]
+          },
+          {
+            "touchstone_id": "UnsplitEtaleTorsorSlice",
+            "label": "Unsplit Etale Slice B(Z/2Z)/U_swap ->> B(Z/2Z)",
+            "minimal_cuts": 1,
+            "k_ast": 2,
+            "sg_exact": "1/2",
+            "sg_float": 0.5,
+            "cut_implications": [
+              "imp_1cons_to_2cons"
+            ]
+          },
+          {
+            "touchstone_id": "IdentityBaseEquivalence",
+            "label": "Trivial Identity Equivalence id : E_0 -> E_0",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_ext_to_1cons",
+            "premises": [],
+            "conclusion": "Faithful1Conservative",
+            "description": "Internal Diaconescu choice in PSh(0 -> 1) breaks 1-conservativity",
+            "core_K": [
+              "UnsplitEtaleTorsorSlice",
+              "SplitEtaleSkolemSlice",
+              "ConnectedArrowPullback",
+              "HyperconnectedQuotientGroupoid",
+              "IdentityBaseEquivalence"
+            ],
+            "defects_W": [
+              "InternalDiaconescuChoice"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "InternalDiaconescuChoice",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_1cons_to_2cons",
+            "premises": [
+              "Faithful1Conservative"
+            ],
+            "conclusion": "Full2Conservative",
+            "description": "Unsplit and split etale slices are 1-conservative without being full (2-conservative)",
+            "core_K": [
+              "ConnectedArrowPullback",
+              "HyperconnectedQuotientGroupoid",
+              "IdentityBaseEquivalence"
+            ],
+            "defects_W": [
+              "UnsplitEtaleTorsorSlice",
+              "SplitEtaleSkolemSlice"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "UnsplitEtaleTorsorSlice",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "SplitEtaleSkolemSlice",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_2cons_to_hyperconnected",
+            "premises": [
+              "Full2Conservative"
+            ],
+            "conclusion": "SubobjectHyperconnected",
+            "description": "Connected arrow pullback is 2-conservative yet non-hyperconnected (Empty -> Unit subpresheaf)",
+            "core_K": [
+              "HyperconnectedQuotientGroupoid",
+              "IdentityBaseEquivalence"
+            ],
+            "defects_W": [
+              "ConnectedArrowPullback"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative"
+            ],
+            "hyperedges": [
+              {
+                "defect": "ConnectedArrowPullback",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_hyperconnected_to_split",
+            "premises": [
+              "SubobjectHyperconnected"
+            ],
+            "conclusion": "BaseSectionSplit",
+            "description": "Hyperconnected inflation B(Z/2Z) -> B(Z/4Z) has zero H^1 torsor scars yet no groupoid section",
+            "core_K": [
+              "IdentityBaseEquivalence"
+            ],
+            "defects_W": [
+              "HyperconnectedQuotientGroupoid"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative",
+              "Full2Conservative"
+            ],
+            "hyperedges": [
+              {
+                "defect": "HyperconnectedQuotientGroupoid",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_split_to_2cons",
+            "premises": [
+              "BaseSectionSplit"
+            ],
+            "conclusion": "Full2Conservative",
+            "description": "Split etale slice admits a base section yet remains non-full on slice maps",
+            "core_K": [
+              "ConnectedArrowPullback",
+              "IdentityBaseEquivalence"
+            ],
+            "defects_W": [
+              "SplitEtaleSkolemSlice"
+            ],
+            "valid_candidate_probes": [
+              "Faithful1Conservative"
+            ],
+            "hyperedges": [
+              {
+                "defect": "SplitEtaleSkolemSlice",
                 "refuted_candidates": []
               }
             ],

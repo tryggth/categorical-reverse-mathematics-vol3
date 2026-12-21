@@ -19,7 +19,7 @@
     "source": "cr:source"
   },
   "@type": "sc:Dataset",
-  "citeAs": "James F. Walters (2026). Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography (v0.3.0-ch02). https://github.com/tryggth/categorical-reverse-mathematics-vol3",
+  "citeAs": "James F. Walters (2026). Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography (v0.4.0-ch03). https://github.com/tryggth/categorical-reverse-mathematics-vol3",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "creator": {
     "@type": "sc:Person",
@@ -31,47 +31,47 @@
     {
       "@id": "llms-txt",
       "@type": "cr:FileObject",
-      "contentSize": "6377",
+      "contentSize": "6605",
       "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt",
       "encodingFormat": "text/markdown",
       "name": "llms.txt",
-      "sha256": "62857c4e9c2fceaa701691029e4a4b322b7d55d9032e9b2dbb77cb9100268071"
+      "sha256": "6a779fe2c03f6aae3ca31b5cc528cba921d95e9866d8d02fce5f5ce22c532d30"
     },
     {
       "@id": "capsule-index",
       "@type": "cr:FileObject",
-      "contentSize": "11146",
+      "contentSize": "13536",
       "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
       "encodingFormat": "application/json",
       "name": "ai/CAPSULE_INDEX.json",
-      "sha256": "b83862f796125a69861e1d18b5048f69ea58a56d1ffed7b1daf7c828bfd3b719"
+      "sha256": "8043f26e35f2e05c604abb255d07f66504cec9014855e05ec290757d89fdf712"
     },
     {
       "@id": "claims-skeleton",
       "@type": "cr:FileObject",
-      "contentSize": "246126",
+      "contentSize": "315776",
       "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl",
       "encodingFormat": "application/x-ndjson",
       "name": "ai/claims.skeleton.jsonl",
-      "sha256": "31e62e32f56ade0de33ceff480f1627490999258feb3da97cc5272fdebc74f60"
+      "sha256": "ad7c3b2d8cdafb30ec1e9035229d7ebbf896a729d839c7d3cd3a4b5f15ef6e2f"
     },
     {
       "@id": "declarations-lean4",
       "@type": "cr:FileObject",
-      "contentSize": "83857",
+      "contentSize": "119448",
       "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl",
       "encodingFormat": "application/x-ndjson",
       "name": "ai/declarations.lean4.jsonl",
-      "sha256": "2e6829dd9fd98ea58f8a9ff0b410fc3424dbf3238c356382eab52d5772052ba4"
+      "sha256": "9d4c91468025a4f35490f5013988dae167c933a55bc048f421479458856b9c41"
     },
     {
       "@id": "touchstones-yoneda",
       "@type": "cr:FileObject",
-      "contentSize": "13024",
+      "contentSize": "17971",
       "contentUrl": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl",
       "encodingFormat": "application/x-ndjson",
       "name": "ai/touchstones.yoneda.jsonl",
-      "sha256": "27575b426c93fe1c7bb119c7f9ca47035a8476cf6b52aeeeaa2366d6288d6e77"
+      "sha256": "ea18c903deadd2081e611968d8315d12bb0e000823a6806f39baafc40aadc5a4"
     }
   ],
   "isPartOf": {
@@ -372,5 +372,5 @@
     }
   ],
   "url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
-  "version": "0.3.0-ch02"
+  "version": "0.4.0-ch03"
 }
