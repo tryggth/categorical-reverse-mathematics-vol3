@@ -57,6 +57,33 @@
       ]
     },
     {
+      "id": "ch01:def:pretopos-witness-bundle-and-truncation",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.ModelSite",
+        "HomotopyCRM.Vol3.TheoryPred",
+        "HomotopyCRM.Vol3.instCoeFunTheoryPred",
+        "HomotopyCRM.Vol3.instPreorderTheoryPred",
+        "HomotopyCRM.Vol3.WitnessBundle",
+        "HomotopyCRM.Vol3.WitnessBundle.Supp",
+        "HomotopyCRM.Vol3.WitnessBundle.mapSupp",
+        "HomotopyCRM.Vol3.CovariantTranslation",
+        "HomotopyCRM.Vol3.supportResiduum",
+        "HomotopyCRM.Vol3.witnessResiduum",
+        "HomotopyCRM.Vol3.bundleWitnessCat",
+        "HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum",
+        "HomotopyCRM.Vol3.witnessResiduum_comp_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:def:upper-set-residuum-quantale"
+      ],
+      "inhabitation_decls": []
+    },
+    {
       "id": "ch01:def:upper-set-residuum-quantale",
       "kind": "definition",
       "formal_pkg": "mathlib_vol3",
@@ -127,6 +154,61 @@
       ]
     },
     {
+      "id": "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.supportMinTheory",
+        "HomotopyCRM.Vol3.sockModel",
+        "HomotopyCRM.Vol3.Sock4Hom",
+        "HomotopyCRM.Vol3.sock4Site",
+        "HomotopyCRM.Vol3.leftBundle",
+        "HomotopyCRM.Vol3.rightBundle",
+        "HomotopyCRM.Vol3.truncRightBundle",
+        "HomotopyCRM.Vol3.sockPred",
+        "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy",
+        "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:pretopos-witness-bundle-and-truncation",
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+        "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.LocalOp",
+        "HomotopyCRM.Vol3.LocalOp.Le",
+        "HomotopyCRM.Vol3.LocalOp.inf",
+        "HomotopyCRM.Vol3.ForcesSeq",
+        "HomotopyCRM.Vol3.leastSeqOp",
+        "HomotopyCRM.Vol3.Omega5",
+        "HomotopyCRM.Vol3.instGeneralizedHeytingAlgebraOmega5",
+        "HomotopyCRM.Vol3.ForcesNegDisj5",
+        "HomotopyCRM.Vol3.j_transparency_principality_vs_nongeometric_schism",
+        "HomotopyCRM.Vol3.j_transparency_vs_nongeometric_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+        "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.j_transparency_vs_nongeometric_inhabited"
+      ]
+    },
+    {
       "id": "ch01:thm:principality-iff-meet-closure-and-three-antichain",
       "kind": "theorem",
       "formal_pkg": "mathlib_vol3",
@@ -157,6 +239,34 @@
       ],
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.principality_and_three_antichain_inhabited"
+      ]
+    },
+    {
+      "id": "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.quantaleImpl",
+        "HomotopyCRM.Vol3.emptyUpper",
+        "HomotopyCRM.Vol3.UpperSet.TruthLe",
+        "HomotopyCRM.Vol3.Chain2",
+        "HomotopyCRM.Vol3.instSemilatticeSupChain2",
+        "HomotopyCRM.Vol3.instOrderBotChain2",
+        "HomotopyCRM.Vol3.Disc2",
+        "HomotopyCRM.Vol3.instPreorderDisc2",
+        "HomotopyCRM.Vol3.quantale_heyting_adjunction",
+        "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
+        "HomotopyCRM.Vol3.upperset_nonboolean_sharpness",
+        "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:upper-set-residuum-quantale",
+        "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
       ]
     }
   ]

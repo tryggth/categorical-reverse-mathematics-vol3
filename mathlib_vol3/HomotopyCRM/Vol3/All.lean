@@ -1,3 +1,5 @@
 import HomotopyCRM.Vol3.BoundarySharpness
+import HomotopyCRM.Vol3.QuantaleResiduationAndTransparency
 import HomotopyCRM.Vol3.RobustCutRankTouchstone
 import HomotopyCRM.Vol3.UpperSetQuantale
+import HomotopyCRM.Vol3.WitnessTruncationBridge
