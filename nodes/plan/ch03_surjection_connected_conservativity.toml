@@ -13,10 +13,26 @@ stratum = "none"
 milestone = "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity"
 milestone_num = 3
 slice_code = "Ch. 3"
-target_modules = ["HomotopyCRM.Vol3.ConnectedConservativity"]
-deliverable_nodes = ["ch03:thm:pi2-glued-join-vs-etale-giraud-descent"]
-guardrails = ["nonopen_pi2_joins_vs_etale_giraud"]
-summary = "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent."
+target_modules = [
+  "HomotopyCRM.Vol3.SurjectionConnectedConservativity",
+  "HomotopyCRM.Vol3.SplitVsUnsplitCutScars",
+  "HomotopyCRM.Vol3.RelativeBethAndChoiceScars"
+]
+deliverable_nodes = [
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+  "sym:conservativity-scars",
+  "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+  "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+  "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses",
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
+]
+guardrails = ["nonopen_pi2_joins_vs_etale_giraud", "nom_not_iac"]
+summary = "North Stars I & V (Part II / Ch. 3, §§3.1-3.4): four-rung conservativity ladder separating connected, hyperconnected unsplit, and torsor-scarred pullbacks; split vs. unsplit etale cut-elimination H^1 scars and principal S_3 frame torsors; relative Beth obstruction and external-vs.-internal Diaconescu choice split; literature grounding, Open Problem 3.1, and Course Pack #3 ledger."
 
 [edges]
 logical_dep = ["plan:ch02-overlap-cocycles-weihrauch"]

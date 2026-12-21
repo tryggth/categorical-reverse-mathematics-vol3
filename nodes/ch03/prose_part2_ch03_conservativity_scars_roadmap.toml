@@ -1,0 +1,84 @@
+id = "ch03:prose:part2-ch03-conservativity-scars-roadmap"
+kind = "prose_block"
+title = "Part II Opening & Chapter 3 Roadmap: Surjective vs. Connected Conservativity and Cut-Elimination Scars"
+chapter = "ch03"
+section = "3.1"
+seq_order = 308
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["makkai_reyes1977", "pitts1983_amalgamation_beth", "barr1974_toposes", "diaconescu1975_choice", "johnstone2002"]
+
+[body]
+index_entries = [
+  "Conservativity ladder!Chapter 3 roadmap",
+  "Hilbert's 24th Problem!variant aids and ghost scars"
+]
+tex = """
+Chapter~3 opens \\textbf{Part~II} (\\emph{Conservative Surjections and the Ghost Scars of Cut-Elimination}) under \\textbf{North Stars~I and~V}. Hilbert's unpublished 24th Problem asks ``what variant conditions and aids have been used'' when comparing two proofs of a common conclusion; in categorical reverse mathematics, that question becomes the exact gap between a $1$-conservative geometric surjection {{sym:geom-surj}} and a $2$-conservative connected pullback {{sym:inv-img}}~\\cite{makkai_reyes1977,johnstone2002}. Building on the pinned Volume~II anafunctor-splitting contract ({{ref:vol2:thm:anafunctor-vs-functorial-gc-splitting}}) and Chapter~2's overlap-cocycle obstruction ({{ref:ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction}}), three constructive, zero-axiom Lean~4 modules develop Chapter~3:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\emph{Four-rung conservativity ladder (\\S 3.1):} Definition~{{ref:ch03:def:inverse-image-conservativity-ladder}} axiomatizes a pointwise-equational \\texttt{PullbackSystem} separating $1$-conservative, $2$-conservative, hyperconnected, and torsor-scarred pullbacks, proving that $2$-conservativity annihilates degree-$1$ torsor scars {{sym:scar-ker}}. Theorem~{{ref:ch03:thm:four-rung-conservativity-and-hyperconnected-separation}} strictly separates all four rungs via {{sym:psh-arrow}}, the unsplit hyperconnected inflation $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\to \\mathbf{B}(\\mathbb{Z}/4\\mathbb{Z})$, and the forgetful cover $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\to \\mathbf{Set}$.
+  \\item \\emph{Split vs.\\ unsplit cut-elimination scars and frame torsors (\\S 3.2):} Theorem~{{ref:ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}} proves that split \\'etale covers efface $H^1$ scars while unsplit cut-elimination forces a permanent exponential $1$-cocycle discrepancy. Proposition~{{ref:ch03:prop:group-free-permutation-frame-scar-s3}} exhibits a non-torsor $S_3$ cover whose principal frame torsor {{sym:frame-torsor}} splits over ordered pairs.
+  \\item \\emph{Relative Beth obstruction and Diaconescu choice split (\\S 3.3--3.4):} Theorem~{{ref:ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split}} separates rigid $\\Sigma_0$-definable sock orders from deck-permuted {{sym:deck-aut}} fibers on $\\mathcal{M}_{0,2,2}$ and contrasts external $1$-conservative point-cover choice~\\cite{barr1974_toposes} with internal Diaconescu collapse on {{sym:psh-arrow}}~\\cite{diaconescu1975_choice}. Claim~{{ref:ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth}} anchors the literature~\\cite{pitts1983_amalgamation_beth}, and \\S 3.4 poses Open Problem~3.1 ({{ref:ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses}}) alongside Table~3.1.
+\\end{enumerate}
+"""
+
+[edges]
+logical_dep = [
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+  "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
+]
+lean_dep = []
+curriculum = ["vol2:thm:anafunctor-vs-functorial-gc-splitting"]
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:def:inverse-image-conservativity-ladder"
+locked_spec_hash = "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e"
+scope_note = "Roadmap summary of PullbackSystem and four-rung conservativity ladder"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+locked_spec_hash = "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5"
+scope_note = "Roadmap summary of four-rung conservativity and hyperconnected separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+locked_spec_hash = "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5"
+scope_note = "Roadmap summary of split vs. unsplit etale cut-elimination scars"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prop:group-free-permutation-frame-scar-s3"
+locked_spec_hash = "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c"
+scope_note = "Roadmap summary of S_3 non-torsor cover and principal frame torsor scar"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+locked_spec_hash = "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52"
+scope_note = "Roadmap summary of relative Beth obstruction and Diaconescu choice split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+locked_spec_hash = "28f9fe5523c51860c6f071022d442193177636f43de29c90a7c4ca58095b162f"
+scope_note = "Roadmap summary of Chapter 3 literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+locked_spec_hash = "e50f98833af4f0b2c278e02141167e73e8373f2008f5aa98f6233b0937716f96"
+scope_note = "Roadmap summary of Open Problem 3.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+purpose = "Chapter 3 roadmap locked to §3.1 four-rung conservativity separation spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+purpose = "Chapter 3 roadmap locked to §3.3 relative Beth and Diaconescu choice split spec hash"

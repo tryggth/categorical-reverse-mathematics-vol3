@@ -1,0 +1,52 @@
+id = "vol2:thm:anafunctor-vs-functorial-gc-splitting"
+kind = "vol2_external"
+title = "Choiceless Saturated Anafunctoriality vs. Functorial Global Choice Splitting (Volume II)"
+chapter = "ch03"
+section = "3.1"
+seq_order = 300
+axis = "two_crm"
+grounding_tier = "pinned_vol2"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["makkai1996", "felgner1971"]
+
+[spec]
+vol2_root = "../categorical-reverse-mathematics-vol2"
+vol2_node_id = "ch03:thm:anafunctor-vs-functorial-gc-splitting"
+vol2_node_path = "nodes/ch03/thm_anafunctor_vs_functorial_gc_splitting.toml"
+vol2_spec_hash = "a455dc71539bdb710e644c5dff310a2ccf1ab9359539a6b9a497d50cad5e0cb0"
+vol2_lean_symbol = "HomotopyCRM.Vol2.anafunctor_vs_functorial_gc_splitting"
+vol2_pinned_head = "f014d4ef"
+vol2_concept_doi = "10.5281/zenodo.25460784"
+contract = """
+Pinned read-only Volume II theorem establishing that over any equipollence groupoid projection skel : S -> C surjective up to internal equivalences Eqv s1 s2, (1) Makkai's relational anafunctor inverse span R(c, s) := (skel s = c) is unconditionally total, equipollence-saturated, single-orbit fiber-transitive, and base-coherent with zero choice axioms; (2) functorial splitting (sec : C -> S with coherent transport eta : Eqv (sec (skel s)) s) is bi-definably equivalent to uniform fiberwise Global Choice; and (3) any two splittings differ by a unique vertical gauge torsor of fiberwise automorphisms.
+"""
+
+[body]
+index_entries = [
+  "Anafunctor!saturated inverse span (Vol. II pin)",
+  "Global Choice!functorial splitting (Vol. II pin)"
+]
+tex = """
+\\begin{definition}[Volume~II Contract: Anafunctoriality vs.\\ Functorial Global Choice Splitting]\\label{vol2:thm:anafunctor-vs-functorial-gc-splitting}%
+Pinned read-only to Volume~II (\\texttt{ch03:thm:anafunctor-vs-functorial-gc-splitting}, tag \\texttt{v1.0.2} / commit \\texttt{f014d4ef}, DOI \\texttt{10.5281/zenodo.25460784}, spec8 \\texttt{a455dc71})~\\cite{makkai1996,felgner1971}. Over any equipollence groupoid projection $\\mathrm{skel} : \\mathcal{S} \\to C$ surjective up to internal equivalences $\\mathrm{Eqv}(s_1, s_2)$: (1)~Makkai's relational anafunctor inverse span $R(c, s) := (\\mathrm{skel}(s) = c)$ is unconditionally total, saturated, single-orbit fiber-transitive, and base-coherent with zero choice axioms; (2)~a functorial splitting $(\\mathrm{sec}, \\eta)$ with coherent transport is bi-definably equivalent to uniform fiberwise Global Choice; and (3)~any two splittings differ by a unique vertical gauge torsor of fiberwise automorphisms in {{sym:deck-aut}}. This contract anchors Chapter~3's separation between unsplit conservative covers and globally split sections.
+\\end{definition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume II contract"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol2_contract"
+ref = "ch03:thm:anafunctor-vs-functorial-gc-splitting"
+locator = "nodes/ch03/thm_anafunctor_vs_functorial_gc_splitting.toml"
+purpose = "Pinned read-only Volume II contract calibrating choiceless anafunctoriality against functorial splitting and gauge torsors"

@@ -20,8 +20,10 @@ logical_dep = [
   "plan:ch01-pretopos-witness-pareto",
   "plan:ch02-overlap-cocycles-weihrauch",
   "plan:ch03-surjection-connected-conservativity",
+  "plan:ch04-lax-comma-comonadic-scars",
   "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
-  "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification"
+  "ch02:prob:extended-weihrauch-tripos-2chu-cocycle-classification",
+  "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
 ]
 lean_dep = []
 curriculum = []

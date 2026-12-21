@@ -1,0 +1,292 @@
+id = "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+kind = "theorem"
+title = "Split Étale Scar Effacement vs. Unsplit Cut-Elimination Exponential Currying Scars"
+chapter = "ch03"
+section = "3.2"
+seq_order = 330
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "breen2006_bitorsors", "makkai_reyes1977"]
+
+[spec]
+statement = "Over any group G (SimpleGrp) and G-actions (GrpAction G) with equivariant maps EquivMap and etale slice maps SliceEquivMap U X Y (avoiding funext via pointwise-equivariant exponential maps ExpEquivMap U X Y): (i) Split surjection scar effacement (W_-): if U admits a G-fixed global section u_0 (act g u_0 = u_0), retractSliceMap retracts every SliceEquivMap U X Y to EquivMap X Y (left-inverse to pullSliceMap), and retractSliceIso restricts every fiberwise SliceIso U U_1 U_2 to a base EquivIso U_1 U_2 (zero H^1 scars). (ii) Unsplit cut-elimination currying scar (W_+): for any inhabited u_wit : U.Carrier, pullSliceMap is pointwise faithful (1-conservative); currySliceMap and uncurrySliceMap form an exact pointwise bijection SliceEquivMap U X Y <-> ExpEquivMap U X Y; a cut-eliminated witness Phi factors through constant maps iff a direct scar-free EquivMap X Y realizes Phi; and on G = boolGrp, X = z2TrivUnit, Y = U = z2SwapAct, an exponential witness exists (Phi () u = u) yet no EquivMap z2TrivUnit z2SwapAct exists and every exponential witness obeys Phi () (!u) != Phi () u."
+owned_declarations = [
+  "HomotopyCRM.Vol3.SimpleGrp",
+  "HomotopyCRM.Vol3.GrpAction",
+  "HomotopyCRM.Vol3.EquivMap",
+  "HomotopyCRM.Vol3.EquivIso",
+  "HomotopyCRM.Vol3.SliceEquivMap",
+  "HomotopyCRM.Vol3.SliceIso",
+  "HomotopyCRM.Vol3.ExpEquivMap",
+  "HomotopyCRM.Vol3.retractSliceMap",
+  "HomotopyCRM.Vol3.retractSliceIso",
+  "HomotopyCRM.Vol3.pullSliceMap",
+  "HomotopyCRM.Vol3.currySliceMap",
+  "HomotopyCRM.Vol3.uncurrySliceMap",
+  "HomotopyCRM.Vol3.boolGrp",
+  "HomotopyCRM.Vol3.z2TrivUnit",
+  "HomotopyCRM.Vol3.z2SwapAct",
+  "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars",
+  "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.SimpleGrp",
+  "HomotopyCRM.Vol3.GrpAction",
+  "HomotopyCRM.Vol3.EquivMap",
+  "HomotopyCRM.Vol3.EquivIso",
+  "HomotopyCRM.Vol3.SliceEquivMap",
+  "HomotopyCRM.Vol3.SliceIso",
+  "HomotopyCRM.Vol3.ExpEquivMap",
+  "HomotopyCRM.Vol3.retractSliceMap",
+  "HomotopyCRM.Vol3.retractSliceIso",
+  "HomotopyCRM.Vol3.pullSliceMap",
+  "HomotopyCRM.Vol3.currySliceMap",
+  "HomotopyCRM.Vol3.uncurrySliceMap",
+  "HomotopyCRM.Vol3.boolGrp",
+  "HomotopyCRM.Vol3.z2TrivUnit",
+  "HomotopyCRM.Vol3.z2SwapAct",
+  "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars",
+  "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Lightweight group interface for equivariant étale slice models. -/
+structure SimpleGrp : Type 1 where
+  Carrier : Type
+  one : Carrier
+  mul : Carrier → Carrier → Carrier
+  inv : Carrier → Carrier
+  inv_one : inv one = one
+  mul_inv : ∀ g, mul g (inv g) = one
+  inv_mul : ∀ g, mul (inv g) g = one
+  inv_mul_rev : ∀ g h, inv (mul g h) = mul (inv h) (inv g)
+
+/-- Left `G`-action on a carrier type. -/
+structure GrpAction (G : SimpleGrp) : Type 1 where
+  Carrier : Type
+  act : G.Carrier → Carrier → Carrier
+  act_one : ∀ x, act G.one x = x
+  act_mul : ∀ g h x, act (G.mul g h) x = act g (act h x)
+
+/-- `G`-equivariant map `X → Y`. -/
+structure EquivMap {G : SimpleGrp} (X Y : GrpAction G) : Type where
+  fn : X.Carrier → Y.Carrier
+  equiv : ∀ g x, fn (X.act g x) = Y.act g (fn x)
+
+/-- `G`-equivariant isomorphism `X ≃_G Y`. -/
+structure EquivIso {G : SimpleGrp} (X Y : GrpAction G) : Type where
+  fwd : EquivMap X Y
+  inv : EquivMap Y X
+  left_inv : ∀ x, inv.fn (fwd.fn x) = x
+  right_inv : ∀ y, fwd.fn (inv.fn y) = y
+
+/-- Étale slice morphism `U × X → Y` (equivariant under diagonal action). -/
+structure SliceEquivMap {G : SimpleGrp} (U X Y : GrpAction G) : Type where
+  fn : U.Carrier × X.Carrier → Y.Carrier
+  equiv : ∀ g u x, fn (U.act g u, X.act g x) = Y.act g (fn (u, x))
+
+/-- Fiberwise `G`-equivariant slice isomorphism `U × U₁ ≃_U U × U₂`. -/
+structure SliceIso {G : SimpleGrp} (U U₁ U₂ : GrpAction G) : Type where
+  fwd : SliceEquivMap U U₁ U₂
+  inv : SliceEquivMap U U₂ U₁
+  left_inv : ∀ u x, inv.fn (u, fwd.fn (u, x)) = x
+  right_inv : ∀ u y, fwd.fn (u, inv.fn (u, y)) = y
+
+/-- Pointwise-equivariant exponential witness `X → Y^U` avoiding `funext`. -/
+structure ExpEquivMap {G : SimpleGrp} (U X Y : GrpAction G) : Type where
+  fn : X.Carrier → U.Carrier → Y.Carrier
+  equiv : ∀ g x u, fn (X.act g x) u = Y.act g (fn x (U.act (G.inv g) u))
+
+/-- Retract a slice morphism along a `G`-fixed global point `u₀`. -/
+def retractSliceMap {G : SimpleGrp} {U X Y : GrpAction G}
+    (u₀ : U.Carrier) (hFix : ∀ g, U.act g u₀ = u₀)
+    (f : SliceEquivMap U X Y) : EquivMap X Y where
+  fn x := f.fn (u₀, x)
+  equiv g x := by
+    have h := f.equiv g u₀ x
+    rw [hFix g] at h
+    exact h
+
+/-- Retract a fiberwise slice isomorphism along a `G`-fixed global point `u₀`. -/
+def retractSliceIso {G : SimpleGrp} {U U₁ U₂ : GrpAction G}
+    (u₀ : U.Carrier) (hFix : ∀ g, U.act g u₀ = u₀)
+    (e : SliceIso U U₁ U₂) : EquivIso U₁ U₂ where
+  fwd := retractSliceMap u₀ hFix e.fwd
+  inv := retractSliceMap u₀ hFix e.inv
+  left_inv x := e.left_inv u₀ x
+  right_inv y := e.right_inv u₀ y
+
+/-- Pull back a base equivariant map to the étale slice over `U`. -/
+def pullSliceMap {G : SimpleGrp} (U : GrpAction G) {X Y : GrpAction G}
+    (f : EquivMap X Y) : SliceEquivMap U X Y where
+  fn p := f.fn p.2
+  equiv g _ x := f.equiv g x
+
+/-- Curry an étale slice map into an exponential cut-elimination witness `X → Y^U`. -/
+def currySliceMap {G : SimpleGrp} {U X Y : GrpAction G}
+    (f : SliceEquivMap U X Y) : ExpEquivMap U X Y where
+  fn x u := f.fn (u, x)
+  equiv g x u := by
+    have h := f.equiv g (U.act (G.inv g) u) x
+    rw [← U.act_mul g (G.inv g) u, G.mul_inv g, U.act_one u] at h
+    exact h
+
+/-- Uncurry an exponential witness `X → Y^U` back to an étale slice map. -/
+def uncurrySliceMap {G : SimpleGrp} {U X Y : GrpAction G}
+    (Φ : ExpEquivMap U X Y) : SliceEquivMap U X Y where
+  fn p := Φ.fn p.2 p.1
+  equiv g u x := by
+    have h := Φ.equiv g x (U.act g u)
+    rw [← U.act_mul (G.inv g) g u, G.inv_mul g, U.act_one u] at h
+    exact h
+
+/-- Concrete cyclic group `Z/2Z` on `Bool`. -/
+def boolGrp : SimpleGrp where
+  Carrier := Bool
+  one := false
+  mul := Bool.xor
+  inv := id
+  inv_one := rfl
+  mul_inv g := by cases g <;> rfl
+  inv_mul g := by cases g <;> rfl
+  inv_mul_rev g h := by cases g <;> cases h <;> rfl
+
+/-- Trivial `Z/2Z`-action on `Unit`. -/
+def z2TrivUnit : GrpAction boolGrp where
+  Carrier := Unit
+  act _ _ := ()
+  act_one _ := rfl
+  act_mul _ _ _ := rfl
+
+/-- Free swap `Z/2Z`-action on `Bool`. -/
+def z2SwapAct : GrpAction boolGrp where
+  Carrier := Bool
+  act := Bool.xor
+  act_one x := by cases x <;> rfl
+  act_mul g h x := by cases g <;> cases h <;> cases x <;> rfl
+
+/-- Split scar effacement (`W_-`) vs. unsplit cut-elimination currying scar (`W_+`). -/
+theorem split_vs_unsplit_etale_cut_elimination_scars :
+    (∀ (G : SimpleGrp) (U X Y : GrpAction G) (u₀ : U.Carrier) (hFix : ∀ g, U.act g u₀ = u₀),
+      (∀ f : EquivMap X Y, ∀ x, (retractSliceMap u₀ hFix (pullSliceMap U f)).fn x = f.fn x) ∧
+      (∀ U₁ U₂ : GrpAction G, SliceIso U U₁ U₂ → Nonempty (EquivIso U₁ U₂))) ∧
+    (∀ (G : SimpleGrp) (U X Y : GrpAction G),
+      (U.Carrier → ∀ f g : EquivMap X Y,
+        (∀ u x, (pullSliceMap U f).fn (u, x) = (pullSliceMap U g).fn (u, x)) →
+        ∀ x, f.fn x = g.fn x) ∧
+      (∀ f : SliceEquivMap U X Y, ∀ u x,
+        (uncurrySliceMap (currySliceMap f)).fn (u, x) = f.fn (u, x)) ∧
+      (∀ Φ : ExpEquivMap U X Y, ∀ x u,
+        (currySliceMap (uncurrySliceMap Φ)).fn x u = Φ.fn x u) ∧
+      (U.Carrier → ∀ (Φ : ExpEquivMap U X Y),
+        (∀ x u₁ u₂, Φ.fn x u₁ = Φ.fn x u₂) ↔
+        ∃ f : EquivMap X Y, ∀ x u, Φ.fn x u = f.fn x) ∧
+      (∀ (φ : U.Carrier → Y.Carrier) u,
+        Y.act G.one (φ (U.act (G.inv G.one) u)) = φ u) ∧
+      (∀ g h (φ : U.Carrier → Y.Carrier) u,
+        Y.act (G.mul g h) (φ (U.act (G.inv (G.mul g h)) u)) =
+        Y.act g (Y.act h (φ (U.act (G.inv h) (U.act (G.inv g) u)))))) ∧
+    (Nonempty (ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct) ∧
+      ¬ Nonempty (EquivMap z2TrivUnit z2SwapAct) ∧
+      ∀ (Φ : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct) (u : Bool),
+        Φ.fn () (!u) ≠ Φ.fn () u) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting the permanent `Z/2Z` cut-elimination cocycle scar. -/
+theorem split_vs_unsplit_cut_scars_inhabited :
+    (∃ Φ : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct, Φ.fn () true ≠ Φ.fn () false) ∧
+    ¬ Nonempty (EquivMap z2TrivUnit z2SwapAct) := by
+  have h := split_vs_unsplit_etale_cut_elimination_scars.2.2
+  rcases h.1 with ⟨Φ⟩
+  exact ⟨⟨Φ, h.2.2 Φ false⟩, h.2.1⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars' does not depend on any axioms -/\n#guard_msgs in\n#print axioms split_vs_unsplit_etale_cut_elimination_scars",
+  "/-- info: 'HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms split_vs_unsplit_cut_scars_inhabited"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_⟩
+  · intro G U X Y u₀ hFix
+    exact ⟨fun _ _ => rfl, fun _ _ e => ⟨retractSliceIso u₀ hFix e⟩⟩
+  · intro G U X Y
+    refine ⟨fun uWit _ _ hEq x => hEq uWit x, fun _ _ _ => rfl, fun _ _ _ => rfl,
+      fun uWit Φ => ⟨?_, ?_⟩, ?_, ?_⟩
+    · intro hConst
+      refine ⟨⟨fun x => Φ.fn x uWit, fun g x => ?_⟩, fun x u => hConst x u uWit⟩
+      have h := Φ.equiv g x uWit
+      rwa [hConst x (U.act (G.inv g) uWit) uWit] at h
+    · rintro ⟨f, hf⟩ x u₁ u₂
+      exact (hf x u₁).trans (hf x u₂).symm
+    · intro φ u
+      rw [G.inv_one, U.act_one u, Y.act_one]
+    · intro g h φ u
+      rw [G.inv_mul_rev g h, U.act_mul (G.inv h) (G.inv g) u, Y.act_mul g h]
+  · let Φid : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct :=
+      ⟨fun _ u => u, fun g _ u => by cases g <;> cases u <;> rfl⟩
+    have hNoMap : ¬ Nonempty (EquivMap z2TrivUnit z2SwapAct) := by
+      rintro ⟨f⟩
+      have h := f.equiv true ()
+      change f.fn () = Bool.xor true (f.fn ()) at h
+      cases hf : f.fn () <;> rw [hf] at h <;> exact Bool.noConfusion h
+    have hDiscrep : ∀ (Φ : ExpEquivMap z2SwapAct z2TrivUnit z2SwapAct) (u : Bool),
+        Φ.fn () (!u) ≠ Φ.fn () u := by
+      intro Φ u hEq
+      have h := Φ.equiv true () u
+      have hNot : Bool.xor true u = !u := by cases u <;> rfl
+      have hAct : Φ.fn () u = !(Φ.fn () (!u)) := by
+        change Φ.fn () u = Bool.xor true (Φ.fn () (Bool.xor true u)) at h
+        rw [hNot] at h
+        cases hv : Φ.fn () (!u) <;> rw [hv] at h <;> exact h
+      rw [hEq] at hAct
+      cases hv : Φ.fn () u <;> rw [hv] at hAct <;> exact Bool.noConfusion hAct
+    exact ⟨⟨Φid⟩, hNoMap, hDiscrep⟩
+"""
+index_entries = [
+  "Cut-elimination scars!split vs. unsplit",
+  "Exponential witness!currying 1-cocycle"
+]
+tex = """
+\\begin{theorem}[Split \\'Etale Scar Effacement vs.\\ Unsplit Cut-Elimination Scars]\\label{ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}%
+\\uses{ch03:def:inverse-image-conservativity-ladder,ch03:thm:four-rung-conservativity-and-hyperconnected-separation,vol2:thm:anafunctor-vs-functorial-gc-splitting}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{split\\_vs\\_unsplit\\_cut\\_scars\\_inhabited}) over any group $G$ (\\texttt{SimpleGrp}) and $G$-actions (\\texttt{GrpAction}\\,$G$), modeling exponential witnesses pointwise via \\texttt{ExpEquivMap} to avoid \\texttt{funext}~\\cite{johnstone2002,breen2006_bitorsors,makkai_reyes1977}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{Split surjection scar effacement ($W_-$):} If $U$ admits a $G$-fixed global section $u_0$, restricting at $u_0$ retracts every slice map $U \\times X \\to Y$ to a base equivariant map $X \\to Y$ (left-inverse to pullback) and collapses every fiberwise slice isomorphism $U \\times U_1 \\simeq_U U \\times U_2$ to a base isomorphism $U_1 \\simeq_G U_2$.
+  \\item \\emph{Unsplit cut-elimination currying scar ($W_+$):} Over any inhabited cover $u_{\\mathrm{wit}} \\in U$, pullback is pointwise faithful ($1$-conservative) and currying gives an exact bijection between slice maps $U \\times X \\to Y$ and exponential witnesses $\\Phi : X \\to Y^U$. A cut-eliminated witness $\\Phi$ factors through constant maps iff a direct scar-free map $X \\to Y$ realizes $\\Phi$. For $G = \\mathbb{Z}/2\\mathbb{Z}$, $X = 1$, and $Y = U = U_{\\mathrm{swap}}$, an exponential witness exists ($\\Phi((), u) = u$), yet no direct map $1 \\to U_{\\mathrm{swap}}$ exists and every witness $\\Phi$ carries the permanent $1$-cocycle discrepancy $\\Phi((), \\neg u) \\neq \\Phi((), u)$ in {{sym:scar-ker}}.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Categorical Equivalence", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.split_vs_unsplit_etale_cut_elimination_scars"
+purpose = "Zero-axiom split scar effacement vs. unsplit exponential currying 1-cocycle scar"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.split_vs_unsplit_cut_scars_inhabited"
+purpose = "AST Gate R2 witness inhabiting the permanent Z/2Z cut-elimination discrepancy"
+
+[edges]
+logical_dep = [
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting"
+]
+lean_dep = []
+curriculum = ["ch03:thm:four-rung-conservativity-and-hyperconnected-separation"]
+prose_paraphrase = []

@@ -1,9 +1,9 @@
 {
   "schema": "vol3.publication_lock.v1",
-  "updated_at_utc": "2026-12-21T02:06:15.571830+00:00",
+  "updated_at_utc": "2026-12-21T02:54:02.808785+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
-  "lean_export_commit": "1b962110477f5c8d7f281070fadc8225c935f21e",
+  "lean_export_commit": "c29815bc7e1e821710bceed829ab0efd99f04b5e",
   "milestones": {
     "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains": 1,
     "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding": 2,
@@ -16,16 +16,6 @@
     "Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule)": 9
   },
   "issues": {
-    "plan:ch03-surjection-connected-conservativity": {
-      "number": 3,
-      "title": "[Ch. 3] Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/3",
-      "milestone": "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "plan:ch04-lax-comma-comonadic-scars": {
       "number": 4,
       "title": "[Ch. 4] Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars",
@@ -33,7 +23,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/4",
       "milestone": "Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars",
       "labels": [
-        "slice:planned"
+        "slice:active"
       ]
     },
     "plan:ch05-degree2-baer-borromean": {
@@ -106,12 +96,22 @@
         "horizon:open-problem"
       ]
     },
-    "plan:ch02-overlap-cocycles-weihrauch": {
-      "number": 2,
-      "title": "[Ch. 2] Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
+    "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses": {
+      "number": 12,
+      "title": "[Open Problem] Open Problem 3.1: Degree-2 Giraud 1-Gerbe Scars Across Unsplit Hyperconnected Extensions",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/12",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "plan:ch03-surjection-connected-conservativity": {
+      "number": 3,
+      "title": "[Ch. 3] Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity",
       "state": "CLOSED",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/2",
-      "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/3",
+      "milestone": "Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity",
       "labels": [
         "slice:verified"
       ]
@@ -119,7 +119,7 @@
   },
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "a61fbfebb9d02303a58cafe518ab06c9d1fcb98ffee2835469bfeaae68397913",
+      "cone_hash": "3dbd15595c0e5987f106a739239c19c548b497b1e9f1ee1bed261f81a99da93e",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -127,10 +127,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "a31315eeb832bb1950884c51a6ac0a55066ed551f6f3fb33ad3dc1ea6a920442",
+      "cone_hash": "025634760115d7e44cdf9423e30b4c196750628fffb687b5822803bc2320b94f",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -141,10 +141,10 @@
         "llms.txt"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "9212c870872519e3663a8911bc7c82c8831d708e7b342d752ea70904714311e7",
+      "cone_hash": "6e8a292e5d7fadeabe094c94b7e4f5e27d79f5b703b259a712a64c5baf5c8f9a",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -152,10 +152,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "1dc848593092a31266e9ee0eddd89228fc21ea91923639eaffa458a7f060ded7",
+      "cone_hash": "547831fc84f637e4dda54e3da28dcea9873d341ed385aa41af503b8c756e496d",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -165,26 +165,29 @@
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "628f72995a8d49353e221519967fe45f6aa6ea60aa45dfcb3b920ef03d784cd6",
+      "cone_hash": "337bcfb03f2e26486752ff5bce4bd80f77fb2b351b3e8859b64bb94c26d48f97",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
         "build/tex/course_pack_ch01_witness_quantales_and_atg.pdf",
         "build/gh_pages/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
         "build/tex/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
-        "build/gh_pages/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
+        "build/gh_pages/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+        "build/tex/course_pack_ch03_conservativity_and_choice_scars.pdf",
+        "build/gh_pages/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf"
       ],
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
-        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf"
+        "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+        "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf"
       ],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "4bf3ad928e9b2ad9568cc1bfc71e8652559383f9646b7650c4a6558e00ae8927",
+      "cone_hash": "e3ee341bb8bfbef75113a001c148eb8a434995cd99f75bc7ca3e38b755c20b70",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -194,10 +197,10 @@
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "86578f3fb534492fd5685e839624fa586c8f18f25615cbcdc4bd818df19d3da2",
+      "cone_hash": "8b35bbe929f2c7e82c8748ee4f3e0ca99fb231682837e5e11670615ce1844a56",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -228,7 +231,7 @@
         "ai/touchstones.yoneda.jsonl",
         "ai/croissant.json"
       ],
-      "locked_at_utc": "2026-12-21T02:06:15.571830+00:00"
+      "locked_at_utc": "2026-12-21T02:54:02.808785+00:00"
     }
   }
 }

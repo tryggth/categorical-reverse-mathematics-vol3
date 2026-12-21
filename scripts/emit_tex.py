@@ -43,6 +43,12 @@ CHAPTER_HEADERS = {
         r"\chapterepigraph{Where local translations meet without a selector bit, the obstruction is a cocycle, the unwinding is a pairing, and the residuum refuses a minimum.}{Part~I Closing Leitmotiv}",
         "",
     ],
+    "ch03": [
+        r"\part*{Part II: Conservative Surjections and the Ghost Scars of Cut-Elimination}",
+        r"\chapter{Surjective vs.\ Connected Geometric Morphisms, Unsplit Cut-Elimination Scars, Frame Torsors, and the Beth--Diaconescu Choice Split}\label{ch:surjection-connected-conservativity}",
+        r"\chapterepigraph{A conservative surjection preserves truth across the cover while recording every unsplit witness as a cohomological scar.}{Part~II Opening Leitmotiv}",
+        "",
+    ],
 }
 
 SECTION_TITLES = {
@@ -77,6 +83,22 @@ SECTION_TITLES = {
     "2.4": (
         r"Open Problem 2.1 and Chapter 2 Closing Ledger",
         "sec:ch02-open-problem-and-ledger",
+    ),
+    "3.1": (
+        r"The Four-Rung Conservativity Ladder and Hyperconnected Separation",
+        "sec:ch03-conservativity-ladder",
+    ),
+    "3.2": (
+        r"Split vs.\ Unsplit \texorpdfstring{\'Etale}{Etale} Cut-Elimination Scars and Principal \texorpdfstring{$S_3$}{S\_3} Frame Torsors",
+        "sec:ch03-cut-scars-frame-torsors",
+    ),
+    "3.3": (
+        r"Relative Beth Obstruction, External-vs.-Internal Diaconescu Choice Split, and Literature Grounding",
+        "sec:ch03-beth-diaconescu-split",
+    ),
+    "3.4": (
+        r"Open Problem 3.1 and Chapter 3 Closing Ledger",
+        "sec:ch03-open-problem-and-ledger",
     ),
 }
 

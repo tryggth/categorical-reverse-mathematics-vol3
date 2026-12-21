@@ -25,7 +25,9 @@ logical_dep = [
   "ch01:prose:ch01-truncation-and-transparency-synthesis",
   "ch01:tab:ch01-complete-witness-quantale-atlas",
   "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
-  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+  "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
 ]
 lean_dep = []
 curriculum = []

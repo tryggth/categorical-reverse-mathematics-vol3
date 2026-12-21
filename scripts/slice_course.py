@@ -30,6 +30,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Chapter~2 Curriculum Cone (\S\S 2.1--2.4)",
         "extra_note": r" (standalone Chapter~2 \S\S 2.1--2.4 course pack)",
     },
+    "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger": {
+        "stem": "course_pack_ch03_conservativity_and_choice_scars",
+        "subtitle": r"Standalone Course Pack: Chapter~3 Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, \& Beth--Diaconescu Choice Split",
+        "chapter_title": r"Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, and Beth--Diaconescu Split (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch03-conservativity-choice-scars",
+        "section_title": r"Chapter~3 Curriculum Cone (\S\S 3.1--3.4)",
+        "extra_note": r" (standalone Chapter~3 \S\S 3.1--3.4 course pack)",
+    },
 }
 
 

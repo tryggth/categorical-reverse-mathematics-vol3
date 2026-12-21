@@ -1,0 +1,304 @@
+id = "ch03:prop:group-free-permutation-frame-scar-s3"
+kind = "proposition"
+title = "Non-Torsor S_3 Base Cover, Principal Frame Torsor Scar, and Ordered-Pair Étale Trivialization"
+chapter = "ch03"
+section = "3.2"
+seq_order = 340
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["breen2006_bitorsors", "kmrt1998_involutions", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness permutation_frame_scar_s3_inhabited) using the explicit 6-element symmetric group Perm3 acting on Fin 3: (a) the base cover U_3 = Fin 3 has no Perm3-fixed point and admits no surjection Fin 3 -> Perm3 (4-into-3 pigeonhole), hence is not a principal Perm3-torsor; (b) the 6-element bijective frame bundle Frame3 under post-composition actFrame3 is a free and transitive principal Perm3-torsor with zero base section; and (c) the 2-step ordered-pair etale cover OrdPair3 admits an explicit Perm3-equivariant bijection ordPairToFrame3 / frameToOrdPair3 with Frame3, trivializing the principal S_3 frame scar over OrdPair3."
+owned_declarations = [
+  "HomotopyCRM.Vol3.Perm3",
+  "HomotopyCRM.Vol3.perm3Act",
+  "HomotopyCRM.Vol3.permOfPair",
+  "HomotopyCRM.Vol3.perm3Mul",
+  "HomotopyCRM.Vol3.perm3Inv",
+  "HomotopyCRM.Vol3.Frame3",
+  "HomotopyCRM.Vol3.idFrame3",
+  "HomotopyCRM.Vol3.actFrame3",
+  "HomotopyCRM.Vol3.OrdPair3",
+  "HomotopyCRM.Vol3.actOrdPair3",
+  "HomotopyCRM.Vol3.ordPairToFrame3",
+  "HomotopyCRM.Vol3.frameToOrdPair3",
+  "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3",
+  "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.Perm3",
+  "HomotopyCRM.Vol3.perm3Act",
+  "HomotopyCRM.Vol3.permOfPair",
+  "HomotopyCRM.Vol3.perm3Mul",
+  "HomotopyCRM.Vol3.perm3Inv",
+  "HomotopyCRM.Vol3.Frame3",
+  "HomotopyCRM.Vol3.idFrame3",
+  "HomotopyCRM.Vol3.actFrame3",
+  "HomotopyCRM.Vol3.OrdPair3",
+  "HomotopyCRM.Vol3.actOrdPair3",
+  "HomotopyCRM.Vol3.ordPairToFrame3",
+  "HomotopyCRM.Vol3.frameToOrdPair3",
+  "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3",
+  "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Explicit 6-element symmetric group `S₃`. -/
+inductive Perm3 : Type where
+  | id | s01 | s12 | s02 | c012 | c021
+  deriving DecidableEq
+
+private abbrev s3f0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+private abbrev s3f1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+private abbrev s3f2 : Fin 3 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+
+/-- Natural permutation action of `Perm3` on `Fin 3`. -/
+def perm3Act (σ : Perm3) (i : Fin 3) : Fin 3 :=
+  match σ, i.val with
+  | .id, _ => i
+  | .s01, 0 => s3f1 | .s01, 1 => s3f0 | .s01, _ => s3f2
+  | .s12, 0 => s3f0 | .s12, 1 => s3f2 | .s12, _ => s3f1
+  | .s02, 0 => s3f2 | .s02, 1 => s3f1 | .s02, _ => s3f0
+  | .c012, 0 => s3f1 | .c012, 1 => s3f2 | .c012, _ => s3f0
+  | .c021, 0 => s3f2 | .c021, 1 => s3f0 | .c021, _ => s3f1
+
+/-- Unique `Perm3` element mapping `(0, 1)` to distinct `(i, j)`. -/
+def permOfPair (i j : Fin 3) : Perm3 :=
+  match i.val, j.val with
+  | 0, 1 => .id   | 0, 2 => .s12
+  | 1, 0 => .s01  | 1, 2 => .c012
+  | 2, 0 => .c021 | 2, 1 => .s02
+  | _, _ => .id
+
+/-- Group multiplication on `Perm3`. -/
+def perm3Mul (σ τ : Perm3) : Perm3 :=
+  permOfPair (perm3Act σ (perm3Act τ s3f0)) (perm3Act σ (perm3Act τ s3f1))
+
+/-- Group inverse on `Perm3`. -/
+def perm3Inv : Perm3 → Perm3
+  | .id => .id | .s01 => .s01 | .s12 => .s12
+  | .s02 => .s02 | .c012 => .c021 | .c021 => .c012
+
+/-- Frame bundle `Fr₃` of ordered triples of distinct elements of `Fin 3`. -/
+structure Frame3 : Type where
+  f0 : Fin 3
+  f1 : Fin 3
+  f2 : Fin 3
+  ne01 : f0 ≠ f1
+  ne02 : f0 ≠ f2
+  ne12 : f1 ≠ f2
+
+private theorem s3_fin3_eq (i : Fin 3) : i = s3f0 ∨ i = s3f1 ∨ i = s3f2 :=
+  match iv : i.val, i.isLt with
+  | 0, _ => Or.inl (Fin.ext iv)
+  | 1, _ => Or.inr (Or.inl (Fin.ext iv))
+  | 2, _ => Or.inr (Or.inr (Fin.ext iv))
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+
+private theorem perm3Act_inj (σ : Perm3) {a b : Fin 3}
+    (h : perm3Act σ a = perm3Act σ b) : a = b := by
+  have hv : (perm3Act σ a).val = (perm3Act σ b).val := congrArg Fin.val h
+  rcases s3_fin3_eq a with rfl | rfl | rfl <;>
+  rcases s3_fin3_eq b with rfl | rfl | rfl <;>
+  cases σ <;>
+  first
+  | rfl
+  | exact False.elim (Nat.noConfusion hv)
+  | exact False.elim (Nat.noConfusion (Nat.succ.inj hv))
+
+/-- Identity frame `(0, 1, 2)`. -/
+def idFrame3 : Frame3 :=
+  ⟨s3f0, s3f1, s3f2,
+   fun h => Nat.noConfusion (congrArg Fin.val h),
+   fun h => Nat.noConfusion (congrArg Fin.val h),
+   fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))⟩
+
+/-- Left `Perm3`-action on `Frame3` by post-composition. -/
+def actFrame3 (σ : Perm3) (fr : Frame3) : Frame3 :=
+  ⟨perm3Act σ fr.f0, perm3Act σ fr.f1, perm3Act σ fr.f2,
+   fun h => fr.ne01 (perm3Act_inj σ h),
+   fun h => fr.ne02 (perm3Act_inj σ h),
+   fun h => fr.ne12 (perm3Act_inj σ h)⟩
+
+/-- Ordered-pair 2-step étale cover `{(i, j) ∈ Fin 3 × Fin 3 | i ≠ j}`. -/
+structure OrdPair3 : Type where
+  i : Fin 3
+  j : Fin 3
+  ne : i ≠ j
+
+/-- Left `Perm3`-action on `OrdPair3`. -/
+def actOrdPair3 (σ : Perm3) (p : OrdPair3) : OrdPair3 :=
+  ⟨perm3Act σ p.i, perm3Act σ p.j, fun h => p.ne (perm3Act_inj σ h)⟩
+
+/-- Map an ordered pair `(i, j)` to the unique frame `(i, j, k)`. -/
+def ordPairToFrame3 (p : OrdPair3) : Frame3 :=
+  actFrame3 (permOfPair p.i p.j) idFrame3
+
+/-- Forget the third entry of a frame to obtain an ordered pair `(f0, f1)`. -/
+def frameToOrdPair3 (fr : Frame3) : OrdPair3 :=
+  ⟨fr.f0, fr.f1, fr.ne01⟩
+
+/-- Non-torsor `S₃` base cover, principal `Frame3` torsor, and `OrdPair3` trivialization. -/
+theorem group_free_permutation_frame_scar_s3 :
+    (∀ σ τ i, perm3Act (perm3Mul σ τ) i = perm3Act σ (perm3Act τ i)) ∧
+    (∀ i : Fin 3, ∃ σ : Perm3, perm3Act σ i ≠ i) ∧
+    (¬ ∃ f : Fin 3 → Perm3, ∀ σ : Perm3, ∃ i : Fin 3, f i = σ) ∧
+    (∀ (σ : Perm3) (fr : Frame3), actFrame3 σ fr = fr → σ = .id) ∧
+    (∀ fr₁ fr₂ : Frame3, ∃ σ : Perm3, actFrame3 σ fr₁ = fr₂) ∧
+    (∀ fr : Frame3, ∃ σ : Perm3, actFrame3 σ fr ≠ fr) ∧
+    (∀ p : OrdPair3, frameToOrdPair3 (ordPairToFrame3 p) = p) ∧
+    (∀ fr : Frame3, ordPairToFrame3 (frameToOrdPair3 fr) = fr) ∧
+    (∀ σ p, ordPairToFrame3 (actOrdPair3 σ p) = actFrame3 σ (ordPairToFrame3 p)) ∧
+    (∀ σ fr, frameToOrdPair3 (actFrame3 σ fr) = actOrdPair3 σ (frameToOrdPair3 fr)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `Frame3`, `OrdPair3`, and the non-trivial `S₃` action. -/
+theorem permutation_frame_scar_s3_inhabited :
+    ordPairToFrame3 ⟨s3f1, s3f2, fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))⟩ =
+      actFrame3 .c012 idFrame3 ∧
+    actFrame3 .s01 idFrame3 ≠ idFrame3 := by
+  refine ⟨rfl, fun h => ?_⟩
+  exact Nat.noConfusion (congrArg Fin.val (congrArg Frame3.f0 h))
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3' does not depend on any axioms -/\n#guard_msgs in\n#print axioms group_free_permutation_frame_scar_s3",
+  "/-- info: 'HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms permutation_frame_scar_s3_inhabited"
+]
+
+[body]
+lean_body = """
+  have hMul : ∀ σ τ i, perm3Act (perm3Mul σ τ) i = perm3Act σ (perm3Act τ i) := by
+    intro σ τ i
+    cases σ <;> cases τ <;> rcases s3_fin3_eq i with rfl | rfl | rfl <;> rfl
+  have hNoFix : ∀ i : Fin 3, ∃ σ : Perm3, perm3Act σ i ≠ i := fun i => by
+    rcases s3_fin3_eq i with rfl | rfl | rfl
+    · exact ⟨.s01, fun h => Nat.noConfusion (congrArg Fin.val h)⟩
+    · exact ⟨.s01, fun h => Nat.noConfusion (congrArg Fin.val h)⟩
+    · exact ⟨.s12, fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))⟩
+  have hNoSurj : ¬ ∃ f : Fin 3 → Perm3, ∀ σ : Perm3, ∃ i : Fin 3, f i = σ := by
+    rintro ⟨f, hSurj⟩
+    rcases hSurj .id with ⟨i0, h0⟩; rcases hSurj .s01 with ⟨i1, h1⟩
+    rcases hSurj .s12 with ⟨i2, h2⟩; rcases hSurj .s02 with ⟨i3, h3⟩
+    rcases s3_fin3_eq i0 with rfl | rfl | rfl <;> rcases s3_fin3_eq i1 with rfl | rfl | rfl <;>
+    rcases s3_fin3_eq i2 with rfl | rfl | rfl <;> rcases s3_fin3_eq i3 with rfl | rfl | rfl <;>
+    first
+    | exact Perm3.noConfusion (h0.symm.trans h1) | exact Perm3.noConfusion (h0.symm.trans h2)
+    | exact Perm3.noConfusion (h0.symm.trans h3) | exact Perm3.noConfusion (h1.symm.trans h2)
+    | exact Perm3.noConfusion (h1.symm.trans h3) | exact Perm3.noConfusion (h2.symm.trans h3)
+  have hFrameEq : ∀ a b : Frame3, a.f0 = b.f0 → a.f1 = b.f1 → a.f2 = b.f2 → a = b := by
+    rintro ⟨_, _, _, _, _, _⟩ ⟨_, _, _, _, _, _⟩ rfl rfl rfl; rfl
+  have hPairId : ∀ i j : Fin 3, i ≠ j →
+      perm3Act (permOfPair i j) s3f0 = i ∧
+      perm3Act (permOfPair i j) s3f1 = j := by
+    intro i j hne
+    rcases s3_fin3_eq i with rfl | rfl | rfl <;> rcases s3_fin3_eq j with rfl | rfl | rfl <;>
+      first | exact absurd rfl hne | exact ⟨rfl, rfl⟩
+  have hF2Uniq : ∀ a b c d : Fin 3,
+      a ≠ b → a ≠ c → b ≠ c → a ≠ d → b ≠ d → c = d := by
+    intro a b c d hab hac hbc had hbd
+    rcases s3_fin3_eq a with rfl | rfl | rfl <;> rcases s3_fin3_eq b with rfl | rfl | rfl <;>
+    rcases s3_fin3_eq c with rfl | rfl | rfl <;> rcases s3_fin3_eq d with rfl | rfl | rfl <;>
+    first | rfl | exact absurd rfl hab | exact absurd rfl hac | exact absurd rfl hbc
+          | exact absurd rfl had | exact absurd rfl hbd
+  have hOfFrame : ∀ fr : Frame3, actFrame3 (permOfPair fr.f0 fr.f1) idFrame3 = fr := fun fr => by
+    have hp := hPairId fr.f0 fr.f1 fr.ne01
+    have hne02 : fr.f0 ≠ perm3Act (permOfPair fr.f0 fr.f1) s3f2 := fun e =>
+      (actFrame3 (permOfPair fr.f0 fr.f1) idFrame3).ne02 (hp.1.trans e)
+    have hne12 : fr.f1 ≠ perm3Act (permOfPair fr.f0 fr.f1) s3f2 := fun e =>
+      (actFrame3 (permOfPair fr.f0 fr.f1) idFrame3).ne12 (hp.2.trans e)
+    exact hFrameEq _ _ hp.1 hp.2 (hF2Uniq fr.f0 fr.f1 _ fr.f2 fr.ne01 hne02 hne12 fr.ne02 fr.ne12)
+  have hFree : ∀ (σ : Perm3) (fr : Frame3), actFrame3 σ fr = fr → σ = .id := by
+    intro σ fr h
+    have h0 : perm3Act σ fr.f0 = fr.f0 := congrArg Frame3.f0 h
+    have h1 : perm3Act σ fr.f1 = fr.f1 := congrArg Frame3.f1 h
+    have h2 : perm3Act σ fr.f2 = fr.f2 := congrArg Frame3.f2 h
+    have hFixAll : ∀ x : Fin 3, perm3Act σ x = x := fun x => by
+      rcases s3_fin3_eq x with rfl | rfl | rfl <;>
+      rcases s3_fin3_eq fr.f0 with hf0 | hf0 | hf0 <;>
+      rcases s3_fin3_eq fr.f1 with hf1 | hf1 | hf1 <;>
+      rcases s3_fin3_eq fr.f2 with hf2 | hf2 | hf2 <;>
+      first
+      | exact hf0 ▸ h0 | exact hf1 ▸ h1 | exact hf2 ▸ h2
+      | exact absurd (hf0.trans hf1.symm) fr.ne01 | exact absurd (hf0.trans hf2.symm) fr.ne02
+      | exact absurd (hf1.trans hf2.symm) fr.ne12
+    cases σ with
+    | id => rfl
+    | s01 | c021 => exact False.elim (Nat.noConfusion (congrArg Fin.val (hFixAll s3f1)))
+    | s12 | c012 =>
+      exact False.elim (Nat.noConfusion (Nat.succ.inj (congrArg Fin.val (hFixAll s3f1))))
+    | s02 => exact False.elim (Nat.noConfusion (congrArg Fin.val (hFixAll s3f0)))
+  have hActMul : ∀ σ τ fr, actFrame3 (perm3Mul σ τ) fr = actFrame3 σ (actFrame3 τ fr) :=
+    fun σ τ fr => hFrameEq _ _ (hMul σ τ fr.f0) (hMul σ τ fr.f1) (hMul σ τ fr.f2)
+  have hTrans : ∀ fr₁ fr₂ : Frame3, ∃ σ : Perm3, actFrame3 σ fr₁ = fr₂ := fun fr₁ fr₂ => by
+    let τ₁ := permOfPair fr₁.f0 fr₁.f1
+    let τ₂ := permOfPair fr₂.f0 fr₂.f1
+    refine ⟨perm3Mul τ₂ (perm3Inv τ₁), ?_⟩
+    rw [← hOfFrame fr₁, show permOfPair fr₁.f0 fr₁.f1 = τ₁ from rfl, ← hActMul,
+      show perm3Mul (perm3Mul τ₂ (perm3Inv τ₁)) τ₁ =
+        perm3Mul τ₂ (perm3Mul (perm3Inv τ₁) τ₁) by cases τ₂ <;> cases τ₁ <;> rfl,
+      show perm3Mul (perm3Inv τ₁) τ₁ = .id by cases τ₁ <;> rfl,
+      show perm3Mul τ₂ .id = τ₂ by cases τ₂ <;> rfl, hOfFrame fr₂]
+  have hLeftInv : ∀ p : OrdPair3, frameToOrdPair3 (ordPairToFrame3 p) = p := by
+    rintro ⟨i, j, hne⟩
+    have hPairEq : ∀ a b : OrdPair3, a.i = b.i → a.j = b.j → a = b := by
+      rintro ⟨_, _, _⟩ ⟨_, _, _⟩ rfl rfl; rfl
+    rcases hPairId i j hne with ⟨h0, h1⟩
+    exact hPairEq _ _ h0 h1
+  have hEqv1 : ∀ σ p, ordPairToFrame3 (actOrdPair3 σ p) = actFrame3 σ (ordPairToFrame3 p) := by
+    intro σ p
+    have h : ordPairToFrame3 (frameToOrdPair3 (actFrame3 σ (ordPairToFrame3 p))) =
+        ordPairToFrame3 (actOrdPair3 σ p) := congrArg ordPairToFrame3 <| by
+      change actOrdPair3 σ (frameToOrdPair3 (ordPairToFrame3 p)) = actOrdPair3 σ p
+      rw [hLeftInv p]
+    dsimp only [ordPairToFrame3, frameToOrdPair3] at h
+    rw [hOfFrame] at h
+    exact h.symm
+  exact ⟨hMul, hNoFix, hNoSurj, hFree, hTrans,
+    fun fr => ⟨.s01, fun h => Perm3.noConfusion (hFree .s01 fr h)⟩,
+    hLeftInv, hOfFrame, hEqv1, fun _ _ => rfl⟩
+"""
+index_entries = [
+  "Frame torsor!principal $S_3$ scar",
+  "Ordered-pair cover!$S_3$ trivialization"
+]
+tex = """
+\\begin{proposition}[Non-Torsor $S_3$ Base Cover, Principal Frame Scar, and Ordered-Pair Trivialization]\\label{ch03:prop:group-free-permutation-frame-scar-s3}%
+\\uses{ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{permutation\\_frame\\_scar\\_s3\\_inhabited}) via the explicit $6$-element symmetric group \\texttt{Perm3} ($S_3$) acting on $\\mathrm{Fin}\\,3$~\\cite{breen2006_bitorsors,kmrt1998_involutions,johnstone2002}:
+\\begin{enumerate}[label=\\textup{(\\alph*)},leftmargin=2.0em]
+  \\item \\emph{Non-group-torsor base cover:} The $3$-element cover $U_3 = \\mathrm{Fin}\\,3$ admits no $S_3$-fixed point and no surjection $\\mathrm{Fin}\\,3 \\to S_3$ (by $4$-into-$3$ pigeonhole), so $U_3$ is not a principal $S_3$-torsor.
+  \\item \\emph{Principal $S_3$ frame scar:} The $6$-element bundle \\texttt{Frame3} ({{sym:frame-torsor}}) of distinct ordered triples in $\\mathrm{Fin}\\,3$ under post-composition is a free and transitive principal $S_3$-torsor with zero base section.
+  \\item \\emph{Ordered-pair \\'etale trivialization:} The $2$-step ordered-pair cover \\texttt{OrdPair3} ($\\{(i, j) \\in (\\mathrm{Fin}\\,3)^2 \\mid i \\neq j\\}$) admits an explicit $S_3$-equivariant bijection with \\texttt{Frame3}, trivializing the frame scar over \\texttt{OrdPair3}.
+\\end{enumerate}
+\\end{proposition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Categorical Equivalence", "Inhabitation & Finiteness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.group_free_permutation_frame_scar_s3"
+purpose = "Zero-axiom proof separating the non-torsor S_3 base cover from the principal Frame3 torsor and OrdPair3 trivialization"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.permutation_frame_scar_s3_inhabited"
+purpose = "AST Gate R2 witness inhabiting Frame3, OrdPair3, and the non-trivial S_3 action"
+
+[edges]
+logical_dep = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
+lean_dep = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
+curriculum = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
+prose_paraphrase = []

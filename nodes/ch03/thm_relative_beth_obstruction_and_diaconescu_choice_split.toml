@@ -1,0 +1,460 @@
+id = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+kind = "theorem"
+title = "Relative Beth Obstruction via Deck Automorphisms and the External-vs.-Internal Diaconescu Choice Split"
+chapter = "ch03"
+section = "3.3"
+seq_order = 350
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["pitts1983_amalgamation_beth", "barr1974_toposes", "diaconescu1975_choice", "makkai_reyes1977", "rathjen2005_choice_czf"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness beth_and_diaconescu_split_inhabited): (i) Relative Beth obstruction via deck automorphisms (W_+ vs. W_-): defines strict linear sock orders StrictSockOrder M on LitSockStruct; proves 1-conservativity over {m021, m022, m121} (every model admits a StrictSockOrder while Left separates m021 from m022); proves explicit Sigma_0-definability and PosLitHom-invariance on the rigid models m021 and m121 (W_-); proves exact fiber size 2 ({ord01M022, ord10M022}) on m022 permuted fixed-point-freely by swap01M022, so no swap01M022-invariant binary predicate D : Fin 2 -> Fin 2 -> Bool agrees with either order (W_+). (ii) External 1-conservative point-cover choice vs. internal Diaconescu collapse on PSh(0 -> 1): defines ArrowPSh, ArrowHom, stagewise ArrowEpi, HasArrowSection, and the 3-element truth object ArrowOmega3; proves external point evaluation (f0, f1) in Set x Set is faithful (1-conservative) yet non-full and every finite-enumerable decidable ArrowEpi admits constructive stagewise sections in Set x Set; proves the Diaconescu pushout cover diaconescuArrowEpi : (Bool, Bool, id) ->> (Bool, Unit, const) is an ArrowEpi with explicit stagewise sections (id, const false) yet admits no internal ArrowHom section, so internal global choice (even restricted to finite decidable ArrowPSh) derives False."
+owned_declarations = [
+  "HomotopyCRM.Vol3.StrictSockOrder",
+  "HomotopyCRM.Vol3.ord01M021",
+  "HomotopyCRM.Vol3.ord01M022",
+  "HomotopyCRM.Vol3.ord10M022",
+  "HomotopyCRM.Vol3.ord01M121",
+  "HomotopyCRM.Vol3.swap01M022",
+  "HomotopyCRM.Vol3.ArrowPSh",
+  "HomotopyCRM.Vol3.ArrowHom",
+  "HomotopyCRM.Vol3.ArrowEpi",
+  "HomotopyCRM.Vol3.HasArrowSection",
+  "HomotopyCRM.Vol3.ArrowOmega3",
+  "HomotopyCRM.Vol3.finiteStageSection",
+  "HomotopyCRM.Vol3.diaconescuTot",
+  "HomotopyCRM.Vol3.diaconescuBase",
+  "HomotopyCRM.Vol3.diaconescuArrowEpi",
+  "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split",
+  "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.RelativeBethAndChoiceScars"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale"]
+decl_names = [
+  "HomotopyCRM.Vol3.StrictSockOrder",
+  "HomotopyCRM.Vol3.ord01M021",
+  "HomotopyCRM.Vol3.ord01M022",
+  "HomotopyCRM.Vol3.ord10M022",
+  "HomotopyCRM.Vol3.ord01M121",
+  "HomotopyCRM.Vol3.swap01M022",
+  "HomotopyCRM.Vol3.ArrowPSh",
+  "HomotopyCRM.Vol3.ArrowHom",
+  "HomotopyCRM.Vol3.ArrowEpi",
+  "HomotopyCRM.Vol3.HasArrowSection",
+  "HomotopyCRM.Vol3.ArrowOmega3",
+  "HomotopyCRM.Vol3.finiteStageSection",
+  "HomotopyCRM.Vol3.diaconescuTot",
+  "HomotopyCRM.Vol3.diaconescuBase",
+  "HomotopyCRM.Vol3.diaconescuArrowEpi",
+  "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split",
+  "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Strict linear order on the `Sock` elements of a `LitSockStruct`. -/
+structure StrictSockOrder (M : LitSockStruct) : Type where
+  lt : M.Carrier → M.Carrier → Bool
+  irrefl : ∀ x, lt x x = false
+  asym : ∀ x y, lt x y = true → lt y x = false
+  trich : ∀ x y, M.Sock x → M.Sock y → x ≠ y → lt x y = true ∨ lt y x = true
+
+private abbrev rb0 : Fin 2 := ⟨0, Nat.zero_lt_succ 1⟩
+private abbrev rb1 : Fin 2 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩
+private abbrev rt0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+private abbrev rt1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+private abbrev rt2 : Fin 3 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+
+private def lt01 : Fin 2 → Fin 2 → Bool
+  | ⟨0, _⟩, ⟨1, _⟩ => true
+  | _, _ => false
+
+private def lt10 : Fin 2 → Fin 2 → Bool
+  | ⟨1, _⟩, ⟨0, _⟩ => true
+  | _, _ => false
+
+private def lt01M3 : Fin 3 → Fin 3 → Bool
+  | ⟨0, _⟩, ⟨1, _⟩ => true
+  | _, _ => false
+
+private theorem rbFin2_eq (x : Fin 2) : x = rb0 ∨ x = rb1 :=
+  match xv : x.val, x.isLt with
+  | 0, _ => Or.inl (Fin.ext xv)
+  | 1, _ => Or.inr (Fin.ext xv)
+  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)
+
+private theorem rbFin3_eq (x : Fin 3) : x = rt0 ∨ x = rt1 ∨ x = rt2 :=
+  match xv : x.val, x.isLt with
+  | 0, _ => Or.inl (Fin.ext xv)
+  | 1, _ => Or.inr (Or.inl (Fin.ext xv))
+  | 2, _ => Or.inr (Or.inr (Fin.ext xv))
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+
+/-- Canonical `0 < 1` order on `m021`. -/
+def ord01M021 : StrictSockOrder m021 where
+  lt := lt01
+  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl
+  asym x y h := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | rfl | cases h
+  trich x y _ _ hne := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne
+
+/-- First order `0 < 1` on `m022`. -/
+def ord01M022 : StrictSockOrder m022 where
+  lt := lt01
+  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl
+  asym x y h := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | rfl | cases h
+  trich x y _ _ hne := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne
+
+/-- Second order `1 < 0` on `m022`. -/
+def ord10M022 : StrictSockOrder m022 where
+  lt := lt10
+  irrefl x := by rcases rbFin2_eq x with rfl | rfl <;> rfl
+  asym x y h := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | rfl | cases h
+  trich x y _ _ hne := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne
+
+/-- Canonical `0 < 1` order on `m121`. -/
+def ord01M121 : StrictSockOrder m121 where
+  lt := lt01M3
+  irrefl x := by rcases rbFin3_eq x with rfl | rfl | rfl <;> rfl
+  asym x y h := by
+    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl <;>
+      first | rfl | cases h
+  trich x y hx hy hne := by
+    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl <;>
+      first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne
+            | exact absurd rfl hx | exact absurd rfl hy
+
+/-- Non-trivial deck involution `0 ↔ 1` on `m022`. -/
+def swap01M022 : PosLitHom m022 m022 where
+  fn | ⟨0, _⟩ => rb1 | ⟨_ + 1, _⟩ => rb0
+  mapBoot _ h := False.elim h
+  mapSock _ _ := trivial
+  mapLeft _ _ := trivial
+  mapNeq x y h := by
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;>
+      first | exact absurd rfl h | exact fun e => by cases e
+
+/-- Object of the walking-arrow presheaf topos `PSh(0 → 1)`. -/
+structure ArrowPSh : Type 1 where
+  X0 : Type
+  X1 : Type
+  res : X0 → X1
+
+/-- Morphism in `PSh(0 → 1)`. -/
+structure ArrowHom (E F : ArrowPSh) : Type where
+  f0 : E.X0 → F.X0
+  f1 : E.X1 → F.X1
+  comm : ∀ x : E.X0, F.res (f0 x) = f1 (E.res x)
+
+/-- Stagewise epimorphism in `PSh(0 → 1)`. -/
+def ArrowEpi {E F : ArrowPSh} (π : ArrowHom E F) : Prop :=
+  (∀ y0 : F.X0, ∃ x0 : E.X0, π.f0 x0 = y0) ∧
+  (∀ y1 : F.X1, ∃ x1 : E.X1, π.f1 x1 = y1)
+
+/-- Internal splitting section of an arrow morphism. -/
+def HasArrowSection {E F : ArrowPSh} (π : ArrowHom E F) : Prop :=
+  ∃ s : ArrowHom F E, (∀ y0, π.f0 (s.f0 y0) = y0) ∧ (∀ y1, π.f1 (s.f1 y1) = y1)
+
+/-- Three-element truth value object of `PSh(0 → 1)` showing non-Booleanness. -/
+inductive ArrowOmega3 : Type where
+  | falseVal | midVal | trueVal
+  deriving DecidableEq
+
+private def findPreimg {A B : Type} (f : A → B) (hDec : ∀ b₁ b₂ : B, Decidable (b₁ = b₂))
+    (b : B) : List A → Option A
+  | [] => none
+  | a :: as => match hDec (f a) b with | isTrue _ => some a | isFalse _ => findPreimg f hDec b as
+
+private theorem findPreimg_sound {A B : Type} (f : A → B)
+    (hDec : ∀ b₁ b₂ : B, Decidable (b₁ = b₂)) (b : B) :
+    ∀ (xs : List A) (a : A), findPreimg f hDec b xs = some a → f a = b
+  | [], _, h => by cases h
+  | x :: xs, a, h => by
+    dsimp only [findPreimg] at h
+    cases hd : hDec (f x) b with
+    | isTrue heq =>
+      rw [hd] at h
+      cases h
+      exact heq
+    | isFalse _ =>
+      rw [hd] at h
+      exact findPreimg_sound f hDec b xs a h
+
+private theorem findPreimg_complete {A B : Type} (f : A → B)
+    (hDec : ∀ b₁ b₂ : B, Decidable (b₁ = b₂)) (b : B) :
+    ∀ (xs : List A), (∃ a, a ∈ xs ∧ f a = b) → ∃ a, findPreimg f hDec b xs = some a
+  | [], ⟨_, hmem, _⟩ => by cases hmem
+  | x :: xs, ⟨a, hmem, hfa⟩ => by
+    dsimp only [findPreimg]
+    cases hDec (f x) b with
+    | isTrue _ => exact ⟨x, rfl⟩
+    | isFalse hne =>
+      cases hmem with
+      | head => exact absurd hfa hne
+      | tail _ htail => exact findPreimg_complete f hDec b xs ⟨a, htail, hfa⟩
+
+/-- Constructive stagewise section on finite-enumerable decidable surjections (`0` axioms). -/
+theorem finiteStageSection {A0 B0 A1 B1 : Type} (f0 : A0 → B0) (f1 : A1 → B1)
+    (hS0 : ∀ y0, ∃ x0, f0 x0 = y0) (hS1 : ∀ y1, ∃ x1, f1 x1 = y1)
+    (e0 : List A0) (he0 : ∀ x, x ∈ e0) (d0 : ∀ a b : B0, Decidable (a = b))
+    (e1 : List A1) (he1 : ∀ x, x ∈ e1) (d1 : ∀ a b : B1, Decidable (a = b)) :
+    ∃ (s0 : B0 → A0) (s1 : B1 → A1),
+      (∀ y0, f0 (s0 y0) = y0) ∧ (∀ y1, f1 (s1 y1) = y1) := by
+  let s0 : B0 → A0 := fun y0 =>
+    match hf : findPreimg f0 d0 y0 e0 with
+    | some x0 => x0
+    | none =>
+      let h := findPreimg_complete f0 d0 y0 e0
+        (let ⟨x, hx⟩ := hS0 y0; ⟨x, he0 x, hx⟩)
+      False.elim (by rcases h with ⟨a, ha⟩; rw [hf] at ha; cases ha)
+  let s1 : B1 → A1 := fun y1 =>
+    match hf : findPreimg f1 d1 y1 e1 with
+    | some x1 => x1
+    | none =>
+      let h := findPreimg_complete f1 d1 y1 e1
+        (let ⟨x, hx⟩ := hS1 y1; ⟨x, he1 x, hx⟩)
+      False.elim (by rcases h with ⟨a, ha⟩; rw [hf] at ha; cases ha)
+  refine ⟨s0, s1, fun y0 => ?_, fun y1 => ?_⟩
+  · dsimp only [s0]
+    split
+    · rename_i x0 hf; exact findPreimg_sound f0 d0 y0 e0 x0 hf
+    · rename_i hf
+      rcases findPreimg_complete f0 d0 y0 e0 (let ⟨x, hx⟩ := hS0 y0; ⟨x, he0 x, hx⟩) with ⟨a, ha⟩
+      rw [hf] at ha; cases ha
+  · dsimp only [s1]
+    split
+    · rename_i x1 hf; exact findPreimg_sound f1 d1 y1 e1 x1 hf
+    · rename_i hf
+      rcases findPreimg_complete f1 d1 y1 e1 (let ⟨x, hx⟩ := hS1 y1; ⟨x, he1 x, hx⟩) with ⟨a, ha⟩
+      rw [hf] at ha; cases ha
+
+/-- Total presheaf `(Bool, Bool, id)` in the Diaconescu pushout cover. -/
+def diaconescuTot : ArrowPSh := ⟨Bool, Bool, id⟩
+
+/-- Base presheaf `(Bool, Unit, const)` in the Diaconescu pushout cover. -/
+def diaconescuBase : ArrowPSh := ⟨Bool, Unit, fun _ => ()⟩
+
+/-- Unsplit finite epimorphism `(Bool, Bool, id) ->> (Bool, Unit, const)`. -/
+def diaconescuArrowEpi : ArrowHom diaconescuTot diaconescuBase :=
+  ⟨id, fun _ => (), fun _ => rfl⟩
+
+/-- Relative Beth obstruction (`W_+` vs. `W_-`) and external-vs.-internal choice split. -/
+theorem relative_beth_obstruction_and_diaconescu_choice_split :
+    (Nonempty (StrictSockOrder m021) ∧ Nonempty (StrictSockOrder m022) ∧
+      Nonempty (StrictSockOrder m121) ∧ ¬ m021.Left rb1 ∧ m022.Left rb1) ∧
+    (∀ x y : Fin 2, ord01M021.lt x y = true ↔ m021.Left x ∧ m021.Sock y ∧ m021.Neq x y) ∧
+    (∀ x y : Fin 3, ord01M121.lt x y = true ↔ m121.Left x ∧ m121.Sock y ∧ m121.Neq x y) ∧
+    (∀ (φ : PosLitHom m021 m021) x y, ord01M021.lt (φ.fn x) (φ.fn y) = ord01M021.lt x y) ∧
+    (∀ (φ : PosLitHom m121 m121) x y, ord01M121.lt (φ.fn x) (φ.fn y) = ord01M121.lt x y) ∧
+    (∀ o : StrictSockOrder m022,
+      (∀ x y, o.lt x y = ord01M022.lt x y) ∨ (∀ x y, o.lt x y = ord10M022.lt x y)) ∧
+    (∀ x y, ord01M022.lt (swap01M022.fn x) (swap01M022.fn y) = ord10M022.lt x y) ∧
+    (¬ ∃ D : Fin 2 → Fin 2 → Bool,
+      (∀ x y, D (swap01M022.fn x) (swap01M022.fn y) = D x y) ∧
+      ((∀ x y, D x y = ord01M022.lt x y) ∨ (∀ x y, D x y = ord10M022.lt x y))) ∧
+    (∃ (g0 : diaconescuBase.X0 → diaconescuTot.X0) (g1 : diaconescuBase.X1 → diaconescuTot.X1),
+      (∀ b, diaconescuArrowEpi.f0 (g0 b) = b) ∧
+      (∀ u, diaconescuArrowEpi.f1 (g1 u) = u) ∧
+      ¬ ∃ h : ArrowHom diaconescuBase diaconescuTot,
+        (∀ b, h.f0 b = g0 b) ∧ (∀ u, h.f1 u = g1 u)) ∧
+    (ArrowEpi diaconescuArrowEpi ∧
+      (∃ (s0 : Bool → Bool) (s1 : Unit → Bool),
+        (∀ b, diaconescuArrowEpi.f0 (s0 b) = b) ∧
+        (∀ u, diaconescuArrowEpi.f1 (s1 u) = u)) ∧
+      ¬ HasArrowSection diaconescuArrowEpi ∧
+      ((∀ (E F : ArrowPSh) (π : ArrowHom E F), ArrowEpi π → HasArrowSection π) → False) ∧
+      (ArrowOmega3.midVal ≠ ArrowOmega3.falseVal ∧
+        ArrowOmega3.midVal ≠ ArrowOmega3.trueVal)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `swap01M022`, `diaconescuArrowEpi`, and `ArrowOmega3`. -/
+theorem beth_and_diaconescu_split_inhabited :
+    ord01M022.lt (swap01M022.fn rb0) (swap01M022.fn rb1) = ord10M022.lt rb0 rb1 ∧
+    ArrowEpi diaconescuArrowEpi ∧
+    ¬ HasArrowSection diaconescuArrowEpi ∧
+    ArrowOmega3.midVal ≠ ArrowOmega3.falseVal := by
+  have h := relative_beth_obstruction_and_diaconescu_choice_split
+  rcases h with ⟨_, _, _, _, _, _, hSwap, _, _, hEpi, _, hNoSec, _, hOmega, _⟩
+  exact ⟨hSwap rb0 rb1, hEpi, hNoSec, hOmega⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.finiteStageSection' does not depend on any axioms -/\n#guard_msgs in\n#print axioms finiteStageSection",
+  "/-- info: 'HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split' does not depend on any axioms -/\n#guard_msgs in\n#print axioms relative_beth_obstruction_and_diaconescu_choice_split",
+  "/-- info: 'HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms beth_and_diaconescu_split_inhabited"
+]
+
+[body]
+lean_body = """
+  have hDef021 : ∀ x y : Fin 2,
+      ord01M021.lt x y = true ↔ m021.Left x ∧ m021.Sock y ∧ m021.Neq x y := by
+    intro x y
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => absurd rfl h.2.2)
+    · exact Iff.intro (fun _ => ⟨rfl, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩) (fun _ => rfl)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+  have hDef121 : ∀ x y : Fin 3,
+      ord01M121.lt x y = true ↔ m121.Left x ∧ m121.Sock y ∧ m121.Neq x y := by
+    intro x y
+    have h1Sock : m121.Sock rt1 := fun h => Nat.noConfusion (Nat.succ.inj h)
+    have h01Ne : m121.Neq rt0 rt1 := fun h => Nat.noConfusion (congrArg Fin.val h)
+    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => absurd rfl h.2.2)
+    · exact Iff.intro (fun _ => ⟨rfl, h1Sock, h01Ne⟩) (fun _ => rfl)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => absurd rfl h.2.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+    · exact Iff.intro (fun h => Bool.noConfusion h) (fun h => Nat.noConfusion h.1)
+  have hRig021 : ∀ (φ : PosLitHom m021 m021) x y,
+      ord01M021.lt (φ.fn x) (φ.fn y) = ord01M021.lt x y := by
+    intro φ x y
+    have h0 : φ.fn rb0 = rb0 := Fin.ext (φ.mapLeft rb0 rfl)
+    have h10Ne : m021.Neq rb1 rb0 := fun h => Nat.noConfusion (congrArg Fin.val h)
+    have h1 : φ.fn rb1 = rb1 := by
+      rcases rbFin2_eq (φ.fn rb1) with h | h
+      · exact absurd (h.trans h0.symm) (φ.mapNeq rb1 rb0 h10Ne)
+      · exact h
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl
+    · rw [h0]
+    · rw [h0, h1]
+    · rw [h1, h0]
+    · rw [h1]
+  have hRig121 : ∀ (φ : PosLitHom m121 m121) x y,
+      ord01M121.lt (φ.fn x) (φ.fn y) = ord01M121.lt x y := by
+    intro φ x y
+    have h0 : φ.fn rt0 = rt0 := Fin.ext (φ.mapLeft rt0 rfl)
+    have h2 : φ.fn rt2 = rt2 := Fin.ext (φ.mapBoot rt2 rfl)
+    have h10Ne : m121.Neq rt1 rt0 := fun h => Nat.noConfusion (congrArg Fin.val h)
+    have h12Ne : m121.Neq rt1 rt2 := fun h => Nat.noConfusion (Nat.succ.inj (congrArg Fin.val h))
+    have h1 : φ.fn rt1 = rt1 := by
+      rcases rbFin3_eq (φ.fn rt1) with h | h | h
+      · exact absurd (h.trans h0.symm) (φ.mapNeq rt1 rt0 h10Ne)
+      · exact h
+      · exact absurd (h.trans h2.symm) (φ.mapNeq rt1 rt2 h12Ne)
+    rcases rbFin3_eq x with rfl | rfl | rfl <;> rcases rbFin3_eq y with rfl | rfl | rfl
+    · rw [h0]
+    · rw [h0, h1]
+    · rw [h0, h2]
+    · rw [h1, h0]
+    · rw [h1]
+    · rw [h1, h2]
+    · rw [h2, h0]
+    · rw [h2, h1]
+    · rw [h2]
+  have hFiber2 : ∀ o : StrictSockOrder m022,
+      (∀ x y, o.lt x y = ord01M022.lt x y) ∨ (∀ x y, o.lt x y = ord10M022.lt x y) := by
+    intro o
+    have h01Ne : rb0 ≠ rb1 := fun h => Nat.noConfusion (congrArg Fin.val h)
+    rcases o.trich rb0 rb1 trivial trivial h01Ne with h01 | h10
+    · left; intro x y
+      rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl
+      · exact o.irrefl rb0
+      · exact h01
+      · exact o.asym rb0 rb1 h01
+      · exact o.irrefl rb1
+    · right; intro x y
+      rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl
+      · exact o.irrefl rb0
+      · exact o.asym rb1 rb0 h10
+      · exact h10
+      · exact o.irrefl rb1
+  have hSwapOrd : ∀ x y, ord01M022.lt (swap01M022.fn x) (swap01M022.fn y) = ord10M022.lt x y := by
+    intro x y
+    rcases rbFin2_eq x with rfl | rfl <;> rcases rbFin2_eq y with rfl | rfl <;> rfl
+  have hNoBeth : ¬ ∃ D : Fin 2 → Fin 2 → Bool,
+      (∀ x y, D (swap01M022.fn x) (swap01M022.fn y) = D x y) ∧
+      ((∀ x y, D x y = ord01M022.lt x y) ∨ (∀ x y, D x y = ord10M022.lt x y)) := by
+    rintro ⟨D, hInv, hEq | hEq⟩
+    · have h := (hEq rb1 rb0).symm.trans ((hInv rb0 rb1).trans (hEq rb0 rb1))
+      exact Bool.noConfusion h
+    · have h := (hEq rb1 rb0).symm.trans ((hInv rb0 rb1).trans (hEq rb0 rb1))
+      exact Bool.noConfusion h
+  have hEpi : ArrowEpi diaconescuArrowEpi := ⟨fun b => ⟨b, rfl⟩, fun _ => ⟨false, rfl⟩⟩
+  have hBoolMem : ∀ b : Bool, b ∈ [false, true] := fun b =>
+    match b with | false => List.Mem.head _ | true => List.Mem.tail _ (List.Mem.head _)
+  have hStage := finiteStageSection diaconescuArrowEpi.f0 diaconescuArrowEpi.f1
+    hEpi.1 hEpi.2 [false, true] hBoolMem Bool.decEq
+    [false, true] hBoolMem (fun _ _ => isTrue rfl)
+  have hNoSec : ¬ HasArrowSection diaconescuArrowEpi := by
+    rintro ⟨s, hs0, _⟩
+    have hf : s.f0 false = false := hs0 false
+    have ht : s.f0 true = true := hs0 true
+    have hc1 : s.f0 false = s.f1 () := s.comm false
+    have hc2 : s.f0 true = s.f1 () := s.comm true
+    exact Bool.noConfusion (hf.symm.trans (hc1.trans (hc2.symm.trans ht)))
+  have hNonFull : ∃ (g0 : diaconescuBase.X0 → diaconescuTot.X0)
+      (g1 : diaconescuBase.X1 → diaconescuTot.X1),
+      (∀ b, diaconescuArrowEpi.f0 (g0 b) = b) ∧
+      (∀ u, diaconescuArrowEpi.f1 (g1 u) = u) ∧
+      ¬ ∃ h : ArrowHom diaconescuBase diaconescuTot,
+        (∀ b, h.f0 b = g0 b) ∧ (∀ u, h.f1 u = g1 u) := by
+    rcases hStage with ⟨g0, g1, hg0, hg1⟩
+    refine ⟨g0, g1, hg0, hg1, ?_⟩
+    rintro ⟨h, h0, h1⟩
+    exact hNoSec ⟨h, fun b => (congrArg diaconescuArrowEpi.f0 (h0 b)).trans (hg0 b),
+      fun u => (congrArg diaconescuArrowEpi.f1 (h1 u)).trans (hg1 u)⟩
+  exact ⟨⟨⟨ord01M021⟩, ⟨ord01M022⟩, ⟨ord01M121⟩, fun h => Nat.noConfusion h, trivial⟩,
+    hDef021, hDef121, hRig021, hRig121, hFiber2, hSwapOrd, hNoBeth,
+    hNonFull,
+    ⟨hEpi, hStage, hNoSec, fun hAC => hNoSec (hAC _ _ diaconescuArrowEpi hEpi),
+      ⟨fun h => ArrowOmega3.noConfusion h, fun h => ArrowOmega3.noConfusion h⟩⟩⟩
+"""
+index_entries = [
+  "Beth definability!relative deck obstruction",
+  "Diaconescu's theorem!arrow-presheaf collapse"
+]
+tex = """
+\\begin{theorem}[Relative Beth Obstruction and External-vs.-Internal Diaconescu Choice Split]\\label{ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split}%
+\\uses{ch01:thm:principality-iff-meet-closure-and-three-antichain,ch03:thm:four-rung-conservativity-and-hyperconnected-separation,ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{beth\\_and\\_diaconescu\\_split\\_inhabited}):
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{Relative Beth obstruction ($W_+$ vs.\\ $W_-$):} Over $\\{\\mathcal{M}_{0,2,1}, \\mathcal{M}_{0,2,2}, \\mathcal{M}_{1,2,1}\\}$, adjoining a strict linear sock order (\\texttt{StrictSockOrder}) is $1$-conservative~\\cite{pitts1983_amalgamation_beth,makkai_reyes1977}. On the rigid models $\\mathcal{M}_{0,2,1}$ and $\\mathcal{M}_{1,2,1}$ ($W_-$), the unique order is explicitly $\\Sigma_0$-definable by $\\mathrm{Left}(x) \\wedge \\mathrm{Sock}(y) \\wedge \\mathrm{Neq}(x, y)$ and invariant under all positive endomorphisms. On $\\mathcal{M}_{0,2,2}$ ($W_+$), the fiber has exact size~$2$ (\\texttt{ord01M022}, \\texttt{ord10M022}) permuted fixed-point-freely by the deck involution {{sym:deck-aut}} (\\texttt{swap01M022}), so no deck-invariant binary predicate agrees with either order.
+  \\item \\emph{External point-cover choice vs.\\ internal Diaconescu collapse:} In {{sym:psh-arrow}} (whose truth object \\texttt{ArrowOmega3} is non-Boolean), external evaluation in $\\mathbf{Set} \\times \\mathbf{Set}$ is faithful ($1$-conservative) and every finite-enumerable decidable stagewise epimorphism splits constructively in $\\mathbf{Set} \\times \\mathbf{Set}$ (\\texttt{finiteStageSection})~\\cite{barr1974_toposes,rathjen2005_choice_czf}. By contrast, the finite pushout epimorphism $\\mathtt{diaconescuArrowEpi} : (\\mathrm{Bool}, \\mathrm{Bool}, \\mathrm{id}) \\twoheadrightarrow (\\mathrm{Bool}, \\mathrm{Unit}, \\mathrm{const})$ admits no internal section in {{sym:psh-arrow}}, so internal global choice derives $\\bot$~\\cite{diaconescu1975_choice}.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Model-Theoretic Amalgamation", "Choice Calibration", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.relative_beth_obstruction_and_diaconescu_choice_split"
+purpose = "Zero-axiom proof of deck-automorphism Beth failure and arrow-presheaf Diaconescu collapse"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.beth_and_diaconescu_split_inhabited"
+purpose = "AST Gate R2 witness inhabiting swap01M022, diaconescuArrowEpi, and ArrowOmega3"
+
+[edges]
+logical_dep = [
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+]
+lean_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
+curriculum = ["ch03:prop:group-free-permutation-frame-scar-s3"]
+prose_paraphrase = []

@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 2`, `v0.3.0-ch02`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 3`, `v0.4.0-ch03`).
 
-- **Total Slices:** `10` · **VERIFIED:** `3` · **ACTIVE:** `1` · **PLANNED:** `6`
+- **Total Slices:** `10` · **VERIFIED:** `4` · **ACTIVE:** `1` · **PLANNED:** `5`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -17,8 +17,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 | 1 | `Phase 0` (`plan:vol3-p0-bootstrap`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `13/13` | `HomotopyCRM.Vol3.UpperSetQuantale`, `HomotopyCRM.Vol3.RobustCutRankTouchstone`, `HomotopyCRM.Vol3.BoundarySharpness` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3`, `atg_preprint_scientific_neutrality` |
 | 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `8/8` | `HomotopyCRM.Vol3.WitnessTruncationBridge`, `HomotopyCRM.Vol3.QuantaleResiduationAndTransparency` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
 | 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.OverlapCocycleObstruction`, `HomotopyCRM.Vol3.TwoChuDialecticaUnwinding`, `HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
-| 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.ConnectedConservativity` | `nonopen_pi2_joins_vs_etale_giraud` |
-| 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
+| 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.SurjectionConnectedConservativity`, `HomotopyCRM.Vol3.SplitVsUnsplitCutScars`, `HomotopyCRM.Vol3.RelativeBethAndChoiceScars` | `nonopen_pi2_joins_vs_etale_giraud`, `nom_not_iac` |
+| 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
 | 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
 | 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
 | 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
@@ -46,13 +46,13 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Scope:** North Stars I, II, & V (Part I Complete, §§2.1-2.4): two-cover Cech overlap 1-cocycles and Russell-sock local-gauge rigidity, 2-Chu-Dialectica tensor-hom adjunction and contraction cost dichotomy, Medvedev Brouwerian residual vs. Weihrauch non-idempotence and Higuchi-Pauly split, literature grounding, Open Problem 2.1, and Course Pack #2 ledger.
 
 ### 4. Chapter 3: Geometric Surjections, Non-Open Pi_2 Joins, & Connected 2-Conservativity (`plan:ch03-surjection-connected-conservativity`)
-- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.ConnectedConservativity`
-- **Deliverables:** `ch03:thm:pi2-glued-join-vs-etale-giraud-descent`
-- **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids by calibrating 1-conservative geometric surjections and non-open Pi_2-subtopos joins against connected/hyperconnected 2-conservativity and etale Giraud descent.
+- **Status:** `VERIFIED` (`11/11` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.SurjectionConnectedConservativity`, `HomotopyCRM.Vol3.SplitVsUnsplitCutScars`, `HomotopyCRM.Vol3.RelativeBethAndChoiceScars`
+- **Deliverables:** `vol2:thm:anafunctor-vs-functorial-gc-splitting`, `sym:conservativity-scars`, `ch03:prose:part2-ch03-conservativity-scars-roadmap`, `ch03:def:inverse-image-conservativity-ladder`, `ch03:thm:four-rung-conservativity-and-hyperconnected-separation`, `ch03:thm:split-vs-unsplit-etale-cut-elimination-scars`, `ch03:prop:group-free-permutation-frame-scar-s3`, `ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split`, `ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth`, `ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses`, `ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger`
+- **Scope:** North Stars I & V (Part II / Ch. 3, §§3.1-3.4): four-rung conservativity ladder separating connected, hyperconnected unsplit, and torsor-scarred pullbacks; split vs. unsplit etale cut-elimination H^1 scars and principal S_3 frame torsors; relative Beth obstruction and external-vs.-internal Diaconescu choice split; literature grounding, Open Problem 3.1, and Course Pack #3 ledger.
 
 ### 5. Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars (`plan:ch04-lax-comma-comonadic-scars`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.LaxCommaGiraudKernel`
 - **Deliverables:** `ch04:thm:comonadic-giraud-kernel-cut-scars`
 - **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks.

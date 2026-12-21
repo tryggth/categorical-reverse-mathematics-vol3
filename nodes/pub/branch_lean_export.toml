@@ -34,7 +34,12 @@ lean_dep = [
   "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction",
   "ch02:def:two-chu-dialectica-witness-system",
   "ch02:thm:dialectica-tensor-hom-adjunction-and-contraction-cost",
-  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
+  "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
 ]
 curriculum = []
 prose_paraphrase = []

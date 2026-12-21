@@ -1,0 +1,105 @@
+id = "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
+kind = "summary_table"
+title = "Table 3.1: Chapter 3 Closing Ledger — Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split"
+chapter = "ch03"
+section = "3.4"
+seq_order = 380
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Conservativity ladder!Table 3.1 Ch. 3 ledger}%
+\\index{Cut-elimination scars!Table 3.1 Ch. 3 ledger}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Chapter~3 Closing Ledger (\\S\\S 3.1--3.4): Conservativity Ladder, Unsplit Cut-Elimination Scars, Principal $S_3$ Frame Torsors, and the Relative Beth / Diaconescu Choice Split.}\\label{ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 3.1 Vol.~II GC Pin & Pinned Vol.~II & Choiceless saturated anafunctoriality vs.\\ functorial Global Choice splitting and vertical gauge torsors. & {{ref:vol2:thm:anafunctor-vs-functorial-gc-splitting}} \\\\
+\\S 3.1 Ladder Def. & Emerald ($0$ ax.) & Pointwise-equational \\texttt{PullbackSystem}, $1$/$2$-conservative, hyperconnected, \\texttt{HasTorsorScar}, and scar annihilation. & {{ref:ch03:def:inverse-image-conservativity-ladder}} \\\\
+\\S 3.1 Four-Rung Sep. & Emerald ($0$ ax.) & Separates {{sym:psh-arrow}} ($W_{-,1}$), $\\mathbf{B}(\\mathbb{Z}/4\\mathbb{Z})$ ($W_{-,2}$), and $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\to \\mathbf{Set}$ ($W_+$); \\texttt{four\\_rung\\_conservativity\\_inhabited}. & {{ref:ch03:thm:four-rung-conservativity-and-hyperconnected-separation}} \\\\
+\\S 3.2 Cut Scars & Emerald ($0$ ax.) & Split fixed-point effacement ($W_-$) vs.\\ unsplit currying bijection and permanent $1$-cocycle scar ($W_+$); \\texttt{split\\_vs\\_unsplit\\_cut\\_scars\\_inhabited}. & {{ref:ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}} \\\\
+\\S 3.2 $S_3$ Frame Scar & Emerald ($0$ ax.) & Non-torsor $3$-point cover, principal {{sym:frame-torsor}} ($S_3$), and ordered-pair trivialization; \\texttt{permutation\\_frame\\_scar\\_s3\\_inhabited}. & {{ref:ch03:prop:group-free-permutation-frame-scar-s3}} \\\\
+\\S 3.3 Beth \\& Choice & Emerald ($0$ ax.) & Rigid $\\Sigma_0$ vs.\\ {{sym:deck-aut}}-permuted orders on $\\mathcal{M}_{0,2,2}$; external point-cover choice vs.\\ {{sym:psh-arrow}} Diaconescu collapse; \\texttt{beth\\_and\\_diaconescu\\_split\\_inhabited}. & {{ref:ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split}} \\\\
+\\S 3.3 Literature Context & Cohort~III & Six external citations: Makkai--Reyes, Pitts, Barr, Diaconescu, Johnstone, and Rathjen. & {{ref:ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth}} \\\\
+\\S 3.4 Open Problem~3.1 & Open Problem & Degree-$2$ Giraud $1$-gerbe scar kernel $\\ker(p^* : H^2_{\\mathrm{gerbe}} \\to H^2_{\\mathrm{gerbe}})$ across unsplit hyperconnected extensions. & {{ref:ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+  "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth",
+  "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:def:inverse-image-conservativity-ladder"
+locked_spec_hash = "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e"
+scope_note = "Table 3.1 row for inverse-image conservativity ladder definition"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+locked_spec_hash = "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5"
+scope_note = "Table 3.1 row for four-rung conservativity and hyperconnected separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+locked_spec_hash = "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5"
+scope_note = "Table 3.1 row for split vs. unsplit etale cut-elimination scars"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prop:group-free-permutation-frame-scar-s3"
+locked_spec_hash = "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c"
+scope_note = "Table 3.1 row for S_3 non-torsor cover and frame torsor scar"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+locked_spec_hash = "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52"
+scope_note = "Table 3.1 row for relative Beth obstruction and Diaconescu choice split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+locked_spec_hash = "28f9fe5523c51860c6f071022d442193177636f43de29c90a7c4ca58095b162f"
+scope_note = "Table 3.1 row for Chapter 3 literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+locked_spec_hash = "e50f98833af4f0b2c278e02141167e73e8373f2008f5aa98f6233b0937716f96"
+scope_note = "Table 3.1 row for Open Problem 3.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+purpose = "Table 3.1 locked to §3.1 four-rung conservativity separation spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+purpose = "Table 3.1 locked to §3.3 relative Beth and Diaconescu choice split spec hash"

@@ -1,0 +1,65 @@
+id = "ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses"
+kind = "problem"
+title = "Open Problem 3.1: Degree-2 Giraud 1-Gerbe Scars Across Unsplit Hyperconnected Extensions"
+chapter = "ch03"
+section = "3.4"
+seq_order = 370
+axis = "two_crm"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["johnstone2002", "breen2006_bitorsors", "makkai_reyes1977"]
+
+[spec]
+statement = "Open Problem 3.1: Across an unsplit hyperconnected geometric morphism p : E_aux -> E_0 (such as the groupoid inflation B(Z/4Z) -> B(Z/2Z) where p^* is full, faithful, and subobject-surjective so every 0-truncated degree-1 witness torsor scar in ker(p^* : H^1(E_0, G) -> H^1(E_aux, p^* G)) vanishes), calibrate the residual degree-2 Giraud 1-gerbe scar kernel ker(p^* : H^2_gerbe(E_0, L) -> H^2_gerbe(E_aux, p^* L)) banded by a local abelian sheaf L. In particular, characterize when the central extension class 0 -> Z/2Z -> Z/4Z -> Z/2Z -> 0 forces a non-trivial 1-gerbe scar invisible to both 1-conservative and 2-conservative 0-truncated probes."
+
+[body]
+index_entries = [
+  "Open Problem 3.1",
+  "Giraud 1-gerbe!hyperconnected scar kernel"
+]
+tex = """
+\\begin{problem}[Degree-$2$ Giraud $1$-Gerbe Scars Across Unsplit Hyperconnected Extensions]\\label{ch03:prob:hyperconnected-gerbe-scars-beyond-0-truncated-witnesses}%
+\\uses{ch03:thm:four-rung-conservativity-and-hyperconnected-separation,ch03:thm:split-vs-unsplit-etale-cut-elimination-scars,ch03:prop:group-free-permutation-frame-scar-s3,ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split,ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth}%
+Theorem~{{ref:ch03:thm:four-rung-conservativity-and-hyperconnected-separation}} proves that the inflation $\\mathbf{B}(\\mathbb{Z}/2\\mathbb{Z}) \\to \\mathbf{B}(\\mathbb{Z}/4\\mathbb{Z})$ along $\\mathbb{Z}/4\\mathbb{Z} \\twoheadrightarrow \\mathbb{Z}/2\\mathbb{Z}$ is hyperconnected---annihilating all $0$-truncated degree-$1$ torsor scars in {{sym:scar-ker}}---yet admits no groupoid section~\\cite{johnstone2002,makkai_reyes1977}. Calibrate the residual degree-$2$ Giraud $1$-gerbe scar kernel~\\cite{breen2006_bitorsors}
+\\[
+  \\ker\\bigl(p^* : H^2_{\\mathrm{gerbe}}(\\mathcal{E}_0, L) \\longrightarrow H^2_{\\mathrm{gerbe}}(\\mathcal{E}_{\\mathrm{aux}}, p^* L)\\bigr)
+\\]
+banded by an abelian sheaf $L$ (in particular $L = \\mathbb{Z}/2\\mathbb{Z}$ for the non-split central extension $0 \\to \\mathbb{Z}/2\\mathbb{Z} \\to \\mathbb{Z}/4\\mathbb{Z} \\to \\mathbb{Z}/2\\mathbb{Z} \\to 0$): (1)~determine exact conditions under which a hyperconnected extension without a section carries a non-trivial degree-$2$ gerbe scar; (2)~separate abelian untwisted bands from non-abelian bitorsor bands; and (3)~relate vanishing of $H^2_{\\mathrm{gerbe}}$ scars to directed lax-comma descent in Part~II Chapter~4.
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.z4ToZ2Pullback"
+purpose = "Unsplit hyperconnected inflation B(Z/2Z) -> B(Z/4Z) with zero 0-truncated H^1 scars motivating degree-2 gerbe kernels"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--2 (arXiv:math/0611317)"
+purpose = "Giraud 1-gerbe and bitorsor classification framework for degree-2 cohomological obstructions"
+
+[edges]
+logical_dep = [
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+  "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+]
+lean_dep = []
+curriculum = [
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+  "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+]
+prose_paraphrase = []

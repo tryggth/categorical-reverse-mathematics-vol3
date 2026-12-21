@@ -1,0 +1,169 @@
+id = "ch03:def:inverse-image-conservativity-ladder"
+kind = "definition"
+title = "Pointwise-Equational PullbackSystem and the Four-Rung Inverse-Image Conservativity Ladder"
+chapter = "ch03"
+section = "3.1"
+seq_order = 310
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "makkai_reyes1977", "moerdijk_vermeulen2000"]
+
+[spec]
+statement = "Defines a lightweight universe-monomorphic PullbackSystem equipped with explicit pointwise hom-equivalence relations (baseHomEq, auxHomEq) and subobject preorders (BaseSub, AuxSub, pullSub) so zero funext/propext axioms are required. Defines BaseIso, AuxIso, Is1Conservative (faithful on BaseHom and order-reflecting on BaseSub), Is2Conservative (1-conservative and full on pullObj homs), IsHyperconnected (2-conservative and subobject-surjective up to auxSubLe bi-equivalence), and HasTorsorScar (existence of non-isomorphic base objects whose pullbacks become isomorphic). Proves is2Conservative_no_torsor_scar (Emerald, 0 axioms): every 2-conservative pullback annihilates degree-1 torsor scars."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.SurjectionConnectedConservativity"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.PullbackSystem",
+  "HomotopyCRM.Vol3.BaseIso",
+  "HomotopyCRM.Vol3.AuxIso",
+  "HomotopyCRM.Vol3.Is1Conservative",
+  "HomotopyCRM.Vol3.Is2Conservative",
+  "HomotopyCRM.Vol3.IsHyperconnected",
+  "HomotopyCRM.Vol3.HasTorsorScar",
+  "HomotopyCRM.Vol3.is2Conservative_no_torsor_scar"
+]
+expected_axioms = []
+lean_signature = """
+/-- Lightweight inverse-image pullback system with explicit pointwise hom-equivalences. -/
+structure PullbackSystem : Type 2 where
+  BaseObj : Type 1
+  AuxObj : Type 1
+  BaseHom : BaseObj → BaseObj → Type
+  AuxHom : AuxObj → AuxObj → Type
+  baseHomEq : ∀ {X Y : BaseObj}, BaseHom X Y → BaseHom X Y → Prop
+  auxHomEq : ∀ {A B : AuxObj}, AuxHom A B → AuxHom A B → Prop
+  baseId : ∀ X : BaseObj, BaseHom X X
+  baseComp : ∀ {X Y Z : BaseObj}, BaseHom Y Z → BaseHom X Y → BaseHom X Z
+  auxId : ∀ A : AuxObj, AuxHom A A
+  auxComp : ∀ {A B C : AuxObj}, AuxHom B C → AuxHom A B → AuxHom A C
+  pullObj : BaseObj → AuxObj
+  pullHom : ∀ {X Y : BaseObj}, BaseHom X Y → AuxHom (pullObj X) (pullObj Y)
+  pullId : ∀ X : BaseObj, auxHomEq (pullHom (baseId X)) (auxId (pullObj X))
+  pullComp : ∀ {X Y Z : BaseObj} (g : BaseHom Y Z) (f : BaseHom X Y),
+    auxHomEq (pullHom (baseComp g f)) (auxComp (pullHom g) (pullHom f))
+  auxHomEq_symm : ∀ {A B : AuxObj} {u v : AuxHom A B}, auxHomEq u v → auxHomEq v u
+  auxHomEq_trans : ∀ {A B : AuxObj} {u v w : AuxHom A B},
+    auxHomEq u v → auxHomEq v w → auxHomEq u w
+  auxComp_congr : ∀ {A B C : AuxObj} {g₁ g₂ : AuxHom B C} {f₁ f₂ : AuxHom A B},
+    auxHomEq g₁ g₂ → auxHomEq f₁ f₂ → auxHomEq (auxComp g₁ f₁) (auxComp g₂ f₂)
+  BaseSub : BaseObj → Type
+  AuxSub : AuxObj → Type
+  baseSubLe : ∀ {X : BaseObj}, BaseSub X → BaseSub X → Prop
+  auxSubLe : ∀ {A : AuxObj}, AuxSub A → AuxSub A → Prop
+  pullSub : ∀ {X : BaseObj}, BaseSub X → AuxSub (pullObj X)
+
+/-- Isomorphism in the base category up to `baseHomEq`. -/
+structure BaseIso (P : PullbackSystem) (X Y : P.BaseObj) : Type where
+  fwd : P.BaseHom X Y
+  inv : P.BaseHom Y X
+  left_inv : P.baseHomEq (P.baseComp inv fwd) (P.baseId X)
+  right_inv : P.baseHomEq (P.baseComp fwd inv) (P.baseId Y)
+
+/-- Isomorphism in the auxiliary category up to `auxHomEq`. -/
+structure AuxIso (P : PullbackSystem) (A B : P.AuxObj) : Type where
+  fwd : P.AuxHom A B
+  inv : P.AuxHom B A
+  left_inv : P.auxHomEq (P.auxComp inv fwd) (P.auxId A)
+  right_inv : P.auxHomEq (P.auxComp fwd inv) (P.auxId B)
+
+/-- Rung 1: Faithful on `BaseHom` and order-reflecting on `BaseSub`. -/
+def Is1Conservative (P : PullbackSystem) : Prop :=
+  (∀ {X Y : P.BaseObj} (f g : P.BaseHom X Y),
+    P.auxHomEq (P.pullHom f) (P.pullHom g) → P.baseHomEq f g) ∧
+  (∀ (X : P.BaseObj) (S₁ S₂ : P.BaseSub X) (T₁ T₂ : P.AuxSub (P.pullObj X)),
+    T₁ = P.pullSub S₁ → T₂ = P.pullSub S₂ → P.auxSubLe T₁ T₂ → P.baseSubLe S₁ S₂)
+
+/-- Rung 2: 1-conservative and full on pulled-back hom-sets (connected). -/
+def Is2Conservative (P : PullbackSystem) : Prop :=
+  Is1Conservative P ∧
+  ∀ {X Y : P.BaseObj} (u : P.AuxHom (P.pullObj X) (P.pullObj Y)),
+    ∃ f : P.BaseHom X Y, P.auxHomEq (P.pullHom f) u
+
+/-- Rung 3: 2-conservative and subobject-surjective up to `auxSubLe` bi-equivalence. -/
+def IsHyperconnected (P : PullbackSystem) : Prop :=
+  Is2Conservative P ∧
+  ∀ (X : P.BaseObj) (T : P.AuxSub (P.pullObj X)),
+    ∃ S : P.BaseSub X, P.auxSubLe T (P.pullSub S) ∧ P.auxSubLe (P.pullSub S) T
+
+/-- Non-empty degree-1 torsor scar: non-isomorphic base objects unified after pullback. -/
+def HasTorsorScar (P : PullbackSystem) : Prop :=
+  ∃ U₁ U₂ : P.BaseObj, Nonempty (AuxIso P (P.pullObj U₁) (P.pullObj U₂)) ∧
+    ¬ Nonempty (BaseIso P U₁ U₂)
+
+/-- Every 2-conservative pullback annihilates degree-1 torsor scars (`0` axioms). -/
+theorem is2Conservative_no_torsor_scar (P : PullbackSystem) :
+    Is2Conservative P → ¬ HasTorsorScar P := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.is2Conservative_no_torsor_scar' does not depend on any axioms -/\n#guard_msgs in\n#print axioms is2Conservative_no_torsor_scar"
+]
+
+[body]
+lean_body = """
+  intro h2 hScar
+  rcases h2 with ⟨h1, hFull⟩
+  rcases hScar with ⟨U₁, U₂, ⟨e⟩, hNoIso⟩
+  rcases hFull e.fwd with ⟨f, hf⟩
+  rcases hFull e.inv with ⟨g, hg⟩
+  have hL : P.baseHomEq (P.baseComp g f) (P.baseId U₁) := by
+    apply h1.1
+    have hComp := P.pullComp g f
+    have hCong := P.auxComp_congr hg hf
+    have hEnd := P.auxHomEq_symm (P.pullId U₁)
+    exact P.auxHomEq_trans hComp (P.auxHomEq_trans hCong (P.auxHomEq_trans e.left_inv hEnd))
+  have hR : P.baseHomEq (P.baseComp f g) (P.baseId U₂) := by
+    apply h1.1
+    have hComp := P.pullComp f g
+    have hCong := P.auxComp_congr hf hg
+    have hEnd := P.auxHomEq_symm (P.pullId U₂)
+    exact P.auxHomEq_trans hComp (P.auxHomEq_trans hCong (P.auxHomEq_trans e.right_inv hEnd))
+  exact hNoIso ⟨⟨f, g, hL, hR⟩⟩
+"""
+index_entries = [
+  "Conservativity ladder!definition",
+  "PullbackSystem!inverse-image ladder",
+  "Torsor scar!annihilation under 2-conservativity"
+]
+tex = """
+\\begin{definition}[PullbackSystem and Four-Rung Inverse-Image Conservativity Ladder]\\label{ch03:def:inverse-image-conservativity-ladder}%
+\\uses{vol2:thm:anafunctor-vs-functorial-gc-splitting,vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}%
+To reason constructivity-first with zero extensionality axioms (stratum \\textbf{Emerald}, $0$ axioms), a \\texttt{PullbackSystem} packages base and auxiliary categories with explicit pointwise hom-equivalence relations (\\texttt{baseHomEq}, \\texttt{auxHomEq}), an inverse-image action {{sym:inv-img}} = (\\texttt{pullObj}, \\texttt{pullHom}), and subobject preorders (\\texttt{BaseSub}, \\texttt{AuxSub}, \\texttt{pullSub})~\\cite{johnstone2002,makkai_reyes1977,moerdijk_vermeulen2000}. Define:
+\\begin{itemize}[leftmargin=1.6em]
+  \\item \\emph{$1$-conservative} (\\texttt{Is1Conservative}, {{sym:geom-surj}}): faithful on base morphisms and order-reflecting on pulled-back subobjects;
+  \\item \\emph{$2$-conservative / connected} (\\texttt{Is2Conservative}): $1$-conservative and full on hom-sets between pulled-back objects;
+  \\item \\emph{hyperconnected} (\\texttt{IsHyperconnected}): $2$-conservative and subobject-surjective up to \\texttt{auxSubLe} bi-equivalence;
+  \\item \\emph{torsor scar} (\\texttt{HasTorsorScar}, {{sym:scar-ker}}): base objects $U_1 \\not\\cong U_2$ admitting an auxiliary isomorphism $p^* U_1 \\cong p^* U_2$.
+\\end{itemize}
+Theorem~\\texttt{is2Conservative\\_no\\_torsor\\_scar} proves constructively that fullness lifts both directions of any auxiliary isomorphism and faithfulness verifies both round-trips, so every $2$-conservative pullback annihilates degree-$1$ torsor scars.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.PullbackSystem"
+purpose = "Pointwise-equational inverse-image pullback system avoiding funext and propext"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.is2Conservative_no_torsor_scar"
+purpose = "Zero-axiom proof that 2-conservativity eliminates all degree-1 torsor scars"
+
+[edges]
+logical_dep = [
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+]
+lean_dep = []
+curriculum = ["vol2:thm:anafunctor-vs-functorial-gc-splitting"]
+prose_paraphrase = []

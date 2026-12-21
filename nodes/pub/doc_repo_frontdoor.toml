@@ -108,3 +108,28 @@ scope_note = "Front-door summary of Dialectica tensor-hom adjunction and contrac
 target_id = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
 locked_spec_hash = "13e193c1fd6bcbeb2030ba024a03965ffac7bd07e3253cdce2ae12cc72c6c4da"
 scope_note = "Front-door summary of Medvedev Brouwerian residual vs. Weihrauch non-Brouwerian split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:def:inverse-image-conservativity-ladder"
+locked_spec_hash = "3ee5c5a910d4b0dec9e3a7cf786593c1e18b4eb066a30dac53ffb37b5f163e9e"
+scope_note = "Front-door summary of PullbackSystem and four-rung conservativity ladder"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+locked_spec_hash = "6beb1cd4f3bd58068826f7a507ef906e1e3c9193730b2c04b59bdd4b962705d5"
+scope_note = "Front-door summary of four-rung conservativity and hyperconnected separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+locked_spec_hash = "575e888c6659f5177238978048a4e1e8e309cb703b71f99a047a0357b7a29ae5"
+scope_note = "Front-door summary of split vs. unsplit etale cut-elimination scars"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prop:group-free-permutation-frame-scar-s3"
+locked_spec_hash = "8578ad55cb11b11a0bf51dd16583a113c58a1f1f5694686ffc181ee319d9641c"
+scope_note = "Front-door summary of S_3 non-torsor cover and principal frame torsor scar"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+locked_spec_hash = "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52"
+scope_note = "Front-door summary of relative Beth obstruction and Diaconescu choice split"

@@ -1,9 +1,9 @@
 working_title = "Categorical Reverse Mathematics — Volume III"
 working_subtitle = "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography"
 title_locked = false
-version = "0.3.0-ch02"
-phase = "Phase 2"
-active_slice = "Part I & Chapter 2 Complete — Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Split (v0.3.0-ch02)"
+version = "0.4.0-ch03"
+phase = "Phase 3"
+active_slice = "Chapter 3 Complete — Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split (v0.4.0-ch03)"
 citation_date = "2026-12-20"
 author = "James F. Walters"
 location = "Port Townsend, Washington"

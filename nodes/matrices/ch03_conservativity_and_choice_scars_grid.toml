@@ -1,0 +1,89 @@
+grid_id = "ch03_conservativity_and_choice_scars_grid"
+title = "Chapter 3 Calibration Grid #4: Surjective vs. Connected Conservativity, Split vs. Unsplit Cut Scars, & Beth/Diaconescu Choice Split"
+chapter = "ch03"
+
+[[probes]]
+id = "Faithful1Conservative"
+label = "Faithful 1-Conservative Pullback (p^* faithful & subobject-reflecting)"
+
+[[probes]]
+id = "Full2Conservative"
+label = "Full & Faithful 2-Conservative Connected Pullback"
+
+[[probes]]
+id = "SubobjectHyperconnected"
+label = "Subobject-Surjective Hyperconnected Pullback"
+
+[[probes]]
+id = "BaseSectionSplit"
+label = "Admits Global Base Section (s splitting p)"
+
+[[probes]]
+id = "NonEmptyH1GhostScar"
+label = "Non-Empty Degree-1 H^1 Torsor / Ghost Scar (ker(p^*) != {*})"
+
+[[touchstones]]
+id = "InternalDiaconescuChoice"
+label = "Internal Epimorphism-Splitting in PSh(0 -> 1) (Diaconescu Collapse)"
+k_ast = 1
+sat = []
+
+[[touchstones]]
+id = "UnsplitEtaleTorsorSlice"
+label = "Unsplit Etale Slice B(Z/2Z)/U_swap ->> B(Z/2Z)"
+k_ast = 2
+sat = ["Faithful1Conservative", "NonEmptyH1GhostScar"]
+
+[[touchstones]]
+id = "SplitEtaleSkolemSlice"
+label = "Split Etale Slice E_0/(1 + 1) ->> E_0"
+k_ast = 1
+sat = ["Faithful1Conservative", "BaseSectionSplit"]
+
+[[touchstones]]
+id = "ConnectedArrowPullback"
+label = "Connected Constant-Presheaf Pullback Set -> PSh(0 -> 1)"
+k_ast = 1
+sat = ["Faithful1Conservative", "Full2Conservative", "BaseSectionSplit"]
+
+[[touchstones]]
+id = "HyperconnectedQuotientGroupoid"
+label = "Hyperconnected Inflation B(Z/2Z) -> B(Z/4Z)"
+k_ast = 2
+sat = ["Faithful1Conservative", "Full2Conservative", "SubobjectHyperconnected"]
+
+[[touchstones]]
+id = "IdentityBaseEquivalence"
+label = "Trivial Identity Equivalence id : E_0 -> E_0"
+k_ast = 1
+sat = ["Faithful1Conservative", "Full2Conservative", "SubobjectHyperconnected", "BaseSectionSplit"]
+
+[[implications]]
+id = "imp_ext_to_1cons"
+premises = []
+conclusion = "Faithful1Conservative"
+description = "Internal Diaconescu choice in PSh(0 -> 1) breaks 1-conservativity"
+
+[[implications]]
+id = "imp_1cons_to_2cons"
+premises = ["Faithful1Conservative"]
+conclusion = "Full2Conservative"
+description = "Unsplit and split etale slices are 1-conservative without being full (2-conservative)"
+
+[[implications]]
+id = "imp_2cons_to_hyperconnected"
+premises = ["Full2Conservative"]
+conclusion = "SubobjectHyperconnected"
+description = "Connected arrow pullback is 2-conservative yet non-hyperconnected (Empty -> Unit subpresheaf)"
+
+[[implications]]
+id = "imp_hyperconnected_to_split"
+premises = ["SubobjectHyperconnected"]
+conclusion = "BaseSectionSplit"
+description = "Hyperconnected inflation B(Z/2Z) -> B(Z/4Z) has zero H^1 torsor scars yet no groupoid section"
+
+[[implications]]
+id = "imp_split_to_2cons"
+premises = ["BaseSectionSplit"]
+conclusion = "Full2Conservative"
+description = "Split etale slice admits a base section yet remains non-full on slice maps"

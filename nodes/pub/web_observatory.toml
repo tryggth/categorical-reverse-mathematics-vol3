@@ -46,16 +46,20 @@ logical_dep = [
   "plan:vol3-p0-bootstrap",
   "plan:ch01-pretopos-witness-pareto",
   "plan:ch02-overlap-cocycles-weihrauch",
+  "plan:ch03-surjection-connected-conservativity",
   "ch01:prose:vol3-2crm-overture-roadmap",
   "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
   "ch01:prose:ch01-truncation-and-transparency-synthesis",
   "ch01:tab:ch01-complete-witness-quantale-atlas",
   "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
-  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+  "ch03:prose:part2-ch03-conservativity-scars-roadmap",
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
 ]
 lean_dep = []
 curriculum = [
   "ch01:tab:ch01-complete-witness-quantale-atlas",
-  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger"
+  "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
 ]
 prose_paraphrase = []

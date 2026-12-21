@@ -86,6 +86,7 @@ def _pdf_labels(rel_path: str) -> tuple[str, str, str]:
         "crm_vol3_claims_ledger.pdf": ("Master Claims Ledger PDF", "Four-Part Master Claims & Grounding Ledger PDF"),
         "course_pack_ch01_witness_quantales_and_atg.pdf": ("Ch. 1 Course Pack PDF", "Standalone Ch. 1 Course Pack PDF"),
         "course_pack_ch02_overlap_cocycles_and_dialectica.pdf": ("Ch. 2 Course Pack PDF", "Standalone Ch. 2 Course Pack PDF"),
+        "course_pack_ch03_conservativity_and_choice_scars.pdf": ("Ch. 3 Course Pack PDF", "Standalone Ch. 3 Course Pack PDF"),
     }
     if fname in known:
         return known[fname][0], known[fname][1], fname
@@ -115,6 +116,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         "pdfs/crm_vol3_claims_ledger.pdf",
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
         "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
+        "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
     ]
     inline_pdf_links = " · ".join(f"[{_pdf_labels(rp)[0]}]({pages_base}/{rp})" for rp in pdf_rels)
     table_pdf_rows = [f"| **{_pdf_labels(rp)[1]}** | `gh-pages` PDF | [{_pdf_labels(rp)[2]}]({pages_base}/{rp}) |" for rp in pdf_rels]
@@ -223,7 +225,7 @@ def render_process(ctx: dict[str, Any]) -> str:
         "1. **`Gate R1` (Forgetful Differential Audit -> `logs/redteam_r1_forgetful_diff.json`):** Compares each node's stripped skeleton `F(node)` (`[spec]`, `witness_scope`, `stratum`) against `[body].tex`, asserting zero undefined `{{sym:...}}` macros, zero unguarded universal over-claims violating `witness_scope`/neutrality, and 100% locked `prose_paraphrase` `spec_hash` parity.",
         "2. **`Gate R2` (Mandatory `Σ₁` Premise-Inhabitation Witness + AST Anti-Triviality):** Every Cohort I formal node (`mathlib_vol3`, kinds `theorem`/`proposition`/`counterexample`/`lemma`/`corollary`) MUST declare at least one owned declaration ending in `_inhabited`, verified statically in `compile_db.py` and in `.olean` via `AuditEnv.lean` with `0` `sorry`, matching axiom stratum, and AST anti-triviality (`GATE_R2_TRIVIAL_WITNESS`: forbids bare trivial types `True`/`Bool`/`Nat`/`Int`/`Unit`/`PUnit`, forbids `Empty`/`PEmpty` in the type, and requires mentioning at least one primary non-`_inhabited` declaration owned by that node).",
         "3. **`Gate R3` (Anti-Poisson-Bulging Statement Lock -> `logs/redteam_r3_poisson_lock.json`):** Under `gatekeeper.py --strict-spec`, any mutation to a previously locked `spec_hash` without a matching `(node_id, old_spec_hash, new_spec_hash, separating_touchstone, rationale)` entry in `manifest/basis_change_ledger.toml` fails immediately with `POISSON_BULGE_DETECTED`.",
-        "4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `4/4` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.",
+        "4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `5/5` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.",
         "",
         "## 4. Ten Precision Guardrails (`manifest/guardrails.toml`)",
         "",

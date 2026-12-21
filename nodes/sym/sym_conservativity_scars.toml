@@ -1,0 +1,55 @@
+id = "sym:conservativity-scars"
+kind = "symbol"
+title = "Conservativity Ladder, Cut-Elimination Scars, Frame Torsors, and Arrow-Presheaf Notation Registry"
+chapter = "ch03"
+section = "3.1"
+seq_order = 305
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "geom-surj"
+latex = "\\ensuremath{\\twoheadrightarrow_{\\mathrm{geom}}}"
+description = "1-conservative geometric surjection of toposes or witness sites"
+
+[[spec.exports]]
+key = "inv-img"
+latex = "\\ensuremath{p^*}"
+description = "Inverse-image pullback functor along a geometric morphism p"
+
+[[spec.exports]]
+key = "scar-ker"
+latex = "\\ensuremath{\\ker(p^*)}"
+description = "Cut-elimination ghost scar kernel (non-trivial torsor classes annihilated by p^*)"
+
+[[spec.exports]]
+key = "frame-torsor"
+latex = "\\ensuremath{\\mathrm{Fr}_n}"
+description = "Principal S_n frame torsor of orderings on an n-element cover"
+
+[[spec.exports]]
+key = "deck-aut"
+latex = "\\ensuremath{\\mathrm{Aut}_{\\mathcal{E}_0}}"
+description = "Base deck automorphism group acting on implicit witness fibers"
+
+[[spec.exports]]
+key = "psh-arrow"
+latex = "\\ensuremath{\\mathbf{PSh}(0 \\to 1)}"
+description = "Presheaf topos over the walking arrow (0 -> 1)"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Conservativity Ladder, Ghost Scars, \\& Frame Torsors]\\label{sym:conservativity-scars}%
+Registers Chapter~3 notation: geometric surjection {{sym:geom-surj}}, inverse-image pullback {{sym:inv-img}}, cut-elimination scar kernel {{sym:scar-ker}}, principal frame torsor {{sym:frame-torsor}}, base deck automorphism group {{sym:deck-aut}}, and walking-arrow presheaf topos {{sym:psh-arrow}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

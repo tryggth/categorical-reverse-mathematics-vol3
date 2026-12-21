@@ -1,0 +1,96 @@
+id = "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
+kind = "inline_claim"
+title = "Literature Context: Makkai-Reyes, Pitts, Barr, Diaconescu, Johnstone, and Rathjen on Conservativity, Beth, and Choice"
+chapter = "ch03"
+section = "3.3"
+seq_order = 360
+axis = "two_crm"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "makkai_reyes1977",
+  "pitts1983_amalgamation_beth",
+  "barr1974_toposes",
+  "diaconescu1975_choice",
+  "johnstone2002",
+  "rathjen2005_choice_czf"
+]
+
+[spec]
+statement = "External Cohort III literature synthesis anchoring §§3.1-3.3 across six references: Makkai-Reyes (1977, conceptual completeness and conservative inverse images), Pitts (1983, open maps, amalgamation, and categorical Beth definability), Barr (1974, covering geometric surjections from Boolean toposes), Diaconescu (1975, internal choice implies Boolean complementation), Johnstone (2002, geometric surjections, connected, and hyperconnected morphisms in Sketches of an Elephant Vol. 1 §A4.6), and Rathjen (2005, constructive disjunction, choice, and conservativity in CZF)."
+
+[body]
+index_entries = [
+  "Beth definability!literature context",
+  "Diaconescu's theorem!literature context",
+  "Hyperconnected morphism!literature context"
+]
+tex = """
+\\begin{inlineclaim}[Literature Context: Conservativity, Open Maps, Beth Definability, and Choice Splitting]\\label{ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth}%
+\\uses{vol2:thm:anafunctor-vs-functorial-gc-splitting,ch03:def:inverse-image-conservativity-ladder,ch03:thm:four-rung-conservativity-and-hyperconnected-separation,ch03:thm:split-vs-unsplit-etale-cut-elimination-scars,ch03:prop:group-free-permutation-frame-scar-s3,ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split}%
+The constructive Chapter~3 results interface with six classical foundations of categorical logic. Makkai and Reyes establish conceptual completeness and conservative geometric inverse-image functors {{sym:inv-img}} for coherent theories~\\cite[Ch.~6--7]{makkai_reyes1977}, while Johnstone systematizes surjections {{sym:geom-surj}}, connected morphisms, and hyperconnected geometric morphisms (full, faithful, and subobject-closed)~\\cite[Vol.~1, \\S A4.6]{johnstone2002}. On the definability axis, Pitts uses open geometric morphisms to derive amalgamation, interpolation, and relative Beth definability criteria~\\cite[Thms.~1--3, pp.~313--326]{pitts1983_amalgamation_beth}. On the choice axis, Barr proves that every Grothendieck topos admits a $1$-conservative geometric surjection from a Boolean topos satisfying choice~\\cite[Thm.~1.1, pp.~265--280]{barr1974_toposes}, contrasting with Diaconescu's theorem that internal epimorphism-splitting forces excluded middle~\\cite[pp.~176--178]{diaconescu1975_choice} and Rathjen's constructive calibration of choice and disjunction properties in $\\mathsf{CZF}$~\\cite[\\S 2--4, pp.~1232--1254]{rathjen2005_choice_czf}.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Model-Theoretic Amalgamation", "Choice Calibration", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "makkai_reyes1977"
+locator = "Ch. 6--7 (LNM 611)"
+purpose = "Conceptual completeness and conservative inverse-image functors for coherent logic"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "pitts1983_amalgamation_beth"
+locator = "Thms. 1--3, pp. 313--326 (JPAA 29)"
+purpose = "Open geometric maps, amalgamation, and categorical Beth definability"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "barr1974_toposes"
+locator = "Thm. 1.1, pp. 265--280 (JPAA 5)"
+purpose = "Barr's covering theorem providing external 1-conservative Boolean choice covers"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diaconescu1975_choice"
+locator = "pp. 176--178 (Proc. AMS 51)"
+purpose = "Internal axiom of choice implies excluded middle in an elementary topos"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "johnstone2002"
+locator = "Vol. 1, Sec. A4.6"
+purpose = "Taxonomy of geometric surjections, connected, and hyperconnected morphisms"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "rathjen2005_choice_czf"
+locator = "Sec. 2--4, pp. 1232--1254 (JSL 70)"
+purpose = "Constructive disjunction and choice-splitting benchmarks in CZF"
+
+[edges]
+logical_dep = [
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+]
+lean_dep = []
+curriculum = [
+  "vol2:thm:anafunctor-vs-functorial-gc-splitting",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+]
+prose_paraphrase = []
