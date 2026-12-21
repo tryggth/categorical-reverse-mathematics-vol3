@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 0`, `v0.1.0-p0`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 1`, `v0.2.0-ch01`).
 
-- **Total Slices:** `10` · **VERIFIED:** `1` · **ACTIVE:** `1` · **PLANNED:** `8`
+- **Total Slices:** `10` · **VERIFIED:** `2` · **ACTIVE:** `1` · **PLANNED:** `7`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -15,8 +15,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 | # | Slice | Milestone | Status | Deliverables | Target Modules | Guardrails |
 |---|---|---|---|---|---|---|
 | 1 | `Phase 0` (`plan:vol3-p0-bootstrap`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `13/13` | `HomotopyCRM.Vol3.UpperSetQuantale`, `HomotopyCRM.Vol3.RobustCutRankTouchstone`, `HomotopyCRM.Vol3.BoundarySharpness` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3`, `atg_preprint_scientific_neutrality` |
-| 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `ACTIVE` | `0/2` | `HomotopyCRM.Vol3.PretoposWitnessPareto` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
-| 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
+| 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `8/8` | `HomotopyCRM.Vol3.WitnessTruncationBridge`, `HomotopyCRM.Vol3.QuantaleResiduationAndTransparency` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
+| 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
 | 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ConnectedConservativity` | `nonopen_pi2_joins_vs_etale_giraud` |
 | 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
 | 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
@@ -34,13 +34,13 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Scope:** Bootstrap dual-pin Vol. III 5-fiber DuckDB pipeline, four WO-006 red-teaming gates (R1-R4, including AST Gate R2 anti-triviality), Five Celestial North Stars, native Yoneda AI Capsule, and the 13-node Ch. 1 §1.1 Witness-Quantale + Boundary-Sharpness + ATG Pocket Slice.
 
 ### 2. Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0)) (`plan:ch01-pretopos-witness-pareto`)
-- **Status:** `ACTIVE` (`0/2` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.PretoposWitnessPareto`
-- **Deliverables:** `ch01:def:pretopos-witness-category`, `ch01:thm:full-pareto-frontier-quantale-duality`
-- **Scope:** North Star I (Hilbert's 24th Problem, Part I): refute uniqueness prior to (-1)-truncation via full pretopos witness categories, finite Pareto antichain enumeration in U(Ext(T_0)), and Heyting-vs.-non-Brouwerian residuum separations.
+- **Status:** `VERIFIED` (`8/8` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.WitnessTruncationBridge`, `HomotopyCRM.Vol3.QuantaleResiduationAndTransparency`
+- **Deliverables:** `ch01:def:pretopos-witness-bundle-and-truncation`, `ch01:thm:hilbert24-truncation-uniqueness-dichotomy`, `ch01:thm:upperset-quantale-residuation-and-kan-lifts`, `ch01:thm:j-transparency-principality-vs-nongeometric-schism`, `ch01:claim:makkai-reyes-nakata-pretopos-transparency`, `ch01:prob:pareto-antichain-width-spectrum-in-pretoposes`, `ch01:prose:ch01-truncation-and-transparency-synthesis`, `ch01:tab:ch01-complete-witness-quantale-atlas`
+- **Scope:** North Stars I & V (Part I, §§1.2-1.4): Hilbert-24 truncation uniqueness dichotomy, subterminal-target collapse boundary, upper-set quantale Heyting residuation and Kan pre-condition bounds, Nakata j-transparency principality vs. non-geometric Omega_5 schism, Open Problem 1.1, and Complete Chapter 1 Atlas.
 
 ### 3. Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica (`plan:ch02-overlap-cocycles-weihrauch`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.OverlapCocyclesWeihrauch`
 - **Deliverables:** `ch02:thm:cech-overlap-cocycle-weihrauch-split`
 - **Scope:** North Stars I & II (Part I): formalize Cech overlap cocycles across realizability covers, separate untagged Weihrauch degrees from tagged Medvedev residuals, and introduce 2-Chu-Dialectica unwinding (off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls).

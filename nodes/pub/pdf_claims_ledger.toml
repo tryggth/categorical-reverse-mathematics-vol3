@@ -24,7 +24,10 @@ logical_dep = [
   "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction",
   "ch01:thm:atg-robust-cut-rank-divisibility-pincer",
   "ch01:cex:rational-similarity-scotoma-vs-integral-smith",
-  "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+  "ch01:cex:evanescent-residuum-and-pincer-sharpness",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+  "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+  "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
 ]
 lean_dep = []
 curriculum = []

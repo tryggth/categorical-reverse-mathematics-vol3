@@ -14,13 +14,13 @@ import duckdb
 from emit_tex import BUILD_TEX_DIR, DB_PATH, REPO_ROOT, SOURCEMAPS_DIR, load_context, render_node_tex, tex_escape
 
 COURSE_PACKS: dict[str, dict[str, str]] = {
-    "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger": {
+    "ch01:tab:ch01-complete-witness-quantale-atlas": {
         "stem": "course_pack_ch01_witness_quantales_and_atg",
-        "subtitle": r"Standalone Course Pack: Chapter~1 Witness Quantales, Pareto Antichains, \& ATG Cut-Rank Probes",
-        "chapter_title": r"Witness Quantales and ATG Robust Cut-Rank Probes (Standalone Course Pack)",
+        "subtitle": r"Standalone Course Pack: Complete Chapter~1 Witness Quantales, Truncation Dichotomy, $j$-Transparency, \& ATG Probes",
+        "chapter_title": r"Witness Quantales, Truncation Dichotomy, and $j$-Transparency (Standalone Course Pack)",
         "chapter_label": "ch:course-ch01-quantales-atg",
-        "section_title": r"Curriculum Cone: 1-CRM vs.\ 2-CRM and ATG Probe Ledger",
-        "extra_note": r" (sliced directly from the Ch.~1 \S 1.1 vertical slice)",
+        "section_title": r"Complete Chapter~1 Curriculum Cone (\S\S 1.1--1.4)",
+        "extra_note": r" (complete Chapter~1 \S\S 1.1--1.4 standalone course pack)",
     },
 }
 
@@ -109,8 +109,9 @@ def emit_course_pack(target_id: str) -> Path:
 
     manifest_path = REPO_ROOT / "build" / "course_pack_manifest.json"
     manifest_data = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    packs = manifest_data.setdefault("packs", {})
-    packs[target_id] = {"target_id": target_id, "stem": stem, "cone_hash": cone_hash, "included_nodes": ordered_ids, "excluded_nodes": excluded_ids}
+    manifest_data["packs"] = {
+        target_id: {"target_id": target_id, "stem": stem, "cone_hash": cone_hash, "included_nodes": ordered_ids, "excluded_nodes": excluded_ids}
+    }
     manifest_data["target_id"] = target_id
     manifest_data["cone_hash"] = cone_hash
     manifest_path.write_text(json.dumps(manifest_data, indent=2) + "\n", encoding="utf-8")
@@ -119,7 +120,7 @@ def emit_course_pack(target_id: str) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Emit standalone Course Pack PDF source (Volume III).")
-    parser.add_argument("--target", default="ch01:tab:1crm-vs-2crm-and-atg-probe-ledger")
+    parser.add_argument("--target", default="ch01:tab:ch01-complete-witness-quantale-atlas")
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
     for tid in (list(COURSE_PACKS) if args.all else [args.target]):

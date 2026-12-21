@@ -407,7 +407,7 @@ def main() -> int:
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_monograph(manifest, guardrails, nodes_meta, symbols)
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
-    emit_course_pack("ch01:tab:1crm-vs-2crm-and-atg-probe-ledger")
+    emit_course_pack("ch01:tab:ch01-complete-witness-quantale-atlas")
 
     pdfs = {
         "crm_vol3_monograph": compile_pdf("crm_vol3_monograph", "monograph.tex.map.json", run_index=True, require_zero_overfull=True),

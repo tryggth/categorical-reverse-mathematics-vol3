@@ -1,0 +1,135 @@
+id = "ch01:tab:ch01-complete-witness-quantale-atlas"
+kind = "summary_table"
+title = "Table 1.2: Complete Chapter 1 Witness Quantale, Truncation, Transparency, and ATG Atlas"
+chapter = "ch01"
+section = "1.4"
+seq_order = 160
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Witness quantale!Table 1.2 complete Ch. 1 atlas}%
+\\index{Hilbert's 24th Problem!Table 1.2 complete Ch. 1 atlas}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Complete Chapter~1 Atlas (\\S\\S 1.1--1.4): Witness Quantales, Truncation Dichotomy, $j$-Transparency, Boundary Sharpness, and ATG Probes.}\\label{ch01:tab:ch01-complete-witness-quantale-atlas}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 1.1 Upper-Set Quantale & Emerald ($0$ ax.) & {{sym:up-quantale}} with Minkowski join $= \\cap$, unit $\\uparrow\\!\\{\\bot\\}$, reverse-inclusion cost order, and \\texttt{WitnessCat}. & {{ref:ch01:def:upper-set-residuum-quantale}} \\\\
+\\S 1.1 Lit Russell Socks & Emerald ($0$ ax.) & Principality iff meet-closure; $4$-rel.\\ $3$-antichain $T_1, T_2, T_3$ on $\\{\\mathtt{m021}, \\mathtt{m022}, \\mathtt{m033}, \\mathtt{m121}\\}$; \\texttt{principality\\_and\\_three\\_antichain\\_inhabited}. & {{ref:ch01:thm:principality-iff-meet-closure-and-three-antichain}} \\\\
+\\S 1.1 Medvedev Tagging & Emerald ($0$ ax.) & Tag $n \\in \\mathtt{Bool}$ restores $\\uparrow\\!\\{\\bot\\}$; untagged $\\mathcal{M}_{2,2}$ collides via $\\eta_{12} = \\mathtt{Bool.not}$. & {{ref:ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction}} \\\\
+\\S 1.1 ATG Cut-Rank & Emerald ($0$ ax.) & $m^{r-R} \\mid \\det(\\widetilde{Z}+\\widetilde{G})$ for $\\operatorname{rank}_{\\mathbb{Q}}(\\widetilde{Z}) \\le R$; dyadic $2 \\times 2$ pincer forces $q \\le b$. & {{ref:ch01:thm:atg-robust-cut-rank-divisibility-pincer}} \\\\
+\\S 1.1 Integral Smith & Emerald ($0$ ax.) & $A_p^2 = B_p^2$ and $\\mathrm{GL}_3(\\mathbb{Q})$-similarity yet $S_3([1,1,1]) \\neq S_3([0,1,2])$ ($1/3 \\neq 13/27$). & {{ref:ch01:cex:rational-similarity-scotoma-vs-integral-smith}} \\\\
+\\S 1.1 Sharpness ($W_{-,\\infty}, W_{-,1}, W_{-,2}$) & Emerald ($0$ ax.) & Infinite chain \\texttt{EvanescentChain} non-principal; archimedean drop ($q=b+1$) and $p$-adic drop ($2I_2, L=0$). & {{ref:ch01:cex:evanescent-residuum-and-pincer-sharpness}} \\\\
+\\S 1.2 Witness Bundles & Emerald ($0$ ax.) & \\texttt{ModelSite}, \\texttt{TheoryPred} (strength order), \\texttt{WitnessBundle}, {{sym:trunc-m1}} support vs.\\ witness residua, \\texttt{bundleWitnessCat}. & {{ref:ch01:def:pretopos-witness-bundle-and-truncation}} \\\\
+\\S 1.2 Hilbert-24 Dichotomy & Emerald ($0$ ax.) & Support residuum principal ($T_{\\min}$); subterminal target forces covariance ($W_-$); $4$-model gap splits into $T_1, T_2, T_3$ ($W_+$); \\texttt{hilbert24\\_truncation\\_dichotomy\\_inhabited}. & {{ref:ch01:thm:hilbert24-truncation-uniqueness-dichotomy}} \\\\
+\\S 1.3 Quantale Residuation & Emerald ($0$ ax.) & Kripke implication \\texttt{quantaleImpl}, Heyting adjunction (truth \\& cost orders), Kan bound in \\texttt{WitnessCat}, \\texttt{Chain2} ($W_+$) vs.\\ \\texttt{Disc2} ($W_-$). & {{ref:ch01:thm:upperset-quantale-residuation-and-kan-lifts}} \\\\
+\\S 1.3 $j$-Transparency vs.\\ $\\Omega_5$ & Emerald ($0$ ax.) & Geometric forcing commutes with meets via \\texttt{leastSeqOp}; non-geometric $\\Phi(j)$ on $\\Omega_5$ has minimal $c_\\ell, c_r$ whose meet $\\mathrm{id}_{\\Omega_5}$ fails $\\Phi$. & {{ref:ch01:thm:j-transparency-principality-vs-nongeometric-schism}} \\\\
+\\S 1.3 Pretopos Literature & Cohort~III & Makkai--Reyes, Johnstone, Maietti, Nakata, and Kihara transparency context. & {{ref:ch01:claim:makkai-reyes-nakata-pretopos-transparency}} \\\\
+\\S 1.4 Open Problem~1.1 & Open Problem & Achievable Pareto antichain width spectrum $w({{sym:res-2crm}}(U_1 \\to U_2)) \\in \\mathbb{N} \\cup \\{\\aleph_0\\}$ and residuation height in {{sym:pt-t0}}. & {{ref:ch01:prob:pareto-antichain-width-spectrum-in-pretoposes}} \\\\
+\\S 1.4 Ch.~1 Synthesis & Cohort~IV & North Stars~I \\& V synthesis bridging Pareto antichains to Ch.~2 \\v{C}ech $1$-cocycles $\\eta_{12}$ and $2$-Chu--Dialectica. & {{ref:ch01:prose:ch01-truncation-and-transparency-synthesis}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+  "ch01:def:pretopos-witness-bundle-and-truncation",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+  "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+  "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+  "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+  "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+  "ch01:prose:ch01-truncation-and-transparency-synthesis"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:upper-set-residuum-quantale"
+locked_spec_hash = "ef9d6399888ff1f6b24f6c672ef38007ea6f94a578a06bc51a3358346422bd52"
+scope_note = "Table 1.2 row for upper-set residuum quantale"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:principality-iff-meet-closure-and-three-antichain"
+locked_spec_hash = "b2675fbc20e6e367d8214ace43984f7cb7f5bc2472fe1e6020217fbc89752d7e"
+scope_note = "Table 1.2 row for Claim #9 3-element Russell-sock antichain"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prop:medvedev-tagging-vs-untagged-subtopos-obstruction"
+locked_spec_hash = "92e9807e08e0298dc60c242f824e36983f8a07f380c94bc43112c161040c7a8f"
+scope_note = "Table 1.2 row for Medvedev tagging vs. untagged collision"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
+locked_spec_hash = "7aaaae27a5ff5baae7fcfae1e530ea74273320fac30bd39838b62f7130fe6d07"
+scope_note = "Table 1.2 row for ATG robust cut-rank divisibility pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
+locked_spec_hash = "730f59dcbc02a7a8999b5ef400659f04f23855418f472803e2daa36a06843ebb"
+scope_note = "Table 1.2 row for rational similarity scotoma vs. integral Smith"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
+locked_spec_hash = "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c"
+scope_note = "Table 1.2 row for evanescent chain and pincer sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:pretopos-witness-bundle-and-truncation"
+locked_spec_hash = "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae"
+scope_note = "Table 1.2 row for pretopos witness bundles and (-1)-truncation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+locked_spec_hash = "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a"
+scope_note = "Table 1.2 row for Hilbert-24 truncation uniqueness dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+locked_spec_hash = "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f"
+scope_note = "Table 1.2 row for quantale residuation and Kan lifts"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+locked_spec_hash = "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6"
+scope_note = "Table 1.2 row for geometric j-transparency vs. Omega_5 schism"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:makkai-reyes-nakata-pretopos-transparency"
+locked_spec_hash = "75a3922e2c8e890dde7b270055360d7b28a87e2c747a181e41466c56d24c64aa"
+scope_note = "Table 1.2 row for pretopos transparency literature context"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes"
+locked_spec_hash = "4ccbf21cc4a2502b42b31368db5758fb4ddbc43653e5c46f023d334e34d0e775"
+scope_note = "Table 1.2 row for Open Problem 1.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+purpose = "Table 1.2 locked to Ch. 1 §1.2 truncation dichotomy spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+purpose = "Table 1.2 locked to Ch. 1 §1.3 j-transparency schism spec hash"

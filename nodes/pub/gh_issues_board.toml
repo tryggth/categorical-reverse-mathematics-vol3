@@ -17,7 +17,9 @@ outputs = ["github:milestones", "github:issues"]
 [edges]
 logical_dep = [
   "plan:vol3-p0-bootstrap",
-  "plan:ch01-pretopos-witness-pareto"
+  "plan:ch01-pretopos-witness-pareto",
+  "plan:ch02-overlap-cocycles-weihrauch",
+  "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes"
 ]
 lean_dep = []
 curriculum = []

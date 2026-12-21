@@ -1,6 +1,6 @@
 # Glass-Box Engineering & Red-Teaming Methodology (`PROCESS.md`)
 
-Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography* (`v0.1.0-p0`).
+Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography* (`v0.2.0-ch01`).
 
 ## 1. Dual Immutable Upstream Pins
 
@@ -10,7 +10,7 @@ Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Math
 
 ## 2. Five-Fiber Acyclic Network (`build/vol3.duckdb`)
 
-Total directed edges: `126` across `logical_dep` (50), `lean_dep` (12), `prose_paraphrase` (22), `notation` (14), and `curriculum` (28). External `vol1_external` / `vol2_external` boundary nodes have in-degree `0` on `logical_dep`/`lean_dep`.
+Total directed edges: `229` across `logical_dep` (74), `lean_dep` (23), `prose_paraphrase` (44), `notation` (32), and `curriculum` (56). External `vol1_external` / `vol2_external` boundary nodes have in-degree `0` on `logical_dep`/`lean_dep`.
 
 ## 3. Four Built-In `WO-006` Red-Teaming Gates (`R1`–`R4`)
 

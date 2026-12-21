@@ -1,9 +1,9 @@
 {
   "schema": "vol3.publication_lock.v1",
-  "updated_at_utc": "2026-12-20T23:19:52.812716+00:00",
+  "updated_at_utc": "2026-12-21T00:06:10.585277+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
-  "lean_export_commit": "111b607f2698638da0aa06ca356fb2795c94b9d4",
+  "lean_export_commit": "a56ec25bbc5024d9fd8f95a32e8c2f1b92386f03",
   "milestones": {
     "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains": 1,
     "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding": 2,
@@ -16,16 +16,6 @@
     "Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule)": 9
   },
   "issues": {
-    "plan:ch01-pretopos-witness-pareto": {
-      "number": 1,
-      "title": "[Ch. 1 Full] Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0))",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/1",
-      "milestone": "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "plan:ch02-overlap-cocycles-weihrauch": {
       "number": 2,
       "title": "[Ch. 2] Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica",
@@ -33,7 +23,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/2",
       "milestone": "Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding",
       "labels": [
-        "slice:planned"
+        "slice:active"
       ]
     },
     "plan:ch03-surjection-connected-conservativity": {
@@ -105,11 +95,31 @@
       "labels": [
         "slice:planned"
       ]
+    },
+    "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes": {
+      "number": 10,
+      "title": "[Open Problem] Open Problem 1.1: Pareto Antichain Width Spectrum and Residuation Height in Syntactic Pretoposes",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/10",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "plan:ch01-pretopos-witness-pareto": {
+      "number": 1,
+      "title": "[Ch. 1 Full] Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0))",
+      "state": "CLOSED",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/1",
+      "milestone": "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains",
+      "labels": [
+        "slice:verified"
+      ]
     }
   },
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "689b28f1583cee25fa6051e67db4dc54dbf11f832bb55340dd3d503f7b8672ce",
+      "cone_hash": "8270dedc347708cc961c5fb4cfc56ec44f2981f6cfb1a5c0632c1381b10d2ade",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -117,10 +127,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "c1540782231ebae962f3e93b9d53fbd1e2df5babc7470bcb4fe8f74fb84e16b5",
+      "cone_hash": "7758314ebde5e7834ceae1ec3f62eb58a30a4b6d4a4c606017645b664b8d6494",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -131,10 +141,10 @@
         "llms.txt"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "f7227863e8aa6892780ffcf5cae4c0afb1dc2a46a722246aef494952811a075c",
+      "cone_hash": "fc90504b9e5e896b37ea75b9332f70be23ce1c201627d191a539cc318e6e85da",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -142,10 +152,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "13db737f4780d91d48a99a6edc36acf417cc3ba2d7c40b4bd3a9499e302de8cf",
+      "cone_hash": "8ae9a545ccad3d967617771d627a16494ecaec2440e9e3ee6dcbbac7ef535d9e",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -155,10 +165,10 @@
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "0c881fc4b0eec7404fc7d82330c51e8c75ad5c79b178e37dafac786856c0beaa",
+      "cone_hash": "91592ee72727fea3e1bd70570bc5b3b96f76398cd7ea2aa35d251e20fdc6688a",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -168,10 +178,10 @@
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf"
       ],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "b95c17c79a7672e023059c7596af1f2a59ad7b1a6ad2a87f349eaddc99f59df9",
+      "cone_hash": "075d978dca582d64394e31316f6aaea4ed2236bb3c60bf75356a3b69adb4792c",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -181,10 +191,10 @@
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "6ceae6f3b572952222a999d4c83a336aeb157f5ecbce619c4c114cfdcc89c9f0",
+      "cone_hash": "17399704c872fd282f1e36118cf1e5d9210d8ad1c2397c483ef806abe98422b1",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -215,7 +225,7 @@
         "ai/touchstones.yoneda.jsonl",
         "ai/croissant.json"
       ],
-      "locked_at_utc": "2026-12-20T23:19:52.812716+00:00"
+      "locked_at_utc": "2026-12-21T00:06:10.585277+00:00"
     }
   }
 }

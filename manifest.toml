@@ -1,9 +1,9 @@
 working_title = "Categorical Reverse Mathematics — Volume III"
 working_subtitle = "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography"
 title_locked = false
-version = "0.1.0-p0"
-phase = "Phase 0"
-active_slice = "2-CRM Pipeline, R1-R4 Gates, Witness Quantale, & ATG Pocket Slice Complete (v0.1.0-p0)"
+version = "0.2.0-ch01"
+phase = "Phase 1"
+active_slice = "Chapter 1 Complete — Hilbert-24 Truncation Dichotomy, Quantale Residuation, & j-Transparency (v0.2.0-ch01)"
 citation_date = "2026-12-20"
 author = "James F. Walters"
 location = "Port Townsend, Washington"

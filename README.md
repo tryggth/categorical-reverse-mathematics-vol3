@@ -7,7 +7,7 @@
 > **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_monograph.pdf) · [Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf)  
 > **Issue Tracker:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol3/milestones)
 
-> **Dual-Pin 5-Fiber 2-CRM Network (`Phase 0`, `v0.1.0-p0`)**  
+> **Dual-Pin 5-Fiber 2-CRM Network (`Phase 1`, `v0.2.0-ch01`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Title Locked:** `false`  
 > **Upstream Vol. I Pin:** `61de48cd` · Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)  
 > **Upstream Vol. II Pin:** `f014d4ef` · Concept DOI [`10.5281/zenodo.25460784`](https://doi.org/10.5281/zenodo.25460784)
@@ -43,20 +43,20 @@ Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose a
 |---|---|---|
 | **`llms.txt`** (also [`./llms.txt`](llms.txt) on `main`) | `llmstxt.org` Markdown router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt](https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt) |
 | **`ai/CAPSULE_INDEX.json`** | Progressive-disclosure JSON router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json) |
-| **`ai/claims.skeleton.jsonl`** | 13 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl) |
-| **`ai/declarations.lean4.jsonl`** | 63 Lean 4 declaration index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl) |
+| **`ai/claims.skeleton.jsonl`** | 21 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl) |
+| **`ai/declarations.lean4.jsonl`** | 108 Lean 4 declaration index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl) |
 | **`ai/touchstones.yoneda.jsonl`** | Separation matrix & prime transversals | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl) |
 | **`ai/croissant.json`** | MLCommons Croissant 1.0 / Schema.org JSON-LD | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json) |
 | **Branch `lean-export`** | Standalone `mathlib_vol3/` workspace | [branch `lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol3/tree/lean-export) |
 
 ## Current Verification Telemetry
 
-- **Core Nodes:** `13` (`13` CLEAN, `0` TAINTED across `126` directed edges)
-- **10-Slice Blueprint (`nodes/plan/*.toml`):** `1 VERIFIED`, `1 ACTIVE`, `8 PLANNED` — active slice: `plan:ch01-pretopos-witness-pareto` (Chapter 1 Full: Pretopos Witness Categories & Pareto Frontiers in U(Ext(T_0)))
+- **Core Nodes:** `21` (`21` CLEAN, `0` TAINTED across `229` directed edges)
+- **10-Slice Blueprint (`nodes/plan/*.toml`):** `2 VERIFIED`, `1 ACTIVE`, `7 PLANNED` — active slice: `plan:ch02-overlap-cocycles-weihrauch` (Chapter 2: Overlap Cocycles, Weihrauch vs. Medvedev Tagging, & 2-Chu-Dialectica)
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks with `0` outgoing core edges
-- **Formal Package (`mathlib_vol3`, `leanprover/lean4:v4.28.0`):** `63` disjoint Emerald Lean 4 declarations (`0` axioms, `< 370` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)
-- **Four-Color Stratum:** Emerald=8, Amber=0, Crimson=0, Prose/Symbol/Benchmark=5
-- **Cohorts:** I=5, II=4, III=2, IV=2
+- **Formal Package (`mathlib_vol3`, `leanprover/lean4:v4.28.0`):** `108` disjoint Emerald Lean 4 declarations (`0` axioms, `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)
+- **Four-Color Stratum:** Emerald=12, Amber=0, Crimson=0, Prose/Symbol/Benchmark=9
+- **Cohorts:** I=8, II=6, III=3, IV=4
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -68,6 +68,10 @@ Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose a
 | `ch01:thm:atg-robust-cut-rank-divisibility-pincer` | ATG Robust Cut-Rank Determinant Divisibility Theorem and Two-Error Pincer | Emerald (Axiom-Free) | `lean_ok` | `7aaaae27` |
 | `ch01:cex:rational-similarity-scotoma-vs-integral-smith` | Rational Similarity Scotoma vs. Integral Smith Invariant Separation | Emerald (Axiom-Free) | `lean_ok` | `730f59dc` |
 | `ch01:cex:evanescent-residuum-and-pincer-sharpness` | Infinite-Lattice Evanescent Residuum and Dyadic Cut-Rank Pincer Sharpness | Emerald (Axiom-Free) | `lean_ok` | `9b652fe4` |
+| `ch01:def:pretopos-witness-bundle-and-truncation` | Pretopos Witness Bundles, (-1)-Truncation, and Support vs. Witness Residua | Emerald (Axiom-Free) | `lean_ok` | `1a52a3ef` |
+| `ch01:thm:hilbert24-truncation-uniqueness-dichotomy` | Hilbert-24 Truncation Uniqueness Dichotomy and Subterminal Collapse Boundary | Emerald (Axiom-Free) | `lean_ok` | `6fb39f73` |
+| `ch01:thm:upperset-quantale-residuation-and-kan-lifts` | Upper-Set Quantale Residuation, Enriched Kan Pre-Condition Bounds, and Non-Booleanness Sharpness | Emerald (Axiom-Free) | `lean_ok` | `68ca9616` |
+| `ch01:thm:j-transparency-principality-vs-nongeometric-schism` | Geometric j-Transparency Principality vs. Non-Geometric Nested-Implication Schism on Omega_5 | Emerald (Axiom-Free) | `lean_ok` | `8f7844b8` |
 
 ## Quickstart & Local Verification
 

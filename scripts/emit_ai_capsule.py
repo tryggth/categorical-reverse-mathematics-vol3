@@ -12,7 +12,7 @@ GH, AI = ROOT / "build/gh_pages", ROOT / "build/gh_pages/ai"
 TAR_PATH, HOME_NEEDLE = ROOT / "build/crm_vol3_yoneda_ai_capsule.tar.gz", "/" + "home/"
 FIBERS = ("logical_dep", "lean_dep", "prose_paraphrase", "notation", "curriculum")
 CHAPTER_THEMES = {
-    "ch01": "Overture: Witness Quantales, Non-Principal Pareto Residua, & ATG Robust Cut-Rank Probes",
+    "ch01": "Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes",
 }
 j_compact = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 j_pretty = lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False) + "\n"

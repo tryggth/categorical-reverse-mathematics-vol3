@@ -1,0 +1,178 @@
+id = "ch01:def:pretopos-witness-bundle-and-truncation"
+kind = "definition"
+title = "Pretopos Witness Bundles, (-1)-Truncation, and Support vs. Witness Residua"
+chapter = "ch01"
+section = "1.2"
+seq_order = 90
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["makkai_reyes1977", "johnstone2002", "maietti2005_pretopos"]
+
+[spec]
+statement = "Over a model category/site with objects Mod : Type u and morphisms Hom : Mod → Mod → Type w (captured by ModelSite with identity and composition), defines theory predicates TheoryPred Mod := Mod → Prop ordered by theory strength (T₁ ≤ T₂ ↔ ∀ M, T₂ M → T₁ M), covariant 0-truncated WitnessBundle (Fiber : Mod → Type v, map : Hom M N → Fiber M → Fiber N), (-1)-truncated propositional support Supp B M := Nonempty (B.Fiber M), natural/covariant sections CovariantTranslation B₁ B₂ S, the 1-CRM supportResiduum : UpperSet (TheoryPred Mod), the 2-CRM witnessResiduum : UpperSet (TheoryPred Mod), and the WitnessCat L enrichment bundleWitnessCat over any monotone interp : L → TheoryPred Mod. Proves constructively (Emerald, 0 axioms) the forgetful truncation bound CostLe (supportResiduum B₁ B₂) (witnessResiduum B₁ B₂) together with identity and composition laws on witnessResiduum."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.WitnessTruncationBridge"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale"]
+decl_names = [
+  "HomotopyCRM.Vol3.ModelSite",
+  "HomotopyCRM.Vol3.TheoryPred",
+  "HomotopyCRM.Vol3.instCoeFunTheoryPred",
+  "HomotopyCRM.Vol3.instPreorderTheoryPred",
+  "HomotopyCRM.Vol3.WitnessBundle",
+  "HomotopyCRM.Vol3.WitnessBundle.Supp",
+  "HomotopyCRM.Vol3.WitnessBundle.mapSupp",
+  "HomotopyCRM.Vol3.CovariantTranslation",
+  "HomotopyCRM.Vol3.supportResiduum",
+  "HomotopyCRM.Vol3.witnessResiduum",
+  "HomotopyCRM.Vol3.bundleWitnessCat",
+  "HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum",
+  "HomotopyCRM.Vol3.witnessResiduum_comp_laws"
+]
+expected_axioms = []
+lean_signature = """
+universe u v w z
+
+/-- Model space equipped with morphisms, identity, and composition. -/
+structure ModelSite where
+  Mod : Type u
+  Hom : Mod → Mod → Type w
+  idHom : ∀ M : Mod, Hom M M
+  compHom : ∀ {M N P : Mod}, Hom M N → Hom N P → Hom M P
+
+/-- Subtheory predicate on a model space `Mod` (`def` avoids clashing with `Pi.instLE`). -/
+def TheoryPred (Mod : Type u) : Type u := Mod → Prop
+
+/-- Coercion allowing `S M` notation on `S : TheoryPred Mod`. -/
+instance instCoeFunTheoryPred {Mod : Type u} : CoeFun (TheoryPred Mod) (fun _ => Mod → Prop) :=
+  ⟨fun T => T⟩
+
+/-- Theory-strength preorder: `T₁ ≤ T₂` iff every `T₂`-model satisfies `T₁`. -/
+instance instPreorderTheoryPred (Mod : Type u) : Preorder (TheoryPred Mod) where
+  le T₁ T₂ := ∀ M : Mod, T₂ M → T₁ M
+  lt T₁ T₂ := (∀ M : Mod, T₂ M → T₁ M) ∧ ¬ (∀ M : Mod, T₁ M → T₂ M)
+  le_refl _ _ h := h
+  le_trans _ _ _ h12 h23 M h3 := h12 M (h23 M h3)
+  lt_iff_le_not_ge _ _ := Iff.rfl
+
+/-- Covariant 0-truncated witness bundle over `(Mod, Hom)`. -/
+structure WitnessBundle (Mod : Type u) (Hom : Mod → Mod → Type w) where
+  Fiber : Mod → Type v
+  map : ∀ {M N : Mod}, Hom M N → Fiber M → Fiber N
+
+/-- Propositional `(-1)`-truncation (support) of a witness bundle fiber. -/
+def WitnessBundle.Supp {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B : WitnessBundle Mod Hom) (M : Mod) : Prop :=
+  Nonempty (B.Fiber M)
+
+/-- Forward functorial action of a morphism on `(-1)`-truncated support. -/
+def WitnessBundle.mapSupp {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B : WitnessBundle Mod Hom) {M N : Mod} (φ : Hom M N) :
+    B.Supp M → B.Supp N
+  | ⟨x⟩ => ⟨B.map φ x⟩
+
+/-- Homomorphism-covariant witness translation section over a subtheory `S`. -/
+def CovariantTranslation {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle Mod Hom) (S : TheoryPred Mod) : Prop :=
+  ∃ f : ∀ M : Mod, S M → B₁.Fiber M → B₂.Fiber M,
+    ∀ {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N) (x : B₁.Fiber M),
+      B₂.map φ (f M hM x) = f N hN (B₁.map φ x)
+
+/-- 1-CRM support residuum in `UpperSet (TheoryPred Mod)`. -/
+def supportResiduum {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle Mod Hom) : UpperSet (TheoryPred Mod) where
+  mem S := ∀ M : Mod, S M → B₁.Supp M → B₂.Supp M
+  upper hS hle M hT hSupp := hS M (hle M hT) hSupp
+
+/-- 2-CRM covariant witness residuum in `UpperSet (TheoryPred Mod)`. -/
+def witnessResiduum {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle Mod Hom) : UpperSet (TheoryPred Mod) where
+  mem S := CovariantTranslation B₁ B₂ S
+  upper := fun ⟨f, hf⟩ hle =>
+    ⟨fun M hT => f M (hle M hT),
+     fun φ hM hN x => hf φ (hle _ hM) (hle _ hN) x⟩
+
+/-- `WitnessCat L` enrichment induced by any monotone interpretation `L → TheoryPred Mod`. -/
+def bundleWitnessCat {L : Type z} [SemilatticeSup L] [OrderBot L]
+    (Mod : Type u) (Hom : Mod → Mod → Type w)
+    (interp : L → TheoryPred Mod)
+    (hmono : ∀ {a b : L}, a ≤ b → interp a ≤ interp b) : WitnessCat L where
+  Obj := WitnessBundle.{u, v, w} Mod Hom
+  Res B₁ B₂ := {
+    mem := fun t => (witnessResiduum B₁ B₂).mem (interp t)
+    upper := fun ht hle => (witnessResiduum B₁ B₂).upper ht (hmono hle)
+  }
+  id_mem _ := ⟨fun _ _ x => x, fun _ _ _ _ => rfl⟩
+  comp_le _ _ _ t ht := by
+    rcases (minkowskiJoin_iff_inter _ _ t).mp ht with ⟨⟨f, hf⟩, ⟨g, hg⟩⟩
+    refine ⟨fun M hM x => g M hM (f M hM x), ?_⟩
+    intro M N φ hM hN x
+    rw [hg φ hM hN (f M hM x), hf φ hM hN x]
+
+/-- Forgetful `(-1)`-truncation comparison: `supportResiduum ≤_cost witnessResiduum`. -/
+theorem witnessResiduum_sub_supportResiduum {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom) :
+    UpperSet.CostLe (supportResiduum B₁ B₂) (witnessResiduum B₁ B₂) ∧
+    (∀ {M N : Mod}, Hom M N → B₁.Supp M → B₁.Supp N) ∧
+    (∀ {M N : Mod}, Hom M N → B₂.Supp M → B₂.Supp N) := by
+  {{LEAN_BODY}}
+
+/-- Identity and composition laws for `witnessResiduum` on `TheoryPred Mod`. -/
+theorem witnessResiduum_comp_laws {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ B₃ : WitnessBundle.{u, v, w} Mod Hom) :
+    (witnessResiduum B₁ B₁).mem (fun _ => True) ∧
+    (∀ S : TheoryPred Mod,
+      (witnessResiduum B₁ B₂).mem S →
+      (witnessResiduum B₂ B₃).mem S →
+      (witnessResiduum B₁ B₃).mem S) := by
+  refine ⟨⟨fun _ _ x => x, fun _ _ _ _ => rfl⟩, ?_⟩
+  rintro S ⟨f, hf⟩ ⟨g, hg⟩
+  refine ⟨fun M hM x => g M hM (f M hM x), ?_⟩
+  intro M N φ hM hN x
+  rw [hg φ hM hN (f M hM x), hf φ hM hN x]
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum' does not depend on any axioms -/\n#guard_msgs in\n#print axioms witnessResiduum_sub_supportResiduum",
+  "/-- info: 'HomotopyCRM.Vol3.witnessResiduum_comp_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms witnessResiduum_comp_laws"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, fun φ h => B₁.mapSupp φ h, fun φ h => B₂.mapSupp φ h⟩
+  rintro S ⟨f, _⟩ M hM ⟨x⟩
+  exact ⟨f M hM x⟩
+"""
+index_entries = [
+  "Witness bundle!0-truncated",
+  "Support residuum!1-CRM vs. 2-CRM"
+]
+tex = """
+\\begin{definition}[Pretopos Witness Bundles, $(-1)$-Truncation, and Residua]\\label{ch01:def:pretopos-witness-bundle-and-truncation}%
+\\uses{ch01:def:upper-set-residuum-quantale}%
+Let $(\\mathrm{Mod}, \\mathrm{Hom})$ be a model space equipped with morphisms (packaged with identity and composition as \\texttt{ModelSite}) and let $\\mathrm{TheoryPred}(\\mathrm{Mod}) := \\mathrm{Mod} \\to \\mathrm{Prop}$ carry the theory-strength preorder $T_1 \\le_{\\mathrm{th}} T_2 \\iff \\forall M,\\, T_2(M) \\to T_1(M)$~\\cite{makkai_reyes1977,johnstone2002,maietti2005_pretopos}. A covariant $0$-truncated \\emph{witness bundle} $B = (\\mathrm{Fiber}, \\mathrm{map})$ assigns a fiber type to each model and a covariant action along $\\mathrm{Hom}$; its {{sym:trunc-m1}} support is $\\mathrm{Supp}(B)(M) := \\mathrm{Nonempty}(B.\\mathrm{Fiber}(M))$. A \\emph{covariant witness translation} over $S$ is a family $f_M : B_1(M) \\to B_2(M)$ ($S(M)$) satisfying $B_2.\\mathrm{map}(\\varphi)(f_M(x)) = f_N(B_1.\\mathrm{map}(\\varphi)(x))$. These define the $1$-CRM \\emph{support residuum} and $2$-CRM \\emph{witness residuum} in $\\mathcal{U}(\\mathrm{TheoryPred}(\\mathrm{Mod}))$. Constructively (stratum \\textbf{Emerald}, $0$ axioms), forgetting covariance yields the truncation inequality $\\mathrm{supportResiduum}(B_1, B_2) \\le_{\\mathrm{cost}} \\mathrm{witnessResiduum}(B_1, B_2)$, and any monotone interpretation $L \\to \\mathrm{TheoryPred}(\\mathrm{Mod})$ yields an enriched witness category \\texttt{bundleWitnessCat} in {{sym:up-quantale}}.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.witnessResiduum_sub_supportResiduum"
+purpose = "Zero-axiom forgetful (-1)-truncation bound comparing 1-CRM support and 2-CRM witness residua"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.bundleWitnessCat"
+purpose = "Quantale-enriched WitnessCat instance for covariant witness bundles"
+
+[edges]
+logical_dep = ["ch01:def:upper-set-residuum-quantale"]
+lean_dep = ["ch01:def:upper-set-residuum-quantale"]
+curriculum = ["ch01:def:upper-set-residuum-quantale"]
+prose_paraphrase = []

@@ -13,13 +13,22 @@ stratum = "none"
 milestone = "Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains"
 milestone_num = 1
 slice_code = "Ch. 1 Full"
-target_modules = ["HomotopyCRM.Vol3.PretoposWitnessPareto"]
+target_modules = [
+  "HomotopyCRM.Vol3.WitnessTruncationBridge",
+  "HomotopyCRM.Vol3.QuantaleResiduationAndTransparency"
+]
 deliverable_nodes = [
-  "ch01:def:pretopos-witness-category",
-  "ch01:thm:full-pareto-frontier-quantale-duality"
+  "ch01:def:pretopos-witness-bundle-and-truncation",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+  "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+  "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+  "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+  "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes",
+  "ch01:prose:ch01-truncation-and-transparency-synthesis",
+  "ch01:tab:ch01-complete-witness-quantale-atlas"
 ]
 guardrails = ["geometric_1crm_principality_vs_2crm_pi3", "weihrauch_vs_medvedev_tagging"]
-summary = "North Star I (Hilbert's 24th Problem, Part I): refute uniqueness prior to (-1)-truncation via full pretopos witness categories, finite Pareto antichain enumeration in U(Ext(T_0)), and Heyting-vs.-non-Brouwerian residuum separations."
+summary = "North Stars I & V (Part I, §§1.2-1.4): Hilbert-24 truncation uniqueness dichotomy, subterminal-target collapse boundary, upper-set quantale Heyting residuation and Kan pre-condition bounds, Nakata j-transparency principality vs. non-geometric Omega_5 schism, Open Problem 1.1, and Complete Chapter 1 Atlas."
 
 [edges]
 logical_dep = ["plan:vol3-p0-bootstrap"]

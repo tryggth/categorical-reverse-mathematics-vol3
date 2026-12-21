@@ -1,0 +1,229 @@
+id = "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+kind = "theorem"
+title = "Upper-Set Quantale Residuation, Enriched Kan Pre-Condition Bounds, and Non-Booleanness Sharpness"
+chapter = "ch01"
+section = "1.3"
+seq_order = 110
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["johnstone2002", "shulman2020"]
+
+[spec]
+statement = "Over a preorder / join-semilattice L, defines Kripke upward-closed implication quantaleImpl U V (mem x := ∀ y, x ≤ y → U.mem y → V.mem y), emptyUpper (mem _ := False), and pointwise truth order UpperSet.TruthLe U V := ∀ x, U.mem x → V.mem x (dual to reverse-inclusion CostLe V U). Proves constructively (Emerald, 0 axioms, AST Gate R2 witness upperset_quantale_residuation_inhabited): (a) Residuated quantale / Heyting adjunction in both orders: TruthLe (minkowskiJoin W U) V ↔ TruthLe W (quantaleImpl U V) and CostLe V (minkowskiJoin W U) ↔ CostLe (quantaleImpl U V) W; (b) Enriched Kan pre-condition bound in any WitnessCat L: Res X Y ⊆ quantaleImpl (Res Y Z) (Res X Z) (equivalently CostLe (quantaleImpl (Res Y Z) (Res X Z)) (Res X Y)); (c) Non-Booleanness sharpness: on any poset with a ≤ b and ¬ (b ≤ a) (instantiated by Chain2), principalUpper b fails excluded middle at a, whereas on any discrete poset (instantiated by Disc2), every decidable upper set U satisfies U.mem x ∨ (quantaleImpl U emptyUpper).mem x."
+owned_declarations = [
+  "HomotopyCRM.Vol3.quantaleImpl",
+  "HomotopyCRM.Vol3.emptyUpper",
+  "HomotopyCRM.Vol3.UpperSet.TruthLe",
+  "HomotopyCRM.Vol3.Chain2",
+  "HomotopyCRM.Vol3.instSemilatticeSupChain2",
+  "HomotopyCRM.Vol3.instOrderBotChain2",
+  "HomotopyCRM.Vol3.Disc2",
+  "HomotopyCRM.Vol3.instPreorderDisc2",
+  "HomotopyCRM.Vol3.quantale_heyting_adjunction",
+  "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
+  "HomotopyCRM.Vol3.upperset_nonboolean_sharpness",
+  "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.QuantaleResiduationAndTransparency"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale", "Mathlib.Order.Heyting.Basic"]
+decl_names = [
+  "HomotopyCRM.Vol3.quantaleImpl",
+  "HomotopyCRM.Vol3.emptyUpper",
+  "HomotopyCRM.Vol3.UpperSet.TruthLe",
+  "HomotopyCRM.Vol3.Chain2",
+  "HomotopyCRM.Vol3.instSemilatticeSupChain2",
+  "HomotopyCRM.Vol3.instOrderBotChain2",
+  "HomotopyCRM.Vol3.Disc2",
+  "HomotopyCRM.Vol3.instPreorderDisc2",
+  "HomotopyCRM.Vol3.quantale_heyting_adjunction",
+  "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound",
+  "HomotopyCRM.Vol3.upperset_nonboolean_sharpness",
+  "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Kripke upward-closed implication (residuum) in `UpperSet L`. -/
+def quantaleImpl {L : Type u} [Preorder L] (U V : UpperSet L) : UpperSet L where
+  mem x := ∀ y : L, x ≤ y → U.mem y → V.mem y
+  upper hx hxy z hyz hUz := hx z (le_trans hxy hyz) hUz
+
+/-- Empty upper set `⊥` in truth order (`⊤` in reverse-inclusion cost order). -/
+def emptyUpper (L : Type u) [LE L] : UpperSet L where
+  mem _ := False
+  upper h _ := h
+
+/-- Pointwise truth order `U ⊆ V`, explicitly dual to `UpperSet.CostLe V U`. -/
+def UpperSet.TruthLe {L : Type u} [LE L] (U V : UpperSet L) : Prop :=
+  ∀ x : L, U.mem x → V.mem x
+
+/-- Two-element strict chain `lo < hi` witnessing non-Booleanness (`W_+`). -/
+inductive Chain2 where
+  | lo
+  | hi
+
+/-- `SemilatticeSup` instance on `Chain2` with `lo < hi` (exhaustive match, `0` axioms). -/
+instance instSemilatticeSupChain2 : SemilatticeSup Chain2 where
+  le | .lo, .lo => True | .lo, .hi => True | .hi, .lo => False | .hi, .hi => True
+  lt | .lo, .lo => False | .lo, .hi => True | .hi, .lo => False | .hi, .hi => False
+  le_refl | .lo | .hi => trivial
+  le_trans
+    | .lo, .lo, .lo, _, _ | .lo, .lo, .hi, _, _ | .lo, .hi, .hi, _, _ | .hi, .hi, .hi, _, _ => trivial
+    | .lo, .hi, .lo, _, h | .hi, .lo, .lo, h, _ | .hi, .lo, .hi, h, _ | .hi, .hi, .lo, _, h => False.elim h
+  le_antisymm
+    | .lo, .lo, _, _ | .hi, .hi, _, _ => rfl
+    | .lo, .hi, _, h | .hi, .lo, h, _ => False.elim h
+  lt_iff_le_not_ge
+    | .lo, .lo => ⟨False.elim, fun ⟨_, h⟩ => h trivial⟩
+    | .lo, .hi => ⟨fun _ => ⟨trivial, id⟩, fun _ => trivial⟩
+    | .hi, .lo => ⟨False.elim, fun ⟨h, _⟩ => h⟩
+    | .hi, .hi => ⟨False.elim, fun ⟨_, h⟩ => h trivial⟩
+  sup | .lo, .lo => .lo | .lo, .hi => .hi | .hi, .lo => .hi | .hi, .hi => .hi
+  le_sup_left | .lo, .lo | .lo, .hi | .hi, .lo | .hi, .hi => trivial
+  le_sup_right | .lo, .lo | .lo, .hi | .hi, .lo | .hi, .hi => trivial
+  sup_le | .lo, .lo, _, h, _ | .lo, .hi, _, _, h | .hi, .lo, _, h, _ | .hi, .hi, _, h, _ => h
+
+/-- `OrderBot` instance on `Chain2` with bottom `lo`. -/
+instance instOrderBotChain2 : OrderBot Chain2 where
+  bot := .lo
+  bot_le a := match a with | .lo => trivial | .hi => trivial
+
+/-- Two-element discrete poset witnessing Boolean complementation (`W_-`). -/
+inductive Disc2 where
+  | d0
+  | d1
+
+/-- Discrete `Preorder` on `Disc2` (`a ≤ b ↔ a = b`). -/
+instance instPreorderDisc2 : Preorder Disc2 where
+  le a b := a = b
+  lt a b := a = b ∧ a ≠ b
+  le_refl _ := rfl
+  le_trans _ _ _ h1 h2 := h1.trans h2
+  lt_iff_le_not_ge _ _ :=
+    ⟨fun ⟨h, hn⟩ => ⟨h, fun h' => hn h'.symm⟩, fun ⟨h, hn⟩ => ⟨h, fun h' => hn h'.symm⟩⟩
+
+/-- Residuated quantale / Heyting adjunction in both truth and cost orders. -/
+theorem quantale_heyting_adjunction {L : Type u} [SemilatticeSup L]
+    (W U V : UpperSet L) :
+    (UpperSet.TruthLe (minkowskiJoin W U) V ↔ UpperSet.TruthLe W (quantaleImpl U V)) ∧
+    (UpperSet.CostLe V (minkowskiJoin W U) ↔ UpperSet.CostLe (quantaleImpl U V) W) ∧
+    UpperSet.TruthLe V (quantaleImpl U V) := by
+  {{LEAN_BODY}}
+
+/-- Enriched Kan pre-condition bound in any `WitnessCat L`. -/
+theorem witnessCat_kan_precondition_bound {L : Type u} [SemilatticeSup L] [OrderBot L]
+    (C : WitnessCat L) (X Y Z : C.Obj) :
+    UpperSet.TruthLe (C.Res X Y) (quantaleImpl (C.Res Y Z) (C.Res X Z)) ∧
+    UpperSet.CostLe (quantaleImpl (C.Res Y Z) (C.Res X Z)) (C.Res X Y) ∧
+    (C.Res X X).mem ⊥ := by
+  have hTruth : UpperSet.TruthLe (C.Res X Y) (quantaleImpl (C.Res Y Z) (C.Res X Z)) :=
+    fun x hx y hxy hyz =>
+      C.comp_le X Y Z y ((minkowskiJoin_iff_inter _ _ y).mpr ⟨(C.Res X Y).upper hx hxy, hyz⟩)
+  exact ⟨hTruth, hTruth, C.id_mem X⟩
+
+/-- Non-Booleanness sharpness: strict chain fails LEM (`W_+`), discrete poset recovers it (`W_-`). -/
+theorem upperset_nonboolean_sharpness :
+    (∀ {L : Type u} [Preorder L] (a b : L), a ≤ b → ¬ (b ≤ a) →
+      ¬ ((principalUpper b).mem a ∨ (quantaleImpl (principalUpper b) (emptyUpper L)).mem a)) ∧
+    (∀ {L : Type u} [Preorder L], (∀ x y : L, x ≤ y → x = y) →
+      ∀ (U : UpperSet L), (∀ x : L, Decidable (U.mem x)) → ∀ x : L,
+        (U.mem x ∨ (quantaleImpl U (emptyUpper L)).mem x) ∧
+        (∀ y : L, U.mem x → x ≤ y → U.mem y)) := by
+  refine ⟨?_, ?_⟩
+  · intro _ _ a b hab hnba hOr
+    cases hOr with
+    | inl hmem => exact hnba hmem
+    | inr himp => exact himp b hab le_rfl
+  · intro _ _ hDisc U hdec x
+    refine ⟨?_, fun y hx hxy => U.upper hx hxy⟩
+    cases hdec x with
+    | isTrue hx => exact Or.inl hx
+    | isFalse hnx =>
+      refine Or.inr fun y hxy hy => hnx ?_
+      have heq : x = y := hDisc x y hxy
+      exact heq ▸ hy
+
+/-- AST Gate R2 witness on `Chain2` (`W_+`) and `Disc2` (`W_-`). -/
+theorem upperset_quantale_residuation_inhabited :
+    let Uhi := principalUpper Chain2.hi
+    let U0 : UpperSet Disc2 := { mem := fun d => d = .d0, upper := fun hd hxy => Eq.symm hxy |>.trans hd }
+    UpperSet.TruthLe Uhi (quantaleImpl Uhi Uhi) ∧
+    ¬ (Uhi.mem .lo ∨ (quantaleImpl Uhi (emptyUpper Chain2)).mem .lo) ∧
+    (U0.mem .d0 ∨ (quantaleImpl U0 (emptyUpper Disc2)).mem .d0) ∧
+    (U0.mem .d1 ∨ (quantaleImpl U0 (emptyUpper Disc2)).mem .d1) := by
+  dsimp only
+  refine ⟨(quantale_heyting_adjunction (principalUpper Chain2.hi) (principalUpper Chain2.hi)
+             (principalUpper Chain2.hi)).2.2,
+          upperset_nonboolean_sharpness.{0}.1 Chain2.lo Chain2.hi trivial id,
+          Or.inl rfl,
+          Or.inr fun y hy hEq => by cases y with | d0 => exact Disc2.noConfusion hy | d1 => exact Disc2.noConfusion hEq⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.quantale_heyting_adjunction' does not depend on any axioms -/\n#guard_msgs in\n#print axioms quantale_heyting_adjunction",
+  "/-- info: 'HomotopyCRM.Vol3.witnessCat_kan_precondition_bound' does not depend on any axioms -/\n#guard_msgs in\n#print axioms witnessCat_kan_precondition_bound",
+  "/-- info: 'HomotopyCRM.Vol3.upperset_nonboolean_sharpness' does not depend on any axioms -/\n#guard_msgs in\n#print axioms upperset_nonboolean_sharpness",
+  "/-- info: 'HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms upperset_quantale_residuation_inhabited"
+]
+
+[body]
+lean_body = """
+  have hAdj : UpperSet.TruthLe (minkowskiJoin W U) V ↔ UpperSet.TruthLe W (quantaleImpl U V) := by
+    constructor
+    · intro h x hx y hxy hyU
+      exact h y ((minkowskiJoin_iff_inter W U y).mpr ⟨W.upper hx hxy, hyU⟩)
+    · intro h x hx
+      rcases (minkowskiJoin_iff_inter W U x).mp hx with ⟨hxW, hxU⟩
+      exact h x hxW x le_rfl hxU
+  exact ⟨hAdj, hAdj, fun _ hx _ hxy _ => V.upper hx hxy⟩
+"""
+index_entries = [
+  "Upper-set quantale!Heyting residuation",
+  "Kan pre-condition bound!WitnessCat"
+]
+tex = """
+\\begin{theorem}[Upper-Set Quantale Residuation, Kan Pre-Condition Bounds, and Non-Booleanness Sharpness]\\label{ch01:thm:upperset-quantale-residuation-and-kan-lifts}%
+\\uses{ch01:def:upper-set-residuum-quantale}%
+Over any join-semilattice $L$, define the Kripke implication $(U \\Rightarrow V)(x) := \\forall y \\ge x,\\, U(y) \\to V(y)$ (\\texttt{quantaleImpl}), the empty upper set $\\emptyset$ (\\texttt{emptyUpper}), and the pointwise truth order $U \\le_{\\mathrm{truth}} V \\iff U \\subseteq V$ (dual to $V \\le_{\\mathrm{cost}} U$)~\\cite{johnstone2002,shulman2020}. Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{upperset\\_quantale\\_residuation\\_inhabited}):
+\\begin{enumerate}[label=\\textup{(\\alph*)},leftmargin=2.0em]
+  \\item \\emph{Heyting adjunction (both variances):} $W \\otimes U \\le_{\\mathrm{truth}} V \\iff W \\le_{\\mathrm{truth}} (U \\Rightarrow V)$, equivalently $V \\le_{\\mathrm{cost}} W \\otimes U \\iff (U \\Rightarrow V) \\le_{\\mathrm{cost}} W$.
+  \\item \\emph{Enriched Kan pre-condition bound:} In any {{sym:up-quantale}}-enriched category $C : \\mathtt{WitnessCat}\\,L$, $\\mathrm{Res}(X, Y) \\subseteq (\\mathrm{Res}(Y, Z) \\Rightarrow \\mathrm{Res}(X, Z))$.
+  \\item \\emph{Non-Booleanness sharpness:} On any poset with $a \\le b$ and $b \\not\\le a$ (witnessed by \\texttt{Chain2}), $\\uparrow\\!\\{b\\}$ fails excluded middle at $a$: $a \\notin \\uparrow\\!\\{b\\} \\cup (\\uparrow\\!\\{b\\} \\Rightarrow \\emptyset)$. On any discrete poset (witnessed by \\texttt{Disc2}), every decidable upper set $U$ satisfies $U(x) \\vee (U \\Rightarrow \\emptyset)(x)$.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Duality", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.quantale_heyting_adjunction"
+purpose = "Zero-axiom Heyting residuation adjunction in both truth and reverse-inclusion cost orders"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.witnessCat_kan_precondition_bound"
+purpose = "Enriched Kan pre-condition bound Res(X,Y) <= (Res(Y,Z) => Res(X,Z)) in WitnessCat L"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.upperset_nonboolean_sharpness"
+purpose = "Non-Booleanness sharpness separating Chain2 (W_+) from discrete Disc2 (W_-)"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.upperset_quantale_residuation_inhabited"
+purpose = "AST Gate R2 witness on Chain2 and Disc2"
+
+[edges]
+logical_dep = ["ch01:def:upper-set-residuum-quantale"]
+lean_dep = ["ch01:def:upper-set-residuum-quantale"]
+curriculum = ["ch01:def:upper-set-residuum-quantale"]
+prose_paraphrase = []

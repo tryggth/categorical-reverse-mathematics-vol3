@@ -31,9 +31,9 @@ TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 HOME_NEEDLE = "/" + "home/"
 
 PDF_FILES = [
-    ("crm_vol3_monograph.pdf", "Royal Octavo Monograph", "Volume III Overture (Ch. 1 §1.1): witness quantales, Russell's socks 3-antichain, Medvedev tagging vs. untagged collision, ATG robust cut-rank pincer, rational-similarity scotoma, 10 guardrails, and Subject Index."),
+    ("crm_vol3_monograph.pdf", "Royal Octavo Monograph", "Volume III Chapter 1 Complete (§§1.1–1.4): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, ATG robust cut-rank pincer, 10 guardrails, and Subject Index."),
     ("crm_vol3_claims_ledger.pdf", "Master Claims & Grounding Ledger", "Cohorts I–IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census."),
-    ("course_pack_ch01_witness_quantales_and_atg.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (1-CRM vs. 2-CRM & ATG Probe Ledger)."),
+    ("course_pack_ch01_witness_quantales_and_atg.pdf", "Standalone Ch. 1 Course Pack", "Complete Chapter 1 (§§1.1–1.4) curriculum-cone extract terminating at Table 1.2 (Complete Witness-Quantale Atlas)."),
 ]
 
 

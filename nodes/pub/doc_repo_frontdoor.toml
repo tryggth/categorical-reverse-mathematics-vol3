@@ -63,3 +63,23 @@ scope_note = "Front-door summary of rational similarity scotoma vs. integral Smi
 target_id = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
 locked_spec_hash = "9b652fe48015da42005f1973ceb46de5454cd80b3e671fa145c37a3506a9a64c"
 scope_note = "Front-door summary of W_{-,infinity}, dyadic q <= b, and W_{-,1}/W_{-,2} sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:pretopos-witness-bundle-and-truncation"
+locked_spec_hash = "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae"
+scope_note = "Front-door summary of pretopos witness bundles, (-1)-truncation, and residua"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+locked_spec_hash = "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a"
+scope_note = "Front-door summary of Hilbert-24 truncation uniqueness dichotomy and subterminal collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+locked_spec_hash = "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f"
+scope_note = "Front-door summary of upper-set quantale residuation, Kan bound, and non-Booleanness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+locked_spec_hash = "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6"
+scope_note = "Front-door summary of geometric j-transparency vs. non-geometric Omega_5 schism"

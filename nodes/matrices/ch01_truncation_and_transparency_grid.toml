@@ -1,0 +1,83 @@
+grid_id = "ch01_truncation_and_transparency_grid"
+title = "Chapter 1 Calibration Grid #2: (-1)-Truncation, Subterminal Collapse, j-Transparency, and Witness Covers"
+chapter = "ch01"
+
+[[probes]]
+id = "SubtermM1"
+label = "Subterminal (-1)-Truncated Fiber"
+
+[[probes]]
+id = "MeetClosed"
+label = "Meet-Closed / Binary-Inf-Closed Residuum"
+
+[[probes]]
+id = "PrincipalGen"
+label = "Principal Least Generator Exists"
+
+[[probes]]
+id = "JTranspMeet"
+label = "j-Transparent Meet Commutation"
+
+[[probes]]
+id = "CovBaseSec"
+label = "Homomorphism-Covariant Base Section Exists"
+
+[[touchstones]]
+id = "R1_GeomJTransp"
+label = "Geometric / j-Transparent (-1)-Truncated Sequents"
+k_ast = 1
+sat = ["SubtermM1", "MeetClosed", "PrincipalGen", "JTranspMeet"]
+
+[[touchstones]]
+id = "R2_Subterm0Trunc"
+label = "Subterminal-Target 0-Truncated Witness Families (∀ M y₁ y₂, y₁ = y₂)"
+k_ast = 1
+sat = ["SubtermM1", "MeetClosed", "PrincipalGen", "CovBaseSec"]
+
+[[touchstones]]
+id = "R3_NonGeomPi3"
+label = "Non-Geometric Nested-Implication (Pi_3-Style) Modalities in Sh_j"
+k_ast = 2
+sat = ["SubtermM1"]
+
+[[touchstones]]
+id = "R4_UntaggedMultiFiber"
+label = "Multi-Fiber Untagged Pretopos Witness Covers (W_Left → W_Right)"
+k_ast = 2
+sat = []
+
+[[touchstones]]
+id = "R5_MedvedevTagged"
+label = "Medvedev Bool-Selector Tagged Witness Covers"
+k_ast = 2
+sat = ["MeetClosed", "PrincipalGen", "CovBaseSec"]
+
+[[touchstones]]
+id = "R6_EvanescentChain"
+label = "Infinite-Chain Evanescent Upper-Set Residua (EvanescentChain)"
+k_ast = 2
+sat = ["MeetClosed"]
+
+[[implications]]
+id = "imp_subterm_to_principal"
+premises = ["SubtermM1"]
+conclusion = "PrincipalGen"
+description = "Non-geometric nested-implication modalities in Sh_j separate subterminal (-1)-truncation from principal least local operators"
+
+[[implications]]
+id = "imp_meetclosed_to_principal"
+premises = ["MeetClosed"]
+conclusion = "PrincipalGen"
+description = "Infinite-chain evanescent upper-set residua separate binary-meet closure from existence of a principal least generator"
+
+[[implications]]
+id = "imp_principal_to_covbase"
+premises = ["PrincipalGen"]
+conclusion = "CovBaseSec"
+description = "General geometric / j-transparent sequents admit a principal least local operator without forcing a covariant base section"
+
+[[implications]]
+id = "imp_principal_to_jtransp"
+premises = ["PrincipalGen"]
+conclusion = "JTranspMeet"
+description = "Subterminal-target 0-truncated witness families and Medvedev Bool-tagged covers separate principality from geometric j-transparency"

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you cite this formalization or monograph draft, please note that title_locked = false and also cite Volumes I and II."
 title: "Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography (Working Title, title_locked = false)"
-version: "0.1.0-p0"
+version: "0.2.0-ch01"
 type: software
 authors:
   - family-names: "Walters"

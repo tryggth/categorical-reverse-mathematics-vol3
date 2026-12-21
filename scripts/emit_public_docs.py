@@ -170,7 +170,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         f"- **10-Slice Blueprint (`nodes/plan/*.toml`):** `{wi_counts.get('VERIFIED', 0)} VERIFIED`, `{wi_counts.get('ACTIVE', 0)} ACTIVE`, `{wi_counts.get('PLANNED', 0)} PLANNED`"
         + (f" — active slice: `{active_wi['id']}` ({active_wi['title']})" if active_wi else ""),
         f"- **Publication Sinks (`nodes/pub/*.toml`):** `{len(ctx['pub_targets'])}` sinks with `0` outgoing core edges",
-        f"- **Formal Package (`mathlib_vol3`, `{m['lean_toolchain']}`):** `{ctx['decl_count']}` disjoint Emerald Lean 4 declarations (`0` axioms, `< 370` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)",
+        f"- **Formal Package (`mathlib_vol3`, `{m['lean_toolchain']}`):** `{ctx['decl_count']}` disjoint Emerald Lean 4 declarations (`0` axioms, `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)",
         f"- **Four-Color Stratum:** Emerald={stratum_counts.get('emerald', 0)}, Amber={stratum_counts.get('amber', 0)}, Crimson={stratum_counts.get('crimson', 0)}, Prose/Symbol/Benchmark={stratum_counts.get('none', 0)}",
         f"- **Cohorts:** I={cohort_counts.get('Cohort I', 0)}, II={cohort_counts.get('Cohort II', 0)}, III={cohort_counts.get('Cohort III', 0)}, IV={cohort_counts.get('Cohort IV', 0)}",
         "",

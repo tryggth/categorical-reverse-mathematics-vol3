@@ -21,7 +21,9 @@ outputs = [
 [edges]
 logical_dep = [
   "ch01:prose:vol3-2crm-overture-roadmap",
-  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger"
+  "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+  "ch01:prose:ch01-truncation-and-transparency-synthesis",
+  "ch01:tab:ch01-complete-witness-quantale-atlas"
 ]
 lean_dep = []
 curriculum = []

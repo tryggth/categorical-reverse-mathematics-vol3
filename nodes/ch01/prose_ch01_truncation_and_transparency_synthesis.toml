@@ -1,0 +1,83 @@
+id = "ch01:prose:ch01-truncation-and-transparency-synthesis"
+kind = "prose_block"
+title = "Chapter 1 Closing Synthesis: North Stars I & V and Bridge to Chapter 2"
+chapter = "ch01"
+section = "1.4"
+seq_order = 150
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["makkai_reyes1977", "johnstone2002", "maietti2005_pretopos", "nakata2024_local_ops", "kihara2023_ltt"]
+
+[body]
+index_entries = [
+  "Hilbert's 24th Problem!Chapter 1 synthesis",
+  "Cech overlap cocycle@\\v{C}ech overlap cocycle!bridge from Ch. 1"
+]
+tex = """
+\\phantomsection\\label{ch01:prose:ch01-truncation-and-transparency-synthesis}%
+Sections~1.2--1.4 complete the foundational arc of Chapter~1 under \\textbf{North Stars~I and~V}. On the conceptual side (North Star~I, Hilbert's unpublished 24th Problem), Definition~\\ref{ch01:def:pretopos-witness-bundle-and-truncation} introduces covariant $0$-truncated witness bundles, their {{sym:trunc-m1}} propositional supports, and the comparison inequality placing the $1$-CRM support residuum below the $2$-CRM covariant witness residuum in the reverse-inclusion cost order. Theorem~\\ref{ch01:thm:hilbert24-truncation-uniqueness-dichotomy} pinpoints the exact threshold where uniqueness breaks: after {{sym:trunc-m1}}-truncation (or whenever the target fiber is subterminal, $\\forall M\\, y_1\\, y_2,\\, y_1 = y_2$), every pointwise section is automatically $\\mathrm{Hom}$-covariant and the residuum collapses onto a single principal generator; across the $4$-model Russell-sock signature $\\{\\mathcal{M}(0,2,1), \\mathcal{M}(0,2,2), \\mathcal{M}(0,3,3), \\mathcal{M}(1,2,1)\\}$, however, support holds globally on $(1,1,1,1)$ while covariant witness translation splits into the three incomparable theories $T_1 = \\{0,1,3\\}$, $T_2 = \\{1,2\\}$, and $T_3 = \\{2,3\\}$.
+
+On the algebraic side, Theorem~\\ref{ch01:thm:upperset-quantale-residuation-and-kan-lifts} equips {{sym:up-quantale}} with Kripke implication and proves both variances of the Heyting adjunction, the enriched Kan pre-condition bound inside \\texttt{WitnessCat}, and non-Booleanness sharpness separating the strict chain \\texttt{Chain2} from the discrete poset \\texttt{Disc2}. Theorem~\\ref{ch01:thm:j-transparency-principality-vs-nongeometric-schism} formalizes the Nakata $j$-transparency boundary (Guardrail~7): geometric sequents $a \\le j(b)$ commute with binary meets of local operators and admit the explicit least operator $(\\mathtt{leastSeqOp}\\,a\\,b)(x) = x \\sqcup (a \\sqcap (b \\Rightarrow x))$, whereas the non-geometric negated disjunction $\\Phi(j) :\\equiv j((\\ell \\Rightarrow j(\\bot)) \\sqcup (r \\Rightarrow j(\\bot))) = \\top$ on $\\Omega_5$ yields incomparable minimal operators $c_\\ell, c_r$ whose meet collapses to $\\mathrm{id}_{\\Omega_5}$ and refutes $\\Phi$. Claim~\\ref{ch01:claim:makkai-reyes-nakata-pretopos-transparency} situates these results relative to Makkai--Reyes, Johnstone, Maietti, Nakata, and Kihara~\\cite{makkai_reyes1977,johnstone2002,maietti2005_pretopos,nakata2024_local_ops,kihara2023_ltt}, while Problem~\\ref{ch01:prob:pareto-antichain-width-spectrum-in-pretoposes} (Open Problem~1.1) opens the classification of achievable Pareto antichain widths in finitely axiomatized syntactic pretoposes {{sym:pt-t0}}.
+
+Under \\textbf{North Star~V}, every formal result in Chapters~1.2--1.3 compiles strictly at stratum \\textbf{Emerald} ($0$ axioms, zero unused structure projections) with AST-verified Gate~R2 \\texttt{\\_inhabited} witnesses and zero drift across the $13$ locked \\S 1.1 contracts. These non-principal Pareto antichains feed directly into Chapter~2, where pairwise incompatibilities between local sections $T_i$ and $T_j$ become explicit \\v{C}ech overlap $1$-cocycles $\\eta_{12} \\in \\underline{\\mathrm{Aut}}$, separated from index-tagged Medvedev mass problems and paired with the $2$-Chu--Dialectica unfolding of $\\mathrm{Conf}_2(U)$ against $\\Delta_U$.
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch01:def:pretopos-witness-bundle-and-truncation",
+  "ch01:thm:hilbert24-truncation-uniqueness-dichotomy",
+  "ch01:thm:upperset-quantale-residuation-and-kan-lifts",
+  "ch01:thm:j-transparency-principality-vs-nongeometric-schism",
+  "ch01:claim:makkai-reyes-nakata-pretopos-transparency",
+  "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:pretopos-witness-bundle-and-truncation"
+locked_spec_hash = "1a52a3ef99baa307ddc8947d1a3e81c31deef3b96f7e88767830fbcc95759dae"
+scope_note = "Synthesis of pretopos witness bundles, (-1)-truncation, and support vs. witness residua"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+locked_spec_hash = "6fb39f73b422c275fff96891d93e9e19013f01fe3e8ea7c7f279aba130ef297a"
+scope_note = "Synthesis of Hilbert-24 truncation dichotomy, subterminal collapse, and 4-model gap"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
+locked_spec_hash = "68ca9616ac8639c34ce513a48a819f80ce769b82752f3bfc5df62473f888d00f"
+scope_note = "Synthesis of upper-set quantale Heyting residuation, Kan bound, and Chain2/Disc2 sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+locked_spec_hash = "8f7844b818d82425a395bbb0cdde2f81edd9536611c01b91aab7c1f8679433a6"
+scope_note = "Synthesis of geometric j-transparency principality vs. non-geometric Omega_5 schism"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:claim:makkai-reyes-nakata-pretopos-transparency"
+locked_spec_hash = "75a3922e2c8e890dde7b270055360d7b28a87e2c747a181e41466c56d24c64aa"
+scope_note = "Synthesis of Makkai-Reyes, Johnstone, Maietti, Nakata, and Kihara literature context"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prob:pareto-antichain-width-spectrum-in-pretoposes"
+locked_spec_hash = "4ccbf21cc4a2502b42b31368db5758fb4ddbc43653e5c46f023d334e34d0e775"
+scope_note = "Synthesis of Open Problem 1.1 on Pareto antichain width spectrum"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+purpose = "Closing synthesis locked to §1.2 truncation dichotomy spec hash"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
+purpose = "Closing synthesis locked to §1.3 j-transparency schism spec hash"

@@ -1,0 +1,407 @@
+id = "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
+kind = "theorem"
+title = "Hilbert-24 Truncation Uniqueness Dichotomy and Subterminal Collapse Boundary"
+chapter = "ch01"
+section = "1.2"
+seq_order = 100
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["makkai_reyes1977", "johnstone2002"]
+
+[spec]
+statement = "Purely constructively (Emerald, 0 axioms, AST Gate R2 witness hilbert24_truncation_dichotomy_inhabited): (i) 1-CRM uniqueness after (-1)-truncation: for all witness bundles B₁, B₂ over (Mod, Hom), supportResiduum B₁ B₂ is principal with explicit least theory generator supportMinTheory B₁ B₂ M := B₁.Supp M → B₂.Supp M (no propext or Set.ext). (ii) Subterminal-target collapse boundary (W_-): whenever B₂ has subterminal fibers (∀ M y₁ y₂, y₁ = y₂), every pointwise section f : ∀ M, S M → B₁.Fiber M → B₂.Fiber M is automatically Hom-covariant, and given constructive extraction ∀ M, B₂.Supp M → B₂.Fiber M, witnessResiduum B₁ B₂ collapses onto principal supportResiduum B₁ B₂. (iii) Concrete 4-model truncation gap (W_+ on {m021, m022, m033, m121}): leftBundle and rightBundle satisfy supportResiduum over the trivial theory (true, true, true, true) on all 4 models, whereas CovariantTranslation leftBundle rightBundle fails on the full 4-model base and succeeds individually on T₁ = {0,1,3}, T₂ = {1,2}, and T₃ = {2,3}; replacing rightBundle with subterminal truncRightBundle restores full 4-model covariance."
+owned_declarations = [
+  "HomotopyCRM.Vol3.supportMinTheory",
+  "HomotopyCRM.Vol3.sockModel",
+  "HomotopyCRM.Vol3.Sock4Hom",
+  "HomotopyCRM.Vol3.sock4Site",
+  "HomotopyCRM.Vol3.leftBundle",
+  "HomotopyCRM.Vol3.rightBundle",
+  "HomotopyCRM.Vol3.truncRightBundle",
+  "HomotopyCRM.Vol3.sockPred",
+  "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy",
+  "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.WitnessTruncationBridge"
+imports = ["HomotopyCRM.Vol3.UpperSetQuantale"]
+decl_names = [
+  "HomotopyCRM.Vol3.supportMinTheory",
+  "HomotopyCRM.Vol3.sockModel",
+  "HomotopyCRM.Vol3.Sock4Hom",
+  "HomotopyCRM.Vol3.sock4Site",
+  "HomotopyCRM.Vol3.leftBundle",
+  "HomotopyCRM.Vol3.rightBundle",
+  "HomotopyCRM.Vol3.truncRightBundle",
+  "HomotopyCRM.Vol3.sockPred",
+  "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy",
+  "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Explicit least theory generator for the `(-1)`-truncated 1-CRM support residuum. -/
+def supportMinTheory {Mod : Type u} {Hom : Mod → Mod → Type w}
+    (B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom) : TheoryPred Mod :=
+  fun M => B₁.Supp M → B₂.Supp M
+
+/-- The four benchmark `LitSockStruct` models indexed by `Fin 4`. -/
+def sockModel : Fin 4 → LitSockStruct
+  | ⟨0, _⟩ => m021
+  | ⟨1, _⟩ => m022
+  | ⟨2, _⟩ => m033
+  | ⟨_ + 3, _⟩ => m121
+
+/-- Positive homomorphisms between the four benchmark Russell-sock models. -/
+abbrev Sock4Hom (i j : Fin 4) : Type := PosLitHom (sockModel i) (sockModel j)
+
+/-- `ModelSite` instance for the four-model Russell-sock benchmark family. -/
+def sock4Site : ModelSite.{0, 0} where
+  Mod := Fin 4
+  Hom := Sock4Hom
+  idHom _ := ⟨fun x => x, fun _ h => h, fun _ h => h, fun _ h => h, fun _ _ h => h⟩
+  compHom φ ψ :=
+    ⟨fun x => ψ.fn (φ.fn x),
+     fun x h => ψ.mapBoot _ (φ.mapBoot x h), fun x h => ψ.mapSock _ (φ.mapSock x h),
+     fun x h => ψ.mapLeft _ (φ.mapLeft x h), fun x y h => ψ.mapNeq _ _ (φ.mapNeq x y h)⟩
+
+/-- Covariant bundle of left-sock witnesses over the four-model family. -/
+def leftBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where
+  Fiber i := { x : (sockModel i).Carrier // (sockModel i).Left x }
+  map φ x := ⟨φ.fn x.1, φ.mapLeft x.1 x.2⟩
+
+/-- Covariant bundle of right-sock witnesses over the four-model family. -/
+def rightBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where
+  Fiber i := { y : (sockModel i).Carrier // RightPred (sockModel i) y }
+  map φ y := ⟨φ.fn y.1, (posLitHom_preserves_rightPred_and_relF3 φ).1 y.1 y.2⟩
+
+/-- Constructively subterminal (`(-1)`-truncated) target right-sock bundle. -/
+def truncRightBundle : WitnessBundle.{0, 0, 0} (Fin 4) Sock4Hom where
+  Fiber i := PLift (∃ y : (sockModel i).Carrier, RightPred (sockModel i) y)
+  map φ h := ⟨let ⟨y, hy⟩ := h.down; ⟨φ.fn y, (posLitHom_preserves_rightPred_and_relF3 φ).1 y hy⟩⟩
+
+/-- Convert a Boolean indicator vector on `Fin 4` to a `TheoryPred (Fin 4)`. -/
+def sockPred (T : Fin 4 → Bool) : TheoryPred (Fin 4) := fun i => T i = true
+
+private abbrev s4_0 : Fin 4 := ⟨0, Nat.zero_lt_succ 3⟩
+private abbrev s4_1 : Fin 4 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩
+private abbrev s4_2 : Fin 4 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))⟩
+private abbrev s4_3 : Fin 4 := ⟨3, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0)))⟩
+
+private def swapFin2 : Fin 2 → Fin 2 | ⟨0, _⟩ => ⟨1, by decide⟩ | ⟨_ + 1, _⟩ => ⟨0, by decide⟩
+private def swapFin3 : Fin 3 → Fin 3
+  | ⟨0, _⟩ => ⟨1, by decide⟩ | ⟨1, _⟩ => ⟨0, by decide⟩ | ⟨_ + 2, _⟩ => ⟨2, by decide⟩
+private theorem rightPred_m021_m022_ne (x y : Fin 2) (h : x ≠ y) : RightPred m022 y :=
+  ⟨trivial, x, trivial, fun e => h e.symm⟩
+private theorem rightPred_m021 (y : Fin 2) (hy : y.val = 1) : RightPred m021 y :=
+  ⟨trivial, ⟨0, by decide⟩, rfl, fun e => Nat.noConfusion (hy.symm.trans (congrArg Fin.val e))⟩
+private theorem fin3_cases {P : Fin 3 → Prop}
+    (h0 : P ⟨0, by decide⟩) (h1 : P ⟨1, by decide⟩) (h2 : P ⟨2, by decide⟩) (x : Fin 3) : P x :=
+  match xv : x.val, x.isLt with
+  | 0, _ => (show x = ⟨0, by decide⟩ from Fin.ext xv) ▸ h0
+  | 1, _ => (show x = ⟨1, by decide⟩ from Fin.ext xv) ▸ h1
+  | 2, _ => (show x = ⟨2, by decide⟩ from Fin.ext xv) ▸ h2
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+private theorem rightPred_m033 (y : Fin 3) : RightPred m033 y :=
+  fin3_cases (P := RightPred m033)
+    ⟨trivial, ⟨1, by decide⟩, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩
+    ⟨trivial, ⟨0, by decide⟩, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩
+    ⟨trivial, ⟨0, by decide⟩, trivial, fun h => Nat.noConfusion (congrArg Fin.val h)⟩ y
+private theorem rightPred_m121 (y : Fin 3) (hy : y.val = 1) : RightPred m121 y :=
+  ⟨fun h => Nat.noConfusion (Nat.succ.inj (hy.symm.trans h)), ⟨0, by decide⟩, rfl,
+   fun e => Nat.noConfusion (hy.symm.trans (congrArg Fin.val e))⟩
+private theorem m121_sock_uniq {y₁ y₂ : Fin 3} (hs1 : y₁.val ≠ 2) (hs2 : y₂.val ≠ 2)
+    (h01 : y₁.val ≠ 0) (h02 : y₂.val ≠ 0) : y₁ = y₂ := by
+  have f1 : ∀ x : Fin 3, x.val ≠ 2 → x.val ≠ 0 → x = ⟨1, by decide⟩ :=
+    fin3_cases (P := fun x => x.val ≠ 2 → x.val ≠ 0 → x = ⟨1, by decide⟩)
+      (fun _ h0 => False.elim (h0 rfl)) (fun _ _ => rfl) (fun h2 _ => False.elim (h2 rfl))
+  exact (f1 y₁ hs1 h01).trans (f1 y₂ hs2 h02).symm
+private theorem no_hom_m033_to_m121 (φ : PosLitHom m033 m121) : False := by
+  have hne : ∀ a b : Fin 3, a.val ≠ b.val → φ.fn a ≠ φ.fn b :=
+    fun a b h => φ.mapNeq a b (fun e => h (congrArg Fin.val e))
+  have hs : ∀ a : Fin 3, (φ.fn a).val ≠ 2 := fun a => φ.mapSock a trivial
+  have f01 : ∀ x : Fin 3, x.val ≠ 2 → x = ⟨0, by decide⟩ ∨ x = ⟨1, by decide⟩ :=
+    fin3_cases (P := fun x => x.val ≠ 2 → x = ⟨0, by decide⟩ ∨ x = ⟨1, by decide⟩)
+      (fun _ => Or.inl rfl) (fun _ => Or.inr rfl) (fun h => False.elim (h rfl))
+  rcases f01 _ (hs ⟨0, by decide⟩) with h0 | h0 <;> rcases f01 _ (hs ⟨1, by decide⟩) with h1 | h1 <;>
+    rcases f01 _ (hs ⟨2, by decide⟩) with h2 | h2 <;> first
+    | exact hne ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (h0.trans h1.symm)
+    | exact hne ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (h0.trans h2.symm)
+    | exact hne ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (h1.trans h2.symm)
+private theorem m121_right_eq {y : Fin 3} (hs : y.val ≠ 2) (h0 : y.val ≠ 0) :
+    y = ⟨1, by decide⟩ := m121_sock_uniq hs (by decide) h0 (by decide)
+
+private theorem fin2_cases {P : Fin 2 → Prop}
+    (h0 : P ⟨0, by decide⟩) (h1 : P ⟨1, by decide⟩) (x : Fin 2) : P x :=
+  match xv : x.val, x.isLt with
+  | 0, _ => (show x = ⟨0, by decide⟩ from Fin.ext xv) ▸ h0
+  | 1, _ => (show x = ⟨1, by decide⟩ from Fin.ext xv) ▸ h1
+  | _ + 2, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 2 _) h)
+
+private theorem fin2_right_eq {y : Fin 2} (h0 : y.val ≠ 0) : y = ⟨1, by decide⟩ :=
+  fin2_cases (P := fun z => z.val ≠ 0 → z = ⟨1, by decide⟩)
+    (fun h => False.elim (h rfl)) (fun _ => rfl) y h0
+
+private theorem fin2_inj_swap {x y₁ y₂ : Fin 2} (h1 : x ≠ y₁) (h2 : x ≠ y₂) : y₁ = y₂ := by
+  have hx := fin2_cases (P := fun a => a = ⟨0, by decide⟩ ∨ a = ⟨1, by decide⟩)
+    (Or.inl rfl) (Or.inr rfl)
+  rcases hx x with rfl | rfl <;> rcases hx y₁ with rfl | rfl <;> rcases hx y₂ with rfl | rfl <;>
+    first | rfl | exact absurd rfl h1 | exact absurd rfl h2
+private theorem fin2_ne_swap (x : Fin 2) : swapFin2 x ≠ x :=
+  fin2_cases (P := fun z => swapFin2 z ≠ z)
+    (fun e => Nat.noConfusion (congrArg Fin.val e))
+    (fun e => Nat.noConfusion (congrArg Fin.val e)) x
+private def fin4Rec {C : Fin 4 → Sort _}
+    (h0 : C s4_0) (h1 : C s4_1) (h2 : C s4_2) (h3 : C s4_3) (i : Fin 4) : C i :=
+  match iv : i.val, i.isLt with
+  | 0, _ => (show i = s4_0 from Fin.ext iv) ▸ h0
+  | 1, _ => (show i = s4_1 from Fin.ext iv) ▸ h1
+  | 2, _ => (show i = s4_2 from Fin.ext iv) ▸ h2
+  | 3, _ => (show i = s4_3 from Fin.ext iv) ▸ h3
+  | _ + 4, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 4 _) h)
+
+/-- Hilbert-24 truncation uniqueness dichotomy and subterminal collapse boundary. -/
+theorem hilbert24_truncation_uniqueness_dichotomy :
+    (∀ {Mod : Type u} {Hom : Mod → Mod → Type w}
+      (B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod),
+      (supportResiduum B₁ B₂).mem S ↔ supportMinTheory B₁ B₂ ≤ S) ∧
+    (∀ {Mod : Type u} {Hom : Mod → Mod → Type w}
+      (B₁ B₂ : WitnessBundle.{u, v, w} Mod Hom) (S : TheoryPred Mod),
+      (∀ M (y₁ y₂ : B₂.Fiber M), y₁ = y₂) →
+      (∀ (f : ∀ M, S M → B₁.Fiber M → B₂.Fiber M)
+        {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N) (x : B₁.Fiber M),
+        B₂.map φ (f M hM x) = f N hN (B₁.map φ x)) ∧
+      ((∀ M, B₂.Supp M → B₂.Fiber M) →
+        ((witnessResiduum B₁ B₂).mem S ↔ (supportResiduum B₁ B₂).mem S))) ∧
+    ((supportResiduum leftBundle rightBundle).mem (fun _ => True) ∧
+     ¬ (witnessResiduum leftBundle rightBundle).mem (fun _ => True) ∧
+     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory true true false true)) ∧
+     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false true true false)) ∧
+     (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false false true true)) ∧
+     (witnessResiduum leftBundle truncRightBundle).mem (fun _ => True)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness jointly inhabiting `W_+` (4-model gap) and `W_-` (subterminal collapse). -/
+theorem hilbert24_truncation_dichotomy_inhabited :
+    (supportResiduum leftBundle rightBundle).mem (fun _ => True) ∧
+    ¬ (witnessResiduum leftBundle rightBundle).mem (fun _ => True) ∧
+    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory true true false true)) ∧
+    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false true true false)) ∧
+    (witnessResiduum leftBundle rightBundle).mem (sockPred (sockTheory false false true true)) ∧
+    (witnessResiduum leftBundle truncRightBundle).mem (fun _ => True) :=
+  hilbert24_truncation_uniqueness_dichotomy.{0, 0, 0}.2.2
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy' does not depend on any axioms -/\n#guard_msgs in\n#print axioms hilbert24_truncation_uniqueness_dichotomy",
+  "/-- info: 'HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms hilbert24_truncation_dichotomy_inhabited"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun {Mod} {Hom} B₁ B₂ S => ⟨fun h M hS hB => h M hS hB, fun h M hS hB => h M hS hB⟩, ?_, ?_⟩
+  · intro Mod Hom B₁ B₂ S hSub
+    have hAuto : ∀ (f : ∀ M, S M → B₁.Fiber M → B₂.Fiber M)
+        {M N : Mod} (φ : Hom M N) (hM : S M) (hN : S N) (x : B₁.Fiber M),
+        B₂.map φ (f M hM x) = f N hN (B₁.map φ x) := fun _ {_ _} _ _ _ _ => hSub _ _ _
+    refine ⟨hAuto, fun hExt => ⟨fun ⟨f, _⟩ M hM ⟨x⟩ => ⟨f M hM x⟩, fun hSupp => ?_⟩⟩
+    let g : ∀ M, S M → B₁.Fiber M → B₂.Fiber M := fun M hM x => hExt M (hSupp M hM ⟨x⟩)
+    exact ⟨g, fun {_ _} φ hM hN x => hAuto g φ hM hN x⟩
+  · have hR : ∀ i : Fin 4, rightBundle.Fiber i :=
+      fin4Rec (C := rightBundle.Fiber)
+        ⟨⟨1, by decide⟩, rightPred_m021 ⟨1, by decide⟩ rfl⟩
+        ⟨⟨1, by decide⟩, rightPred_m021_m022_ne ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide)⟩
+        ⟨⟨1, by decide⟩, rightPred_m033 ⟨1, by decide⟩⟩
+        ⟨⟨1, by decide⟩, rightPred_m121 ⟨1, by decide⟩ rfl⟩
+    refine ⟨fun i _ _ => ⟨hR i⟩, ?_, ?_, ?_, ?_, ⟨fun i _ _ => ⟨⟨(hR i).1, (hR i).2⟩⟩, fun _ _ _ _ => rfl⟩⟩
+    · rintro ⟨f, hf⟩
+      let hom02 : Sock4Hom s4_0 s4_2 :=
+        ⟨Fin.castSucc, fun _ h => False.elim h, fun _ _ => trivial, fun _ _ => trivial,
+         fun _ _ h e => h (Fin.ext (congrArg (Fin.val (n := 3)) e))⟩
+      let swFn : Fin 3 → Fin 3
+        | ⟨0, _⟩ => ⟨0, by decide⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨_ + 2, _⟩ => ⟨1, by decide⟩
+      have swInv : ∀ x : Fin 3, swFn (swFn x) = x :=
+        fin3_cases (P := fun x => swFn (swFn x) = x) rfl rfl rfl
+      let sw : Sock4Hom s4_2 s4_2 :=
+        ⟨swFn, fun _ h => False.elim h, fun _ _ => trivial, fun _ _ => trivial,
+         fun x y h e => h ((swInv x).symm.trans ((congrArg swFn e).trans (swInv y)))⟩
+      let x0 : leftBundle.Fiber s4_0 := ⟨⟨0, by decide⟩, rfl⟩
+      let y0 := f s4_0 trivial x0
+      have hy0_val : y0.1.val = 1 :=
+        let ⟨_, _, hz, hne⟩ := y0.2
+        congrArg Fin.val (fin2_right_eq fun e => hne (Fin.ext (e.trans hz.symm)))
+      have h1 : rightBundle.map hom02 y0 = f s4_2 trivial (leftBundle.map hom02 x0) :=
+        hf hom02 trivial trivial x0
+      have h2 : (rightBundle.map sw (rightBundle.map hom02 y0)).1 =
+                (rightBundle.map hom02 y0).1 := by
+        rw [h1]
+        exact congrArg Subtype.val (hf sw trivial trivial (leftBundle.map hom02 x0))
+      have h2eq : (rightBundle.map sw (rightBundle.map hom02 y0)).1.val = 2 := by
+        change (swFn (Fin.castSucc y0.1)).val = 2
+        rw [show Fin.castSucc y0.1 = (⟨1, by decide⟩ : Fin 3) from Fin.ext hy0_val]
+      exact Nat.noConfusion (Nat.succ.inj (h2eq.symm.trans ((congrArg Fin.val h2).trans hy0_val)))
+    · let f1 : ∀ i : Fin 4, sockPred (sockTheory true true false true) i →
+          leftBundle.Fiber i → rightBundle.Fiber i :=
+        fin4Rec (C := fun i => sockPred (sockTheory true true false true) i →
+            leftBundle.Fiber i → rightBundle.Fiber i)
+          (fun _ x => ⟨swapFin2 x.1, rightPred_m021 _ (by
+            rw [show x.1 = ⟨0, by decide⟩ from Fin.ext x.2]; rfl)⟩)
+          (fun _ x => ⟨swapFin2 x.1, rightPred_m021_m022_ne x.1 _ (fin2_ne_swap x.1).symm⟩)
+          (fun h _ => False.elim (Bool.noConfusion h))
+          (fun _ x => ⟨swapFin3 x.1, rightPred_m121 _ (by
+            rw [show x.1 = ⟨0, by decide⟩ from Fin.ext x.2]; rfl)⟩)
+      have h0x_eq : ∀ {i : Fin 4} (hi : sockPred (sockTheory true true false true) i)
+          (x : leftBundle.Fiber i), x.1 ≠ (f1 i hi x).1 :=
+        fun {i} => fin4Rec (C := fun a => ∀ ha (x : leftBundle.Fiber a), x.1 ≠ (f1 a ha x).1)
+          (fun _ x => (fin2_ne_swap x.1).symm)
+          (fun _ x => (fin2_ne_swap x.1).symm)
+          (fun h _ => False.elim (Bool.noConfusion h))
+          (fun _ x => by
+            change x.1 ≠ swapFin3 x.1
+            rw [show x.1 = ⟨0, by decide⟩ from Fin.ext x.2]
+            exact fun e => Nat.noConfusion (congrArg Fin.val e)) i
+      have hTo3 : ∀ {i : Fin 4} (φ : Sock4Hom i s4_3) (hi : sockPred (sockTheory true true false true) i)
+          (hj : sockPred (sockTheory true true false true) s4_3) (x : leftBundle.Fiber i),
+          (rightBundle.map φ (f1 i hi x)).1 = (f1 s4_3 hj (leftBundle.map φ x)).1 := by
+        intro i φ hi hj x
+        have hL : (φ.fn x.1).val = 0 := φ.mapLeft x.1 x.2
+        have hne_i : (sockModel i).Neq x.1 (f1 i hi x).1 :=
+          fin4Rec (C := fun a => ∀ ha (y : leftBundle.Fiber a), (sockModel a).Neq y.1 (f1 a ha y).1)
+            (fun ha y => h0x_eq ha y) (fun ha y => h0x_eq ha y)
+            (fun h _ => False.elim (Bool.noConfusion h))
+            (fun ha y => h0x_eq ha y) i hi x
+        have h1 : φ.fn (f1 i hi x).1 = ⟨1, by decide⟩ :=
+          m121_right_eq (φ.mapSock _ (f1 i hi x).2.1)
+            (fun e => φ.mapNeq _ _ hne_i (Fin.ext (hL.trans e.symm)))
+        have h2 : (f1 s4_3 hj (leftBundle.map φ x)).1 = ⟨1, by decide⟩ := by
+          change swapFin3 (φ.fn x.1) = ⟨1, by decide⟩
+          rw [show φ.fn x.1 = ⟨0, by decide⟩ from Fin.ext hL]; rfl
+        exact h1.trans h2.symm
+      have hTo2 : ∀ {i j : Fin 4} (φ : Sock4Hom i j) (hi : sockPred (sockTheory true true false true) i)
+          (hj : sockPred (sockTheory true true false true) j) (x : leftBundle.Fiber i),
+          i = s4_0 ∨ i = s4_1 → j = s4_0 ∨ j = s4_1 →
+          (rightBundle.map φ (f1 i hi x)).1 = (f1 j hj (leftBundle.map φ x)).1 := by
+        rintro i j φ hi hj x (rfl | rfl) (rfl | rfl) <;>
+          exact fin2_inj_swap (φ.mapNeq _ _ (h0x_eq hi x)) (fin2_ne_swap _).symm
+      let P1 (i j : Fin 4) : Prop := ∀ (φ : Sock4Hom i j)
+        (hi : sockPred (sockTheory true true false true) i)
+        (hj : sockPred (sockTheory true true false true) j) (x : leftBundle.Fiber i),
+        rightBundle.map φ (f1 i hi x) = f1 j hj (leftBundle.map φ x)
+      refine ⟨f1, fun {i j} => fin4Rec (C := fun a => P1 a j) ?_ ?_
+        (fun _ h _ _ => False.elim (Bool.noConfusion h)) ?_ i⟩
+      · exact fin4Rec (C := P1 s4_0)
+          (fun φ hi hj x => Subtype.ext (hTo2 φ hi hj x (Or.inl rfl) (Or.inl rfl)))
+          (fun φ hi hj x => Subtype.ext (hTo2 φ hi hj x (Or.inl rfl) (Or.inr rfl)))
+          (fun _ _ h _ => False.elim (Bool.noConfusion h)) (fun φ hi hj x => Subtype.ext (hTo3 φ hi hj x)) j
+      · exact fin4Rec (C := P1 s4_1)
+          (fun φ hi hj x => Subtype.ext (hTo2 φ hi hj x (Or.inr rfl) (Or.inl rfl)))
+          (fun φ hi hj x => Subtype.ext (hTo2 φ hi hj x (Or.inr rfl) (Or.inr rfl)))
+          (fun _ _ h _ => False.elim (Bool.noConfusion h)) (fun φ hi hj x => Subtype.ext (hTo3 φ hi hj x)) j
+      · exact fin4Rec (C := P1 s4_3)
+          (fun φ _ _ _ => False.elim (φ.mapBoot ⟨2, by decide⟩ rfl))
+          (fun φ _ _ _ => False.elim (φ.mapBoot ⟨2, by decide⟩ rfl))
+          (fun _ _ h _ => False.elim (Bool.noConfusion h)) (fun φ hi hj x => Subtype.ext (hTo3 φ hi hj x)) j
+    · let f2 : ∀ i : Fin 4, sockPred (sockTheory false true true false) i →
+          leftBundle.Fiber i → rightBundle.Fiber i :=
+        fin4Rec (C := fun i => sockPred (sockTheory false true true false) i →
+            leftBundle.Fiber i → rightBundle.Fiber i)
+          (fun h _ => False.elim (Bool.noConfusion h))
+          (fun _ x => ⟨x.1, rightPred_m021_m022_ne (swapFin2 x.1) x.1 (fin2_ne_swap x.1)⟩)
+          (fun _ x => ⟨x.1, rightPred_m033 x.1⟩)
+          (fun h _ => False.elim (Bool.noConfusion h))
+      let P2 (i j : Fin 4) : Prop := ∀ (φ : Sock4Hom i j)
+        (hi : sockPred (sockTheory false true true false) i)
+        (hj : sockPred (sockTheory false true true false) j) (x : leftBundle.Fiber i),
+        rightBundle.map φ (f2 i hi x) = f2 j hj (leftBundle.map φ x)
+      refine ⟨f2, fun {i j} => fin4Rec (C := fun a => P2 a j)
+        (fun _ h _ _ => False.elim (Bool.noConfusion h)) ?_ ?_
+        (fun _ h _ _ => False.elim (Bool.noConfusion h)) i⟩
+      · exact fin4Rec (C := P2 s4_1) (fun _ _ h _ => False.elim (Bool.noConfusion h))
+          (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl) (fun _ _ h _ => False.elim (Bool.noConfusion h)) j
+      · exact fin4Rec (C := P2 s4_2) (fun _ _ h _ => False.elim (Bool.noConfusion h))
+          (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl) (fun _ _ h _ => False.elim (Bool.noConfusion h)) j
+    · let f3 : ∀ i : Fin 4, sockPred (sockTheory false false true true) i →
+          leftBundle.Fiber i → rightBundle.Fiber i :=
+        fin4Rec (C := fun i => sockPred (sockTheory false false true true) i →
+            leftBundle.Fiber i → rightBundle.Fiber i)
+          (fun h _ => False.elim (Bool.noConfusion h))
+          (fun h _ => False.elim (Bool.noConfusion h))
+          (fun _ x => ⟨x.1, rightPred_m033 x.1⟩)
+          (fun _ x => ⟨swapFin3 x.1, rightPred_m121 _ (by
+            rw [show x.1 = ⟨0, by decide⟩ from Fin.ext x.2]; rfl)⟩)
+      let P3 (i j : Fin 4) : Prop := ∀ (φ : Sock4Hom i j)
+        (hi : sockPred (sockTheory false false true true) i)
+        (hj : sockPred (sockTheory false false true true) j) (x : leftBundle.Fiber i),
+        rightBundle.map φ (f3 i hi x) = f3 j hj (leftBundle.map φ x)
+      refine ⟨f3, fun {i j} => fin4Rec (C := fun a => P3 a j)
+        (fun _ h _ _ => False.elim (Bool.noConfusion h))
+        (fun _ h _ _ => False.elim (Bool.noConfusion h)) ?_ ?_ i⟩
+      · exact fin4Rec (C := P3 s4_2) (fun _ _ h _ => False.elim (Bool.noConfusion h))
+          (fun _ _ h _ => False.elim (Bool.noConfusion h)) (fun _ _ _ _ => rfl)
+          (fun φ _ _ _ => False.elim (no_hom_m033_to_m121 φ)) j
+      · exact fin4Rec (C := P3 s4_3) (fun _ _ h _ => False.elim (Bool.noConfusion h))
+          (fun _ _ h _ => False.elim (Bool.noConfusion h))
+          (fun φ _ _ _ => False.elim (φ.mapBoot ⟨2, by decide⟩ rfl))
+          (fun φ _ _ x => Subtype.ext (by
+            have hL : (φ.fn x.1).val = 0 := φ.mapLeft x.1 x.2
+            have h0x : x.1 = ⟨0, by decide⟩ := Fin.ext x.2
+            have hne : φ.fn x.1 ≠ φ.fn (swapFin3 x.1) := φ.mapNeq _ _ (by
+              rw [h0x]; exact fun e => Nat.noConfusion (congrArg Fin.val e))
+            have h1 : φ.fn (swapFin3 x.1) = ⟨1, by decide⟩ :=
+              m121_right_eq (φ.mapSock _ (by rw [h0x]; exact fun h => Nat.noConfusion (Nat.succ.inj h)))
+                (fun e => hne (Fin.ext (hL.trans e.symm)))
+            have h2 : swapFin3 (φ.fn x.1) = ⟨1, by decide⟩ := by
+              rw [show φ.fn x.1 = ⟨0, by decide⟩ from Fin.ext hL]; rfl
+            exact h1.trans h2.symm)) j
+"""
+index_entries = [
+  "Hilbert's 24th Problem!truncation dichotomy",
+  "Subterminal target!covariance collapse"
+]
+tex = """
+\\begin{theorem}[Hilbert-24 Truncation Uniqueness Dichotomy and Subterminal Collapse Boundary]\\label{ch01:thm:hilbert24-truncation-uniqueness-dichotomy}%
+\\uses{ch01:def:upper-set-residuum-quantale,ch01:thm:principality-iff-meet-closure-and-three-antichain,ch01:def:pretopos-witness-bundle-and-truncation}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{hilbert24\\_truncation\\_dichotomy\\_inhabited}):
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{$1$-CRM uniqueness after $(-1)$-truncation:} For any witness bundles $B_1, B_2$ over $(\\mathrm{Mod}, \\mathrm{Hom})$, \\texttt{supportResiduum}\\,$B_1\\,B_2$ is principal with explicit least theory generator $T_{\\min}(M) := B_1.\\mathrm{Supp}(M) \\to B_2.\\mathrm{Supp}(M)$ (no \\texttt{propext} or \\texttt{Set.ext}).
+  \\item \\emph{Subterminal-target collapse boundary ($W_-$):} Whenever $B_2$ has subterminal fibers ($\\forall M\\, y_1\\, y_2,\\, y_1 = y_2$), every pointwise section $f_M : B_1(M) \\to B_2(M)$ over $S$ is automatically $\\mathrm{Hom}$-covariant. Given constructive extraction $\\forall M,\\, B_2.\\mathrm{Supp}(M) \\to B_2.\\mathrm{Fiber}(M)$, \\texttt{witnessResiduum}\\,$B_1\\,B_2$ collapses onto the principal \\texttt{supportResiduum}\\,$B_1\\,B_2$.
+  \\item \\emph{Concrete $4$-model truncation gap ($W_+$):} Over $\\{\\mathcal{M}(0,2,1), \\mathcal{M}(0,2,2), \\mathcal{M}(0,3,3), \\mathcal{M}(1,2,1)\\}$~\\cite{makkai_reyes1977,johnstone2002}, \\texttt{leftBundle} and \\texttt{rightBundle} satisfy \\texttt{supportResiduum} on all $4$ models (generator $(1,1,1,1)$), whereas \\texttt{CovariantTranslation} fails on the full $4$-model base yet succeeds individually on $T_1 = \\{0,1,3\\}$, $T_2 = \\{1,2\\}$, and $T_3 = \\{2,3\\}$. Replacing \\texttt{rightBundle} by the constructively subterminal \\texttt{truncRightBundle} restores full $4$-model covariance.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Cohomological / Spectral Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.hilbert24_truncation_uniqueness_dichotomy"
+purpose = "Zero-axiom proof of 1-CRM support principality, subterminal collapse (W_-), and 4-model truncation gap (W_+)"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.hilbert24_truncation_dichotomy_inhabited"
+purpose = "AST Gate R2 witness jointly inhabiting W_+ (4-model gap) and W_- (truncRightBundle collapse)"
+
+[edges]
+logical_dep = [
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:def:pretopos-witness-bundle-and-truncation"
+]
+lean_dep = [
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:def:pretopos-witness-bundle-and-truncation"
+]
+curriculum = [
+  "ch01:def:upper-set-residuum-quantale",
+  "ch01:thm:principality-iff-meet-closure-and-three-antichain",
+  "ch01:def:pretopos-witness-bundle-and-truncation"
+]
+prose_paraphrase = []

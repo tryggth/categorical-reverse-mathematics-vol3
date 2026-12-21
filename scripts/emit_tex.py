@@ -44,6 +44,18 @@ SECTION_TITLES = {
         "Upper-Set Residuum Quantales, Russell's Socks Antichains, and ATG Robust Cut-Rank Probes",
         "sec:witness-quantales-atg",
     ),
+    "1.2": (
+        "Pretopos Witness Bundles and the Hilbert-24 Truncation Uniqueness Dichotomy",
+        "sec:hilbert24-truncation-dichotomy",
+    ),
+    "1.3": (
+        r"Upper-Set Quantale Residuation and the \texorpdfstring{$j$}{j}-Transparency Boundary",
+        "sec:quantale-residuation-transparency",
+    ),
+    "1.4": (
+        "Open Problem 1.1, Chapter 1 Synthesis, and Complete Witness-Quantale Atlas",
+        "sec:ch01-synthesis-atlas",
+    ),
 }
 
 
