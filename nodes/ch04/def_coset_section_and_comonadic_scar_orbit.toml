@@ -1,0 +1,186 @@
+id = "ch04:def:coset-section-and-comonadic-scar-orbit"
+kind = "definition"
+title = "ScarGroup, AuxCover, Invariant Coset Sections, and Comonadic Giraud Scar Orbits"
+chapter = "ch04"
+section = "4.3"
+seq_order = 440
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["giraud1971", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms) defines a 0-axiom group interface ScarGroup (with inverse-of-product law scarGroup_inv_mul_rev), pointed Gamma-covers AuxCover, equivariant cover maps CoverHom, trivial-action non-abelian 1-cocycles GroupCocycle (with trivial cocycle oneCocycle and conjugacy equivalence CocycleCohomologous), cover trivialization TrivializedOnCover, and Gamma-invariant coset sections InvariantCosetSection representing H^0(E_0, (p_* p^* H)/H). Defines extractedCocycle, constant coset sections constCosetSection, and the Giraud double-orbit equivalence CosetOrbitEq modulo left H-conjugation and right Gamma-invariant H^0(E_aux, p^* H) gauge action. Proves comonadic_coset_section_basic_laws."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.UniversalComonadicKernel"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.ScarGroup",
+  "HomotopyCRM.Vol3.scarGroup_inv_mul_rev",
+  "HomotopyCRM.Vol3.AuxCover",
+  "HomotopyCRM.Vol3.CoverHom",
+  "HomotopyCRM.Vol3.GroupCocycle",
+  "HomotopyCRM.Vol3.oneCocycle",
+  "HomotopyCRM.Vol3.CocycleCohomologous",
+  "HomotopyCRM.Vol3.TrivializedOnCover",
+  "HomotopyCRM.Vol3.InvariantCosetSection",
+  "HomotopyCRM.Vol3.extractedCocycle",
+  "HomotopyCRM.Vol3.constCosetSection",
+  "HomotopyCRM.Vol3.CosetOrbitEq",
+  "HomotopyCRM.Vol3.comonadic_coset_section_basic_laws"
+]
+expected_axioms = []
+lean_signature = """
+/-- Lightweight zero-axiom group interface for comonadic Giraud kernels. -/
+structure ScarGroup : Type 1 where
+  G : Type
+  mul : G → G → G
+  one : G
+  inv : G → G
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  inv_mul : ∀ a, mul (inv a) a = one
+  mul_inv : ∀ a, mul a (inv a) = one
+
+/-- Reversal law `(a * b)^{-1} = b^{-1} * a^{-1}` in any `ScarGroup`. -/
+theorem scarGroup_inv_mul_rev (H : ScarGroup) (a b : H.G) :
+    H.inv (H.mul a b) = H.mul (H.inv b) (H.inv a) := by
+  have hL : H.mul (H.inv (H.mul a b)) (H.mul a b) = H.one := H.inv_mul (H.mul a b)
+  rw [← H.mul_one (H.inv (H.mul a b))]
+  have hR : H.mul (H.mul a b) (H.mul (H.inv b) (H.inv a)) = H.one := by
+    rw [H.mul_assoc a b, ← H.mul_assoc b (H.inv b), H.mul_inv, H.one_mul, H.mul_inv]
+  rw [← hR, ← H.mul_assoc, hL, H.one_mul]
+
+/-- Pointed left `Γ`-set modeling an auxiliary cover `p : E_aux → BΓ`. -/
+structure AuxCover (Γ : ScarGroup) : Type 1 where
+  U : Type
+  u0 : U
+  act : Γ.G → U → U
+  act_one : ∀ u, act Γ.one u = u
+  act_mul : ∀ g₁ g₂ u, act (Γ.mul g₁ g₂) u = act g₁ (act g₂ u)
+
+/-- `Γ`-equivariant cover morphism `U →_Γ V`. -/
+structure CoverHom {Γ : ScarGroup} (U V : AuxCover Γ) : Type where
+  fn : U.U → V.U
+  equiv : ∀ g u, fn (U.act g u) = V.act g (fn u)
+
+/-- Non-abelian 1-cocycle with trivial action (group homomorphism `Γ → H`). -/
+structure GroupCocycle (Γ H : ScarGroup) : Type where
+  c : Γ.G → H.G
+  map_one : c Γ.one = H.one
+  map_mul : ∀ g₁ g₂, c (Γ.mul g₁ g₂) = H.mul (c g₁) (c g₂)
+
+/-- Trivial constant-`1` cocycle. -/
+def oneCocycle (Γ H : ScarGroup) : GroupCocycle Γ H where
+  c _ := H.one
+  map_one := rfl
+  map_mul _ _ := (H.one_mul H.one).symm
+
+/-- Non-abelian 1-cocycle cohomology: conjugation by `h ∈ H`. -/
+def CocycleCohomologous {Γ H : ScarGroup} (c₁ c₂ : GroupCocycle Γ H) : Prop :=
+  ∃ h : H.G, ∀ g, c₂.c g = H.mul h (H.mul (c₁.c g) (H.inv h))
+
+/-- A 1-cocycle `c` lies in `ker(p^*)` when it splits equivariantly on cover `U`. -/
+def TrivializedOnCover {Γ H : ScarGroup} (U : AuxCover Γ) (c : GroupCocycle Γ H) : Prop :=
+  ∃ ψ : U.U → H.G, ∀ g u, ψ (U.act g u) = H.mul (c.c g) (ψ u)
+
+/-- `Γ`-invariant coset section representing `H^0(E_0, (p_* p^* H)/H)`. -/
+structure InvariantCosetSection {Γ : ScarGroup} (U : AuxCover Γ) (H : ScarGroup) : Type where
+  ψ : U.U → H.G
+  constRatio : ∀ g u₁ u₂,
+    H.mul (ψ (U.act g u₁)) (H.inv (ψ u₁)) = H.mul (ψ (U.act g u₂)) (H.inv (ψ u₂))
+
+/-- Extract the 1-cocycle `g ↦ ψ(g • u0) * (ψ u0)^{-1}` from an invariant coset section. -/
+def extractedCocycle {Γ H : ScarGroup} (U : AuxCover Γ)
+    (ψ : InvariantCosetSection U H) : GroupCocycle Γ H where
+  c g := H.mul (ψ.ψ (U.act g U.u0)) (H.inv (ψ.ψ U.u0))
+  map_one := by
+    rw [U.act_one U.u0, H.mul_inv]
+  map_mul g₁ g₂ := by
+    rw [U.act_mul g₁ g₂ U.u0, ← H.mul_one (ψ.ψ (U.act g₁ (U.act g₂ U.u0)))]
+    rw [← H.inv_mul (ψ.ψ (U.act g₂ U.u0))]
+    rw [← H.mul_assoc (ψ.ψ (U.act g₁ (U.act g₂ U.u0))), H.mul_assoc]
+    rw [ψ.constRatio g₁ (U.act g₂ U.u0) U.u0]
+
+/-- Constant invariant coset section `u ↦ h₀`. -/
+def constCosetSection {Γ : ScarGroup} (U : AuxCover Γ) (H : ScarGroup)
+    (h₀ : H.G) : InvariantCosetSection U H where
+  ψ _ := h₀
+  constRatio _ _ _ := rfl
+
+/-- Giraud orbit equivalence: left `H`-shift times right `Γ`-invariant `H^0(E_aux, p^* H)`. -/
+def CosetOrbitEq {Γ H : ScarGroup} {U : AuxCover Γ}
+    (ψ₁ ψ₂ : InvariantCosetSection U H) : Prop :=
+  ∃ (h : H.G) (α : U.U → H.G),
+    (∀ g u, α (U.act g u) = α u) ∧
+    (∀ u, ψ₂.ψ u = H.mul h (H.mul (ψ₁.ψ u) (α u)))
+
+/-- Basic laws for `extractedCocycle`, cover trivialization, and `ScarGroup` inverses. -/
+theorem comonadic_coset_section_basic_laws (Γ H : ScarGroup) (U : AuxCover Γ)
+    (ψ : InvariantCosetSection U H) :
+    (∀ g u, ψ.ψ (U.act g u) = H.mul ((extractedCocycle U ψ).c g) (ψ.ψ u)) ∧
+    (∀ g : Γ.G, (extractedCocycle U ψ).c (Γ.inv g) =
+      H.inv ((extractedCocycle U ψ).c g)) ∧
+    (∀ g : Γ.G, Γ.mul g (Γ.inv g) = Γ.one ∧ Γ.mul (Γ.inv g) g = Γ.one ∧
+      Γ.mul Γ.one g = g ∧ Γ.mul g Γ.one = g ∧
+      Γ.mul (Γ.mul g Γ.one) Γ.one = Γ.mul g (Γ.mul Γ.one Γ.one)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.scarGroup_inv_mul_rev' does not depend on any axioms -/\n#guard_msgs in\n#print axioms scarGroup_inv_mul_rev",
+  "/-- info: 'HomotopyCRM.Vol3.comonadic_coset_section_basic_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms comonadic_coset_section_basic_laws"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun g u => ?_, fun g => ?_, fun g => ?_⟩
+  · have hRat := (ψ.constRatio g u U.u0).symm
+    rw [← H.mul_one (ψ.ψ (U.act g u)), ← H.inv_mul (ψ.ψ u), ← H.mul_assoc]
+    exact congrArg (fun x => H.mul x (ψ.ψ u)) hRat.symm
+  · let c := extractedCocycle U ψ
+    have hMul : H.mul (c.c (Γ.inv g)) (c.c g) = H.one := by
+      rw [← c.map_mul, Γ.inv_mul, c.map_one]
+    rw [← H.mul_one (c.c (Γ.inv g)), ← H.mul_inv (c.c g), ← H.mul_assoc, hMul, H.one_mul]
+  · exact ⟨Γ.mul_inv g, Γ.inv_mul g, Γ.one_mul g, Γ.mul_one g, Γ.mul_assoc g Γ.one Γ.one⟩
+"""
+index_entries = [
+  "Comonadic Giraud kernel!invariant coset section",
+  "ScarGroup!non-abelian 1-cocycles"
+]
+tex = """
+\\begin{definition}[Scar Groups, Invariant Coset Sections, and Giraud Scar Orbits]\\label{ch04:def:coset-section-and-comonadic-scar-orbit}%
+\\uses{ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape,ch03:thm:split-vs-unsplit-etale-cut-elimination-scars}%
+To classify the universal comonadic Giraud kernel {{sym:comonad-ker}} constructively (\\textbf{Emerald}, $0$ axioms)~\\cite{giraud1971,johnstone2002}, define a zero-axiom group \\texttt{ScarGroup} (with reversal law \\texttt{scarGroup\\_inv\\_mul\\_rev}), a pointed left $\\Gamma$-cover \\texttt{AuxCover}, equivariant maps \\texttt{CoverHom}, non-abelian $1$-cocycles \\texttt{GroupCocycle} $\\Gamma\\;H$ modulo conjugacy \\texttt{CocycleCohomologous}, and cover trivialization \\texttt{TrivializedOnCover} $U\\;c$. An \\texttt{InvariantCosetSection} $\\psi : U \\to H$ satisfies constant coboundary ratio $\\psi(g \\cdot u_1)\\psi(u_1)^{-1} = \\psi(g \\cdot u_2)\\psi(u_2)^{-1}$, modeling $H^0(\\mathbf{B}\\Gamma, (p_* p^* H)/H)$. Its basepoint evaluation \\texttt{extractedCocycle} defines a valid $1$-cocycle trivialized by $\\psi$ itself, modulo the Giraud orbit equivalence \\texttt{CosetOrbitEq} generated by left $H$-conjugation and right $\\Gamma$-invariant gauge elements $\\alpha \\in H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* H)$.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.InvariantCosetSection"
+purpose = "Gamma-invariant coset sections modeling H^0(E_0, (p_* p^* H)/H) with zero axioms"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.comonadic_coset_section_basic_laws"
+purpose = "Zero-axiom proof that extractedCocycle is trivialized on U and respects inverses"
+
+[edges]
+logical_dep = [
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+]
+lean_dep = []
+curriculum = ["ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Defines ScarGroup, AuxCover, non-abelian 1-cocycles GroupCocycle, TrivializedOnCover, Gamma-invariant coset sections InvariantCosetSection, extractedCocycle, and Giraud right/left CosetOrbitEq equivalence."

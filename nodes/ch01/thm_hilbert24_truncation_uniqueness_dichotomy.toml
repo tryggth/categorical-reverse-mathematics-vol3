@@ -405,3 +405,6 @@ curriculum = [
   "ch01:def:pretopos-witness-bundle-and-truncation"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "(-1)-truncation collapses supportResiduum to a principal generator, subterminal targets collapse witnessResiduum, while multi-fiber sock bundles split into a three-element Pareto antichain."

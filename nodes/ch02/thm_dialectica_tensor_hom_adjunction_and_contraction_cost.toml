@@ -305,3 +305,6 @@ logical_dep = ["ch02:def:two-chu-dialectica-witness-system"]
 lean_dep = ["ch02:def:two-chu-dialectica-witness-system"]
 curriculum = ["ch02:def:two-chu-dialectica-witness-system"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Curry and uncurry establish DialWire(A otimes B, D) <-> DialWire(A, [B, D]); decidability splits diagonal contraction whereas equivArena over FlatBool blocks contraction at base."

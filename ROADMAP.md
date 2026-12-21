@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 3`, `v0.4.0-ch03`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 4`, `v0.5.0-ch04`).
 
-- **Total Slices:** `10` · **VERIFIED:** `4` · **ACTIVE:** `1` · **PLANNED:** `5`
+- **Total Slices:** `10` · **VERIFIED:** `5` · **ACTIVE:** `1` · **PLANNED:** `4`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -18,8 +18,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 | 2 | `Ch. 1 Full` (`plan:ch01-pretopos-witness-pareto`) | Part I / Ch. 1: Upper-Set Witness Quantales & Pareto Antichains | `VERIFIED` | `8/8` | `HomotopyCRM.Vol3.WitnessTruncationBridge`, `HomotopyCRM.Vol3.QuantaleResiduationAndTransparency` | `geometric_1crm_principality_vs_2crm_pi3`, `weihrauch_vs_medvedev_tagging` |
 | 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.OverlapCocycleObstruction`, `HomotopyCRM.Vol3.TwoChuDialecticaUnwinding`, `HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
 | 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.SurjectionConnectedConservativity`, `HomotopyCRM.Vol3.SplitVsUnsplitCutScars`, `HomotopyCRM.Vol3.RelativeBethAndChoiceScars` | `nonopen_pi2_joins_vs_etale_giraud`, `nom_not_iac` |
-| 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.LaxCommaGiraudKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
-| 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
+| 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.PosetCircleSymmetricCollapse`, `HomotopyCRM.Vol3.DirectedLaxCommaDescent`, `HomotopyCRM.Vol3.UniversalComonadicKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
+| 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
 | 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
 | 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
 | 9 | `Ch. 8` (`plan:ch08-cross-proof-tomography-class-2crm`) | Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.CrossProofTomography` | `eltop_cic_vs_2ltt_univalence`, `ltt_eff_muchnik_meets` |
@@ -52,13 +52,13 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Scope:** North Stars I & V (Part II / Ch. 3, §§3.1-3.4): four-rung conservativity ladder separating connected, hyperconnected unsplit, and torsor-scarred pullbacks; split vs. unsplit etale cut-elimination H^1 scars and principal S_3 frame torsors; relative Beth obstruction and external-vs.-internal Diaconescu choice split; literature grounding, Open Problem 3.1, and Course Pack #3 ledger.
 
 ### 5. Chapter 4: Directed Lax-Comma Descent & Comonadic Giraud Kernel Cut-Elimination Scars (`plan:ch04-lax-comma-comonadic-scars`)
-- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.LaxCommaGiraudKernel`
-- **Deliverables:** `ch04:thm:comonadic-giraud-kernel-cut-scars`
-- **Scope:** North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks.
+- **Status:** `VERIFIED` (`11/11` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.PosetCircleSymmetricCollapse`, `HomotopyCRM.Vol3.DirectedLaxCommaDescent`, `HomotopyCRM.Vol3.UniversalComonadicKernel`
+- **Deliverables:** `vol2:prob:two-crm-class-unraveling-and-lax-descent`, `sym:lax-comonadic-scars`, `ch04:prose:part2-ch04-lax-comma-roadmap`, `ch04:def:poset-circle-sheaves-and-stalk-surjection`, `ch04:thm:symmetric-point-pullback-collapse-vs-open-cover`, `ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape`, `ch04:def:coset-section-and-comonadic-scar-orbit`, `ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge`, `ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent`, `ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent`, `ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger`
+- **Scope:** North Stars I & V (Part II / Ch. 4 Complete, §§4.1-4.4 + OC-2/OC-4/OC-5): four-point poset circle symmetric pullback collapse vs. open 2-star Joyal-Tierney gluing; directed lax comma (p downarrow p) codescent equivalence and countable N^op infinite tower escape; universal comonadic Giraud kernel bijection and OC-4 bridge joining Chapters 1-4; Capsule Schema v2 geometric_cue backfill; literature grounding, Open Problem 4.1, and Course Pack #4 ledger.
 
 ### 6. Chapter 5: Isom_(E_0)(U_1, U_2), Degree-2 Baer Sums, & 2-Chu-Dialectica Walls (`plan:ch05-degree2-baer-borromean`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.Degree2BaerBorromean`
 - **Deliverables:** `ch05:thm:baer-group-borromean-proof-synthesis`
 - **Scope:** North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 ⊞ U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls.

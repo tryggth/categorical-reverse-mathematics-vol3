@@ -13,10 +13,26 @@ stratum = "none"
 milestone = "Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars"
 milestone_num = 4
 slice_code = "Ch. 4"
-target_modules = ["HomotopyCRM.Vol3.LaxCommaGiraudKernel"]
-deliverable_nodes = ["ch04:thm:comonadic-giraud-kernel-cut-scars"]
+target_modules = [
+  "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse",
+  "HomotopyCRM.Vol3.DirectedLaxCommaDescent",
+  "HomotopyCRM.Vol3.UniversalComonadicKernel"
+]
+deliverable_nodes = [
+  "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+  "sym:lax-comonadic-scars",
+  "ch04:prose:part2-ch04-lax-comma-roadmap",
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+  "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
+]
 guardrails = ["lax_comma_comonadic_vs_symmetric_pullback"]
-summary = "North Star I (Hilbert's 24th Problem, Part II): isolate variant aids via directed lax-comma (p downarrow p) descent and universal comonadic Giraud kernels ker(p^*), capturing cut-elimination H^1 ghost scars invisible to symmetric 2-pullbacks."
+summary = "North Stars I & V (Part II / Ch. 4 Complete, §§4.1-4.4 + OC-2/OC-4/OC-5): four-point poset circle symmetric pullback collapse vs. open 2-star Joyal-Tierney gluing; directed lax comma (p downarrow p) codescent equivalence and countable N^op infinite tower escape; universal comonadic Giraud kernel bijection and OC-4 bridge joining Chapters 1-4; Capsule Schema v2 geometric_cue backfill; literature grounding, Open Problem 4.1, and Course Pack #4 ledger."
 
 [edges]
 logical_dep = ["plan:ch03-surjection-connected-conservativity"]

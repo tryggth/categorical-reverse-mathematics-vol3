@@ -55,3 +55,6 @@ kind = "vol2_contract"
 ref = "ch01:claim:kihara-ew-weihrauch-ltt-duality"
 locator = "nodes/ch01/claim_kihara_ew_weihrauch_ltt_duality.toml"
 purpose = "Pinned read-only Volume II contract anchoring Chapter 2 Weihrauch-Medvedev and LTT duality"
+
+[capsule]
+geometric_cue = "LTT(Eff) ~= W_{gen,ext} carries an evanescent upward residuum above id_Omega and non-trivial Muchnik meets j_{O1} /\\ j_{O2} > id_Omega."

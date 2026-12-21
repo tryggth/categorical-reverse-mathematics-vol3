@@ -362,3 +362,6 @@ curriculum = [
   "ch01:thm:hilbert24-truncation-uniqueness-dichotomy"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Two-cover sections glue iff overlapCocycle is a 1-coboundary; rigid M_{0,2,1}/M_{1,2,1} collars block coboundary splitting of {F_swap, F_id} on M_{0,2,2}."

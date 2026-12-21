@@ -296,3 +296,6 @@ logical_dep = ["ch01:def:upper-set-residuum-quantale"]
 lean_dep = ["ch01:def:upper-set-residuum-quantale"]
 curriculum = ["ch01:def:upper-set-residuum-quantale"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Row-0 Laplace determinant expansion forces p^(r-R) | det(Z + pG) under rational row-rank <= R; combining Archimedean and p-adic margins closes the pincer."

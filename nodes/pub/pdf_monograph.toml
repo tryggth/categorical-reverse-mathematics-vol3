@@ -27,7 +27,9 @@ logical_dep = [
   "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
   "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
   "ch03:prose:part2-ch03-conservativity-scars-roadmap",
-  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+  "ch04:prose:part2-ch04-lax-comma-roadmap",
+  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
 ]
 lean_dep = []
 curriculum = []

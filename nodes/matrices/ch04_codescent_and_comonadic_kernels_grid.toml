@@ -1,0 +1,128 @@
+grid_id = "ch04_codescent_and_comonadic_kernels_grid"
+title = "Chapter 4 Calibration Grid #5: Directed Lax-Comma Codescent, Infinite Tower Escape, & Comonadic H^1 Kernels"
+chapter = "ch04"
+
+[[probes]]
+id = "Faithful1Conservative"
+label = "Faithful 1-Conservative Surjection / Stalk Evaluation"
+
+[[probes]]
+id = "SymmetricPullbackCodescentExact"
+label = "Symmetric 2-Pullback Codescent Exact"
+
+[[probes]]
+id = "DirectedLaxCommaCodescentExact"
+label = "Directed Lax-Comma (p downarrow p) Codescent Exact"
+
+[[probes]]
+id = "FinitePrefixImpliesGlobalSection"
+label = "Compatible Finite Prefixes Extend to Global Section"
+
+[[probes]]
+id = "NontrivialComonadicH1Scar"
+label = "Nontrivial Comonadic H^1 Scar Kernel (ker(p^*) != {*})"
+
+[[touchstones]]
+id = "SplitEtaleBaseCover"
+label = "Split Etale Cover 1 + 1 ->> 1 (Global Base Section, Vanishing ker(p^*))"
+k_ast = 1
+sat = [
+  "Faithful1Conservative",
+  "SymmetricPullbackCodescentExact",
+  "DirectedLaxCommaCodescentExact",
+  "FinitePrefixImpliesGlobalSection"
+]
+
+[[touchstones]]
+id = "OpenStarCircleCover"
+label = "Open 2-Star Cover U_{t_0} + U_{t_1} ->> Y_4 (Joyal-Tierney Exact, Mobius Scar)"
+k_ast = 1
+sat = [
+  "Faithful1Conservative",
+  "SymmetricPullbackCodescentExact",
+  "DirectedLaxCommaCodescentExact",
+  "FinitePrefixImpliesGlobalSection",
+  "NontrivialComonadicH1Scar"
+]
+
+[[touchstones]]
+id = "StalkPointCircleSurjection"
+label = "Non-Open 4-Stalk Evaluation Set^4 ->> Fun(Y_4, Set) (Mobius Holonomy Scar)"
+k_ast = 2
+sat = [
+  "Faithful1Conservative",
+  "DirectedLaxCommaCodescentExact",
+  "FinitePrefixImpliesGlobalSection",
+  "NontrivialComonadicH1Scar"
+]
+
+[[touchstones]]
+id = "RigidSpecializationArrowStalks"
+label = "Stalk Evaluation Set^2 ->> Fun(0 -> 1, Set) (Empty -> Unit, Contractible)"
+k_ast = 1
+sat = [
+  "Faithful1Conservative",
+  "DirectedLaxCommaCodescentExact",
+  "FinitePrefixImpliesGlobalSection"
+]
+
+[[touchstones]]
+id = "InfiniteCofinalTailPosetStalks"
+label = "Countably Infinite Stalk Evaluation Over (N^op, <=) (OC-5 Tower Escape)"
+k_ast = 2
+sat = [
+  "Faithful1Conservative",
+  "DirectedLaxCommaCodescentExact",
+  "NontrivialComonadicH1Scar"
+]
+
+[[touchstones]]
+id = "NonSurjectiveSubsiteInclusion"
+label = "Proper Subsite Inclusion Missing Stalks (Not 1-Conservative)"
+k_ast = 1
+sat = ["FinitePrefixImpliesGlobalSection"]
+
+[[touchstones]]
+id = "NonEffectiveConservativeDescent"
+label = "Non-Effective Conservative Descent Morphism (Janelidze-Tholen 1994)"
+k_ast = 2
+sat = [
+  "Faithful1Conservative",
+  "FinitePrefixImpliesGlobalSection"
+]
+
+[[implications]]
+id = "imp_1cons_to_lax_comma"
+premises = ["Faithful1Conservative"]
+conclusion = "DirectedLaxCommaCodescentExact"
+description = "Non-effective conservative descent morphisms separate 1-conservativity from exact directed lax-comma codescent"
+
+[[implications]]
+id = "imp_lax_comma_to_sym_pullback"
+premises = ["DirectedLaxCommaCodescentExact"]
+conclusion = "SymmetricPullbackCodescentExact"
+description = "Non-open stalk evaluations on Y_4, (0 -> 1), and N^op separate lax-comma codescent from symmetric 2-pullback codescent"
+
+[[implications]]
+id = "imp_lax_comma_to_finite_prefix"
+premises = ["DirectedLaxCommaCodescentExact"]
+conclusion = "FinitePrefixImpliesGlobalSection"
+description = "natCofinalTailSheaf over (N^op, <=) splits every finite prefix while having empty global sections (OC-5)"
+
+[[implications]]
+id = "imp_sym_to_scar"
+premises = ["SymmetricPullbackCodescentExact"]
+conclusion = "NontrivialComonadicH1Scar"
+description = "Split etale cover 1 + 1 ->> 1 satisfies symmetric codescent with vanishing comonadic kernel"
+
+[[implications]]
+id = "imp_scar_to_sym"
+premises = ["NontrivialComonadicH1Scar"]
+conclusion = "SymmetricPullbackCodescentExact"
+description = "4-stalk evaluation on Y_4 and (N^op, <=) carry nontrivial scars while refuting symmetric pullback codescent"
+
+[[implications]]
+id = "imp_finite_prefix_to_1cons"
+premises = ["FinitePrefixImpliesGlobalSection"]
+conclusion = "Faithful1Conservative"
+description = "Proper subsite inclusion misses stalks and fails 1-conservativity"

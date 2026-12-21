@@ -39,7 +39,12 @@ lean_dep = [
   "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
   "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
   "ch03:prop:group-free-permutation-frame-scar-s3",
-  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
+  "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split",
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
 ]
 curriculum = []
 prose_paraphrase = []

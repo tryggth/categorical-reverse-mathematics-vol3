@@ -302,3 +302,6 @@ logical_dep = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
 lean_dep = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
 curriculum = ["ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Three-point S_3 action has no fixed point or surjection to Perm3, yet its principal Frame3 torsor trivializes over ordered pairs OrdPair3."

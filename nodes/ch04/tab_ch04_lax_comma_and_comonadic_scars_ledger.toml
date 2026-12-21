@@ -1,0 +1,108 @@
+id = "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
+kind = "summary_table"
+title = "Table 4.1: Chapter 4 & Part II Closing Ledger — Poset Circle, Lax Comma Nerves, Tower Escape, & Comonadic Kernels"
+chapter = "ch04"
+section = "4.4"
+seq_order = 480
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Lax-comma descent!Table 4.1 Ch. 4 ledger}%
+\\index{Comonadic Giraud kernel!Table 4.1 Ch. 4 ledger}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Chapter~4 \\& Part~II Closing Ledger (\\S\\S 4.1--4.4): Four-Point Poset Circle, Directed Lax Comma Nerves, Infinite $\\mathbb{N}^{\\mathrm{op}}$ Escape (\\texttt{OC-5}), and Universal Comonadic Kernels (\\texttt{OC-4}).}\\label{ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 4.1 Vol.~II Pin & Pinned Vol.~II & Open Problem~9.4 seeding directed {{sym:lax-comma}} descent and universal comonadic kernels over proper-class extensions. & {{ref:vol2:prob:two-crm-class-unraveling-and-lax-descent}} \\\\
+\\S 4.1 Circle Def. & Emerald ($0$ ax.) & Poset circle {{sym:poset-circle}}, \\texttt{CircleSheaf}, $4$-stalk \\texttt{stalkEval}, diagonal \\texttt{SymPointPair}, and \\texttt{SymBijCircleDatum}. & {{ref:ch04:def:poset-circle-sheaves-and-stalk-surjection}} \\\\
+\\S 4.1 Collapse vs.\\ Star & Emerald ($0$ ax.) & Refutes symmetric point descent on M\\\"obius torsor and \\texttt{skyTopSheaf} ($W_+$); open $2$-star gluing recovers all sheaves ($W_-$); \\texttt{symmetric\\_collapse\\_vs\\_open\\_cover\\_inhabited}. & {{ref:ch04:thm:symmetric-point-pullback-collapse-vs-open-cover}} \\\\
+\\S 4.2 Lax Comma + \\texttt{OC-5} & Emerald ($0$ ax.) & Round-trip \\texttt{SiteSheaf} $\\simeq$ \\texttt{LaxCommaDatum} detecting M\\\"obius holonomy; \\texttt{natCofinalTailSheaf} on {{sym:nat-op-tower}} splits finite prefixes with empty global sections; \\texttt{lax\\_comma\\_and\\_infinite\\_escape\\_inhabited}. & {{ref:ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape}} \\\\
+\\S 4.3 Coset Def. & Emerald ($0$ ax.) & Zero-axiom \\texttt{ScarGroup}, \\texttt{AuxCover}, \\texttt{GroupCocycle}, \\texttt{InvariantCosetSection}, \\texttt{extractedCocycle}, and Giraud \\texttt{CosetOrbitEq}. & {{ref:ch04:def:coset-section-and-comonadic-scar-orbit}} \\\\
+\\S 4.3 Kernel + \\texttt{OC-4} & Emerald ($0$ ax.) & Exact bijection {{sym:comonad-ker}} separating \\texttt{z2SwapCover} ($W_+$) from \\texttt{z2TrivCover} ($W_-$); bridges Chapters~1--4; \\texttt{comonadic\\_kernel\\_and\\_bridge\\_inhabited}. & {{ref:ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}} \\\\
+\\S 4.3 Literature & Cohort~III & Five external citations: Joyal--Tierney, Moerdijk, Janelidze--Tholen, Giraud, and Johnstone. & {{ref:ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent}} \\\\
+\\S 4.4 Open Problem~4.1 & Open Problem & Derived $\\varprojlim^1$ lax-comma obstructions and Giraud $2$-gerbe comonadic kernels across non-compact sequential towers. & {{ref:ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch04:prose:part2-ch04-lax-comma-roadmap",
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
+  "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+locked_spec_hash = "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d"
+scope_note = "Table 4.1 row for poset circle sheaves and stalk evaluation definition"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+locked_spec_hash = "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29"
+scope_note = "Table 4.1 row for symmetric point-pullback collapse vs. open 2-star control"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+locked_spec_hash = "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939"
+scope_note = "Table 4.1 row for directed lax comma codescent and OC-5 tower escape"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:coset-section-and-comonadic-scar-orbit"
+locked_spec_hash = "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940"
+scope_note = "Table 4.1 row for ScarGroup, coset sections, and Giraud scar orbits"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+locked_spec_hash = "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34"
+scope_note = "Table 4.1 row for universal comonadic kernel bijection and OC-4 bridge"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+locked_spec_hash = "742088d39f907d92747488e941f52e4db1f36efd69a56318bd305c0d720cb3db"
+scope_note = "Table 4.1 row for Chapter 4 literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+locked_spec_hash = "10d98bd922e966b7866d6d4891a6addde499ab1c60ac899b917462c22928dec0"
+scope_note = "Table 4.1 row for Open Problem 4.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+purpose = "Table 4.1 locked to §4.1 symmetric pullback collapse vs. open 2-star control"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+purpose = "Table 4.1 locked to §4.3 universal comonadic kernel bijection and OC-4 bridge"
+
+[capsule]
+geometric_cue = "Master Chapter 4 and Part II closing ledger indexing circle pullback collapse, directed lax comma codescent, N^op escape, universal comonadic kernels, and Open Problem 4.1."

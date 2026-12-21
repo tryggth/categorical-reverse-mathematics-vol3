@@ -46,3 +46,6 @@ kind = "vol2_contract"
 ref = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
 locator = "nodes/ch09/thm_two_crm_nonprincipal_cocycle_and_baer_synthesis.toml"
 purpose = "Pinned read-only Volume II contract anchoring Volume III witness quantales, lax-comma descent, and Baer cohomology"
+
+[capsule]
+geometric_cue = "Positive Russell-sock overlap Z/2Z cocycles yield non-principal 2-CRM antichains, Q_Y refutes symmetric 2-pullbacks, and degree-2 Baer sums cancel Borromean triples."

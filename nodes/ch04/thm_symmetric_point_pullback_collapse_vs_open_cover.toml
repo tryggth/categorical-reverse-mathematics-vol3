@@ -1,0 +1,310 @@
+id = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+kind = "theorem"
+title = "Symmetric Point-Pullback Collapse and Bijective Refutation vs. Open 2-Star Joyal-Tierney Gluing on Y_4"
+chapter = "ch04"
+section = "4.1"
+seq_order = 420
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["joyal_tierney1984_galois", "moerdijk1989_descent_toposes", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness symmetric_collapse_vs_open_cover_inhabited) establishes three exact contrasts on the four-point poset circle Y_4: (i) 4-stalk evaluation stalkEval is 1-conservative (pointwise faithful on CircleHom, reflects CircleSub order, and reflects stalk inhabitation); (ii) symmetric discrete-point pullback SymPointPair collapses strictly to the diagonal, so stalkEval assigns identical discrete stalks to constBoolSheaf (2 distinct global sections) and the Mobius Z/2Z holonomy torsor mobiusCircleSheaf (0 global sections, no CircleIso to constBoolSheaf), while skyTopSheaf (Empty -> Unit) refutes SymBijCircleDatum; and (iii) open 2-star Joyal-Tierney symmetric gluing over U_{t0} = {b0, b1, t0} and U_{t1} = {b0, b1, t1} reconstructs every CircleSheaf up to CircleIso (explicitly recovering skyTopSheaf and mobiusCircleSheaf, with mobiusCircleSheaf trivialized on each open star)."
+owned_declarations = [
+  "HomotopyCRM.Vol3.constBoolSheaf",
+  "HomotopyCRM.Vol3.mobiusCircleSheaf",
+  "HomotopyCRM.Vol3.skyTopSheaf",
+  "HomotopyCRM.Vol3.StarT0Datum",
+  "HomotopyCRM.Vol3.StarT1Datum",
+  "HomotopyCRM.Vol3.OpenStarGlueDatum",
+  "HomotopyCRM.Vol3.StarT0Sec",
+  "HomotopyCRM.Vol3.StarT1Sec",
+  "HomotopyCRM.Vol3.restrictToOpenStars",
+  "HomotopyCRM.Vol3.glueOpenStars",
+  "HomotopyCRM.Vol3.glueOpenStars_iso",
+  "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover",
+  "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.constBoolSheaf",
+  "HomotopyCRM.Vol3.mobiusCircleSheaf",
+  "HomotopyCRM.Vol3.skyTopSheaf",
+  "HomotopyCRM.Vol3.StarT0Datum",
+  "HomotopyCRM.Vol3.StarT1Datum",
+  "HomotopyCRM.Vol3.OpenStarGlueDatum",
+  "HomotopyCRM.Vol3.StarT0Sec",
+  "HomotopyCRM.Vol3.StarT1Sec",
+  "HomotopyCRM.Vol3.restrictToOpenStars",
+  "HomotopyCRM.Vol3.glueOpenStars",
+  "HomotopyCRM.Vol3.glueOpenStars_iso",
+  "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover",
+  "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Constant Boolean sheaf on `Y_4` with identity specialization maps. -/
+def constBoolSheaf : CircleSheaf where
+  Stalk _ := Bool
+  map00 := id
+  map01 := id
+  map10 := id
+  map11 := id
+
+/-- Möbius `Z/2Z` holonomy torsor on `Y_4`: identity on three edges, `Bool.not` on `b0 ≤ t1`. -/
+def mobiusCircleSheaf : CircleSheaf where
+  Stalk _ := Bool
+  map00 := id
+  map01 := Bool.not
+  map10 := id
+  map11 := id
+
+/-- Skyscraper sheaf on `Y_4` with non-invertible specialization `Empty → Unit`. -/
+def skyTopSheaf : CircleSheaf where
+  Stalk
+    | .b0 => Empty
+    | .b1 => Empty
+    | .t0 => Unit
+    | .t1 => Unit
+  map00 := Empty.elim
+  map01 := Empty.elim
+  map10 := Empty.elim
+  map11 := Empty.elim
+
+/-- Restriction datum over the open star `U_{t0} = {b0, b1, t0}`. -/
+structure StarT0Datum : Type 1 where
+  sb0 : Type
+  sb1 : Type
+  st0 : Type
+  m00 : sb0 → st0
+  m10 : sb1 → st0
+
+/-- Restriction datum over the open star `U_{t1} = {b0, b1, t1}`. -/
+structure StarT1Datum : Type 1 where
+  sb0 : Type
+  sb1 : Type
+  st1 : Type
+  m01 : sb0 → st1
+  m11 : sb1 → st1
+
+/-- Open 2-star Joyal-Tierney gluing datum with overlap isomorphisms on `{b0, b1}`. -/
+structure OpenStarGlueDatum : Type 1 where
+  u0 : StarT0Datum
+  u1 : StarT1Datum
+  gb0 : u0.sb0 → u1.sb0
+  gb1 : u0.sb1 → u1.sb1
+  gb0Inv : u1.sb0 → u0.sb0
+  gb1Inv : u1.sb1 → u0.sb1
+  left_b0 : ∀ x, gb0Inv (gb0 x) = x
+  right_b0 : ∀ y, gb0 (gb0Inv y) = y
+  left_b1 : ∀ x, gb1Inv (gb1 x) = x
+  right_b1 : ∀ y, gb1 (gb1Inv y) = y
+
+/-- Compatible section over the open star `U_{t0}`. -/
+structure StarT0Sec (F : CircleSheaf) : Type where
+  vb0 : F.Stalk .b0
+  vb1 : F.Stalk .b1
+  vt0 : F.Stalk .t0
+  eq00 : F.map00 vb0 = vt0
+  eq10 : F.map10 vb1 = vt0
+
+/-- Compatible section over the open star `U_{t1}`. -/
+structure StarT1Sec (F : CircleSheaf) : Type where
+  vb0 : F.Stalk .b0
+  vb1 : F.Stalk .b1
+  vt1 : F.Stalk .t1
+  eq01 : F.map01 vb0 = vt1
+  eq11 : F.map11 vb1 = vt1
+
+/-- Restrict any `CircleSheaf` to the open 2-star cover `{U_{t0}, U_{t1}}`. -/
+def restrictToOpenStars (F : CircleSheaf) : OpenStarGlueDatum where
+  u0 := ⟨F.Stalk .b0, F.Stalk .b1, F.Stalk .t0, F.map00, F.map10⟩
+  u1 := ⟨F.Stalk .b0, F.Stalk .b1, F.Stalk .t1, F.map01, F.map11⟩
+  gb0 := id
+  gb1 := id
+  gb0Inv := id
+  gb1Inv := id
+  left_b0 _ := rfl
+  right_b0 _ := rfl
+  left_b1 _ := rfl
+  right_b1 _ := rfl
+
+/-- Glue an open 2-star cover datum back into a `CircleSheaf`. -/
+def glueOpenStars (D : OpenStarGlueDatum) : CircleSheaf where
+  Stalk
+    | .b0 => D.u0.sb0
+    | .b1 => D.u0.sb1
+    | .t0 => D.u0.st0
+    | .t1 => D.u1.st1
+  map00 := D.u0.m00
+  map01 x := D.u1.m01 (D.gb0 x)
+  map10 := D.u0.m10
+  map11 x := D.u1.m11 (D.gb1 x)
+
+/-- Open 2-star gluing reconstructs every `CircleSheaf` up to `CircleIso`. -/
+def glueOpenStars_iso (F : CircleSheaf) :
+    CircleIso (glueOpenStars (restrictToOpenStars F)) F where
+  fwd :=
+    { fn := fun p =>
+        match p with
+        | .b0 => id
+        | .b1 => id
+        | .t0 => id
+        | .t1 => id
+      comm00 := fun _ => rfl
+      comm01 := fun _ => rfl
+      comm10 := fun _ => rfl
+      comm11 := fun _ => rfl }
+  inv :=
+    { fn := fun p =>
+        match p with
+        | .b0 => id
+        | .b1 => id
+        | .t0 => id
+        | .t1 => id
+      comm00 := fun _ => rfl
+      comm01 := fun _ => rfl
+      comm10 := fun _ => rfl
+      comm11 := fun _ => rfl }
+  left_inv := fun p _ => by
+    cases p <;> rfl
+  right_inv := fun p _ => by
+    cases p <;> rfl
+
+/-- Main §4.1 separation: 1-conservativity, symmetric collapse (`W_+`), and 2-star control (`W_-`). -/
+theorem symmetric_point_pullback_collapse_vs_open_cover :
+    ((∀ {F G : CircleSheaf} (α β : CircleHom F G),
+        (∀ p x, stalkEvalHom α p x = stalkEvalHom β p x) →
+        ∀ p x, α.fn p x = β.fn p x) ∧
+     (∀ {F : CircleSheaf} (S₁ S₂ : CircleSub F),
+        (∀ p x, stalkEvalSub S₁ p x = true → stalkEvalSub S₂ p x = true) →
+        ∀ p x, S₁.pred p x = true → S₂.pred p x = true) ∧
+     (∀ (F : CircleSheaf) (p : CirclePt),
+        Nonempty (stalkEval F p) ↔ Nonempty (F.Stalk p))) ∧
+    ((∀ e : SymPointPair, e.val.1 = e.val.2) ∧
+     (∀ p : CirclePt, stalkEval constBoolSheaf p = stalkEval mobiusCircleSheaf p) ∧
+     (∃ s₀ s₁ : CircleGlobalSec constBoolSheaf, s₀.val .b0 ≠ s₁.val .b0) ∧
+     ¬ Nonempty (CircleGlobalSec mobiusCircleSheaf) ∧
+     ¬ Nonempty (CircleIso constBoolSheaf mobiusCircleSheaf) ∧
+     ¬ Nonempty (SymBijCircleDatum skyTopSheaf)) ∧
+    ((∀ F : CircleSheaf,
+        Nonempty (CircleIso (glueOpenStars (restrictToOpenStars F)) F)) ∧
+     Nonempty (StarT0Sec mobiusCircleSheaf) ∧
+     Nonempty (StarT1Sec mobiusCircleSheaf) ∧
+     Nonempty (CircleIso (glueOpenStars (restrictToOpenStars skyTopSheaf)) skyTopSheaf) ∧
+     Nonempty (CircleIso (glueOpenStars (restrictToOpenStars mobiusCircleSheaf))
+       mobiusCircleSheaf)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness jointly inhabiting Möbius obstruction and open 2-star reconstruction. -/
+theorem symmetric_collapse_vs_open_cover_inhabited :
+    Nonempty (CircleGlobalSec constBoolSheaf) ∧
+    ¬ Nonempty (CircleGlobalSec mobiusCircleSheaf) ∧
+    ¬ Nonempty (CircleIso constBoolSheaf mobiusCircleSheaf) ∧
+    ¬ Nonempty (SymBijCircleDatum skyTopSheaf) ∧
+    Nonempty (CircleIso (glueOpenStars (restrictToOpenStars skyTopSheaf)) skyTopSheaf) ∧
+    Nonempty (CircleIso (glueOpenStars (restrictToOpenStars mobiusCircleSheaf))
+      mobiusCircleSheaf) := by
+  have h := symmetric_point_pullback_collapse_vs_open_cover
+  rcases h.2.1.2.2.1 with ⟨s₀, _, _⟩
+  exact ⟨⟨s₀⟩, h.2.1.2.2.2.1, h.2.1.2.2.2.2.1, h.2.1.2.2.2.2.2,
+    h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover' does not depend on any axioms -/\n#guard_msgs in\n#print axioms symmetric_point_pullback_collapse_vs_open_cover",
+  "/-- info: 'HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms symmetric_collapse_vs_open_cover_inhabited"
+]
+
+[body]
+lean_body = """
+  have hNoMobSec : ¬ Nonempty (CircleGlobalSec mobiusCircleSheaf) := by
+    rintro ⟨s⟩
+    have h00 : s.val .b0 = s.val .t0 := s.eq00
+    have h10 : s.val .b1 = s.val .t0 := s.eq10
+    have h11 : s.val .b1 = s.val .t1 := s.eq11
+    have h01 : Bool.not (s.val .b0) = s.val .t1 := s.eq01
+    have hEq : s.val .b0 = Bool.not (s.val .b0) :=
+      h00.trans (h10.symm.trans (h11.trans h01.symm))
+    cases hb : s.val .b0 with
+    | false =>
+      rw [hb] at hEq
+      exact Bool.noConfusion hEq
+    | true =>
+      rw [hb] at hEq
+      exact Bool.noConfusion hEq
+  have hNoIso : ¬ Nonempty (CircleIso constBoolSheaf mobiusCircleSheaf) := by
+    rintro ⟨e⟩
+    let sConst : CircleGlobalSec constBoolSheaf :=
+      ⟨fun _ => false, rfl, rfl, rfl, rfl⟩
+    let sMob : CircleGlobalSec mobiusCircleSheaf :=
+      { val := fun p => e.fwd.fn p (sConst.val p)
+        eq00 := (e.fwd.comm00 (sConst.val .b0)).symm.trans
+          (congrArg (e.fwd.fn .t0) sConst.eq00)
+        eq01 := (e.fwd.comm01 (sConst.val .b0)).symm.trans
+          (congrArg (e.fwd.fn .t1) sConst.eq01)
+        eq10 := (e.fwd.comm10 (sConst.val .b1)).symm.trans
+          (congrArg (e.fwd.fn .t0) sConst.eq10)
+        eq11 := (e.fwd.comm11 (sConst.val .b1)).symm.trans
+          (congrArg (e.fwd.fn .t1) sConst.eq11) }
+    exact hNoMobSec ⟨sMob⟩
+  have hNoSymBij : ¬ Nonempty (SymBijCircleDatum skyTopSheaf) := by
+    rintro ⟨d⟩
+    exact Empty.elim (d.inv00 ())
+  let s0 : CircleGlobalSec constBoolSheaf := ⟨fun _ => false, rfl, rfl, rfl, rfl⟩
+  let s1 : CircleGlobalSec constBoolSheaf := ⟨fun _ => true, rfl, rfl, rfl, rfl⟩
+  have hDiff : s0.val .b0 ≠ s1.val .b0 := by
+    intro h
+    exact Bool.noConfusion h
+  let st0 : StarT0Sec mobiusCircleSheaf := ⟨false, false, false, rfl, rfl⟩
+  let st1 : StarT1Sec mobiusCircleSheaf := ⟨false, true, true, rfl, rfl⟩
+  exact ⟨⟨fun _ _ h => h, fun _ _ h => h, fun _ _ => Iff.rfl⟩,
+    ⟨fun e => e.property, fun _ => rfl, ⟨s0, s1, hDiff⟩, hNoMobSec, hNoIso, hNoSymBij⟩,
+    ⟨fun F => ⟨glueOpenStars_iso F⟩, ⟨st0⟩, ⟨st1⟩,
+      ⟨glueOpenStars_iso skyTopSheaf⟩, ⟨glueOpenStars_iso mobiusCircleSheaf⟩⟩⟩
+"""
+index_entries = [
+  "Mobius holonomy torsor!symmetric pullback collapse",
+  "Joyal-Tierney open 2-star gluing!poset circle $Y_4$"
+]
+tex = """
+\\begin{theorem}[Symmetric Point-Pullback Collapse vs.\\ Open $2$-Star Gluing on $Y_4$]\\label{ch04:thm:symmetric-point-pullback-collapse-vs-open-cover}%
+\\uses{ch04:def:poset-circle-sheaves-and-stalk-surjection}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{symmetric\\_collapse\\_vs\\_open\\_cover\\_inhabited}) on {{sym:poset-circle}}~\\cite{joyal_tierney1984_galois,moerdijk1989_descent_toposes,johnstone2002}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{$1$-conservativity:} Four-stalk evaluation \\texttt{stalkEval} is pointwise faithful on \\texttt{CircleHom}, order-reflecting on \\texttt{CircleSub}, and reflects stalk inhabitation.
+  \\item \\emph{Symmetric collapse ($W_+$):} Every pair in \\texttt{SymPointPair} satisfies $p_1 = p_2$, so discrete-point descent {{sym:sym-pullback}} assigns identical stalks to \\texttt{constBoolSheaf} (two distinct global sections) and the M\\\"obius $\\mathbb{Z}/2\\mathbb{Z}$ holonomy torsor \\texttt{mobiusCircleSheaf} (zero global sections and no \\texttt{CircleIso} to \\texttt{constBoolSheaf}). Moreover, \\texttt{skyTopSheaf} ($\\mathrm{Empty} \\to \\mathrm{Unit}$) admits no \\texttt{SymBijCircleDatum}.
+  \\item \\emph{Open $2$-star control ($W_-$):} Open-star restriction over $U_{t_0} = \\{b_0, b_1, t_0\\}$ and $U_{t_1} = \\{b_0, b_1, t_1\\}$ with overlap isomorphisms on $\\{b_0, b_1\\}$ reconstructs every \\texttt{CircleSheaf} up to \\texttt{CircleIso} (recovering both \\texttt{skyTopSheaf} and \\texttt{mobiusCircleSheaf}) and trivializes \\texttt{mobiusCircleSheaf} on each star.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Topological Separation", "Counterexample / Disproof", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.symmetric_point_pullback_collapse_vs_open_cover"
+purpose = "Zero-axiom proof separating symmetric point-pullback collapse and bijective refutation from open 2-star Joyal-Tierney gluing"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.symmetric_collapse_vs_open_cover_inhabited"
+purpose = "AST Gate R2 witness jointly inhabiting Mobius obstruction, skyscraper refutation, and open 2-star reconstruction"
+
+[edges]
+logical_dep = ["ch04:def:poset-circle-sheaves-and-stalk-surjection"]
+lean_dep = ["ch04:def:poset-circle-sheaves-and-stalk-surjection"]
+curriculum = ["ch04:def:poset-circle-sheaves-and-stalk-surjection"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Diagonal SymPointPair misses Mobius Bool.not holonomy and skyTopSheaf refutes SymBijCircleDatum, while open 2-star Joyal-Tierney gluing reconstructs every CircleSheaf up to CircleIso."

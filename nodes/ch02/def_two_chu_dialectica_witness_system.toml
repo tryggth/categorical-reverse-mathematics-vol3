@@ -133,3 +133,6 @@ logical_dep = ["ch01:def:upper-set-residuum-quantale"]
 lean_dep = ["ch01:def:upper-set-residuum-quantale"]
 curriculum = ["ch01:def:upper-set-residuum-quantale"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Defines Kripke-monotone DialObj L, forward/backward DialWire morphisms, upper-set dialResiduum, and WitnessCat L enrichment with identity and contravariant composition laws."

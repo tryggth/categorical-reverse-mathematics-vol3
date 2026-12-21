@@ -1,0 +1,93 @@
+id = "ch04:prose:part2-ch04-lax-comma-roadmap"
+kind = "prose_block"
+title = "Chapter 4 Roadmap: Four-Point Poset Circle, Directed Lax Comma Nerves, Infinite Tower Escape, and Universal Comonadic Kernels"
+chapter = "ch04"
+section = "4.1"
+seq_order = 408
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "joyal_tierney1984_galois",
+  "moerdijk1989_descent_toposes",
+  "giraud1971",
+  "johnstone2002"
+]
+
+[body]
+index_entries = [
+  "Lax-comma descent!Chapter 4 roadmap",
+  "Hilbert's 24th Problem!comonadic Giraud kernel"
+]
+tex = """
+Chapter~4 completes \\textbf{Part~II} (\\emph{Conservative Surjections and the Ghost Scars of Cut-Elimination}) under \\textbf{North Stars~I and~V}. Whereas Chapter~3 calibrated the four-rung conservativity ladder for geometric surjections, Hilbert's 24th Problem next asks how to \\emph{reconstruct} all $0$-truncated cut-elimination scars from a non-open coherent surjection~\\cite{joyal_tierney1984_galois,moerdijk1989_descent_toposes,johnstone2002}. Starting from Volume~II's Open Problem~9.4 ({{ref:vol2:prob:two-crm-class-unraveling-and-lax-descent}}), three constructive zero-axiom Lean~4 modules resolve this boundary:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\emph{Four-point poset circle and symmetric collapse (\\S 4.1):} Definition~{{ref:ch04:def:poset-circle-sheaves-and-stalk-surjection}} introduces {{sym:poset-circle}}, specialization sheaves, $4$-stalk evaluation, diagonal pairs {{sym:sym-pullback}}, and bijective descent data. Theorem~{{ref:ch04:thm:symmetric-point-pullback-collapse-vs-open-cover}} proves $1$-conservativity of stalk evaluation, refutes symmetric point-pullback descent on the M\\\"obius $\\mathbb{Z}/2\\mathbb{Z}$ holonomy torsor and skyscraper sheaf, and recovers every sheaf via open $2$-star Joyal--Tierney gluing.
+  \\item \\emph{Directed lax comma nerves and \\texttt{OC-5} escape (\\S 4.2):} Theorem~{{ref:ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape}} proves that directed lax comma data {{sym:lax-comma}} over any preorder site are strictly equivalent to specialization sheaves---detecting M\\\"obius zig-zag holonomy---and exhibits \\texttt{natCofinalTailSheaf} on {{sym:nat-op-tower}}, where every finite prefix splits yet global sections vanish.
+  \\item \\emph{Universal comonadic kernels and \\texttt{OC-4} bridge (\\S\\S 4.3--4.4):} Definition~{{ref:ch04:def:coset-section-and-comonadic-scar-orbit}} and Theorem~{{ref:ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}} prove the exact Giraud orbit bijection {{sym:comonad-ker}}~\\cite{giraud1971} and bridge Chapters~1--4 inside one Lean~4 theorem. Claim~{{ref:ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent}} grounds the literature, and \\S 4.4 poses Open Problem~4.1 ({{ref:ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent}}) alongside Table~4.1.
+\\end{enumerate}
+"""
+
+[edges]
+logical_dep = [
+  "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation",
+  "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars"
+]
+lean_dep = []
+curriculum = ["vol2:prob:two-crm-class-unraveling-and-lax-descent"]
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+locked_spec_hash = "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d"
+scope_note = "Roadmap summary of four-point poset circle sheaves and stalk evaluation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+locked_spec_hash = "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29"
+scope_note = "Roadmap summary of symmetric point-pullback collapse vs. open 2-star control"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+locked_spec_hash = "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939"
+scope_note = "Roadmap summary of directed lax comma codescent and OC-5 tower escape"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:coset-section-and-comonadic-scar-orbit"
+locked_spec_hash = "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940"
+scope_note = "Roadmap summary of ScarGroup, invariant coset sections, and Giraud scar orbits"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+locked_spec_hash = "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34"
+scope_note = "Roadmap summary of universal comonadic kernel bijection and OC-4 bridge"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+locked_spec_hash = "742088d39f907d92747488e941f52e4db1f36efd69a56318bd305c0d720cb3db"
+scope_note = "Roadmap summary of Chapter 4 literature grounding"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+locked_spec_hash = "10d98bd922e966b7866d6d4891a6addde499ab1c60ac899b917462c22928dec0"
+scope_note = "Roadmap summary of Open Problem 4.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+purpose = "Chapter 4 roadmap locked to §4.1 symmetric pullback collapse vs. open 2-star control"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+purpose = "Chapter 4 roadmap locked to §4.3 universal comonadic kernel bijection and OC-4 bridge"
+
+[capsule]
+geometric_cue = "Chapter 4 roadmap closing Part II: four-point circle pullback collapse, directed lax comma codescent, infinite N^op tower escape, and universal comonadic kernels."

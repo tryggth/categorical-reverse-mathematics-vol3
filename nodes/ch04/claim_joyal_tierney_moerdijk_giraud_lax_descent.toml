@@ -1,0 +1,91 @@
+id = "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+kind = "inline_claim"
+title = "Literature Context: Joyal-Tierney, Moerdijk, Janelidze-Tholen, Giraud, and Johnstone on Lax-Comma Descent"
+chapter = "ch04"
+section = "4.3"
+seq_order = 460
+axis = "two_crm"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "joyal_tierney1984_galois",
+  "moerdijk1989_descent_toposes",
+  "janelidze_tholen1994_facets",
+  "giraud1971",
+  "johnstone2002"
+]
+
+[spec]
+statement = "External Cohort III literature synthesis anchoring §§4.1-4.3 across five foundational references: Joyal-Tierney (1984, open surjection Galois descent and symmetric pullback codescent for open covers), Moerdijk (1989, descent theory for toposes via localic groupoids and directed cocycles), Janelidze-Tholen (1994, facets of descent separating conservative from effective descent morphisms), Giraud (1971, non-abelian cohomology, torsors, and comonadic descent kernels), and Johnstone (2002, Sketches of an Elephant Vol. 1 §B3.4 and Vol. 2 §§C3.1-C3.5, C5.1 on open/effective descent and non-open geometric surjections)."
+
+[body]
+index_entries = [
+  "Lax-comma descent!literature context",
+  "Comonadic Giraud kernel!literature context"
+]
+tex = """
+\\begin{inlineclaim}[Literature Context: Joyal--Tierney, Moerdijk, Janelidze--Tholen, Giraud, and Johnstone]\\label{ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent}%
+\\uses{vol2:prob:two-crm-class-unraveling-and-lax-descent,ch04:def:poset-circle-sheaves-and-stalk-surjection,ch04:thm:symmetric-point-pullback-collapse-vs-open-cover,ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape,ch04:def:coset-section-and-comonadic-scar-orbit,ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}%
+Chapter~4 interfaces with five core sources on topos descent and non-abelian cohomology. Joyal and Tierney establish effective descent along open geometric surjections via symmetric pullback groupoids {{sym:sym-pullback}}~\\cite[Ch.~VI--VII]{joyal_tierney1984_galois}, explaining our open $2$-star gluing control on {{sym:poset-circle}}. Moerdijk extends topos descent to general geometric surjections through localic groupoid presentations and directed descent cocycles~\\cite[Sec.~2--4, pp.~373--391]{moerdijk1989_descent_toposes}. Janelidze and Tholen separate mere conservativity from effective descent across categorical facets~\\cite[Sec.~1--3, pp.~245--281]{janelidze_tholen1994_facets}. Giraud constructs non-abelian $H^1$ torsor classification and the comonadic quotient kernel {{sym:comonad-ker}}~\\cite[Ch.~III--IV]{giraud1971}, while Johnstone synthesizes Beck--Chevalley, open surjections, and descent criteria across \\emph{Sketches of an Elephant}~\\cite[Vol.~1, \\S B3.4; Vol.~2, \\S\\S C3.1--C3.5, C5.1]{johnstone2002}.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Categorical Equivalence", "Cohomological / Spectral Obstruction", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "joyal_tierney1984_galois"
+locator = "Ch. VI--VII (Mem. AMS 309)"
+purpose = "Effective descent along open geometric surjections via symmetric pullbacks"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk1989_descent_toposes"
+locator = "Sec. 2--4, pp. 373--391"
+purpose = "Topos descent via localic groupoids and directed descent cocycles"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "janelidze_tholen1994_facets"
+locator = "Sec. 1--3, pp. 245--281"
+purpose = "Categorical facets separating conservative morphisms from effective descent"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "giraud1971"
+locator = "Ch. III--IV, pp. 105--225"
+purpose = "Non-abelian H^1 torsors and universal comonadic descent kernels"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "johnstone2002"
+locator = "Vol. 1 Sec. B3.4; Vol. 2 Sec. C3.1--C3.5, C5.1"
+purpose = "Unified treatment of open maps, effective descent, and geometric surjections"
+
+[edges]
+logical_dep = [
+  "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+]
+lean_dep = []
+curriculum = [
+  "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Anchors Chapter 4 across Joyal-Tierney open Galois descent, Moerdijk topos codescent, Janelidze-Tholen non-effective descent facets, Giraud non-abelian cohomology, and Johnstone Elephant."

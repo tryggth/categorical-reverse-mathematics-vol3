@@ -35,6 +35,10 @@ LOCATOR_RE = re.compile(
     r"Def\.|Definition|Ex\.|Example|Rem\.|Remark|Ch\.|Chapter|Sec\.|§|\\S|pp?\.|Exp\.|Table|Fig\.|arXiv)",
     re.IGNORECASE,
 )
+BANNED_CUE_RE = re.compile(
+    r"\b(?:clearly|obviously|seamlessly|interestingly|in\s+this\s+section|as\s+shown\s+above)\b",
+    re.IGNORECASE,
+)
 
 FIBERS = ("logical_dep", "lean_dep", "prose_paraphrase", "notation", "curriculum")
 COHORT_I_KINDS = ("theorem", "proposition", "lemma", "corollary", "counterexample")
@@ -421,6 +425,15 @@ def compile_network() -> dict[str, Any]:
                     unresolved_errors.append(f"INVALID_PUB_OUTPUTS: {nid} must be non-empty string list")
 
         if kind not in CORE_EXEMPT_GROUNDING_KINDS:
+            cue = node.get("capsule", {}).get("geometric_cue") if isinstance(node.get("capsule"), dict) else None
+            if not isinstance(cue, str) or not cue.strip():
+                honesty_violations.append(f"HONESTY_MISSING_GEOMETRIC_CUE: {nid} requires non-empty [capsule].geometric_cue")
+            else:
+                wc = len(cue.strip().split())
+                if not (1 <= wc <= 25):
+                    honesty_violations.append(f"HONESTY_GEOMETRIC_CUE_WORD_COUNT: {nid} has {wc} words (must be 1..25)")
+                if m_rhet := BANNED_CUE_RE.search(cue):
+                    honesty_violations.append(f"HONESTY_GEOMETRIC_CUE_RHETORIC: {nid} contains banned phrase '{m_rhet.group(0)}'")
             g = node.get("grounding")
             if not isinstance(g, dict):
                 honesty_violations.append(f"MISSING_GROUNDING: {nid} lacks [grounding]")

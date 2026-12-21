@@ -176,3 +176,6 @@ logical_dep = ["ch01:def:upper-set-residuum-quantale"]
 lean_dep = ["ch01:def:upper-set-residuum-quantale"]
 curriculum = ["ch01:def:upper-set-residuum-quantale"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Covariant witness bundles over ModelSite separate (-1)-truncated supportResiduum from 0-truncated witnessResiduum via covariant fiber translations ordered by theory strength."

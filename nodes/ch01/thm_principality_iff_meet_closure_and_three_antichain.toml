@@ -283,3 +283,6 @@ logical_dep = ["ch01:def:upper-set-residuum-quantale"]
 lean_dep = ["ch01:def:upper-set-residuum-quantale"]
 curriculum = ["ch01:def:upper-set-residuum-quantale"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Non-empty upper set is principal iff inf-closed; four positive LitSockStruct models M_{0,2,1}, M_{0,2,2}, M_{0,3,3}, M_{1,2,1} force a three-element Russell-sock antichain."

@@ -44,3 +44,6 @@ kind = "vol1_contract"
 ref = "def:residuum"
 locator = "docs/categorical_reverse_mathematics.tex:643"
 purpose = "Pinned read-only Volume I contract for mode-n homotopy-fiber defects and categorical residuum Res(kappa)"
+
+[capsule]
+geometric_cue = "Mode-n core and mapping-anima homotopy-fiber defects calibrate the exact vanishing locus of doctrinal residuum across (-1)-, 0-, and infinity-truncated comparisons."

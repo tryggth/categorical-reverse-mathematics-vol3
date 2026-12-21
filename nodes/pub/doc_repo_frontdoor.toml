@@ -133,3 +133,28 @@ scope_note = "Front-door summary of S_3 non-torsor cover and principal frame tor
 target_id = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
 locked_spec_hash = "fe17bf017734655d1a851f1efe13d73c10e0bed41d398dda1bb15963dc0bde52"
 scope_note = "Front-door summary of relative Beth obstruction and Diaconescu choice split"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+locked_spec_hash = "b6aa279516e546d9369dd571758110438133af82e36430c01d429ca714baf35d"
+scope_note = "Front-door summary of four-point poset circle sheaves and stalk evaluation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+locked_spec_hash = "9a51ab2174e50b1559026a7552b499c526cabe6108f26cbf75a00c1104714a29"
+scope_note = "Front-door summary of symmetric point-pullback collapse vs. open 2-star control"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+locked_spec_hash = "1b37f779c12347bd619772b3eb1e4517765f46f9ca4fea6ecd2dfe7ee22a4939"
+scope_note = "Front-door summary of directed lax comma codescent and OC-5 tower escape"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:def:coset-section-and-comonadic-scar-orbit"
+locked_spec_hash = "e30eda3a1e8fd6ad7d97e2a26e846c34fe4eaaeb3f3f3ed0c9c0d2608aa35940"
+scope_note = "Front-door summary of ScarGroup, invariant coset sections, and Giraud scar orbits"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+locked_spec_hash = "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34"
+scope_note = "Front-door summary of universal comonadic kernel bijection and OC-4 bridge"

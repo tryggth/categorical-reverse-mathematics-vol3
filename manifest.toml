@@ -1,9 +1,9 @@
 working_title = "Categorical Reverse Mathematics — Volume III"
 working_subtitle = "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography"
 title_locked = false
-version = "0.4.0-ch03"
-phase = "Phase 3"
-active_slice = "Chapter 3 Complete — Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split (v0.4.0-ch03)"
+version = "0.5.0-ch04"
+phase = "Phase 4"
+active_slice = "Part II & Chapter 4 Complete — 4-Point Poset Circle, Lax Comma Nerves, Infinite Tower Escape, & Comonadic Kernels + Capsule Cue v2 (v0.5.0-ch04)"
 citation_date = "2026-12-20"
 author = "James F. Walters"
 location = "Port Townsend, Washington"

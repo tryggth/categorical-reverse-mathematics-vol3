@@ -116,3 +116,6 @@ logical_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
 lean_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
 curriculum = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Adjoining a Bool selector tag yields covariant dispatch taggedDispatch; without tagging, the positive map M_{0,2,2} -> M_{1,2,1} forces an overlap collision."

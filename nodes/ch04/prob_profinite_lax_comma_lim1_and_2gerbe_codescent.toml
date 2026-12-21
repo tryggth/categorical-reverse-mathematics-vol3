@@ -1,0 +1,72 @@
+id = "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent"
+kind = "problem"
+title = "Open Problem 4.1: Derived lim^1 Lax-Comma Obstructions and Giraud 2-Gerbe Comonadic Kernels"
+chapter = "ch04"
+section = "4.4"
+seq_order = 470
+axis = "two_crm"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "giraud1971",
+  "moerdijk1989_descent_toposes",
+  "breen2006_bitorsors",
+  "johnstone2002"
+]
+
+[spec]
+statement = "Open Problem 4.1: Across non-compact sequential towers of conservative coherent surjections (generalizing the countable descending poset site (N^op, <=) and natCofinalTailSheaf where directed lax-comma (p downarrow p) codescent holds and every finite prefix [0..N] splits while global sections vanish), characterize (1) the derived lim^1 obstructions preventing compatible finite-stage lax-comma descent data from assembling into a global section; (2) higher Giraud 2-gerbe comonadic scar kernels ker(p^*) beyond 0-truncated degree-1 coset quotients H^0(E_0, (p_* p^* G)/G) / H^0(E_aux, p^* G); and (3) exact compactness criteria restoring finite-prefix-to-global ascent across sequential coherent covers."
+
+[body]
+index_entries = [
+  "Open Problem 4.1",
+  "Lax-comma descent!derived $\\varprojlim^1$ obstruction"
+]
+tex = """
+\\begin{problem}[Derived $\\varprojlim^1$ Lax-Comma Obstructions and Giraud $2$-Gerbe Comonadic Kernels]\\label{ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent}%
+\\uses{ch04:thm:symmetric-point-pullback-collapse-vs-open-cover,ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape,ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge,ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent}%
+Theorem~{{ref:ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape}} shows that over {{sym:nat-op-tower}} directed lax-comma codescent {{sym:lax-comma}} remains exact and every finite prefix $[0..N]$ admits a compatible section, yet global sections of \\texttt{natCofinalTailSheaf} are empty. Across non-compact sequential towers of conservative coherent surjections~\\cite{moerdijk1989_descent_toposes,johnstone2002}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item characterize the derived $\\varprojlim^1$ obstructions separating finite-stage compatible lax-comma descent data from global sections;
+  \\item extend the universal comonadic kernel bijection {{sym:comonad-ker}} of Theorem~{{ref:ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}} to higher Giraud $2$-gerbe comonadic scar kernels~\\cite{giraud1971,breen2006_bitorsors}; and
+  \\item identify minimal compactness or Mittag--Leffler conditions restoring finite-prefix-to-global section ascent.
+\\end{enumerate}
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction", "Inhabitation & Finiteness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.natCofinalTailSheaf"
+purpose = "Countable N^op tower witness exhibiting exact lax-comma codescent, finite-prefix splitting, and empty global sections"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--3 (arXiv:math/0611317)"
+purpose = "Higher gerbe framework for extending comonadic kernels to degree >= 2"
+
+[edges]
+logical_dep = [
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+]
+lean_dep = []
+curriculum = [
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
+  "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: characterize derived lim^1 lax-comma obstructions and Giraud 2-gerbe comonadic kernels over non-compact sequential towers of conservative coherent surjections."

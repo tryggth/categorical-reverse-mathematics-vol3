@@ -1,0 +1,397 @@
+id = "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+kind = "theorem"
+title = "Universal Comonadic Giraud Kernel Bijection and OC-4 Cross-Part Unification Bridge (Chapters 1-4)"
+chapter = "ch04"
+section = "4.3"
+seq_order = 450
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["giraud1971", "moerdijk1989_descent_toposes", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness comonadic_kernel_and_bridge_inhabited): (i) Universal Comonadic Kernel Bijection: for any ScarGroup pair (Gamma, H) and pointed cover U, every trivialized 1-cocycle (c, TrivializedOnCover U c) lifts to an InvariantCosetSection recovering c pointwise; two invariant coset sections extract CocycleCohomologous 1-cocycles iff they are CosetOrbitEq; an extracted cocycle is cohomologous to oneCocycle iff the section is Gamma-invariant (equivalently CosetOrbitEq to constCosetSection U H H.one). Separates z2SwapCover (W_+, nontrivial z2IdCocycle scar) from z2TrivCover (W_-, every section extracts a trivial cocycle). (ii) OC-4 Cross-Part Bridge joining Chapters 1-4: constructs comonadicScarDialObj : DialObj L over any CoverTower L Gamma so Chapter 1/2 dialWitnessCat residuum equals universal trivialization over L (and equals principalUpper CoverStage.split on z2CoverTower), and couples Chapter 3 is2Conservative_no_torsor_scar with forgetZ2Pullback."
+owned_declarations = [
+  "HomotopyCRM.Vol3.CoverTower",
+  "HomotopyCRM.Vol3.scarBaseDialObj",
+  "HomotopyCRM.Vol3.comonadicScarDialObj",
+  "HomotopyCRM.Vol3.z2ScarGrp",
+  "HomotopyCRM.Vol3.z2TrivCover",
+  "HomotopyCRM.Vol3.z2SwapCover",
+  "HomotopyCRM.Vol3.z2IdCocycle",
+  "HomotopyCRM.Vol3.z2SwapCosetSec",
+  "HomotopyCRM.Vol3.CoverStage",
+  "HomotopyCRM.Vol3.instSemilatticeSupCoverStage",
+  "HomotopyCRM.Vol3.instOrderBotCoverStage",
+  "HomotopyCRM.Vol3.z2CoverTower",
+  "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge",
+  "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.UniversalComonadicKernel"
+imports = [
+  "HomotopyCRM.Vol3.TwoChuDialecticaUnwinding",
+  "HomotopyCRM.Vol3.SurjectionConnectedConservativity"
+]
+decl_names = [
+  "HomotopyCRM.Vol3.CoverTower",
+  "HomotopyCRM.Vol3.scarBaseDialObj",
+  "HomotopyCRM.Vol3.comonadicScarDialObj",
+  "HomotopyCRM.Vol3.z2ScarGrp",
+  "HomotopyCRM.Vol3.z2TrivCover",
+  "HomotopyCRM.Vol3.z2SwapCover",
+  "HomotopyCRM.Vol3.z2IdCocycle",
+  "HomotopyCRM.Vol3.z2SwapCosetSec",
+  "HomotopyCRM.Vol3.CoverStage",
+  "HomotopyCRM.Vol3.instSemilatticeSupCoverStage",
+  "HomotopyCRM.Vol3.instOrderBotCoverStage",
+  "HomotopyCRM.Vol3.z2CoverTower",
+  "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge",
+  "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Contravariantly refined tower of pointed `Γ`-covers indexed by a join-semilattice `L`. -/
+structure CoverTower (L : Type) [SemilatticeSup L] [OrderBot L] (Γ : ScarGroup) : Type 1 where
+  cover : L → AuxCover Γ
+  refine : ∀ {t₁ t₂ : L}, t₁ ≤ t₂ → CoverHom (cover t₂) (cover t₁)
+
+/-- Constant unit `2`-Chu-Dialectica object serving as base probe source. -/
+def scarBaseDialObj (L : Type) [Preorder L] : DialObj.{0, 0} L where
+  Wit := Unit
+  Chal := Unit
+  holds _ _ _ := True
+  mono _ _ := trivial
+
+/-- `2`-Chu-Dialectica object whose challenges are `1`-cocycles split along `CoverTower`. -/
+def comonadicScarDialObj {L : Type} [SemilatticeSup L] [OrderBot L]
+    {Γ : ScarGroup} (T : CoverTower L Γ) (H : ScarGroup) : DialObj.{0, 0} L where
+  Wit := Unit
+  Chal := GroupCocycle Γ H
+  holds t _ c := TrivializedOnCover (T.cover t) c
+  mono := fun {t₁ t₂ _ c} ⟨ψ, hψ⟩ hle =>
+    let f := T.refine hle
+    ⟨fun u => ψ (f.fn u), fun g u => by dsimp only; rw [f.equiv g u]; exact hψ g (f.fn u)⟩
+
+/-- Concrete cyclic group `Z/2Z` as a `ScarGroup`. -/
+def z2ScarGrp : ScarGroup where
+  G := Bool
+  mul := Bool.xor
+  one := false
+  inv := id
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  one_mul a := by cases a <;> rfl
+  mul_one a := by cases a <;> rfl
+  inv_mul a := by cases a <;> rfl
+  mul_inv a := by cases a <;> rfl
+
+/-- Split trivial `Z/2Z`-cover (`W_-`, fixed point `()`). -/
+def z2TrivCover : AuxCover z2ScarGrp where
+  U := Unit
+  u0 := ()
+  act _ _ := ()
+  act_one _ := rfl
+  act_mul _ _ _ := rfl
+
+/-- Unsplit regular `Z/2Z`-torsor cover (`W_+`, free swap action). -/
+def z2SwapCover : AuxCover z2ScarGrp where
+  U := Bool
+  u0 := false
+  act := Bool.xor
+  act_one a := by cases a <;> rfl
+  act_mul g₁ g₂ a := by cases g₁ <;> cases g₂ <;> cases a <;> rfl
+
+/-- Non-trivial identity `1`-cocycle `Z/2Z → Z/2Z`. -/
+def z2IdCocycle : GroupCocycle z2ScarGrp z2ScarGrp where
+  c := id
+  map_one := rfl
+  map_mul _ _ := rfl
+
+/-- Invariant coset section on `z2SwapCover` realizing `z2IdCocycle`. -/
+def z2SwapCosetSec : InvariantCosetSection z2SwapCover z2ScarGrp where
+  ψ := id
+  constRatio g u₁ u₂ := by cases g <;> cases u₁ <;> cases u₂ <;> rfl
+
+/-- Two-stage cover refinement lattice `base < split`. -/
+inductive CoverStage : Type where
+  | base
+  | split
+
+/-- Join-semilattice structure on `CoverStage`. -/
+instance instSemilatticeSupCoverStage : SemilatticeSup CoverStage where
+  le
+    | .base, .base => True
+    | .base, .split => True
+    | .split, .split => True
+    | .split, .base => False
+  lt
+    | .base, .base => False
+    | .base, .split => True
+    | .split, .base => False
+    | .split, .split => False
+  sup
+    | .base, b => b
+    | .split, _ => .split
+  le_refl a := by cases a <;> trivial
+  le_trans a b c h1 h2 :=
+    match a, b, c, h1, h2 with
+    | .base, _, .base, _, _ => trivial
+    | .base, _, .split, _, _ => trivial
+    | .split, .base, _, h, _ => False.elim h
+    | .split, .split, .base, _, h => False.elim h
+    | .split, .split, .split, _, _ => trivial
+  le_antisymm a b h1 h2 :=
+    match a, b, h1, h2 with
+    | .base, .base, _, _ => rfl
+    | .base, .split, _, h => False.elim h
+    | .split, .base, h, _ => False.elim h
+    | .split, .split, _, _ => rfl
+  le_sup_left a b := by cases a <;> cases b <;> trivial
+  le_sup_right a b := by cases a <;> cases b <;> trivial
+  sup_le a b c h1 h2 :=
+    match a, b, c, h1, h2 with
+    | .base, .base, .base, _, _ => trivial
+    | .base, .base, .split, _, _ => trivial
+    | .base, .split, .base, _, h => False.elim h
+    | .base, .split, .split, _, _ => trivial
+    | .split, _, .base, h, _ => False.elim h
+    | .split, _, .split, _, _ => trivial
+  lt_iff_le_not_ge a b := by
+    cases a <;> cases b
+    · exact ⟨False.elim, fun ⟨_, hn⟩ => hn trivial⟩
+    · exact ⟨fun _ => ⟨trivial, id⟩, fun _ => trivial⟩
+    · exact ⟨False.elim, fun ⟨h, _⟩ => h⟩
+    · exact ⟨False.elim, fun ⟨_, hn⟩ => hn trivial⟩
+
+/-- Bottom element `CoverStage.base` on `CoverStage`. -/
+instance instOrderBotCoverStage : OrderBot CoverStage where
+  bot := .base
+  bot_le a := by cases a <;> trivial
+
+/-- Two-stage `Z/2Z` cover tower refining `z2TrivCover` to `z2SwapCover`. -/
+def z2CoverTower : CoverTower CoverStage z2ScarGrp where
+  cover
+    | .base => z2TrivCover
+    | .split => z2SwapCover
+  refine {t₁ t₂} h :=
+    match t₁, t₂, h with
+    | .base, .base, _ => ⟨id, fun _ _ => rfl⟩
+    | .base, .split, _ => ⟨fun _ => (), fun _ _ => rfl⟩
+    | .split, .split, _ => ⟨id, fun _ _ => rfl⟩
+    | .split, .base, h => False.elim h
+
+/-- Main §4.3 theorem: universal comonadic kernel bijection & `OC-4` Part I–II bridge. -/
+theorem universal_comonadic_kernel_and_part1_part2_bridge :
+    (∀ (Γ H : ScarGroup) (U : AuxCover Γ) (c : GroupCocycle Γ H),
+      TrivializedOnCover U c →
+      ∃ ψ : InvariantCosetSection U H, ∀ g, (extractedCocycle U ψ).c g = c.c g) ∧
+    (∀ (Γ H : ScarGroup) (U : AuxCover Γ) (ψ₁ ψ₂ : InvariantCosetSection U H),
+      CocycleCohomologous (extractedCocycle U ψ₁) (extractedCocycle U ψ₂) ↔
+        CosetOrbitEq ψ₁ ψ₂) ∧
+    (∀ (Γ H : ScarGroup) (U : AuxCover Γ) (ψ : InvariantCosetSection U H),
+      (CocycleCohomologous (extractedCocycle U ψ) (oneCocycle Γ H) ↔
+        ∀ g u, ψ.ψ (U.act g u) = ψ.ψ u) ∧
+      (CocycleCohomologous (extractedCocycle U ψ) (oneCocycle Γ H) ↔
+        CosetOrbitEq ψ (constCosetSection U H H.one))) ∧
+    ((TrivializedOnCover z2SwapCover z2IdCocycle ∧
+      ¬ CocycleCohomologous z2IdCocycle (oneCocycle z2ScarGrp z2ScarGrp)) ∧
+     (∀ ψ : InvariantCosetSection z2TrivCover z2ScarGrp,
+      CocycleCohomologous (extractedCocycle z2TrivCover ψ)
+        (oneCocycle z2ScarGrp z2ScarGrp))) ∧
+    ((∀ (L : Type) [SemilatticeSup L] [OrderBot L] (Γ H : ScarGroup)
+        (T : CoverTower L Γ) (t : L),
+        ((dialWitnessCat L).Res (scarBaseDialObj L) (comonadicScarDialObj T H)).mem t ↔
+          ∀ c : GroupCocycle Γ H, TrivializedOnCover (T.cover t) c) ∧
+     (∀ t : CoverStage,
+        ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)
+          (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem t ↔
+          (principalUpper CoverStage.split).mem t) ∧
+     (∀ P : PullbackSystem, Is2Conservative P → ¬ HasTorsorScar P) ∧
+     (Is1Conservative forgetZ2Pullback ∧ HasTorsorScar forgetZ2Pullback ∧
+      ¬ Is2Conservative forgetZ2Pullback)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting the comonadic kernel bijection and Part I–II bridge. -/
+theorem comonadic_kernel_and_bridge_inhabited :
+    TrivializedOnCover z2SwapCover z2IdCocycle ∧
+    ¬ CocycleCohomologous z2IdCocycle (oneCocycle z2ScarGrp z2ScarGrp) ∧
+    (∀ ψ : InvariantCosetSection z2TrivCover z2ScarGrp,
+      CocycleCohomologous (extractedCocycle z2TrivCover ψ)
+        (oneCocycle z2ScarGrp z2ScarGrp)) ∧
+    ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)
+      (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem .split ∧
+    ¬ ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)
+      (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem .base ∧
+    HasTorsorScar forgetZ2Pullback := by
+  have h := universal_comonadic_kernel_and_part1_part2_bridge
+  refine ⟨h.2.2.2.1.1.1, h.2.2.2.1.1.2, h.2.2.2.1.2,
+    (h.2.2.2.2.2.1 .split).mpr trivial,
+    fun hb => (h.2.2.2.2.2.1 .base).mp hb,
+    h.2.2.2.2.2.2.2.2.1⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge' does not depend on any axioms -/\n#guard_msgs in\n#print axioms universal_comonadic_kernel_and_part1_part2_bridge",
+  "/-- info: 'HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms comonadic_kernel_and_bridge_inhabited"
+]
+
+[body]
+lean_body = """
+  have hLift : ∀ (Γ H : ScarGroup) (U : AuxCover Γ) (c : GroupCocycle Γ H),
+      TrivializedOnCover U c →
+      ∃ ψ : InvariantCosetSection U H, ∀ g, (extractedCocycle U ψ).c g = c.c g := by
+    intro Γ H U c ⟨ψ, hψ⟩
+    have hRat : ∀ g u, H.mul (ψ (U.act g u)) (H.inv (ψ u)) = c.c g := fun g u => by
+      rw [hψ g u, H.mul_assoc, H.mul_inv, H.mul_one]
+    exact ⟨⟨ψ, fun g u₁ u₂ => (hRat g u₁).trans (hRat g u₂).symm⟩, fun g => hRat g U.u0⟩
+  have hOrbit : ∀ (Γ H : ScarGroup) (U : AuxCover Γ) (ψ₁ ψ₂ : InvariantCosetSection U H),
+      CocycleCohomologous (extractedCocycle U ψ₁) (extractedCocycle U ψ₂) ↔
+        CosetOrbitEq ψ₁ ψ₂ := by
+    intro Γ H U ψ₁ ψ₂
+    have h1 := (comonadic_coset_section_basic_laws Γ H U ψ₁).1
+    have h2 := (comonadic_coset_section_basic_laws Γ H U ψ₂).1
+    constructor
+    · rintro ⟨h, hh⟩
+      refine ⟨h, fun u => H.mul (H.inv (ψ₁.ψ u)) (H.mul (H.inv h) (ψ₂.ψ u)),
+        fun g u => ?_, fun u => ?_⟩
+      · dsimp only
+        rw [h1 g u, h2 g u, scarGroup_inv_mul_rev H, hh g]
+        simp only [H.mul_assoc]
+        rw [← H.mul_assoc (H.inv h) h, H.inv_mul, H.one_mul,
+            ← H.mul_assoc (H.inv ((extractedCocycle U ψ₁).c g)), H.inv_mul, H.one_mul]
+      · rw [← H.mul_assoc (ψ₁.ψ u) (H.inv (ψ₁.ψ u)), H.mul_inv, H.one_mul,
+            ← H.mul_assoc h (H.inv h), H.mul_inv, H.one_mul]
+    · rintro ⟨h, α, hα, hψ⟩
+      refine ⟨h, fun g => ?_⟩
+      dsimp only [extractedCocycle]
+      rw [hψ (U.act g U.u0), hψ U.u0, hα g U.u0, scarGroup_inv_mul_rev H, scarGroup_inv_mul_rev H]
+      simp only [H.mul_assoc]
+      rw [← H.mul_assoc (α U.u0) (H.inv (α U.u0)), H.mul_inv, H.one_mul]
+  have hTrivIff : ∀ (Γ H : ScarGroup) (U : AuxCover Γ) (ψ : InvariantCosetSection U H),
+      (CocycleCohomologous (extractedCocycle U ψ) (oneCocycle Γ H) ↔
+        ∀ g u, ψ.ψ (U.act g u) = ψ.ψ u) ∧
+      (CocycleCohomologous (extractedCocycle U ψ) (oneCocycle Γ H) ↔
+        CosetOrbitEq ψ (constCosetSection U H H.one)) := by
+    intro Γ H U ψ
+    have hLaw := (comonadic_coset_section_basic_laws Γ H U ψ).1
+    have hOneExt : ∀ g, (extractedCocycle U (constCosetSection U H H.one)).c g = H.one :=
+      fun _ => H.mul_inv H.one
+    have hMain : CocycleCohomologous (extractedCocycle U ψ) (oneCocycle Γ H) ↔
+        ∀ g u, ψ.ψ (U.act g u) = ψ.ψ u := by
+      constructor
+      · rintro ⟨h, hh⟩ g u
+        have hg : H.one = H.mul h (H.mul ((extractedCocycle U ψ).c g) (H.inv h)) := hh g
+        have hc : (extractedCocycle U ψ).c g = H.one := by
+          have hS : H.mul (H.inv h)
+              (H.mul (H.mul h (H.mul ((extractedCocycle U ψ).c g) (H.inv h))) h) = H.one := by
+            rw [← hg, H.one_mul, H.inv_mul]
+          rw [H.mul_assoc h, H.mul_assoc ((extractedCocycle U ψ).c g), H.inv_mul, H.mul_one] at hS
+          rwa [← H.mul_assoc (H.inv h) h, H.inv_mul, H.one_mul] at hS
+        have hu := hLaw g u
+        rw [hc, H.one_mul] at hu
+        exact hu
+      · intro hInv
+        exact ⟨H.one, fun g => by
+          dsimp only [oneCocycle, extractedCocycle]
+          rw [hInv g U.u0, H.mul_inv, H.one_mul, H.mul_inv]⟩
+    refine ⟨hMain, ⟨fun hCoh => ?_, fun hOrb => ?_⟩⟩
+    · refine ⟨H.one, fun u => H.inv (ψ.ψ u),
+        fun g u => congrArg H.inv (hMain.mp hCoh g u),
+        fun u => by dsimp only [constCosetSection]; rw [H.mul_inv, H.mul_one]⟩
+    · rcases (hOrbit Γ H U ψ (constCosetSection U H H.one)).mpr hOrb with ⟨h, hh⟩
+      exact ⟨h, fun g => by have hg := hh g; rw [hOneExt g] at hg; exact hg⟩
+  have hSwapTriv : TrivializedOnCover z2SwapCover z2IdCocycle :=
+    ⟨z2SwapCosetSec.ψ, fun _ _ => rfl⟩
+  have hSwapNontriv : ¬ CocycleCohomologous z2IdCocycle (oneCocycle z2ScarGrp z2ScarGrp) := by
+    rintro ⟨h, hh⟩
+    have ht := hh true
+    cases h <;> exact Bool.noConfusion ht
+  have hTrivVan : ∀ ψ : InvariantCosetSection z2TrivCover z2ScarGrp,
+      CocycleCohomologous (extractedCocycle z2TrivCover ψ)
+        (oneCocycle z2ScarGrp z2ScarGrp) := by
+    intro ψ
+    exact (hTrivIff z2ScarGrp z2ScarGrp z2TrivCover ψ).1.mpr (fun _ _ => rfl)
+  have hDialGen : ∀ (L : Type) [SemilatticeSup L] [OrderBot L] (Γ H : ScarGroup)
+      (T : CoverTower L Γ) (t : L),
+      ((dialWitnessCat L).Res (scarBaseDialObj L) (comonadicScarDialObj T H)).mem t ↔
+        ∀ c : GroupCocycle Γ H, TrivializedOnCover (T.cover t) c := by
+    intro L _ _ Γ H T t
+    constructor
+    · rintro ⟨f, hf⟩ c
+      exact hf t le_rfl () c trivial
+    · intro hAll
+      refine ⟨⟨fun _ => (), fun _ _ => ()⟩, fun t' hle _ c _ => ?_⟩
+      exact (comonadicScarDialObj T H).mono (hAll c) hle
+  have hStage : ∀ t : CoverStage,
+      ((dialWitnessCat CoverStage).Res (scarBaseDialObj CoverStage)
+        (comonadicScarDialObj z2CoverTower z2ScarGrp)).mem t ↔
+        (principalUpper CoverStage.split).mem t := by
+    intro t
+    refine (hDialGen CoverStage z2ScarGrp z2ScarGrp z2CoverTower t).trans ?_
+    cases t with
+    | base =>
+      refine ⟨fun hAll => ?_, False.elim⟩
+      rcases hAll z2IdCocycle with ⟨ψ, hψ⟩
+      have ht : ψ () = Bool.xor true (ψ ()) := hψ true ()
+      cases hval : ψ () with
+      | false => rw [hval] at ht; exact Bool.noConfusion ht
+      | true => rw [hval] at ht; exact Bool.noConfusion ht
+    | split =>
+      exact ⟨fun _ => trivial, fun _ c => ⟨c.c, fun g u => c.map_mul g u⟩⟩
+  have hCh3 := four_rung_conservativity_and_hyperconnected_separation
+  exact ⟨hLift, hOrbit, hTrivIff, ⟨⟨hSwapTriv, hSwapNontriv⟩, hTrivVan⟩,
+    ⟨hDialGen, hStage, is2Conservative_no_torsor_scar, hCh3.2.2⟩⟩
+"""
+index_entries = [
+  "Comonadic Giraud kernel!universal bijection",
+  "OC-4 cross-part bridge!Chapters 1-4"
+]
+tex = """
+\\begin{theorem}[Universal Comonadic Giraud Kernel Bijection and Cross-Part Unification Bridge]\\label{ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}%
+\\uses{ch04:def:coset-section-and-comonadic-scar-orbit,ch01:def:upper-set-residuum-quantale,ch02:def:two-chu-dialectica-witness-system,ch03:def:inverse-image-conservativity-ladder,ch03:thm:four-rung-conservativity-and-hyperconnected-separation}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{comonadic\\_kernel\\_and\\_bridge\\_inhabited})~\\cite{giraud1971,moerdijk1989_descent_toposes,johnstone2002}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{Comonadic kernel bijection:} For every \\texttt{ScarGroup} pair $(\\Gamma, H)$ and pointed cover $U$, the quotient {{sym:comonad-ker}} classifies trivialized $1$-cocycles: every trivialized $1$-cocycle lifts to an \\texttt{InvariantCosetSection} recovering it pointwise; two invariant coset sections extract \\texttt{CocycleCohomologous} $1$-cocycles iff they satisfy \\texttt{CosetOrbitEq}; and an extracted cocycle is trivial iff the section is $\\Gamma$-invariant (equivalently orbit-equivalent to the constant section). The regular cover \\texttt{z2SwapCover} ($W_+$) carries the non-trivial scar \\texttt{z2IdCocycle}, while the split cover \\texttt{z2TrivCover} ($W_-$) effaces every cocycle.
+  \\item \\emph{\\texttt{OC-4} cross-part bridge (Chapters~1--4):} Over any \\texttt{CoverTower} $T$ indexed by a join-semilattice $L$, the Chapter~1--2 enriched \\texttt{dialWitnessCat} residuum of \\texttt{comonadicScarDialObj} $T\\;H$ equals universal cocycle trivialization at level $t$ (specifically \\texttt{principalUpper CoverStage.split} on \\texttt{z2CoverTower}), coupled directly to Chapter~3's \\texttt{is2Conservative\\_no\\_torsor\\_scar} and \\texttt{forgetZ2Pullback}.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Cohomological / Spectral Obstruction", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.universal_comonadic_kernel_and_part1_part2_bridge"
+purpose = "Zero-axiom comonadic Giraud kernel bijection and OC-4 unification across Chapters 1-4"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
+purpose = "AST Gate R2 witness inhabiting z2SwapCover vs. z2TrivCover, z2CoverTower residuum, and forgetZ2Pullback"
+
+[edges]
+logical_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch01:def:upper-set-residuum-quantale",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+]
+lean_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch01:def:upper-set-residuum-quantale",
+  "ch02:def:two-chu-dialectica-witness-system",
+  "ch03:def:inverse-image-conservativity-ladder",
+  "ch03:thm:four-rung-conservativity-and-hyperconnected-separation"
+]
+curriculum = ["ch04:def:coset-section-and-comonadic-scar-orbit"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Proves ker(p^*) <-> InvariantCosetSection / CosetOrbitEq via exact cocycle cohomology bijection, separates z2SwapCover from z2TrivCover, and bridges CoverTower to DialObj and PullbackSystem."

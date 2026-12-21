@@ -227,3 +227,6 @@ logical_dep = ["ch01:def:upper-set-residuum-quantale"]
 lean_dep = ["ch01:def:upper-set-residuum-quantale"]
 curriculum = ["ch01:def:upper-set-residuum-quantale"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Kripke implication quantaleImpl right-adjoins Minkowski join, bounding enriched Kan pre-conditions; Chain2 refutes double-negation elimination while discrete Disc2 stays Boolean."

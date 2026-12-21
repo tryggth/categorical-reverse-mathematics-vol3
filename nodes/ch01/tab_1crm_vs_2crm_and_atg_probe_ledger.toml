@@ -113,3 +113,6 @@ purpose = "Table 1.1 summary locked to Ch. 1 §1.1 spec hashes"
 kind = "prose_paraphrase"
 ref = "ch01:cex:evanescent-residuum-and-pincer-sharpness"
 purpose = "Table 1.1 summary locked to boundary sharpness counterexample spec hash"
+
+[capsule]
+geometric_cue = "Ledger contrasting 1-CRM principal residua, 2-CRM Russell-sock antichains, Medvedev tagging, evanescent sharpness, and ATG cut-rank versus rational-similarity scotoma witnesses."

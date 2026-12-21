@@ -103,3 +103,6 @@ purpose = "Table 2.1 locked to §2.1 gluing and cocycle obstruction spec hash"
 kind = "prose_paraphrase"
 ref = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
 purpose = "Table 2.1 locked to §2.3 Weihrauch-Medvedev split spec hash"
+
+[capsule]
+geometric_cue = "Master Chapter 2 ledger indexing overlap 1-cocycle gluing, 2-Chu-Dialectica adjunction and contraction dichotomy, Medvedev-Weihrauch split, citations, and Open Problem 2.1."

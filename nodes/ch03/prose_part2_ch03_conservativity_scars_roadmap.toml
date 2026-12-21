@@ -82,3 +82,6 @@ purpose = "Chapter 3 roadmap locked to §3.1 four-rung conservativity separation
 kind = "prose_paraphrase"
 ref = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
 purpose = "Chapter 3 roadmap locked to §3.3 relative Beth and Diaconescu choice split spec hash"
+
+[capsule]
+geometric_cue = "Part II roadmap tracing the four-rung conservativity ladder, split versus unsplit etale cut scars, S_3 frame torsors, relative Beth, and Diaconescu choice."

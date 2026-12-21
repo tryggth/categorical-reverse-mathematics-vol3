@@ -1,0 +1,376 @@
+id = "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape"
+kind = "theorem"
+title = "Directed Lax-Comma Codescent Equivalence and Countable N^op Infinite Tower Escape (OC-5)"
+chapter = "ch04"
+section = "4.2"
+seq_order = 430
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["moerdijk1989_descent_toposes", "moerdijk_vermeulen2000", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness lax_comma_and_infinite_escape_inhabited): (i) For any preorder PosetSite P, defines SiteSheaf P and directed lax comma descent data LaxCommaDatum P over Comma1 P (directed 1-cells x <= y) and Comma2 P (composable triples x <= y <= z) with identity and cocycle laws; proves exact round-trip equivalence sheafToLax / laxToSheaf preserving and reflecting global sections and isomorphisms, and instantiates on CirclePt (circleSite) to separate mobiusCircleSheaf from constBoolSheaf via directed zig-zag holonomy. (ii) OC-5 Finiteness-Escape Theorem on countably infinite (N^op, <=) (natOpSite, natCofinalTailSheaf with Stalk n := { k : Nat // n <= k }): proves every stalk is inhabited, every finite prefix [0..N] admits an explicit compatible section natPrefixSection N (W_-), yet global sections over all Nat are empty in both SiteSheaf and LaxCommaDatum forms (W_+)."
+owned_declarations = [
+  "HomotopyCRM.Vol3.PosetSite",
+  "HomotopyCRM.Vol3.SiteSheaf",
+  "HomotopyCRM.Vol3.SiteIso",
+  "HomotopyCRM.Vol3.SiteGlobalSec",
+  "HomotopyCRM.Vol3.Comma1",
+  "HomotopyCRM.Vol3.Comma2",
+  "HomotopyCRM.Vol3.LaxCommaDatum",
+  "HomotopyCRM.Vol3.LaxCommaIso",
+  "HomotopyCRM.Vol3.LaxGlobalSec",
+  "HomotopyCRM.Vol3.sheafToLax",
+  "HomotopyCRM.Vol3.laxToSheaf",
+  "HomotopyCRM.Vol3.siteSecToLax",
+  "HomotopyCRM.Vol3.laxSecToSite",
+  "HomotopyCRM.Vol3.siteIsoToLax",
+  "HomotopyCRM.Vol3.laxIsoToSite",
+  "HomotopyCRM.Vol3.circleSite",
+  "HomotopyCRM.Vol3.circleSheafMap",
+  "HomotopyCRM.Vol3.circleSheafToSite",
+  "HomotopyCRM.Vol3.natOpSite",
+  "HomotopyCRM.Vol3.natCofinalTailSheaf",
+  "HomotopyCRM.Vol3.FinitePrefixSec",
+  "HomotopyCRM.Vol3.natPrefixSection",
+  "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape",
+  "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.DirectedLaxCommaDescent"
+imports = ["HomotopyCRM.Vol3.PosetCircleSymmetricCollapse"]
+decl_names = [
+  "HomotopyCRM.Vol3.PosetSite",
+  "HomotopyCRM.Vol3.SiteSheaf",
+  "HomotopyCRM.Vol3.SiteIso",
+  "HomotopyCRM.Vol3.SiteGlobalSec",
+  "HomotopyCRM.Vol3.Comma1",
+  "HomotopyCRM.Vol3.Comma2",
+  "HomotopyCRM.Vol3.LaxCommaDatum",
+  "HomotopyCRM.Vol3.LaxCommaIso",
+  "HomotopyCRM.Vol3.LaxGlobalSec",
+  "HomotopyCRM.Vol3.sheafToLax",
+  "HomotopyCRM.Vol3.laxToSheaf",
+  "HomotopyCRM.Vol3.siteSecToLax",
+  "HomotopyCRM.Vol3.laxSecToSite",
+  "HomotopyCRM.Vol3.siteIsoToLax",
+  "HomotopyCRM.Vol3.laxIsoToSite",
+  "HomotopyCRM.Vol3.circleSite",
+  "HomotopyCRM.Vol3.circleSheafMap",
+  "HomotopyCRM.Vol3.circleSheafToSite",
+  "HomotopyCRM.Vol3.natOpSite",
+  "HomotopyCRM.Vol3.natCofinalTailSheaf",
+  "HomotopyCRM.Vol3.FinitePrefixSec",
+  "HomotopyCRM.Vol3.natPrefixSection",
+  "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape",
+  "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Lightweight preorder site for directed lax comma codescent. -/
+structure PosetSite : Type 1 where
+  Pt : Type
+  le : Pt → Pt → Prop
+  le_refl : ∀ x, le x x
+  le_trans : ∀ {x y z}, le x y → le y z → le x z
+
+/-- Covariant specialization sheaf over a `PosetSite`. -/
+structure SiteSheaf (P : PosetSite) : Type 1 where
+  Stalk : P.Pt → Type
+  map : ∀ {x y}, P.le x y → Stalk x → Stalk y
+  map_id : ∀ x s, map (P.le_refl x) s = s
+  map_comp : ∀ {x y z} (h1 : P.le x y) (h2 : P.le y z) s,
+    map (P.le_trans h1 h2) s = map h2 (map h1 s)
+
+/-- Pointwise isomorphism between `SiteSheaf` objects. -/
+structure SiteIso {P : PosetSite} (F G : SiteSheaf P) : Type where
+  fwd : ∀ p, F.Stalk p → G.Stalk p
+  inv : ∀ p, G.Stalk p → F.Stalk p
+  fwd_comm : ∀ {x y} (h : P.le x y) s, fwd y (F.map h s) = G.map h (fwd x s)
+  inv_comm : ∀ {x y} (h : P.le x y) s, inv y (G.map h s) = F.map h (inv x s)
+  left_inv : ∀ p s, inv p (fwd p s) = s
+  right_inv : ∀ p s, fwd p (inv p s) = s
+
+/-- Global section of a `SiteSheaf`. -/
+structure SiteGlobalSec {P : PosetSite} (F : SiteSheaf P) : Type where
+  sec : ∀ p, F.Stalk p
+  compat : ∀ {x y} (h : P.le x y), F.map h (sec x) = sec y
+
+/-- Directed 1-cells of the lax comma nerve `(p ↓ p)`. -/
+def Comma1 (P : PosetSite) : Type := { p : P.Pt × P.Pt // P.le p.1 p.2 }
+
+/-- Composable 2-cells of the lax comma nerve `(p ↓ p)`. -/
+def Comma2 (P : PosetSite) : Type :=
+  { t : P.Pt × P.Pt × P.Pt // P.le t.1 t.2.1 ∧ P.le t.2.1 t.2.2 }
+
+/-- Directed lax comma codescent datum over `Comma1 P` and `Comma2 P`. -/
+structure LaxCommaDatum (P : PosetSite) : Type 1 where
+  Stalk : P.Pt → Type
+  θ : ∀ e : Comma1 P, Stalk e.val.1 → Stalk e.val.2
+  id_law : ∀ x s, θ ⟨(x, x), P.le_refl x⟩ s = s
+  comp_law : ∀ (t : Comma2 P) s,
+    θ ⟨(t.val.1, t.val.2.2), P.le_trans t.property.1 t.property.2⟩ s =
+      θ ⟨(t.val.2.1, t.val.2.2), t.property.2⟩
+        (θ ⟨(t.val.1, t.val.2.1), t.property.1⟩ s)
+
+/-- Isomorphism between directed lax comma codescent data. -/
+structure LaxCommaIso {P : PosetSite} (D E : LaxCommaDatum P) : Type where
+  fwd : ∀ p, D.Stalk p → E.Stalk p
+  inv : ∀ p, E.Stalk p → D.Stalk p
+  fwd_comm : ∀ (e : Comma1 P) s, fwd e.val.2 (D.θ e s) = E.θ e (fwd e.val.1 s)
+  inv_comm : ∀ (e : Comma1 P) s, inv e.val.2 (E.θ e s) = D.θ e (inv e.val.1 s)
+  left_inv : ∀ p s, inv p (fwd p s) = s
+  right_inv : ∀ p s, fwd p (inv p s) = s
+
+/-- Global section of a directed lax comma codescent datum. -/
+structure LaxGlobalSec {P : PosetSite} (D : LaxCommaDatum P) : Type where
+  sec : ∀ p, D.Stalk p
+  compat : ∀ e : Comma1 P, D.θ e (sec e.val.1) = sec e.val.2
+
+/-- Forward functor from `SiteSheaf P` to `LaxCommaDatum P`. -/
+def sheafToLax {P : PosetSite} (F : SiteSheaf P) : LaxCommaDatum P where
+  Stalk := F.Stalk
+  θ e := F.map e.property
+  id_law x s := F.map_id x s
+  comp_law t s := F.map_comp t.property.1 t.property.2 s
+
+/-- Backward functor from `LaxCommaDatum P` to `SiteSheaf P`. -/
+def laxToSheaf {P : PosetSite} (D : LaxCommaDatum P) : SiteSheaf P where
+  Stalk := D.Stalk
+  map {x y} h := D.θ ⟨(x, y), h⟩
+  map_id x s := D.id_law x s
+  map_comp {x y z} h1 h2 s := D.comp_law ⟨(x, y, z), ⟨h1, h2⟩⟩ s
+
+/-- Map a `SiteGlobalSec` to a `LaxGlobalSec`. -/
+def siteSecToLax {P : PosetSite} {F : SiteSheaf P} (s : SiteGlobalSec F) :
+    LaxGlobalSec (sheafToLax F) where
+  sec := s.sec
+  compat e := s.compat e.property
+
+/-- Map a `LaxGlobalSec` back to a `SiteGlobalSec`. -/
+def laxSecToSite {P : PosetSite} {D : LaxCommaDatum P} (s : LaxGlobalSec D) :
+    SiteGlobalSec (laxToSheaf D) where
+  sec := s.sec
+  compat h := s.compat ⟨(_, _), h⟩
+
+/-- Map a `SiteIso` to a `LaxCommaIso`. -/
+def siteIsoToLax {P : PosetSite} {F G : SiteSheaf P} (e : SiteIso F G) :
+    LaxCommaIso (sheafToLax F) (sheafToLax G) where
+  fwd := e.fwd
+  inv := e.inv
+  fwd_comm c s := e.fwd_comm c.property s
+  inv_comm c s := e.inv_comm c.property s
+  left_inv := e.left_inv
+  right_inv := e.right_inv
+
+/-- Map a `LaxCommaIso` back to a `SiteIso`. -/
+def laxIsoToSite {P : PosetSite} {D E : LaxCommaDatum P} (e : LaxCommaIso D E) :
+    SiteIso (laxToSheaf D) (laxToSheaf E) where
+  fwd := e.fwd
+  inv := e.inv
+  fwd_comm h s := e.fwd_comm ⟨(_, _), h⟩ s
+  inv_comm h s := e.inv_comm ⟨(_, _), h⟩ s
+  left_inv := e.left_inv
+  right_inv := e.right_inv
+
+/-- Four-point poset circle `Y_4` as a `PosetSite`. -/
+def circleSite : PosetSite where
+  Pt := CirclePt
+  le := circleLe
+  le_refl := circleLe_poset_laws.1
+  le_trans h1 h2 := circleLe_poset_laws.2.1 _ _ _ h1 h2
+
+/-- Specialization transition map of a `CircleSheaf` along `circleLe`. -/
+def circleSheafMap (F : CircleSheaf) {x y : CirclePt} (h : circleLe x y) :
+    F.Stalk x → F.Stalk y :=
+  match x, y, h with
+  | .b0, .b0, _ => id
+  | .b1, .b1, _ => id
+  | .t0, .t0, _ => id
+  | .t1, .t1, _ => id
+  | .b0, .t0, _ => F.map00
+  | .b0, .t1, _ => F.map01
+  | .b1, .t0, _ => F.map10
+  | .b1, .t1, _ => F.map11
+  | .t0, .b0, h => False.elim h
+  | .t0, .b1, h => False.elim h
+  | .t1, .b0, h => False.elim h
+  | .t1, .b1, h => False.elim h
+  | .b0, .b1, h => False.elim h
+  | .b1, .b0, h => False.elim h
+  | .t0, .t1, h => False.elim h
+  | .t1, .t0, h => False.elim h
+
+/-- Embed any `CircleSheaf` into `SiteSheaf circleSite`. -/
+def circleSheafToSite (F : CircleSheaf) : SiteSheaf circleSite where
+  Stalk := F.Stalk
+  map h := circleSheafMap F h
+  map_id x s := by
+    cases x <;> rfl
+  map_comp {x y z} h1 h2 s := by
+    cases x <;> cases y <;> cases z <;> first | rfl | exact False.elim h1 | exact False.elim h2
+
+/-- Countably infinite descending poset site `(N^op, ≤)` (`OC-5`). -/
+def natOpSite : PosetSite where
+  Pt := Nat
+  le m n := n ≤ m
+  le_refl n := Nat.le_refl n
+  le_trans h1 h2 := Nat.le_trans h2 h1
+
+/-- Cofinal tail sheaf on `(N^op, ≤)`: `Stalk n = { k : Nat // n ≤ k }`. -/
+def natCofinalTailSheaf : SiteSheaf natOpSite where
+  Stalk (n : Nat) := { k : Nat // n ≤ k }
+  map {m n : Nat} (h : n ≤ m) (s : { k : Nat // m ≤ k }) := ⟨s.val, Nat.le_trans h s.property⟩
+  map_id _ _ := rfl
+  map_comp _ _ _ := rfl
+
+/-- Compatible section over the finite prefix `[0..N]` of `natCofinalTailSheaf`. -/
+structure FinitePrefixSec (N : Nat) : Type where
+  sec : ∀ n : Nat, n ≤ N → { k : Nat // n ≤ k }
+  compat : ∀ (m n : Nat) (hnm : n ≤ m) (hmN : m ≤ N),
+    (natCofinalTailSheaf.map (x := m) (y := n) hnm (sec m hmN) : { k : Nat // n ≤ k }).val =
+      (sec n (Nat.le_trans hnm hmN)).val
+
+/-- Explicit compatible finite-prefix section returning `N` at every level `n ≤ N` (`W_-`). -/
+def natPrefixSection (N : Nat) : FinitePrefixSec N where
+  sec _ hn := ⟨N, hn⟩
+  compat _ _ _ _ := rfl
+
+/-- Main §4.2 theorem: directed lax comma codescent equivalence & `OC-5` tower escape. -/
+theorem directed_lax_comma_codescent_and_infinite_tower_escape :
+    (∀ (P : PosetSite) (F : SiteSheaf P), laxToSheaf (sheafToLax F) = F) ∧
+    (∀ (P : PosetSite) (D : LaxCommaDatum P), sheafToLax (laxToSheaf D) = D) ∧
+    (∀ (P : PosetSite) (F G : SiteSheaf P),
+      (Nonempty (SiteGlobalSec F) ↔ Nonempty (LaxGlobalSec (sheafToLax F))) ∧
+      (Nonempty (SiteIso F G) ↔ Nonempty (LaxCommaIso (sheafToLax F) (sheafToLax G)))) ∧
+    (Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite constBoolSheaf))) ∧
+     ¬ Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf))) ∧
+     ¬ Nonempty (LaxCommaIso (sheafToLax (circleSheafToSite constBoolSheaf))
+       (sheafToLax (circleSheafToSite mobiusCircleSheaf)))) ∧
+    ((∀ n : Nat, Nonempty (natCofinalTailSheaf.Stalk n)) ∧
+     (∀ N : Nat, Nonempty (FinitePrefixSec N)) ∧
+     ¬ Nonempty (SiteGlobalSec natCofinalTailSheaf) ∧
+     ¬ Nonempty (LaxGlobalSec (sheafToLax natCofinalTailSheaf))) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting lax comma Möbius separation and `OC-5` tower escape. -/
+theorem lax_comma_and_infinite_escape_inhabited :
+    Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite constBoolSheaf))) ∧
+    ¬ Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf))) ∧
+    ¬ Nonempty (LaxCommaIso (sheafToLax (circleSheafToSite constBoolSheaf))
+      (sheafToLax (circleSheafToSite mobiusCircleSheaf))) ∧
+    (∀ N : Nat, Nonempty (FinitePrefixSec N)) ∧
+    ¬ Nonempty (SiteGlobalSec natCofinalTailSheaf) := by
+  have h := directed_lax_comma_codescent_and_infinite_tower_escape
+  exact ⟨h.2.2.2.1.1, h.2.2.2.1.2.1, h.2.2.2.1.2.2, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape' does not depend on any axioms -/\n#guard_msgs in\n#print axioms directed_lax_comma_codescent_and_infinite_tower_escape",
+  "/-- info: 'HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms lax_comma_and_infinite_escape_inhabited"
+]
+
+[body]
+lean_body = """
+  have hConstLax : LaxGlobalSec (sheafToLax (circleSheafToSite constBoolSheaf)) :=
+    siteSecToLax
+      { sec := fun _ => false
+        compat := fun {x y} h => by
+          cases x <;> cases y <;> first | rfl | exact False.elim h }
+  have hNoMobLax : ¬ Nonempty (LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf))) := by
+    rintro ⟨s⟩
+    have h00 : s.sec .b0 = s.sec .t0 := s.compat ⟨(.b0, .t0), trivial⟩
+    have h10 : s.sec .b1 = s.sec .t0 := s.compat ⟨(.b1, .t0), trivial⟩
+    have h11 : s.sec .b1 = s.sec .t1 := s.compat ⟨(.b1, .t1), trivial⟩
+    have h01 : Bool.not (s.sec .b0) = s.sec .t1 := s.compat ⟨(.b0, .t1), trivial⟩
+    have hEq : s.sec .b0 = Bool.not (s.sec .b0) :=
+      h00.trans (h10.symm.trans (h11.trans h01.symm))
+    cases hb : s.sec .b0 with
+    | false =>
+      rw [hb] at hEq
+      exact Bool.noConfusion hEq
+    | true =>
+      rw [hb] at hEq
+      exact Bool.noConfusion hEq
+  have hNoLaxIso : ¬ Nonempty (LaxCommaIso (sheafToLax (circleSheafToSite constBoolSheaf))
+      (sheafToLax (circleSheafToSite mobiusCircleSheaf))) := by
+    rintro ⟨e⟩
+    have hMob : LaxGlobalSec (sheafToLax (circleSheafToSite mobiusCircleSheaf)) :=
+      { sec := fun p => e.fwd p (hConstLax.sec p)
+        compat := fun c =>
+          (e.fwd_comm c (hConstLax.sec c.val.1)).symm.trans
+            (congrArg (e.fwd c.val.2) (hConstLax.compat c)) }
+    exact hNoMobLax ⟨hMob⟩
+  have hNoNatGlobal : ¬ Nonempty (SiteGlobalSec natCofinalTailSheaf) := by
+    rintro ⟨s⟩
+    let s0 : { k : Nat // 0 ≤ k } := s.sec Nat.zero
+    let k0 : Nat := s0.val
+    let s1 : { k : Nat // k0 + 1 ≤ k } := s.sec (k0 + 1)
+    have hEq : s1.val = k0 :=
+      congrArg Subtype.val (s.compat (x := k0 + 1) (y := Nat.zero) (Nat.zero_le (k0 + 1)))
+    have hLe : k0 + 1 ≤ k0 := by
+      have hp : k0 + 1 ≤ s1.val := s1.property
+      rw [hEq] at hp
+      exact hp
+    exact Nat.not_succ_le_self k0 hLe
+  have hNoNatLax : ¬ Nonempty (LaxGlobalSec (sheafToLax natCofinalTailSheaf)) := by
+    rintro ⟨s⟩
+    exact hNoNatGlobal ⟨laxSecToSite s⟩
+  refine ⟨fun _ _ => rfl, fun _ _ => rfl, ?_, ⟨⟨hConstLax⟩, hNoMobLax, hNoLaxIso⟩, ?_⟩
+  · intro _ _ _
+    exact ⟨⟨fun ⟨s⟩ => ⟨siteSecToLax s⟩, fun ⟨s⟩ => ⟨laxSecToSite s⟩⟩,
+      ⟨fun ⟨e⟩ => ⟨siteIsoToLax e⟩, fun ⟨e⟩ => ⟨laxIsoToSite e⟩⟩⟩
+  · exact ⟨fun n => ⟨(⟨n, Nat.le_refl n⟩ : { k : Nat // n ≤ k })⟩, fun N => ⟨natPrefixSection N⟩,
+      hNoNatGlobal, hNoNatLax⟩
+"""
+index_entries = [
+  "Lax-comma descent!general codescent equivalence",
+  "Infinite tower escape!$N^{\\mathrm{op}}$ cofinal tail sheaf (OC-5)"
+]
+tex = """
+\\begin{theorem}[Directed Lax-Comma Codescent Equivalence and Infinite \\texorpdfstring{$\\mathbb{N}^{\\mathrm{op}}$}{N\\textasciicircum op} Escape]\\label{ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape}%
+\\uses{ch04:def:poset-circle-sheaves-and-stalk-surjection,ch04:thm:symmetric-point-pullback-collapse-vs-open-cover}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{lax\\_comma\\_and\\_infinite\\_escape\\_inhabited})~\\cite{moerdijk1989_descent_toposes,moerdijk_vermeulen2000,johnstone2002}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\emph{General directed lax comma codescent:} For every preorder \\texttt{PosetSite} $P$, the functors \\texttt{sheafToLax} and \\texttt{laxToSheaf} between \\texttt{SiteSheaf} $P$ and directed lax comma data {{sym:lax-comma}} (\\texttt{LaxCommaDatum} $P$ over $1$-cells \\texttt{Comma1} $P$ and composable $2$-cells \\texttt{Comma2} $P$) are strict round-trip inverses preserving and reflecting global sections and isomorphisms. Instantiating on {{sym:poset-circle}} separates \\texttt{mobiusCircleSheaf} from \\texttt{constBoolSheaf} via directed zig-zag holonomy.
+  \\item \\emph{Infinite tower escape (\\texttt{OC-5}):} Over the countably infinite descending site {{sym:nat-op-tower}}, the sheaf \\texttt{natCofinalTailSheaf} with stalks $\\{k \\in \\mathbb{N} \\mid n \\le k\\}$ has every stalk inhabited and admits an explicit compatible section \\texttt{natPrefixSection} $N$ on every finite prefix $[0..N]$ ($W_-$), yet admits no global section over $\\mathbb{N}$ in either \\texttt{SiteSheaf} or \\texttt{LaxCommaDatum} form ($W_+$).
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Inhabitation & Finiteness", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.directed_lax_comma_codescent_and_infinite_tower_escape"
+purpose = "Zero-axiom general lax comma codescent equivalence and OC-5 N^op finite-prefix vs. global-section escape"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.lax_comma_and_infinite_escape_inhabited"
+purpose = "AST Gate R2 witness inhabiting directed lax comma separation and natCofinalTailSheaf escape"
+
+[edges]
+logical_dep = [
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+]
+lean_dep = [
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+]
+curriculum = [
+  "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+  "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Lax comma data over Comma1/Comma2 recover SiteSheaf and detect Mobius holonomy; natCofinalTailSheaf on N^op splits every finite prefix yet lacks global sections."

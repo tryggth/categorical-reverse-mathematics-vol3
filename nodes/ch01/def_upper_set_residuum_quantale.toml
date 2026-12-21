@@ -131,3 +131,6 @@ logical_dep = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-b
 lean_dep = []
 curriculum = ["vol1:def:residuum", "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Upward-closed subsets UpperSet L form a commutative residuum quantale whose Minkowski join equals pointwise intersection, enriching witness categories under reverse-inclusion cost."

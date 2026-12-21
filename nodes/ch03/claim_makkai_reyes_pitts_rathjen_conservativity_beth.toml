@@ -94,3 +94,6 @@ curriculum = [
   "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Grounds Chapter 3 in Makkai-Reyes conceptual completeness, Pitts open-map Beth definability, Barr Boolean covers, Diaconescu choice collapse, Johnstone A4.6, and Rathjen CZF."

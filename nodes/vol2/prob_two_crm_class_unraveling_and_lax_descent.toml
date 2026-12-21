@@ -1,0 +1,58 @@
+id = "vol2:prob:two-crm-class-unraveling-and-lax-descent"
+kind = "vol2_external"
+title = "Open Problem 9.4: Proper-Class 2-CRM Unraveling and Directed Lax-Comma Descent (Volume II)"
+chapter = "ch04"
+section = "4.1"
+seq_order = 400
+axis = "two_crm"
+grounding_tier = "pinned_vol2"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "moerdijk_vermeulen2000",
+  "breen2006_bitorsors",
+  "kohlenbach2008_proof_mining"
+]
+
+[spec]
+vol2_root = "../categorical-reverse-mathematics-vol2"
+vol2_node_id = "ch09:prob:two-crm-class-unraveling-and-lax-descent"
+vol2_node_path = "nodes/ch09/prob_two_crm_class_unraveling_and_lax_descent.toml"
+vol2_spec_hash = "7ce5254a725e06d5201f9a4bb71dc69b17c51194623b0502769d634d021ff3c0"
+vol2_pinned_head = "f014d4ef"
+vol2_concept_doi = "10.5281/zenodo.25460784"
+contract = """
+Pinned read-only Volume II open problem (ch09:prob:two-crm-class-unraveling-and-lax-descent, tag v1.0.2 / commit f014d4ef, DOI 10.5281/zenodo.25460784, spec8 7ce5254a) posing three objectives seeding Volume III Chapter 4: (1) lifting directed lax-comma descent (p downarrow p) and the universal comonadic Giraud kernel H^0(E_0, (p_* p^* G)/G) / H^0(E_aux, p^* G) to proper-class AST extensions and pi_Set transgression; (2) classifying higher anima gerbe and degree-n >= 3 inner-twisted bitorsor scars beyond degree-2 Baer groups; and (3) establishing proof-mining extraction bounds calibrating off-diagonal Conf_2(U) counting against diagonal Delta_U Sigma^0_1-LEM ineffectivity.
+"""
+
+[body]
+index_entries = [
+  "Lax-comma descent!Open Problem 9.4 (Vol. II pin)",
+  "Comonadic Giraud kernel!Open Problem 9.4 (Vol. II pin)"
+]
+tex = """
+\\begin{definition}[Volume~II Contract: Open Problem~9.4 on Lax-Comma Descent and Comonadic Kernels]\\label{vol2:prob:two-crm-class-unraveling-and-lax-descent}%
+Pinned read-only to Volume~II (\\texttt{ch09:prob:two-crm-class-unraveling-and-lax-descent}, tag \\texttt{v1.0.2} / commit \\texttt{f014d4ef}, DOI \\texttt{10.5281/zenodo.25460784}, spec8 \\texttt{7ce5254a})~\\cite{moerdijk_vermeulen2000,breen2006_bitorsors,kohlenbach2008_proof_mining}. Seeds Chapter~4 by asking to lift directed lax-comma descent {{sym:lax-comma}} and the universal comonadic Giraud kernel {{sym:comonad-ker}} to proper-class $\\mathsf{AST}$ extensions and $\\pi_{\\mathrm{Set}}$ transgression, alongside higher gerbe/bitorsor scars ($n \\ge 3$) and proof-mining bounds separating $\\mathrm{Conf}_2(U)$ from $\\Delta_U$ $\\Sigma^0_1$-$\\mathsf{LEM}$ walls.
+\\end{definition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume II contract"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol2_contract"
+ref = "ch09:prob:two-crm-class-unraveling-and-lax-descent"
+locator = "nodes/ch09/prob_two_crm_class_unraveling_and_lax_descent.toml"
+purpose = "Pinned read-only Volume II open problem seeding Chapter 4 lax-comma descent and comonadic Giraud kernels"
+
+[capsule]
+geometric_cue = "Pinned Volume II Open Problem 9.4: lift directed lax-comma descent (p downarrow p) and universal comonadic Giraud kernels to proper-class AST extensions."

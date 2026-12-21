@@ -290,3 +290,6 @@ logical_dep = [
 lean_dep = []
 curriculum = ["ch03:thm:four-rung-conservativity-and-hyperconnected-separation"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "A G-fixed cover point retracts slice isomorphisms to base, effacing scars; unsplit U_swap curries into permanent Z/2Z exponential 1-cocycle scars."

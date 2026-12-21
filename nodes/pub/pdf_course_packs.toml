@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter 1, Chapter 2, & Chapter 3 Course Pack PDFs"
+title = "Publication Sink: Standalone Chapter 1-4 Course Pack PDFs"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -19,7 +19,9 @@ outputs = [
   "build/tex/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
   "build/gh_pages/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
   "build/tex/course_pack_ch03_conservativity_and_choice_scars.pdf",
-  "build/gh_pages/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf"
+  "build/gh_pages/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
+  "build/tex/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
+  "build/gh_pages/pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf"
 ]
 
 [edges]
@@ -28,6 +30,7 @@ lean_dep = []
 curriculum = [
   "ch01:tab:ch01-complete-witness-quantale-atlas",
   "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
-  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger"
+  "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
+  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
 ]
 prose_paraphrase = []

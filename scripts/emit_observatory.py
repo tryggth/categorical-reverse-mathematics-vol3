@@ -31,11 +31,12 @@ TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 HOME_NEEDLE = "/" + "home/"
 
 PDF_FILES = [
-    ("crm_vol3_monograph.pdf", "Royal Octavo Monograph", "Volume III Part I & Chapter 3 (Part II Opening): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, ATG robust cut-rank pincer, 10 guardrails, and Subject Index."),
+    ("crm_vol3_monograph.pdf", "Royal Octavo Monograph", "Volume III Parts I & II Complete (Chs. 1–4): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p ↓ p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), ATG robust cut-rank pincer, 10 guardrails, and Subject Index."),
     ("crm_vol3_claims_ledger.pdf", "Master Claims & Grounding Ledger", "Cohorts I–IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census."),
     ("course_pack_ch01_witness_quantales_and_atg.pdf", "Standalone Ch. 1 Course Pack", "Complete Chapter 1 (§§1.1–1.4) curriculum-cone extract terminating at Table 1.2 (Complete Witness-Quantale Atlas)."),
     ("course_pack_ch02_overlap_cocycles_and_dialectica.pdf", "Standalone Ch. 2 Course Pack", "Chapter 2 (§§2.1–2.4) curriculum-cone extract terminating at Table 2.1 (Overlap 1-Cocycles, 2-Chu-Dialectica, & Weihrauch-Medvedev Ledger)."),
     ("course_pack_ch03_conservativity_and_choice_scars.pdf", "Standalone Ch. 3 Course Pack", "Chapter 3 (§§3.1–3.4) curriculum-cone extract terminating at Table 3.1 (Conservativity Ladder, Unsplit Cut Scars, Frame Torsors, & Beth/Diaconescu Split Ledger)."),
+    ("course_pack_ch04_lax_comma_and_comonadic_scars.pdf", "Standalone Ch. 4 Course Pack", "Chapter 4 (§§4.1–4.4) curriculum-cone extract terminating at Table 4.1 (Poset Circle, Directed Lax Comma Nerves, Infinite Tower Escape, & Universal Comonadic Kernels Ledger)."),
 ]
 
 

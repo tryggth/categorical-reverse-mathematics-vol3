@@ -58,3 +58,6 @@ curriculum = [
   "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: classify achievable Pareto antichain widths and residuation heights for witness residua R_{T0}(U1 -> U2) in finitely axiomatized syntactic pretoposes."

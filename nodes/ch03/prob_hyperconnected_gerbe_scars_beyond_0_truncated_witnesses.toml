@@ -63,3 +63,6 @@ curriculum = [
   "ch03:claim:makkai-reyes-pitts-rathjen-conservativity-beth"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: calibrate degree-2 Giraud 1-gerbe scar kernels ker(p^* : H^2_gerbe) across unsplit hyperconnected extensions such as B(Z/4Z) -> B(Z/2Z)."

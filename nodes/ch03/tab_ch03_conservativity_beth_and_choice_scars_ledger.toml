@@ -103,3 +103,6 @@ purpose = "Table 3.1 locked to §3.1 four-rung conservativity separation spec ha
 kind = "prose_paraphrase"
 ref = "ch03:thm:relative-beth-obstruction-and-diaconescu-choice-split"
 purpose = "Table 3.1 locked to §3.3 relative Beth and Diaconescu choice split spec hash"
+
+[capsule]
+geometric_cue = "Master Chapter 3 ledger indexing conservativity ladder separation, unsplit exponential cut scars, S_3 frame torsors, Beth/Diaconescu split, literature, and Open Problem 3.1."

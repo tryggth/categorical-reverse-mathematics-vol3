@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic Yoneda AI Capsule exporter for Volume III (<= 450 lines)."""
 from __future__ import annotations
-import argparse, gzip, hashlib, html, io, json, sys, tarfile, tomllib
+import argparse, gzip, hashlib, html, io, json, re, sys, tarfile, tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -11,10 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 GH, AI = ROOT / "build/gh_pages", ROOT / "build/gh_pages/ai"
 TAR_PATH, HOME_NEEDLE = ROOT / "build/crm_vol3_yoneda_ai_capsule.tar.gz", "/" + "home/"
 FIBERS = ("logical_dep", "lean_dep", "prose_paraphrase", "notation", "curriculum")
+BANNED_CUE_RE = re.compile(r"\b(?:clearly|obviously|seamlessly|interestingly|in\s+this\s+section|as\s+shown\s+above)\b", re.I)
 CHAPTER_THEMES = {
     "ch01": "Chapter 1 Complete (§§1.1–1.4): Witness Quantales, Hilbert-24 Truncation Dichotomy, Quantale Residuation, j-Transparency, & ATG Probes",
     "ch02": "Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation",
     "ch03": "Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split",
+    "ch04": "Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)",
 }
 j_compact = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 j_pretty = lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
@@ -72,12 +74,21 @@ def build_artifacts() -> dict[Path, bytes]:
     chap_map: dict[str, dict[str, Any]] = defaultdict(lambda: {"axes": set(), "node_ids": [], "strata": Counter()})
     for nid, kind, title, ch, sec, axis, fpkg, stratum, mod, exp_ax, sh, raw_s, cohort, btier, wscope, vr_ax in d["nodes"]:
         raw = json.loads(raw_s); spec = dict(raw.get("spec", {})) if isinstance(raw.get("spec"), dict) else {}
+        if kind == "symbol":
+            cue = ""
+        else:
+            raw_cue = raw.get("capsule", {}).get("geometric_cue", "") if isinstance(raw.get("capsule"), dict) else ""
+            assert isinstance(raw_cue, str) and raw_cue.strip(), f"Missing [capsule].geometric_cue on {nid}"
+            cue = raw_cue.strip()
+            assert 1 <= len(cue.split()) <= 25, f"geometric_cue word count out of 1..25 on {nid}: {len(cue.split())}"
+            assert not BANNED_CUE_RE.search(cue), f"Banned rhetorical phrase in geometric_cue on {nid}"
         spec["witness_scope"] = wscope or ""
         axioms = d["audit"].get(nid, json.loads(vr_ax) if vr_ax else json.loads(exp_ax))
         tn = d["tomo"].get(nid, {})
         strata[stratum] += 1; chap_map[ch]["axes"].add(axis); chap_map[ch]["node_ids"].append(nid); chap_map[ch]["strata"][stratum] += 1
         rec = dict(id=nid, kind=kind, cohort=cohort or ("Cohort II" if kind == "symbol" else "Other"), chapter=ch, section=sec, title=title,
                    stratum=stratum, formal_pkg=fpkg, blueprint_tier=btier or "none", spec_hash=sh, lean_module=mod or "",
+                   geometric_cue=cue,
                    owned_declarations=sorted(owned_by[nid]), inhabitation_decls=sorted(spec.get("inhabitation_decls", [])),
                    formal_spec=spec, actual_axioms=axioms,
                    choice_skolem_signatures=tn.get("choice_skolem_signatures", []),
@@ -101,6 +112,7 @@ def build_artifacts() -> dict[Path, bytes]:
           ("declarations_lean4", "ai/declarations.lean4.jsonl"), ("touchstones_yoneda", "ai/touchstones.yoneda.jsonl"), ("croissant", "ai/croissant.json"), ("observatory", "")]}
     chapters = {c: {"axes": sorted(v["axes"]), "node_count": len(v["node_ids"]), "node_ids": v["node_ids"], "strata": dict(sorted(v["strata"].items())), "theme": CHAPTER_THEMES.get(c, c)} for c, v in sorted(chap_map.items())}
     idx_obj = {"schema": "vol3.yoneda_ai_capsule_index.v1",
+               "capsule_schema_version": "2.0-geometric-cue",
                "project": {"title": m["working_title"], "subtitle": m["working_subtitle"], "version": m["version"], "phase": m["phase"], "citation_date": m["citation_date"],
                            "author": m["author"], "license": "CC-BY-4.0", "lean_toolchain": m["lean_toolchain"], "github_repo": m["github_repo"], "pages_base_url": base,
                            "lean_export_branch": "lean-export", "vol1_concept_doi": v1_doi, "vol1_pinned_head": m["vol1_pinned_head"],
@@ -146,7 +158,7 @@ def build_artifacts() -> dict[Path, bytes]:
                  "isPartOf": {"@type": "sc:CreativeWorkSeries", "name": "Categorical Reverse Mathematics (Volumes I-III)", "identifier": f"https://doi.org/{v2_doi}", "url": f"https://doi.org/{v2_doi}"},
                  "keywords": ["categorical reverse mathematics", "2-crm", "lean4", "mathlib4", "formal mathematics", "quantales", "proof tomography", "llms-txt", "croissant-ml"],
                  "distribution": [{"@type": "cr:FileObject", "@id": fid, "name": rel, "contentUrl": f"{base}/{rel}", "encodingFormat": mime, "contentSize": str(len(raw)), "sha256": hashlib.sha256(raw).hexdigest()} for fid, rel, mime, raw in fspec],
-                 "recordSet": [rs("claims_skeleton", "claims.skeleton.jsonl", "Prose-stripped formal claim skeletons (Forgetful Projection F(X)).", "claims-skeleton", [("id","sc:Text"),("kind","sc:Text"),("cohort","sc:Text"),("chapter","sc:Text"),("stratum","sc:Text"),("spec_hash","sc:Text"),("lean_module","sc:Text")]),
+                 "recordSet": [rs("claims_skeleton", "claims.skeleton.jsonl", "Prose-stripped formal claim skeletons (Forgetful Projection F(X)).", "claims-skeleton", [("id","sc:Text"),("kind","sc:Text"),("cohort","sc:Text"),("chapter","sc:Text"),("stratum","sc:Text"),("spec_hash","sc:Text"),("lean_module","sc:Text"),("geometric_cue","sc:Text")]),
                                rs("declarations_lean4", "declarations.lean4.jsonl", "Disjoint Lean 4 declarations owned in mathlib_vol3.", "declarations-lean4", [("decl_name","sc:Text"),("node_id","sc:Text"),("formal_pkg","sc:Text"),("lean_module","sc:Text"),("stratum","sc:Text"),("spec_hash","sc:Text"),("lean_export_branch","sc:Text")]),
                                rs("touchstones_yoneda", "touchstones.yoneda.jsonl", "Yoneda inhabitation and separation hypergraph matrices.", "touchstones-yoneda", [("grid_id","sc:Text"),("chapter","sc:Text"),("grid_hash","sc:Text"),("unseparated_pairs","sc:Integer")])]}
     crois_b = j_pretty(croissant).encode("utf-8")

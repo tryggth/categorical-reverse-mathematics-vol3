@@ -189,3 +189,6 @@ curriculum = [
   "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Two-cover local gauge groups LocalGauge B S extract overlap 1-cocycle e2^{-1} o e1 and test 1-coboundary factorization g2^{-1} o g1."

@@ -1,0 +1,50 @@
+id = "sym:lax-comonadic-scars"
+kind = "symbol"
+title = "Four-Point Poset Circle, Directed Lax Comma Nerves, Infinite Tower, and Comonadic Kernel Notation Registry"
+chapter = "ch04"
+section = "4.1"
+seq_order = 405
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "poset-circle"
+latex = "\\ensuremath{Y_4}"
+description = "Four-point poset circle (b0, b1 <= t0, t1) modeling non-open stalk evaluation and Mobius holonomy"
+
+[[spec.exports]]
+key = "lax-comma"
+latex = "\\ensuremath{(p \\downarrow p)}"
+description = "Directed lax comma nerve capturing non-invertible specialization 1-cells and cocycle 2-cells"
+
+[[spec.exports]]
+key = "sym-pullback"
+latex = "\\ensuremath{(\\mathcal{E}_{\\mathrm{aux}} \\times_{\\mathcal{E}_0} \\mathcal{E}_{\\mathrm{aux}})}"
+description = "Symmetric 2-pullback kernel pair collapsing on non-open stalk evaluations"
+
+[[spec.exports]]
+key = "comonad-ker"
+latex = "\\ensuremath{H^0(\\mathcal{E}_0, (p_* p^* G)/G)/H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)}"
+description = "Universal comonadic Giraud kernel quotient measuring degree-1 torsor scars annihilated by p^*"
+
+[[spec.exports]]
+key = "nat-op-tower"
+latex = "\\ensuremath{(\\mathbb{N}^{\\mathrm{op}}, \\le)}"
+description = "Countably infinite descending poset site witnessing OC-5 finite-prefix vs. global-section escape"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Poset Circle, Lax Comma Nerves, \\& Comonadic Kernels]\\label{sym:lax-comonadic-scars}%
+Registers Chapter~4 notation: four-point poset circle {{sym:poset-circle}}, directed lax comma nerve {{sym:lax-comma}}, symmetric $2$-pullback kernel pair {{sym:sym-pullback}}, universal comonadic Giraud kernel {{sym:comonad-ker}}, and descending tower site {{sym:nat-op-tower}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

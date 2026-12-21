@@ -63,3 +63,6 @@ curriculum = [
   "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: classify non-coboundary Cech overlap 1-cocycles and 2-Chu-Dialectica internal homs across non-open Pi_2-subtopos covers in eW and LTT(Eff)."

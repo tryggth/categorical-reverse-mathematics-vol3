@@ -217,3 +217,6 @@ logical_dep = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
 lean_dep = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
 curriculum = ["ch01:thm:atg-robust-cut-rank-divisibility-pincer"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Odd-p reflections A_p and B_p share rational characteristic polynomials and traces yet split integrally via odd versus even Smith-factor divisor multiplicities."

@@ -167,3 +167,6 @@ logical_dep = [
 lean_dep = []
 curriculum = ["vol2:thm:anafunctor-vs-functorial-gc-splitting"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Pointwise-equational PullbackSystem orders 1-conservative, 2-conservative, and hyperconnected pullbacks; fullness lifts auxiliary isomorphisms and faithfulness verifies round-trips, killing degree-1 torsor scars."

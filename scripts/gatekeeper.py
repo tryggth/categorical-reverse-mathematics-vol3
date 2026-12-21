@@ -45,6 +45,10 @@ OVERCLAIM_PATTERNS = (
     (re.compile(r"\bcompletely\s+eliminates\s+all\s+axioms\b", re.I), "UNSCOPED_AXIOM_OVERCLAIM"),
     (re.compile(r"\bunconditionally\s+validates\s+openai2026_atg\b", re.I), "PREPRINT_NEUTRALITY_VIOLATION"),
 )
+BANNED_CUE_RE = re.compile(
+    r"\b(?:clearly|obviously|seamlessly|interestingly|in\s+this\s+section|as\s+shown\s+above)\b",
+    re.IGNORECASE,
+)
 
 
 def resolve_lake_bin() -> str:
@@ -82,9 +86,21 @@ def run_gate_r1_forgetful_diff(compile_report: dict[str, Any]) -> tuple[bool, di
 
     violations: list[dict[str, str]] = []
     checked = 0
+    cues_checked = 0
     for nid, kind, stratum, sh, raw_s, wscope in rows:
         checked += 1
         raw = json.loads(raw_s)
+        if kind != "symbol":
+            cues_checked += 1
+            cue = raw.get("capsule", {}).get("geometric_cue") if isinstance(raw.get("capsule"), dict) else None
+            if not isinstance(cue, str) or not cue.strip():
+                violations.append({"node_id": nid, "code": "R1_MISSING_GEOMETRIC_CUE", "detail": "missing [capsule].geometric_cue"})
+            else:
+                wc = len(cue.strip().split())
+                if not (1 <= wc <= 25):
+                    violations.append({"node_id": nid, "code": "R1_GEOMETRIC_CUE_WORD_COUNT", "detail": f"words={wc}"})
+                if m_rhet := BANNED_CUE_RE.search(cue):
+                    violations.append({"node_id": nid, "code": "R1_GEOMETRIC_CUE_RHETORIC", "detail": m_rhet.group(0)})
         tex = str(raw.get("body", {}).get("tex", ""))
         for sk in SYM_RE.findall(tex):
             if sk not in sym_keys:
@@ -106,9 +122,11 @@ def run_gate_r1_forgetful_diff(compile_report: dict[str, Any]) -> tuple[bool, di
 
     report = {
         "schema": "vol3.redteam_r1_forgetful_diff.v1",
+        "capsule_schema_version": "2.0-geometric-cue",
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "ok": len(violations) == 0,
         "checked_nodes": checked,
+        "geometric_cues_checked": cues_checked,
         "prose_lock_mismatches": len(prose_mismatches),
         "violations": violations,
     }

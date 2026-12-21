@@ -50,3 +50,6 @@ kind = "vol2_contract"
 ref = "ch03:thm:anafunctor-vs-functorial-gc-splitting"
 locator = "nodes/ch03/thm_anafunctor_vs_functorial_gc_splitting.toml"
 purpose = "Pinned read-only Volume II contract calibrating choiceless anafunctoriality against functorial splitting and gauge torsors"
+
+[capsule]
+geometric_cue = "Makkai's relational inverse span R(c,s) is unconditionally choiceless; functorial splitting equals uniform Global Choice, with any two splittings differing by a vertical gauge torsor."

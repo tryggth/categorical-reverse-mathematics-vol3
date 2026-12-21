@@ -365,3 +365,6 @@ curriculum = [
   "ch01:thm:upperset-quantale-residuation-and-kan-lifts"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Geometric sequents admit least local operator leastSeqOp via binary meet closure; on 5-element Heyting algebra Omega_5, nested implication yields two incomparable minimal operators."

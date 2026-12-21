@@ -1,0 +1,184 @@
+id = "ch04:def:poset-circle-sheaves-and-stalk-surjection"
+kind = "definition"
+title = "Four-Point Poset Circle, Covariant Specialization Sheaves, Stalk Evaluation, and Symmetric Pullback Data"
+chapter = "ch04"
+section = "4.1"
+seq_order = 410
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["joyal_tierney1984_galois", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms) defines the four-point poset circle CirclePt = {b0, b1, t0, t1} with specialization order circleLe (x = y or x in {b0, b1} and y in {t0, t1}), verifying reflexivity, transitivity, and antisymmetry in circleLe_poset_laws. Defines covariant specialization sheaves CircleSheaf, natural transformations CircleHom, isomorphisms CircleIso, Boolean subsheaves CircleSub, global sections CircleGlobalSec, discrete 4-stalk evaluation stalkEval into StalkQuad := CirclePt -> Type (with stalkEvalHom and stalkEvalSub), diagonal symmetric pullback pairs SymPointPair := { p : CirclePt x CirclePt // p.1 = p.2 }, and symmetric bijective graph data SymBijCircleDatum requiring invertible bijections on all four specialization edges."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol3.CirclePt",
+  "HomotopyCRM.Vol3.circleLe",
+  "HomotopyCRM.Vol3.circleLe_poset_laws",
+  "HomotopyCRM.Vol3.CircleSheaf",
+  "HomotopyCRM.Vol3.CircleHom",
+  "HomotopyCRM.Vol3.CircleIso",
+  "HomotopyCRM.Vol3.CircleSub",
+  "HomotopyCRM.Vol3.CircleGlobalSec",
+  "HomotopyCRM.Vol3.StalkQuad",
+  "HomotopyCRM.Vol3.stalkEval",
+  "HomotopyCRM.Vol3.stalkEvalHom",
+  "HomotopyCRM.Vol3.stalkEvalSub",
+  "HomotopyCRM.Vol3.SymPointPair",
+  "HomotopyCRM.Vol3.SymBijCircleDatum"
+]
+expected_axioms = []
+lean_signature = """
+/-- Four-point poset circle `Y_4`: two open/bottom points below two closed/top points. -/
+inductive CirclePt : Type where
+  | b0
+  | b1
+  | t0
+  | t1
+
+/-- Specialization partial order on `CirclePt`: `x = y` or `x ∈ {b0, b1} ∧ y ∈ {t0, t1}`. -/
+def circleLe (x y : CirclePt) : Prop :=
+  match x, y with
+  | .b0, .b0 => True | .b0, .b1 => False | .b0, .t0 => True | .b0, .t1 => True
+  | .b1, .b0 => False | .b1, .b1 => True | .b1, .t0 => True | .b1, .t1 => True
+  | .t0, .b0 => False | .t0, .b1 => False | .t0, .t0 => True | .t0, .t1 => False
+  | .t1, .b0 => False | .t1, .b1 => False | .t1, .t0 => False | .t1, .t1 => True
+
+/-- Reflexivity, transitivity, and antisymmetry of `circleLe` (`0` axioms). -/
+theorem circleLe_poset_laws :
+    (∀ x : CirclePt, circleLe x x) ∧
+    (∀ x y z : CirclePt, circleLe x y → circleLe y z → circleLe x z) ∧
+    (∀ x y : CirclePt, circleLe x y → circleLe y x → x = y) := by
+  {{LEAN_BODY}}
+
+/-- Covariant specialization sheaf on the four-point poset circle `Y_4`. -/
+structure CircleSheaf : Type 1 where
+  Stalk : CirclePt → Type
+  map00 : Stalk .b0 → Stalk .t0
+  map01 : Stalk .b0 → Stalk .t1
+  map10 : Stalk .b1 → Stalk .t0
+  map11 : Stalk .b1 → Stalk .t1
+
+/-- Natural transformation between specialization sheaves on `Y_4`. -/
+structure CircleHom (F G : CircleSheaf) : Type where
+  fn : ∀ p : CirclePt, F.Stalk p → G.Stalk p
+  comm00 : ∀ x : F.Stalk .b0, fn .t0 (F.map00 x) = G.map00 (fn .b0 x)
+  comm01 : ∀ x : F.Stalk .b0, fn .t1 (F.map01 x) = G.map01 (fn .b0 x)
+  comm10 : ∀ x : F.Stalk .b1, fn .t0 (F.map10 x) = G.map10 (fn .b1 x)
+  comm11 : ∀ x : F.Stalk .b1, fn .t1 (F.map11 x) = G.map11 (fn .b1 x)
+
+/-- Pointwise isomorphism between specialization sheaves on `Y_4`. -/
+structure CircleIso (F G : CircleSheaf) : Type where
+  fwd : CircleHom F G
+  inv : CircleHom G F
+  left_inv : ∀ (p : CirclePt) (x : F.Stalk p), inv.fn p (fwd.fn p x) = x
+  right_inv : ∀ (p : CirclePt) (y : G.Stalk p), fwd.fn p (inv.fn p y) = y
+
+/-- Upward-closed Boolean subsheaf of a `CircleSheaf`. -/
+structure CircleSub (F : CircleSheaf) : Type where
+  pred : ∀ p : CirclePt, F.Stalk p → Bool
+  mono00 : ∀ x : F.Stalk .b0, pred .b0 x = true → pred .t0 (F.map00 x) = true
+  mono01 : ∀ x : F.Stalk .b0, pred .b0 x = true → pred .t1 (F.map01 x) = true
+  mono10 : ∀ x : F.Stalk .b1, pred .b1 x = true → pred .t0 (F.map10 x) = true
+  mono11 : ∀ x : F.Stalk .b1, pred .b1 x = true → pred .t1 (F.map11 x) = true
+
+/-- Compatible global section across all four stalks and four specialization arrows. -/
+structure CircleGlobalSec (F : CircleSheaf) : Type where
+  val : ∀ p : CirclePt, F.Stalk p
+  eq00 : F.map00 (val .b0) = val .t0
+  eq01 : F.map01 (val .b0) = val .t1
+  eq10 : F.map10 (val .b1) = val .t0
+  eq11 : F.map11 (val .b1) = val .t1
+
+/-- Discrete four-stalk family `CirclePt → Type`. -/
+abbrev StalkQuad : Type 1 := CirclePt → Type
+
+/-- Four-stalk evaluation functor `Fun(Y_4, Set) → Set^4`. -/
+def stalkEval (F : CircleSheaf) : StalkQuad := F.Stalk
+
+/-- Action of four-stalk evaluation on natural transformations. -/
+def stalkEvalHom {F G : CircleSheaf} (α : CircleHom F G) :
+    ∀ p : CirclePt, stalkEval F p → stalkEval G p := α.fn
+
+/-- Action of four-stalk evaluation on Boolean subsheaves. -/
+def stalkEvalSub {F : CircleSheaf} (S : CircleSub F) :
+    ∀ p : CirclePt, stalkEval F p → Bool := S.pred
+
+/-- Discrete-point symmetric pullback pairs `{(x, y) | x = y}` (strictly diagonal). -/
+def SymPointPair : Type := { p : CirclePt × CirclePt // p.1 = p.2 }
+
+/-- Symmetric bijective descent datum requiring invertible maps along all four edges. -/
+structure SymBijCircleDatum (F : CircleSheaf) : Type where
+  inv00 : F.Stalk .t0 → F.Stalk .b0
+  inv01 : F.Stalk .t1 → F.Stalk .b0
+  inv10 : F.Stalk .t0 → F.Stalk .b1
+  inv11 : F.Stalk .t1 → F.Stalk .b1
+  left00 : ∀ x, inv00 (F.map00 x) = x
+  right00 : ∀ y, F.map00 (inv00 y) = y
+  left01 : ∀ x, inv01 (F.map01 x) = x
+  right01 : ∀ y, F.map01 (inv01 y) = y
+  left10 : ∀ x, inv10 (F.map10 x) = x
+  right10 : ∀ y, F.map10 (inv10 y) = y
+  left11 : ∀ x, inv11 (F.map11 x) = x
+  right11 : ∀ y, F.map11 (inv11 y) = y
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.circleLe_poset_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms circleLe_poset_laws"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_⟩
+  · intro x
+    cases x <;> trivial
+  · intro x y z hxy hyz
+    cases x <;> cases y <;> cases z <;>
+      first | trivial | exact False.elim hxy | exact False.elim hyz
+  · intro x y hxy hyx
+    cases x <;> cases y <;>
+      first | rfl | exact False.elim hxy | exact False.elim hyx
+"""
+index_entries = [
+  "Poset circle $Y_4$!sheaves and stalk evaluation",
+  "Symmetric pullback!diagonal point pairs"
+]
+tex = """
+\\begin{definition}[Four-Point Poset Circle, Sheaves, and Stalk Evaluation]\\label{ch04:def:poset-circle-sheaves-and-stalk-surjection}%
+\\uses{vol2:prob:two-crm-class-unraveling-and-lax-descent,vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis,ch03:def:inverse-image-conservativity-ladder}%
+Let {{sym:poset-circle}} be the four-point poset circle $\\{b_0, b_1, t_0, t_1\\}$ with specialization order $x \\le y$ iff $x = y$ or $x \\in \\{b_0, b_1\\}$ and $y \\in \\{t_0, t_1\\}$ (\\texttt{circleLe\\_poset\\_laws}, \\textbf{Emerald}, $0$ axioms)~\\cite{joyal_tierney1984_galois,johnstone2002}. A covariant specialization sheaf \\texttt{CircleSheaf} assigns four stalks and four maps $\\mathrm{map}_{ij} : F(b_i) \\to F(t_j)$, with natural transformations \\texttt{CircleHom}, isomorphisms \\texttt{CircleIso}, upward-closed Boolean subsheaves \\texttt{CircleSub}, and global sections \\texttt{CircleGlobalSec}. The four-stalk evaluation functor \\texttt{stalkEval} maps $\\mathbf{Fun}(Y_4, \\mathbf{Set}) \\to \\mathbf{Set}^4$, while \\texttt{SymPointPair} $= \\{(x,y) \\mid x = y\\}$ models the collapsed discrete-point symmetric pullback {{sym:sym-pullback}} and \\texttt{SymBijCircleDatum} demands invertible bijections along all four specialization edges.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.CircleSheaf"
+purpose = "Covariant specialization sheaves on the four-point poset circle Y_4"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.circleLe_poset_laws"
+purpose = "Zero-axiom proof of reflexivity, transitivity, and antisymmetry for circleLe"
+
+[edges]
+logical_dep = [
+  "vol2:prob:two-crm-class-unraveling-and-lax-descent",
+  "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch03:def:inverse-image-conservativity-ladder"
+]
+lean_dep = []
+curriculum = ["vol2:prob:two-crm-class-unraveling-and-lax-descent"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Four-point poset circle CirclePt (b0,b1 <= t0,t1), covariant specialization sheaves CircleSheaf, 4-stalk evaluation stalkEval, diagonal SymPointPair, and bijective SymBijCircleDatum."

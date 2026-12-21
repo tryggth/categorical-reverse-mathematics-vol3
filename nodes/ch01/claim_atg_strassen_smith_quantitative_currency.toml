@@ -65,3 +65,6 @@ curriculum = [
   "ch01:cex:rational-similarity-scotoma-vs-integral-smith"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Indexes Strassen asymptotic spectrum and preliminary Feng, Gunter, and OpenAI ATG preprints strictly as neutral algebraic benchmarks without endorsing unrefereed claims."

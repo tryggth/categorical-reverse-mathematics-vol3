@@ -1,6 +1,6 @@
 # Glass-Box Engineering & Red-Teaming Methodology (`PROCESS.md`)
 
-Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography* (`v0.4.0-ch03`).
+Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Mathematics — Volume III: Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography* (`v0.5.0-ch04`).
 
 ## 1. Dual Immutable Upstream Pins
 
@@ -10,14 +10,14 @@ Machine-checked dual-pin 5-fiber architecture powering *Categorical Reverse Math
 
 ## 2. Five-Fiber Acyclic Network (`build/vol3.duckdb`)
 
-Total directed edges: `462` across `logical_dep` (135), `lean_dep` (41), `prose_paraphrase` (82), `notation` (89), and `curriculum` (115). External `vol1_external` / `vol2_external` boundary nodes have in-degree `0` on `logical_dep`/`lean_dep`.
+Total directed edges: `582` across `logical_dep` (168), `lean_dep` (54), `prose_paraphrase` (101), `notation` (117), and `curriculum` (142). External `vol1_external` / `vol2_external` boundary nodes have in-degree `0` on `logical_dep`/`lean_dep`.
 
 ## 3. Four Built-In `WO-006` Red-Teaming Gates (`R1`–`R4`)
 
-1. **`Gate R1` (Forgetful Differential Audit -> `logs/redteam_r1_forgetful_diff.json`):** Compares each node's stripped skeleton `F(node)` (`[spec]`, `witness_scope`, `stratum`) against `[body].tex`, asserting zero undefined `{{sym:...}}` macros, zero unguarded universal over-claims violating `witness_scope`/neutrality, and 100% locked `prose_paraphrase` `spec_hash` parity.
+1. **`Gate R1` (Forgetful Differential Audit -> `logs/redteam_r1_forgetful_diff.json`):** Compares each node's stripped skeleton `F(node)` (`[spec]`, `witness_scope`, `stratum`) against `[body].tex`, asserting zero undefined `{{sym:...}}` macros, zero unguarded universal over-claims violating `witness_scope`/neutrality, verified `OC-2` `geometric_cue` (`1..25` words, zero rhetorical filler) on every non-`symbol` core node, and 100% locked `prose_paraphrase` `spec_hash` parity.
 2. **`Gate R2` (Mandatory `Σ₁` Premise-Inhabitation Witness + AST Anti-Triviality):** Every Cohort I formal node (`mathlib_vol3`, kinds `theorem`/`proposition`/`counterexample`/`lemma`/`corollary`) MUST declare at least one owned declaration ending in `_inhabited`, verified statically in `compile_db.py` and in `.olean` via `AuditEnv.lean` with `0` `sorry`, matching axiom stratum, and AST anti-triviality (`GATE_R2_TRIVIAL_WITNESS`: forbids bare trivial types `True`/`Bool`/`Nat`/`Int`/`Unit`/`PUnit`, forbids `Empty`/`PEmpty` in the type, and requires mentioning at least one primary non-`_inhabited` declaration owned by that node).
 3. **`Gate R3` (Anti-Poisson-Bulging Statement Lock -> `logs/redteam_r3_poisson_lock.json`):** Under `gatekeeper.py --strict-spec`, any mutation to a previously locked `spec_hash` without a matching `(node_id, old_spec_hash, new_spec_hash, separating_touchstone, rationale)` entry in `manifest/basis_change_ledger.toml` fails immediately with `POISSON_BULGE_DETECTED`.
-4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `5/5` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.
+4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `6/6` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.
 
 ## 4. Ten Precision Guardrails (`manifest/guardrails.toml`)
 

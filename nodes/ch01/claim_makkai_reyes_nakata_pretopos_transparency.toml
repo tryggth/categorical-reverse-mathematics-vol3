@@ -82,3 +82,6 @@ curriculum = [
   "ch01:thm:j-transparency-principality-vs-nongeometric-schism"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Situates pretopos witness bundles and geometric j-transparency against Makkai-Reyes conceptual completeness, Johnstone geometric logic, Maietti type-theory correspondence, Nakata, and Kihara."

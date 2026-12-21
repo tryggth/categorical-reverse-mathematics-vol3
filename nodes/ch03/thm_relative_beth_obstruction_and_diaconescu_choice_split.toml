@@ -458,3 +458,6 @@ logical_dep = [
 lean_dep = ["ch01:thm:principality-iff-meet-closure-and-three-antichain"]
 curriculum = ["ch03:prop:group-free-permutation-frame-scar-s3"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Deck swap on M_{0,2,2} blocks Sigma_0-definable sock orders despite rigid 1-conservative fibers; external point-cover choice splits while internal PSh(0 -> 1) choice fails."

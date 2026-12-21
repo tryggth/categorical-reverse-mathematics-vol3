@@ -322,3 +322,6 @@ logical_dep = ["ch03:def:inverse-image-conservativity-ladder"]
 lean_dep = ["ch03:def:inverse-image-conservativity-ladder"]
 curriculum = ["ch03:def:inverse-image-conservativity-ladder"]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Arrow pullback is 2-conservative non-hyperconnected, B(Z/4Z) -> B(Z/2Z) is hyperconnected without a group section, and B(Z/2Z) -> Set carries a Bool torsor scar."

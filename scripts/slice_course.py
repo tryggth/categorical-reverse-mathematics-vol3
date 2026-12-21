@@ -38,6 +38,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Chapter~3 Curriculum Cone (\S\S 3.1--3.4)",
         "extra_note": r" (standalone Chapter~3 \S\S 3.1--3.4 course pack)",
     },
+    "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger": {
+        "stem": "course_pack_ch04_lax_comma_and_comonadic_scars",
+        "subtitle": r"Standalone Course Pack: Chapter~4 Poset Circle, Lax Comma Nerves $(p \downarrow p)$, Tower Escape, \& Universal Comonadic Kernels",
+        "chapter_title": r"Poset Circle, Directed Lax Comma Nerves, Tower Escape, and Comonadic Kernels (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch04-lax-comma-comonadic-scars",
+        "section_title": r"Chapter~4 Curriculum Cone (\S\S 4.1--4.4)",
+        "extra_note": r" (standalone Chapter~4 \S\S 4.1--4.4 course pack)",
+    },
 }
 
 

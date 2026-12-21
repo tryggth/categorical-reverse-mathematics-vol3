@@ -49,6 +49,11 @@ CHAPTER_HEADERS = {
         r"\chapterepigraph{A conservative surjection preserves truth across the cover while recording every unsplit witness as a cohomological scar.}{Part~II Opening Leitmotiv}",
         "",
     ],
+    "ch04": [
+        r"\chapter{Four-Point Poset Circle, Directed Lax Comma Nerves \texorpdfstring{$(p \downarrow p)$}{(p downarrow p)}, Infinite Tower Escape, and Universal Comonadic Kernels}\label{ch:lax-comma-comonadic-scars}",
+        r"\chapterepigraph{Where symmetric pullbacks collapse to the diagonal, directed lax comma nerves preserve every specialization edge and comonadic coset orbits classify every $0$-truncated scar.}{Part~II Closing Leitmotiv}",
+        "",
+    ],
 }
 
 SECTION_TITLES = {
@@ -99,6 +104,22 @@ SECTION_TITLES = {
     "3.4": (
         r"Open Problem 3.1 and Chapter 3 Closing Ledger",
         "sec:ch03-open-problem-and-ledger",
+    ),
+    "4.1": (
+        r"Four-Point Poset Circle, Symmetric Pullback Collapse, and Open $2$-Star Gluing",
+        "sec:ch04-poset-circle-symmetric-collapse",
+    ),
+    "4.2": (
+        r"Directed Lax Comma Codescent and Countable \texorpdfstring{$\mathbb{N}^{\mathrm{op}}$}{N\textasciicircum op} Tower Escape",
+        "sec:ch04-lax-comma-infinite-escape",
+    ),
+    "4.3": (
+        r"Universal Comonadic Giraud Kernels, \texttt{OC-4} Bridge, and Literature Grounding",
+        "sec:ch04-comonadic-kernel-bridge",
+    ),
+    "4.4": (
+        r"Open Problem 4.1 and Chapter 4 / Part II Closing Ledger",
+        "sec:ch04-open-problem-and-ledger",
     ),
 }
 

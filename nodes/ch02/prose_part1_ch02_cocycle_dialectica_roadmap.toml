@@ -92,3 +92,6 @@ purpose = "Chapter 2 roadmap locked to §2.1 gluing and cocycle obstruction spec
 kind = "prose_paraphrase"
 ref = "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split"
 purpose = "Chapter 2 roadmap locked to §2.3 Weihrauch-Medvedev split spec hash"
+
+[capsule]
+geometric_cue = "Roadmap uniting two-cover Cech 1-cocycles, monoidal-closed 2-Chu-Dialectica currying and contraction walls, and the Medvedev-versus-Weihrauch tagging bifurcation."

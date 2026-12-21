@@ -516,3 +516,6 @@ curriculum = [
   "ch02:thm:gluing-iff-coboundary-and-russell-cocycle-obstruction"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Index-tagged Medvedev reductions admit a Brouwerian residual; untagged Scott-continuous Weihrauch LPO fails idempotence and continuous-to-coproduct reductions refute a Brouwerian residuum."

@@ -247,3 +247,6 @@ curriculum = [
   "ch01:thm:atg-robust-cut-rank-divisibility-pincer"
 ]
 prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Cofinite upper set on EvanescentChain is meet-closed yet non-principal; dyadic q <= b fails 3-divisibility and one-sided Archimedean/p-adic drops break the pincer."
