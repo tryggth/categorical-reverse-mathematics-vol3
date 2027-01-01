@@ -863,6 +863,181 @@
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
       ]
+    },
+    {
+      "id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CoverBij",
+        "HomotopyCRM.Vol3.CoverBij.id",
+        "HomotopyCRM.Vol3.CoverBij.symm",
+        "HomotopyCRM.Vol3.CoverBij.comp",
+        "HomotopyCRM.Vol3.WitnessCover",
+        "HomotopyCRM.Vol3.WitnessCover.actInv",
+        "HomotopyCRM.Vol3.GlobalDeckAut",
+        "HomotopyCRM.Vol3.bitorsorConjAct",
+        "HomotopyCRM.Vol3.innerAutAct",
+        "HomotopyCRM.Vol3.bitorsorLeftAct",
+        "HomotopyCRM.Vol3.bitorsorRightAct",
+        "HomotopyCRM.Vol3.witness_bitorsor_action_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.isBij4",
+        "HomotopyCRM.Vol3.isEvenPerm4",
+        "HomotopyCRM.Vol3.Perm4",
+        "HomotopyCRM.Vol3.Perm4.apply",
+        "HomotopyCRM.Vol3.Perm4.inv",
+        "HomotopyCRM.Vol3.Alt4",
+        "HomotopyCRM.Vol3.Alt4.toPerm4",
+        "HomotopyCRM.Vol3.Alt4.apply",
+        "HomotopyCRM.Vol3.Tourn4",
+        "HomotopyCRM.Vol3.Tourn4.beats",
+        "HomotopyCRM.Vol3.actTourn4",
+        "HomotopyCRM.Vol3.outdeg4",
+        "HomotopyCRM.Vol3.tournSelect4",
+        "HomotopyCRM.Vol3.Tourn3",
+        "HomotopyCRM.Vol3.Tourn3.beats",
+        "HomotopyCRM.Vol3.actTourn3",
+        "HomotopyCRM.Vol3.cycTourn3",
+        "HomotopyCRM.Vol3.alt4SliceTourn",
+        "HomotopyCRM.Vol3.Tourn5",
+        "HomotopyCRM.Vol3.Tourn5.beats",
+        "HomotopyCRM.Vol3.actTourn5",
+        "HomotopyCRM.Vol3.restrictTourn5To4",
+        "HomotopyCRM.Vol3.embedAlt4InAlt5",
+        "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+        "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+        "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+      ]
+    },
+    {
+      "id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PolyAbGroup",
+        "HomotopyCRM.Vol3.perm3Parity",
+        "HomotopyCRM.Vol3.frame3Parity",
+        "HomotopyCRM.Vol3.s3DiscGroup",
+        "HomotopyCRM.Vol3.s3DiscCocycle",
+        "HomotopyCRM.Vol3.s3DiscTorsor",
+        "HomotopyCRM.Vol3.A3Sub",
+        "HomotopyCRM.Vol3.A3Sub.perm",
+        "HomotopyCRM.Vol3.a3SubGroup",
+        "HomotopyCRM.Vol3.a3DiscTorsor",
+        "HomotopyCRM.Vol3.isBij5",
+        "HomotopyCRM.Vol3.perm5Parity",
+        "HomotopyCRM.Vol3.isEvenPerm5",
+        "HomotopyCRM.Vol3.Alt5",
+        "HomotopyCRM.Vol3.alt5Act",
+        "HomotopyCRM.Vol3.alt5One",
+        "HomotopyCRM.Vol3.alt5Mul",
+        "HomotopyCRM.Vol3.alt5Inv",
+        "HomotopyCRM.Vol3.alt5ScarGroup",
+        "HomotopyCRM.Vol3.alt5DiscTorsor",
+        "HomotopyCRM.Vol3.alt5List",
+        "HomotopyCRM.Vol3.EvenFrame5",
+        "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar",
+        "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+      ]
+    },
+    {
+      "id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.perm3ScarGroup",
+        "HomotopyCRM.Vol3.s3Fin3Cover",
+        "HomotopyCRM.Vol3.perm3ToBij",
+        "HomotopyCRM.Vol3.Alt3",
+        "HomotopyCRM.Vol3.alt3ToPerm3",
+        "HomotopyCRM.Vol3.alt3ScarGroup",
+        "HomotopyCRM.Vol3.alt3Fin3Cover",
+        "HomotopyCRM.Vol3.alt3DeckId",
+        "HomotopyCRM.Vol3.alt3DeckRot1",
+        "HomotopyCRM.Vol3.alt3DeckRot2",
+        "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+        "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch03:prop:group-free-permutation-frame-scar-s3",
+        "ch03:thm:split-vs-unsplit-etale-cut-elimination-scars",
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+        "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+      ]
+    },
+    {
+      "id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol3.InnerAutStep",
+        "HomotopyCRM.Vol3.ContractedBitorsor",
+        "HomotopyCRM.Vol3.composeBitorsor",
+        "HomotopyCRM.Vol3.decomposeBitorsor",
+        "HomotopyCRM.Vol3.contractedBitorsorAct",
+        "HomotopyCRM.Vol3.ulift2To1Bij",
+        "HomotopyCRM.Vol3.ulift1To0Bij",
+        "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition",
+        "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+        "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+        "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+      ]
     }
   ]
 }
