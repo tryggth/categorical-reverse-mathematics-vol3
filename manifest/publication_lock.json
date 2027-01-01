@@ -1,6 +1,6 @@
 {
   "schema": "vol3.publication_lock.v1",
-  "updated_at_utc": "2027-01-01T21:17:44.395251+00:00",
+  "updated_at_utc": "2027-01-01T21:25:45.611269+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol3",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/",
   "lean_export_commit": "ae34c4417714c556e4edc6352b9e61c65ff4866f",
@@ -105,16 +105,6 @@
       "labels": [
         "horizon:open-problem"
       ]
-    },
-    "plan:ch06-higher-bitorsors-discriminants": {
-      "number": 6,
-      "title": "[Ch. 6] Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U)",
-      "state": "CLOSED",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues/6",
-      "milestone": "Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants",
-      "labels": [
-        "slice:verified"
-      ]
     }
   },
   "pub_targets": {
@@ -127,10 +117,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "bb624eb48fb4a427fea4e84464eadb0461b19470ed4ef962bb61bb59b48bd85f",
+      "cone_hash": "954facfb036b57bd880cb51ea27c4bc88bdffc4f34a4086f641f081f75d5f2bb",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -141,7 +131,7 @@
         "llms.txt"
       ],
       "published_paths": [],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:gh:issues-board": {
       "cone_hash": "6e0798c17b498eb47eb687f86fdca9921fc3085bb9f1cbba4f3fc88151b9b116",
@@ -152,10 +142,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "03b8888a41ed323f2c7a5f22b76e749880dc8726d5ca8f7b6aec90b018babbf1",
+      "cone_hash": "5c2905cdd6973a64c0b741170f9f8ddf0e4bf909dcb7d3628b2378b50f7b26d0",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -165,7 +155,7 @@
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:pdf:course-packs": {
       "cone_hash": "6d398f6f257c65096764ec2f0de777fcbd5f49c461b934af1f1ce3fd68c26f92",
@@ -193,7 +183,7 @@
         "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
         "pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf"
       ],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:pdf:monograph": {
       "cone_hash": "7099d20c0cfe8d21bfe4dd1e6d6f5f4f0e913ff88be6e240f8df7acaaad8f93c",
@@ -206,10 +196,10 @@
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
       ],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "60e0c448c922088f077ce49292bfdf439de63111a31aa41d500e7ef8672ebb7a",
+      "cone_hash": "c5a5512b8fb384549d424c7a147c1c5f3f010b64a481e5de2cc190ae0dd0c5c4",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -240,7 +230,7 @@
         "ai/touchstones.yoneda.jsonl",
         "ai/croissant.json"
       ],
-      "locked_at_utc": "2027-01-01T21:17:44.395251+00:00"
+      "locked_at_utc": "2027-01-01T21:25:45.611269+00:00"
     }
   }
 }
