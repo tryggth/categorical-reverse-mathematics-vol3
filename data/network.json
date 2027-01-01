@@ -31,7 +31,7 @@
       "PLANNED": 2
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 4,
+    "pub_targets_clean": 7,
     "total_edges": 825,
     "edges_by_fiber": {
       "curriculum": 193,
@@ -3118,8 +3118,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -3147,8 +3147,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -3205,8 +3205,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -9334,7 +9334,7 @@
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "cone_hash": "954facfb036b57bd880cb51ea27c4bc88bdffc4f34a4086f641f081f75d5f2bb",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": []
     },
     {
@@ -9343,7 +9343,7 @@
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "cone_hash": "c5a5512b8fb384549d424c7a147c1c5f3f010b64a481e5de2cc190ae0dd0c5c4",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -9374,7 +9374,7 @@
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "cone_hash": "5c2905cdd6973a64c0b741170f9f8ddf0e4bf909dcb7d3628b2378b50f7b26d0",
-      "pub_status": "ARTIFACT_DIRTY",
+      "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
