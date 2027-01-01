@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.5.0-ch04",
-    "phase": "Phase 4",
-    "active_slice": "Part II & Chapter 4 Complete \u2014 4-Point Poset Circle, Lax Comma Nerves, Infinite Tower Escape, & Comonadic Kernels + Capsule Cue v2 (v0.5.0-ch04)",
+    "version": "0.6.0-ch05",
+    "phase": "Phase 5",
+    "active_slice": "Chapter 5 Complete \u2014 Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV4, & Diophantine Unwinding (v0.6.0-ch05)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,31 +20,32 @@
     "lean_export_commit": "a24bb71212eed8f62700ba9aefa0bbdc124c6c28"
   },
   "metrics": {
-    "total_nodes": 71,
-    "core_nodes": 54,
-    "core_clean": 54,
+    "total_nodes": 82,
+    "core_nodes": 65,
+    "core_clean": 65,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 5,
+      "VERIFIED": 6,
       "ACTIVE": 1,
-      "PLANNED": 4
+      "PLANNED": 3
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 582,
+    "pub_targets_clean": 4,
+    "total_edges": 699,
     "edges_by_fiber": {
-      "curriculum": 142,
-      "lean_dep": 54,
-      "logical_dep": 168,
-      "notation": 117,
-      "prose_paraphrase": 101
+      "curriculum": 167,
+      "lean_dep": 67,
+      "logical_dep": 199,
+      "notation": 146,
+      "prose_paraphrase": 120
     },
     "strata": {
-      "emerald": 28,
-      "none": 26
+      "emerald": 33,
+      "none": 31,
+      "amber": 1
     },
-    "decl_ownership_count": 327
+    "decl_ownership_count": 383
   },
   "nodes": [
     {
@@ -296,11 +297,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "a095aab1b5fec443981f6bafb2c5da7da49ff65acfefcb5125323686847d2aa3",
+      "spec_hash": "ed58a715e155a045ba32244816f627dfb948aaccd6402956a1ec0248003b1617",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/1 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "11/11 deliverables CLEAN",
       "file_path": "nodes/plan/ch05_degree2_baer_borromean.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -328,7 +329,7 @@
       "spec_hash": "d67e66087f744aa0f57c9200b43384ce9034bd62b1b8d2b1abf6f45fb4ba9a7b",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch06_higher_bitorsors_discriminants.toml",
       "primary_category": "",
@@ -2292,6 +2293,396 @@
       "lean_signature": ""
     },
     {
+      "id": "vol1:thm:boffa-twin-torsor",
+      "kind": "vol1_external",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Boffa Twin Quine Torsor and Quotient-Orbit Cocycle (Volume I)",
+      "chapter": "ch05",
+      "section": "5.1",
+      "seq_order": 500,
+      "axis": "two_crm",
+      "grounding_tier": "pinned_vol1",
+      "formal_pkg": "none",
+      "stratum": "emerald",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1c5f61df5a89a6634de5cd3289b5ddd1911b1733e7b09798c4772e1de2f94629",
+      "body_hash": "7f25c565bd16eac1b240f04ec6585a796fc98d06ce585dcaed13facffbfaa186",
+      "grounding_hash": "817aa57e7af037f8b37615d926128f34987bbb06a78aa4ae4b4b3faf48d39230",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/vol1/thm_boffa_twin_torsor.toml",
+      "primary_category": "Pinned Volume I contract",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Pinned read-only Volume I contract (prop:boffa-torsors, HomotopyCRM/SetsResiduum.lean:1002 & :1096, commit 61de48cd, DOI 10.5281/zenodo.24238086): (1) boffa_twin_torsor (axiom-free Bool/xor core) proves that Z/2Z acts freely and simply transitively on OrderedTwinPair without any swap-fixed point; (2) boffa_twin_addTorsor (Choice-free [propext, Quot.sound]) realizes OrderedTwinPair as an AddTorsor (ZMod 2) collapsing two distinct ordered twins to a single unordered orbit [Q_2]^2 with nonzero cocycle 1 and no equivariant global section.\n",
+      "lean_signature": ""
+    },
+    {
+      "id": "sym:baer-borromean-unwinding",
+      "kind": "symbol",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Degree-2 Baer Sum, Isom Bitorsor, Klein-Four BV_4, Configuration Space, and Sigma^0_1-LEM Notation Registry",
+      "chapter": "ch05",
+      "section": "5.1",
+      "seq_order": 505,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "a3c0f5edec11f3417d5d2d78ea37c82108a3fcabec313b3b27aad0d70d51e543",
+      "body_hash": "73c6bad39d268feca30b8b8102971d660ec7459ca127b91958f14a4715d92b8e",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/sym/sym_baer_borromean_unwinding.toml",
+      "primary_category": "",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Part III & Chapter 5 Roadmap: The Area Between Two Routes, Degree-2 Baer Cohomology, Borromean BV_4 Triads, and Diophantine Unwinding",
+      "chapter": "ch05",
+      "section": "5.1",
+      "seq_order": 508,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "57d2421c77a541e8c3266ad46434d6e938e74324458f7e51d665448b9b0ff56d",
+      "body_hash": "c61f933b421ca07b6462bc791b44024c6a226dc10b2f12cd16c2e5abd9c8d25a",
+      "grounding_hash": "cfb6611b3b100d04da447ee0d881520ac781aa65e5d9ae08710498487fad6cb5",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/prose_part3_ch05_baer_unwinding_roadmap.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Degree-2 Z/2Z-Torsors, Baer Bitorsors Isom_(E_0)(U_1, U_2), and Hilbert-24 Self-Cancellation",
+      "chapter": "ch05",
+      "section": "5.1",
+      "seq_order": 510,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+      "decl_names": [
+        "HomotopyCRM.Vol3.z2ScarGroup",
+        "HomotopyCRM.Vol3.Z2Torsor",
+        "HomotopyCRM.Vol3.Z2Torsor.act",
+        "HomotopyCRM.Vol3.HasZ2Fixed",
+        "HomotopyCRM.Vol3.Z2TorsorHom",
+        "HomotopyCRM.Vol3.Z2TorsorIso",
+        "HomotopyCRM.Vol3.trivZ2Torsor",
+        "HomotopyCRM.Vol3.z2RegularTorsor",
+        "HomotopyCRM.Vol3.baerSum",
+        "HomotopyCRM.Vol3.BaerBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorAct",
+        "HomotopyCRM.Vol3.bitorsorToBaer",
+        "HomotopyCRM.Vol3.baerToBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorId",
+        "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b",
+      "body_hash": "e94c6e6345b66552bbbb48ec6c59fc9945e42606d07e9c7b0427adab926d7139",
+      "grounding_hash": "b457b0a5ce04e69af9baa967f87051050e2c14dab15a8e48ffe8c8956803d1c1",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/def_degree2_involutive_cover_and_baer_bitorsor.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, importing UniversalComonadicKernel): defines z2ScarGroup (Bool under xor), degree-2 Gamma-torsors Z2Torsor Gamma (1-cocycles Gamma -> z2ScarGroup acting via xor (c g) b), fixed-point predicate HasZ2Fixed, equivariant maps Z2TorsorHom and isomorphisms Z2TorsorIso, trivZ2Torsor, z2RegularTorsor, baerSum, and equivariant bijection bitorsor BaerBitorsor U_1 U_2 with conjugation action baerBitorsorAct. Proves baer_bitorsor_and_group_laws: (1) Z2Torsor action laws commuting with Bool.not; (2) canonical Gamma-equivariant isomorphism BaerBitorsor U_1 U_2 ~= baerSum U_1 U_2; (3) abelian 2-torsion group laws up to Z2TorsorIso; and (4) Hilbert-24 self-cancellation (baerBitorsorId is Gamma-fixed and baerSum U U splits via false, even for unsplit z2RegularTorsor).",
+      "lean_signature": "/-- Zero-axiom cyclic group `Z/2Z` on `Bool` under `xor` for Chapter 5 Baer cohomology. -/\ndef z2ScarGroup : ScarGroup where\n  G := Bool\n  mul := Bool.xor\n  one := false\n  inv := id\n  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl\n  one_mul a := by cases a <;> rfl\n  mul_one a := by cases a <;> rfl\n  inv_mul a := by cases a <;> rfl\n  mul_inv a := by cases a <;> rfl\n\n/-- Degree-2 `\u0393`-torsor encoded by a `1`-cocycle `\u0393 \u2192 Z/2Z` acting on `Bool` via `xor`. -/\nstructure Z2Torsor (\u0393 : ScarGroup) : Type where\n  cocycle : GroupCocycle \u0393 z2ScarGroup\n\n/-- Left `\u0393`-action on the fiber `Bool` of a degree-2 torsor. -/\ndef Z2Torsor.act {\u0393 : ScarGroup} (U : Z2Torsor \u0393) (g : \u0393.G) (b : Bool) : Bool :=\n  Bool.xor (U.cocycle.c g) b\n\n/-- Existence of a `\u0393`-fixed global witness section in a degree-2 torsor. -/\ndef HasZ2Fixed {\u0393 : ScarGroup} (U : Z2Torsor \u0393) : Prop :=\n  \u2203 b : Bool, \u2200 g : \u0393.G, U.act g b = b\n\n/-- `\u0393`-equivariant morphism between degree-2 torsors. -/\nstructure Z2TorsorHom {\u0393 : ScarGroup} (U\u2081 U\u2082 : Z2Torsor \u0393) : Type where\n  fn : Bool \u2192 Bool\n  equiv : \u2200 g b, fn (U\u2081.act g b) = U\u2082.act g (fn b)\n\n/-- `\u0393`-equivariant isomorphism between degree-2 torsors. -/\nstructure Z2TorsorIso {\u0393 : ScarGroup} (U\u2081 U\u2082 : Z2Torsor \u0393) : Type where\n  toFun : Bool \u2192 Bool\n  invFun : Bool \u2192 Bool\n  left_inv : \u2200 b, invFun (toFun b) = b\n  right_inv : \u2200 b, toFun (invFun b) = b\n  equiv : \u2200 g b, toFun (U\u2081.act g b) = U\u2082.act g (toFun b)\n\n/-- Trivial split degree-2 `\u0393`-torsor `1 \u2294 1`. -/\ndef trivZ2Torsor (\u0393 : ScarGroup) : Z2Torsor \u0393 := \u27e8oneCocycle \u0393 z2ScarGroup\u27e9\n\n/-- Regular unsplit `Z/2Z`-torsor over `z2ScarGroup`. -/\ndef z2RegularTorsor : Z2Torsor z2ScarGroup := \u27e8\u27e8id, rfl, fun _ _ => rfl\u27e9\u27e9\n\n/-- Degree-2 Baer sum `U\u2081 \u229e U\u2082` induced by pointwise `xor` of `1`-cocycles. -/\ndef baerSum {\u0393 : ScarGroup} (U\u2081 U\u2082 : Z2Torsor \u0393) : Z2Torsor \u0393 where\n  cocycle :=\n    { c := fun g => Bool.xor (U\u2081.cocycle.c g) (U\u2082.cocycle.c g)\n      map_one := by rw [U\u2081.cocycle.map_one, U\u2082.cocycle.map_one]; rfl\n      map_mul := fun g\u2081 g\u2082 => by\n        rw [U\u2081.cocycle.map_mul, U\u2082.cocycle.map_mul]\n        cases U\u2081.cocycle.c g\u2081 <;> cases U\u2081.cocycle.c g\u2082 <;>\n          cases U\u2082.cocycle.c g\u2081 <;> cases U\u2082.cocycle.c g\u2082 <;> rfl }\n\n/-- Involution-preserving bijections `Isom(U\u2081, U\u2082)` between degree-2 fibers. -/\nstructure BaerBitorsor {\u0393 : ScarGroup} (U\u2081 U\u2082 : Z2Torsor \u0393) : Type where\n  \u03c6 : Bool \u2192 Bool\n  comm_not : \u2200 b, \u03c6 (!b) = !(\u03c6 b)\n\n/-- Induced conjugation `\u0393`-action `(g \u2022 \u03c6)(b) = U\u2082.act g (\u03c6 (U\u2081.act g\u207b\u00b9 b))`. -/\ndef baerBitorsorAct {\u0393 : ScarGroup} {U\u2081 U\u2082 : Z2Torsor \u0393}\n    (g : \u0393.G) (m : BaerBitorsor U\u2081 U\u2082) : BaerBitorsor U\u2081 U\u2082 where\n  \u03c6 b := U\u2082.act g (m.\u03c6 (U\u2081.act (\u0393.inv g) b))\n  comm_not b := by\n    have h1 : U\u2081.act (\u0393.inv g) (!b) = !(U\u2081.act (\u0393.inv g) b) := by\n      dsimp only [Z2Torsor.act]; cases U\u2081.cocycle.c (\u0393.inv g) <;> cases b <;> rfl\n    have h2 : \u2200 x, U\u2082.act g (!x) = !(U\u2082.act g x) := fun x => by\n      dsimp only [Z2Torsor.act]; cases U\u2082.cocycle.c g <;> cases x <;> rfl\n    rw [h1, m.comm_not, h2]\n\n/-- Evaluate an involution-preserving bijection at `false` to land in `baerSum U\u2081 U\u2082`. -/\ndef bitorsorToBaer {\u0393 : ScarGroup} {U\u2081 U\u2082 : Z2Torsor \u0393} (m : BaerBitorsor U\u2081 U\u2082) : Bool :=\n  m.\u03c6 false\n\n/-- Construct an involution-preserving bijection from a fiber bit in `baerSum U\u2081 U\u2082`. -/\ndef baerToBitorsor {\u0393 : ScarGroup} {U\u2081 U\u2082 : Z2Torsor \u0393} (k : Bool) : BaerBitorsor U\u2081 U\u2082 where\n  \u03c6 b := Bool.xor k b\n  comm_not b := by cases k <;> cases b <;> rfl\n\n/-- Canonical identity element in `BaerBitorsor U U` witnessing Hilbert-24 self-cancellation. -/\ndef baerBitorsorId {\u0393 : ScarGroup} (U : Z2Torsor \u0393) : BaerBitorsor U U := \u27e8id, fun _ => rfl\u27e9\n\n/-- Zero-axiom laws: bitorsor isomorphism, abelian `2`-torsion Baer group, and self-cancellation. -/\ntheorem baer_bitorsor_and_group_laws :\n    (\u2200 (\u0393 : ScarGroup) (U : Z2Torsor \u0393),\n      (\u2200 b, U.act \u0393.one b = b) \u2227 (\u2200 g\u2081 g\u2082 b, U.act (\u0393.mul g\u2081 g\u2082) b = U.act g\u2081 (U.act g\u2082 b)) \u2227\n      (\u2200 g b, U.act g (!b) = !(U.act g b)) \u2227 (\u2200 b : Bool, (!b) \u2260 b)) \u2227\n    (\u2200 (\u0393 : ScarGroup) (U\u2081 U\u2082 : Z2Torsor \u0393),\n      (\u2200 (m : BaerBitorsor U\u2081 U\u2082) b,\n        (baerToBitorsor (U\u2081 := U\u2081) (U\u2082 := U\u2082) (bitorsorToBaer m)).\u03c6 b = m.\u03c6 b) \u2227\n      (\u2200 k : Bool, bitorsorToBaer (U\u2081 := U\u2081) (U\u2082 := U\u2082) (baerToBitorsor k) = k) \u2227\n      (\u2200 g (m : BaerBitorsor U\u2081 U\u2082),\n        bitorsorToBaer (baerBitorsorAct g m) = (baerSum U\u2081 U\u2082).act g (bitorsorToBaer m)) \u2227\n      (\u2200 g k b, (baerBitorsorAct g (baerToBitorsor (U\u2081 := U\u2081) (U\u2082 := U\u2082) k)).\u03c6 b =\n        (baerToBitorsor (U\u2081 := U\u2081) (U\u2082 := U\u2082) ((baerSum U\u2081 U\u2082).act g k)).\u03c6 b)) \u2227\n    (\u2200 (\u0393 : ScarGroup) (U\u2081 U\u2082 U\u2083 : Z2Torsor \u0393),\n      Nonempty (Z2TorsorIso (baerSum U\u2081 U\u2082) (baerSum U\u2082 U\u2081)) \u2227\n      Nonempty (Z2TorsorIso (baerSum (baerSum U\u2081 U\u2082) U\u2083) (baerSum U\u2081 (baerSum U\u2082 U\u2083))) \u2227\n      Nonempty (Z2TorsorIso (baerSum (trivZ2Torsor \u0393) U\u2081) U\u2081) \u2227\n      Nonempty (Z2TorsorIso (baerSum U\u2081 (trivZ2Torsor \u0393)) U\u2081) \u2227\n      Nonempty (Z2TorsorIso (baerSum U\u2081 U\u2081) (trivZ2Torsor \u0393))) \u2227\n    ((\u2200 (\u0393 : ScarGroup) (U : Z2Torsor \u0393),\n      (\u2200 g b, (baerBitorsorAct g (baerBitorsorId U)).\u03c6 b = (baerBitorsorId U).\u03c6 b) \u2227\n      (\u2200 g, (baerSum U U).act g false = false) \u2227 HasZ2Fixed (baerSum U U)) \u2227\n     \u00ac HasZ2Fixed z2RegularTorsor \u2227 HasZ2Fixed (baerSum z2RegularTorsor z2RegularTorsor)) := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Choice-Free Universe-Polymorphic Quotient Baer Exponential Splitting (OC-3)",
+      "chapter": "ch05",
+      "section": "5.1",
+      "seq_order": 520,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+      "decl_names": [
+        "HomotopyCRM.Vol3.Deg2InvolType",
+        "HomotopyCRM.Vol3.Deg2Act",
+        "HomotopyCRM.Vol3.DiagInvStep",
+        "HomotopyCRM.Vol3.BaerQuot",
+        "HomotopyCRM.Vol3.TruncInhab",
+        "HomotopyCRM.Vol3.splitExp",
+        "HomotopyCRM.Vol3.unsplitExp",
+        "HomotopyCRM.Vol3.baerQuotAct",
+        "HomotopyCRM.Vol3.uliftBoolDeg2",
+        "HomotopyCRM.Vol3.boolDeg2",
+        "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+        "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+      ],
+      "actual_axioms": [
+        "Quot.sound"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+      ],
+      "spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
+      "body_hash": "fef14cc30c9c232a4c278a65376e3d01dfd5dd2ad44621d5f619ecc20d3b6ce9",
+      "grounding_hash": "d84421571840452c4782a74e65264955e87cf12218917632243af6147e68e017",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/thm_polymorphic_quotient_baer_exponential_splitting.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructive Amber (stratum Amber, Choice-free Quot.sound only, zero Classical.choice; Gate R2 witness polymorphic_baer_exp_splitting_inhabited): over arbitrary universe-polymorphic degree-2 involutive types (U_1 : Type u, tau_1) and (U_2 : Type v, tau_2) (Deg2InvolType: DecidableEq, invol, no_fix, two_cov) with a mere truncation inhabitant t_1 : TruncInhab U_1 = Quot (fun _ _ => True) (no chosen basepoint), defines the genuine quotient Baer sum BaerQuot tau_1 tau_2 = Quot (DiagInvStep tau_1 tau_2). Constructs explicit maps splitExp : (U_1 -> U_2) -> Sum U_2 (BaerQuot tau_1 tau_2) (via Quot.lift over t_1) and unsplitExp : Sum U_2 (BaerQuot tau_1 tau_2) -> (U_1 -> U_2), proves two-sided inverse equivalence and Gamma-equivariance under any Deg2Act pair, and instantiates the cross-universe (Type 1, Type 0) witness ULift.{1} Bool -> Bool.",
+      "lean_signature": "universe u v\n\n/-- Arbitrary degree-2 involutive type `(U, \u03c4)` with decidable equality and free `2`-sheet cover. -/\nstructure Deg2InvolType (U : Type u) (\u03c4 : U \u2192 U) : Type u where\n  decEq : DecidableEq U\n  invol : \u2200 x, \u03c4 (\u03c4 x) = x\n  no_fix : \u2200 x, \u03c4 x \u2260 x\n  two_cov : \u2200 x y, y = x \u2228 y = \u03c4 x\n\n/-- Commuting left `\u0393`-action on a degree-2 involutive type `(U, \u03c4)`. -/\nstructure Deg2Act (\u0393 : ScarGroup) {U : Type u} (\u03c4 : U \u2192 U) : Type u where\n  act : \u0393.G \u2192 U \u2192 U\n  act_one : \u2200 x, act \u0393.one x = x\n  act_mul : \u2200 g\u2081 g\u2082 x, act (\u0393.mul g\u2081 g\u2082) x = act g\u2081 (act g\u2082 x)\n  act_comm : \u2200 g x, act g (\u03c4 x) = \u03c4 (act g x)\n\n/-- Generating step of the diagonal involution quotient `(x, y) ~ (\u03c4\u2081 x, \u03c4\u2082 y)`. -/\ninductive DiagInvStep {U\u2081 : Type u} {U\u2082 : Type v}\n    (\u03c4\u2081 : U\u2081 \u2192 U\u2081) (\u03c4\u2082 : U\u2082 \u2192 U\u2082) : (U\u2081 \u00d7 U\u2082) \u2192 (U\u2081 \u00d7 U\u2082) \u2192 Prop where\n  | refl (p : U\u2081 \u00d7 U\u2082) : DiagInvStep \u03c4\u2081 \u03c4\u2082 p p\n  | flip (x : U\u2081) (y : U\u2082) : DiagInvStep \u03c4\u2081 \u03c4\u2082 (x, y) (\u03c4\u2081 x, \u03c4\u2082 y)\n\n/-- Genuine quotient Baer sum `(U\u2081 \u00d7 U\u2082) / \u0394_{\u03c4\u2081,\u03c4\u2082}` across arbitrary universes. -/\ndef BaerQuot {U\u2081 : Type u} {U\u2082 : Type v} (\u03c4\u2081 : U\u2081 \u2192 U\u2081) (\u03c4\u2082 : U\u2082 \u2192 U\u2082) : Type (max u v) :=\n  Quot (DiagInvStep \u03c4\u2081 \u03c4\u2082)\n\n/-- Constructive truncation inhabitant carrying no chosen basepoint. -/\ndef TruncInhab (U : Type u) : Type u := Quot (fun (_ _ : U) => True)\n\n/-- Choice-free splitting map `(U\u2081 \u2192 U\u2082) \u2192 U\u2082 \u2295 (U\u2081 \u229e U\u2082)` lifted across `t\u2081 : TruncInhab U\u2081`. -/\ndef splitExp {U\u2081 : Type u} {U\u2082 : Type v} {\u03c4\u2081 : U\u2081 \u2192 U\u2081} {\u03c4\u2082 : U\u2082 \u2192 U\u2082}\n    (D\u2081 : Deg2InvolType U\u2081 \u03c4\u2081) (D\u2082 : Deg2InvolType U\u2082 \u03c4\u2082)\n    (t\u2081 : TruncInhab U\u2081) (f : U\u2081 \u2192 U\u2082) : Sum U\u2082 (BaerQuot \u03c4\u2081 \u03c4\u2082) :=\n  Quot.lift\n    (fun x => match D\u2082.decEq (f (\u03c4\u2081 x)) (f x) with\n      | isTrue _ => Sum.inl (f x)\n      | isFalse _ => Sum.inr (Quot.mk (DiagInvStep \u03c4\u2081 \u03c4\u2082) (x, f x)))\n    (fun x\u2081 x\u2082 _ => by\n      cases D\u2081.two_cov x\u2081 x\u2082 with\n      | inl hx => rw [hx]\n      | inr hx =>\n        subst hx; dsimp only\n        have hI : f (\u03c4\u2081 (\u03c4\u2081 x\u2081)) = f x\u2081 := congrArg f (D\u2081.invol x\u2081)\n        cases D\u2082.decEq (f (\u03c4\u2081 x\u2081)) (f x\u2081) with\n        | isTrue heq =>\n          cases D\u2082.decEq (f (\u03c4\u2081 (\u03c4\u2081 x\u2081))) (f (\u03c4\u2081 x\u2081)) with\n          | isTrue _ => exact congrArg Sum.inl heq.symm\n          | isFalse hne => exact False.elim (hne (hI.trans heq.symm))\n        | isFalse hne =>\n          cases D\u2082.decEq (f (\u03c4\u2081 (\u03c4\u2081 x\u2081))) (f (\u03c4\u2081 x\u2081)) with\n          | isTrue heq => exact False.elim (hne (heq.symm.trans hI))\n          | isFalse _ =>\n            cases D\u2082.two_cov (f x\u2081) (f (\u03c4\u2081 x\u2081)) with\n            | inl heq => exact False.elim (hne heq)\n            | inr hf =>\n              dsimp only\n              exact congrArg Sum.inr (hf.symm \u25b8 Quot.sound (DiagInvStep.flip x\u2081 (f x\u2081))))\n    t\u2081\n\n/-- Inverse reconstruction map `U\u2082 \u2295 (U\u2081 \u229e U\u2082) \u2192 (U\u2081 \u2192 U\u2082)` descending from `BaerQuot`. -/\ndef unsplitExp {U\u2081 : Type u} {U\u2082 : Type v} {\u03c4\u2081 : U\u2081 \u2192 U\u2081} {\u03c4\u2082 : U\u2082 \u2192 U\u2082}\n    (D\u2081 : Deg2InvolType U\u2081 \u03c4\u2081) (D\u2082 : Deg2InvolType U\u2082 \u03c4\u2082) :\n    Sum U\u2082 (BaerQuot \u03c4\u2081 \u03c4\u2082) \u2192 (U\u2081 \u2192 U\u2082)\n  | Sum.inl y => fun _ => y\n  | Sum.inr q =>\n    Quot.lift\n      (fun p x => match D\u2081.decEq x p.1 with | isTrue _ => p.2 | isFalse _ => \u03c4\u2082 p.2)\n      (fun p\u2081 p\u2082 hstep => by\n        cases hstep with\n        | refl _ => rfl\n        | flip a b =>\n          funext x; dsimp only\n          cases D\u2081.two_cov a x with\n          | inl hx =>\n            rw [hx]\n            cases D\u2081.decEq a a with\n            | isFalse hne => exact False.elim (hne rfl)\n            | isTrue _ =>\n              cases D\u2081.decEq a (\u03c4\u2081 a) with\n              | isTrue heq => exact False.elim (D\u2081.no_fix a heq.symm)\n              | isFalse _ => exact (D\u2082.invol b).symm\n          | inr hx =>\n            rw [hx]\n            cases D\u2081.decEq (\u03c4\u2081 a) a with\n            | isTrue heq => exact False.elim (D\u2081.no_fix a heq)\n            | isFalse _ =>\n              cases D\u2081.decEq (\u03c4\u2081 a) (\u03c4\u2081 a) with\n              | isFalse hne => exact False.elim (hne rfl)\n              | isTrue _ => rfl)\n      q\n\n/-- Induced `\u0393`-action on the quotient Baer sum `BaerQuot \u03c4\u2081 \u03c4\u2082`. -/\ndef baerQuotAct {\u0393 : ScarGroup} {U\u2081 : Type u} {U\u2082 : Type v}\n    {\u03c4\u2081 : U\u2081 \u2192 U\u2081} {\u03c4\u2082 : U\u2082 \u2192 U\u2082} (A\u2081 : Deg2Act \u0393 \u03c4\u2081) (A\u2082 : Deg2Act \u0393 \u03c4\u2082)\n    (g : \u0393.G) : BaerQuot \u03c4\u2081 \u03c4\u2082 \u2192 BaerQuot \u03c4\u2081 \u03c4\u2082 :=\n  Quot.lift (fun p => Quot.mk (DiagInvStep \u03c4\u2081 \u03c4\u2082) (A\u2081.act g p.1, A\u2082.act g p.2))\n    (fun _ _ hstep => by\n      cases hstep with\n      | refl _ => rfl\n      | flip a b =>\n        dsimp only; rw [A\u2081.act_comm g a, A\u2082.act_comm g b]\n        exact Quot.sound (DiagInvStep.flip (A\u2081.act g a) (A\u2082.act g b)))\n\n/-- Cross-universe degree-2 involutive structure on `ULift.{1} Bool`. -/\ndef uliftBoolDeg2 : Deg2InvolType (ULift.{1} Bool) (fun x => ULift.up (!x.down)) where\n  decEq a b := match a, b with\n    | \u27e8false\u27e9, \u27e8false\u27e9 | \u27e8true\u27e9, \u27e8true\u27e9 => isTrue rfl\n    | \u27e8false\u27e9, \u27e8true\u27e9 | \u27e8true\u27e9, \u27e8false\u27e9 =>\n      isFalse (fun h => Bool.noConfusion (congrArg ULift.down h))\n  invol x := by cases x with | up b => cases b <;> rfl\n  no_fix x := by\n    cases x with\n    | up b => cases b <;> intro h <;> exact Bool.noConfusion (congrArg ULift.down h)\n  two_cov x y := by\n    cases x with | up a => cases y with | up b =>\n      cases a <;> cases b <;> first | exact Or.inl rfl | exact Or.inr rfl\n\n/-- Degree-2 involutive structure on `Bool` under `Bool.not`. -/\ndef boolDeg2 : Deg2InvolType Bool Bool.not where\n  decEq := inferInstance\n  invol b := by cases b <;> rfl\n  no_fix b := by cases b <;> intro h <;> exact Bool.noConfusion h\n  two_cov x y := by cases x <;> cases y <;> first | exact Or.inl rfl | exact Or.inr rfl\n\n/-- Choice-free (`Quot.sound` only) universe-polymorphic quotient Baer exponential splitting. -/\ntheorem polymorphic_quotient_baer_exponential_splitting :\n    (\u2200 {U\u2081 : Type u} {U\u2082 : Type v} {\u03c4\u2081 : U\u2081 \u2192 U\u2081} {\u03c4\u2082 : U\u2082 \u2192 U\u2082}\n      (D\u2081 : Deg2InvolType U\u2081 \u03c4\u2081) (D\u2082 : Deg2InvolType U\u2082 \u03c4\u2082) (t\u2081 : TruncInhab U\u2081),\n      (\u2200 f : U\u2081 \u2192 U\u2082, unsplitExp D\u2081 D\u2082 (splitExp D\u2081 D\u2082 t\u2081 f) = f) \u2227\n      (\u2200 s : Sum U\u2082 (BaerQuot \u03c4\u2081 \u03c4\u2082), splitExp D\u2081 D\u2082 t\u2081 (unsplitExp D\u2081 D\u2082 s) = s)) \u2227\n    (\u2200 (\u0393 : ScarGroup) {U\u2081 : Type u} {U\u2082 : Type v} {\u03c4\u2081 : U\u2081 \u2192 U\u2081} {\u03c4\u2082 : U\u2082 \u2192 U\u2082}\n      (D\u2081 : Deg2InvolType U\u2081 \u03c4\u2081) (D\u2082 : Deg2InvolType U\u2082 \u03c4\u2082)\n      (A\u2081 : Deg2Act \u0393 \u03c4\u2081) (A\u2082 : Deg2Act \u0393 \u03c4\u2082) (t\u2081 : TruncInhab U\u2081) (g : \u0393.G),\n      (\u2200 s, unsplitExp D\u2081 D\u2082 (Sum.map (A\u2082.act g) (baerQuotAct A\u2081 A\u2082 g) s) =\n        fun x => A\u2082.act g (unsplitExp D\u2081 D\u2082 s (A\u2081.act (\u0393.inv g) x))) \u2227\n      (\u2200 f, splitExp D\u2081 D\u2082 t\u2081 (fun x => A\u2082.act g (f (A\u2081.act (\u0393.inv g) x))) =\n        Sum.map (A\u2082.act g) (baerQuotAct A\u2081 A\u2082 g) (splitExp D\u2081 D\u2082 t\u2081 f))) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness on `ULift.{1} Bool \u2192 Bool` (`Type 1` \u00d7 `Type 0`). -/\ntheorem polymorphic_baer_exp_splitting_inhabited :\n    let t\u2081 : TruncInhab (ULift.{1} Bool) := Quot.mk _ (ULift.up false)\n    splitExp uliftBoolDeg2 boolDeg2 t\u2081 (fun _ => false) = Sum.inl false \u2227\n    splitExp uliftBoolDeg2 boolDeg2 t\u2081 ULift.down =\n      Sum.inr (Quot.mk (DiagInvStep (fun x => ULift.up (!x.down)) Bool.not)\n        (ULift.up false, false)) \u2227\n    unsplitExp uliftBoolDeg2 boolDeg2 (splitExp uliftBoolDeg2 boolDeg2 t\u2081 ULift.down) =\n      ULift.down \u2227\n    splitExp uliftBoolDeg2 boolDeg2 t\u2081 (unsplitExp uliftBoolDeg2 boolDeg2 (Sum.inl true)) =\n      Sum.inl true := by\n  have h := polymorphic_quotient_baer_exponential_splitting.{1, 0}.1\n    uliftBoolDeg2 boolDeg2 (Quot.mk _ (ULift.up false))\n  exact \u27e8rfl, rfl, h.1 ULift.down, h.2 (Sum.inl true)\u27e9\n"
+    },
+    {
+      "id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Borromean Klein-Four BV_4 Witness Synthesis vs. Odd 3-Copy and Rank-3 Controls",
+      "chapter": "ch05",
+      "section": "5.2",
+      "seq_order": 530,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.v4ScarGroup",
+        "HomotopyCRM.Vol3.torsorR",
+        "HomotopyCRM.Vol3.torsorB",
+        "HomotopyCRM.Vol3.torsorRB",
+        "HomotopyCRM.Vol3.z2CubeScarGroup",
+        "HomotopyCRM.Vol3.torsorE1",
+        "HomotopyCRM.Vol3.torsorE2",
+        "HomotopyCRM.Vol3.torsorE3",
+        "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+        "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+      ],
+      "spec_hash": "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84",
+      "body_hash": "9c8765c9762fe9e5fc6d974121984c522adeac1f64a43f993ed7b2fc87c036e1",
+      "grounding_hash": "8123aaf2c169db8077200892d61fd9c25ea73e0a3da2dded6ee6d4e78e5c64b3",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/thm_borromean_klein_four_witness_synthesis.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness borromean_klein_four_inhabited): defines the Klein four-group v4ScarGroup = (Z/2Z)^2 and the three degree-2 witness covers torsorR (a), torsorB (b), torsorRB (xor a b), plus the cube group z2CubeScarGroup = (Z/2Z)^3 and independent basis covers torsorE1, torsorE2, torsorE3. Proves (a) Individual & Pairwise Obstruction (W_+): none of torsorR, torsorB, torsorRB has a V_4-fixed point, all six off-diagonal Z2TorsorHom U_i U_j (i != j) are empty, and all three pairwise Baer sums remain unsplit; (b) Borromean Triple Cancellation vs. Controls (W_-): the triple Baer sum torsorR + torsorB + torsorRB splits constructively with two explicit global fixed witnesses (false and true) and is Z2TorsorIso to trivZ2Torsor v4ScarGroup, whereas the 3-copy odd sum torsorR + torsorR + torsorR (W_{-,1}) and the rank-3 independent triad torsorE1 + torsorE2 + torsorE3 (and its pairwise sums, W_{-,2}) have zero global fixed points.",
+      "lean_signature": "/-- Klein four-group `V_4 = (Z/2Z)^2` on `Bool \u00d7 Bool` under componentwise `xor`. -/\ndef v4ScarGroup : ScarGroup where\n  G := Bool \u00d7 Bool\n  mul p q := (Bool.xor p.1 q.1, Bool.xor p.2 q.2)\n  one := (false, false)\n  inv := id\n  mul_assoc a b c := by\n    cases a with\n    | mk a1 a2 =>\n      cases b with\n      | mk b1 b2 =>\n        cases c with\n        | mk c1 c2 =>\n          cases a1 <;> cases a2 <;> cases b1 <;> cases b2 <;> cases c1 <;> cases c2 <;> rfl\n  one_mul a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl\n  mul_one a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl\n  inv_mul a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl\n  mul_inv a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl\n\n/-- First Klein-four degree-2 character `\u03c7_R(a, b) = a`. -/\ndef torsorR : Z2Torsor v4ScarGroup where\n  cocycle :=\n    { c := fun g => g.1\n      map_one := rfl\n      map_mul := fun _ _ => rfl }\n\n/-- Second Klein-four degree-2 character `\u03c7_B(a, b) = b`. -/\ndef torsorB : Z2Torsor v4ScarGroup where\n  cocycle :=\n    { c := fun g => g.2\n      map_one := rfl\n      map_mul := fun _ _ => rfl }\n\n/-- Diagonal Klein-four degree-2 character `\u03c7_{RB}(a, b) = xor a b`. -/\ndef torsorRB : Z2Torsor v4ScarGroup where\n  cocycle :=\n    { c := fun g => Bool.xor g.1 g.2\n      map_one := rfl\n      map_mul := fun p q => by\n        cases p with\n        | mk p1 p2 =>\n          cases q with\n          | mk q1 q2 =>\n            cases p1 <;> cases p2 <;> cases q1 <;> cases q2 <;> rfl }\n\n/-- Elementary abelian rank-3 group `(Z/2Z)^3` on `Bool \u00d7 Bool \u00d7 Bool`. -/\ndef z2CubeScarGroup : ScarGroup where\n  G := Bool \u00d7 Bool \u00d7 Bool\n  mul p q := (Bool.xor p.1 q.1, Bool.xor p.2.1 q.2.1, Bool.xor p.2.2 q.2.2)\n  one := (false, false, false)\n  inv := id\n  mul_assoc a b c := by\n    rcases a with \u27e8a1, a2, a3\u27e9\n    rcases b with \u27e8b1, b2, b3\u27e9\n    rcases c with \u27e8c1, c2, c3\u27e9\n    cases a1 <;> cases b1 <;> cases c1 <;>\n      cases a2 <;> cases b2 <;> cases c2 <;>\n      cases a3 <;> cases b3 <;> cases c3 <;> rfl\n  one_mul a := by\n    rcases a with \u27e8a1, a2, a3\u27e9\n    cases a1 <;> cases a2 <;> cases a3 <;> rfl\n  mul_one a := by\n    rcases a with \u27e8a1, a2, a3\u27e9\n    cases a1 <;> cases a2 <;> cases a3 <;> rfl\n  inv_mul a := by\n    rcases a with \u27e8a1, a2, a3\u27e9\n    cases a1 <;> cases a2 <;> cases a3 <;> rfl\n  mul_inv a := by\n    rcases a with \u27e8a1, a2, a3\u27e9\n    cases a1 <;> cases a2 <;> cases a3 <;> rfl\n\n/-- First independent basis character `e\u2081(a, b, c) = a` over `(Z/2Z)^3`. -/\ndef torsorE1 : Z2Torsor z2CubeScarGroup where\n  cocycle :=\n    { c := fun g => g.1\n      map_one := rfl\n      map_mul := fun _ _ => rfl }\n\n/-- Second independent basis character `e\u2082(a, b, c) = b` over `(Z/2Z)^3`. -/\ndef torsorE2 : Z2Torsor z2CubeScarGroup where\n  cocycle :=\n    { c := fun g => g.2.1\n      map_one := rfl\n      map_mul := fun _ _ => rfl }\n\n/-- Third independent basis character `e\u2083(a, b, c) = c` over `(Z/2Z)^3`. -/\ndef torsorE3 : Z2Torsor z2CubeScarGroup where\n  cocycle :=\n    { c := fun g => g.2.2\n      map_one := rfl\n      map_mul := fun _ _ => rfl }\n\n/-- Borromean `BV_4` triple witness synthesis vs. odd 3-copy and rank-3 independent controls. -/\ntheorem borromean_klein_four_witness_synthesis :\n    ((\u00ac HasZ2Fixed torsorR \u2227 \u00ac HasZ2Fixed torsorB \u2227 \u00ac HasZ2Fixed torsorRB) \u2227\n     ((Z2TorsorHom torsorR torsorB \u2192 False) \u2227\n      (Z2TorsorHom torsorB torsorR \u2192 False) \u2227\n      (Z2TorsorHom torsorR torsorRB \u2192 False) \u2227\n      (Z2TorsorHom torsorRB torsorR \u2192 False) \u2227\n      (Z2TorsorHom torsorB torsorRB \u2192 False) \u2227\n      (Z2TorsorHom torsorRB torsorB \u2192 False)) \u2227\n     (\u00ac HasZ2Fixed (baerSum torsorR torsorB) \u2227\n      \u00ac HasZ2Fixed (baerSum torsorR torsorRB) \u2227\n      \u00ac HasZ2Fixed (baerSum torsorB torsorRB))) \u2227\n    (((\u2200 g, (baerSum (baerSum torsorR torsorB) torsorRB).act g false = false) \u2227\n      (\u2200 g, (baerSum (baerSum torsorR torsorB) torsorRB).act g true = true) \u2227\n      Nonempty (Z2TorsorIso (baerSum (baerSum torsorR torsorB) torsorRB)\n        (trivZ2Torsor v4ScarGroup))) \u2227\n     \u00ac HasZ2Fixed (baerSum (baerSum torsorR torsorR) torsorR) \u2227\n     (\u00ac HasZ2Fixed (baerSum torsorE1 torsorE2) \u2227\n      \u00ac HasZ2Fixed (baerSum torsorE1 torsorE3) \u2227\n      \u00ac HasZ2Fixed (baerSum torsorE2 torsorE3) \u2227\n      \u00ac HasZ2Fixed (baerSum (baerSum torsorE1 torsorE2) torsorE3))) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting Borromean `BV_4` synthesis and its non-Borromean controls. -/\ntheorem borromean_klein_four_inhabited :\n    (Z2TorsorHom torsorR torsorB \u2192 False) \u2227\n    \u00ac HasZ2Fixed (baerSum torsorR torsorB) \u2227\n    Nonempty (Z2TorsorIso (baerSum (baerSum torsorR torsorB) torsorRB)\n      (trivZ2Torsor v4ScarGroup)) \u2227\n    \u00ac HasZ2Fixed (baerSum (baerSum torsorR torsorR) torsorR) \u2227\n    \u00ac HasZ2Fixed (baerSum (baerSum torsorE1 torsorE2) torsorE3) := by\n  have h := borromean_klein_four_witness_synthesis\n  exact \u27e8h.1.2.1.1, h.1.2.2.1, h.2.1.2.2, h.2.2.1, h.2.2.2.2.2.2\u27e9\n"
+    },
+    {
+      "id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "proposition",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Atomic Simplicity of the 2-Sock Oracle on Degree-2 Scars vs. V_4 Stabilizer-Parity Obstruction",
+      "chapter": "ch05",
+      "section": "5.2",
+      "seq_order": 540,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.twoSocksAuxCover",
+        "HomotopyCRM.Vol3.twoSocksCocycle",
+        "HomotopyCRM.Vol3.coverR",
+        "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+        "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+      ],
+      "spec_hash": "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220",
+      "body_hash": "36ea6125e28b7f8000d9d894241354332ee6bce0f6b5946a5caf27712996d161",
+      "grounding_hash": "ce2d8987476c00f2faf5912274b2d767ddce5740d8f1cd1073a47e47def4d536",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/prop_russell_two_socks_atomic_simplicity_vs_index.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness russell_two_socks_simplicity_inhabited): importing UniversalComonadicKernel, defines twoSocksAuxCover (regular Bool swap cover over z2ScarGroup), twoSocksCocycle (identity cocycle), and coverR (quotient 2-element V_4-cover acting via first coordinate). Proves (a) Atomic Simplicity of T_{2-socks}: every GroupCocycle z2ScarGroup z2ScarGroup equals pointwise either oneCocycle or twoSocksCocycle (exact H^1 cardinality 2), both are TrivializedOnCover twoSocksAuxCover, and every unsplit Z2Torsor z2ScarGroup trivialized on twoSocksAuxCover is Z2TorsorIso to z2RegularTorsor so baerSum z2RegularTorsor W ~= trivZ2Torsor z2ScarGroup (zero intermediate degree-2 sub-scars); (b) Stabilizer-Parity Obstruction over V_4 (W_-): coverR trivializes precisely {1, torsorR.cocycle} and leaves both torsorB.cocycle and torsorRB.cocycle unsplit.",
+      "lean_signature": "/-- Regular 2-sock auxiliary cover `U_socks` over `z2ScarGroup`. -/\ndef twoSocksAuxCover : AuxCover z2ScarGroup where\n  U := Bool\n  u0 := false\n  act g b := Bool.xor g b\n  act_one b := by cases b <;> rfl\n  act_mul g\u2081 g\u2082 b := by cases g\u2081 <;> cases g\u2082 <;> cases b <;> rfl\n\n/-- Non-trivial swap `1`-cocycle `Z/2Z \u2192 Z/2Z`. -/\ndef twoSocksCocycle : GroupCocycle z2ScarGroup z2ScarGroup where\n  c := id\n  map_one := rfl\n  map_mul _ _ := rfl\n\n/-- Quotient 2-element `V_4`-cover acting through the first coordinate `(a, b) \u2022 x = xor a x`. -/\ndef coverR : AuxCover v4ScarGroup where\n  U := Bool\n  u0 := false\n  act g b := Bool.xor g.1 b\n  act_one b := by cases b <;> rfl\n  act_mul g\u2081 g\u2082 b := by\n    cases g\u2081 with\n    | mk a1 a2 =>\n      cases g\u2082 with\n      | mk b1 b2 =>\n        cases a1 <;> cases b1 <;> cases b <;> rfl\n\n/-- Atomic simplicity of `2`-sock choice on `Z/2Z` scars vs. `V_4` stabilizer obstruction. -/\ntheorem russell_two_socks_atomic_simplicity_vs_index :\n    ((\u2200 c : GroupCocycle z2ScarGroup z2ScarGroup,\n        (\u2200 g, c.c g = (oneCocycle z2ScarGroup z2ScarGroup).c g) \u2228\n        (\u2200 g, c.c g = twoSocksCocycle.c g)) \u2227\n     twoSocksCocycle.c true \u2260 (oneCocycle z2ScarGroup z2ScarGroup).c true \u2227\n     TrivializedOnCover twoSocksAuxCover (oneCocycle z2ScarGroup z2ScarGroup) \u2227\n     TrivializedOnCover twoSocksAuxCover twoSocksCocycle \u2227\n     (\u2200 W : Z2Torsor z2ScarGroup,\n        \u00ac HasZ2Fixed W \u2192\n        TrivializedOnCover twoSocksAuxCover W.cocycle \u2192\n        Nonempty (Z2TorsorIso W z2RegularTorsor) \u2227\n        Nonempty (Z2TorsorIso (baerSum z2RegularTorsor W) (trivZ2Torsor z2ScarGroup)))) \u2227\n    (TrivializedOnCover coverR (oneCocycle v4ScarGroup z2ScarGroup) \u2227\n     TrivializedOnCover coverR torsorR.cocycle \u2227\n     (\u2200 c : GroupCocycle v4ScarGroup z2ScarGroup,\n        TrivializedOnCover coverR c \u2192\n        (\u2200 g, c.c g = (oneCocycle v4ScarGroup z2ScarGroup).c g) \u2228\n        (\u2200 g, c.c g = torsorR.cocycle.c g)) \u2227\n     \u00ac TrivializedOnCover coverR torsorB.cocycle \u2227\n     \u00ac TrivializedOnCover coverR torsorRB.cocycle) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `2`-sock simplicity and `V_4` stabilizer obstruction. -/\ntheorem russell_two_socks_simplicity_inhabited :\n    TrivializedOnCover twoSocksAuxCover twoSocksCocycle \u2227\n    TrivializedOnCover coverR torsorR.cocycle \u2227\n    \u00ac TrivializedOnCover coverR torsorB.cocycle \u2227\n    \u00ac TrivializedOnCover coverR torsorRB.cocycle := by\n  have h := russell_two_socks_atomic_simplicity_vs_index\n  exact \u27e8h.1.2.2.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2\u27e9\n"
+    },
+    {
+      "id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Diagonal Involution Descent, Off-Diagonal Gap Repulsion, and Sigma^0_1-LEM Reversal of Max-Height Bounds",
+      "chapter": "ch05",
+      "section": "5.3",
+      "seq_order": 550,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.DiophantineInvolutionUnwinding",
+      "decl_names": [
+        "HomotopyCRM.Vol3.OffDiagInv",
+        "HomotopyCRM.Vol3.GapRepel",
+        "HomotopyCRM.Vol3.gap_repel_card_bound",
+        "HomotopyCRM.Vol3.natDist",
+        "HomotopyCRM.Vol3.twinFlip",
+        "HomotopyCRM.Vol3.twinGapMetric",
+        "HomotopyCRM.Vol3.FirstHitTwin",
+        "HomotopyCRM.Vol3.bucket2",
+        "HomotopyCRM.Vol3.firstHitGapRepel",
+        "HomotopyCRM.Vol3.escapeStream",
+        "HomotopyCRM.Vol3.hasHitBelow",
+        "HomotopyCRM.Vol3.decideSigma01",
+        "HomotopyCRM.Vol3.diagonal_involution_descent_and_diophantine_gap",
+        "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited"
+      ],
+      "spec_hash": "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15",
+      "body_hash": "1d6ab7c16c9ad0c0b7f67a146e79505819d1840376a27d711fe0bb028f81117b",
+      "grounding_hash": "e9e128eaecf821276f954f9b919e72e71746acb6ed312fa3b873cfb52a3b65db",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/thm_diagonal_involution_descent_and_diophantine_gap.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively (Emerald, 0 axioms, AST Gate R2 witness diophantine_involution_unwinding_inhabited, importing EmeraldInt): (i) Off-Diagonal Involution-Invariant Gap Repulsion -> Cardinality Bound (W_+): defines OffDiagInv (involution-invariant off-diagonal observable mu (tau x_1) (tau x_2) = mu x_1 x_2) and K-bucket GapRepel, proving via EmeraldInt.fin_pigeonhole_subset that any N > K solutions contain a duplicate pts i = pts j (cardinality <= K independent of height or emptiness). (ii) Unbounded First-Hit Twin Family (OC-5) & Reversal to Sigma^0_1-LEM (W_-): for every stream alpha : Nat -> Bool, defines FirstHitTwin alpha x := alpha (x / 2) = true /\\ forall m < x / 2, alpha m = false; proves uniform oracle-free <= 2 cardinality bound via bucket2 parity repulsion, height-independent off-diagonal gap natDist x_1 x_2 = 1 and twinGapMetric.mu x_1 x_2 = 1, horizon escape via escapeStream B at 2 * (B + 1) > B, and exact constructive reversal converting any height-bounding functional H_max into a total Boolean decision procedure decideSigma01 H_max deciding Sigma^0_1-LEM.",
+      "lean_signature": "open EmeraldInt\n\nprivate theorem dite_true_ez {P : Prop} [d : Decidable P] {\u03b1 : Type} {t : P \u2192 \u03b1} {e : \u00acP \u2192 \u03b1}\n    (hp : P) : dite P t e = t hp := by\n  cases d with | isTrue _ => rfl | isFalse hn => exact False.elim (hn hp)\n\nprivate theorem ite_true_ez {P : Prop} [d : Decidable P] {\u03b1 : Type} {a b : \u03b1} (hp : P) :\n    ite P a b = a := by\n  cases d with | isTrue _ => rfl | isFalse hn => exact False.elim (hn hp)\n\nprivate theorem ite_false_ez {P : Prop} [d : Decidable P] {\u03b1 : Type} {a b : \u03b1} (hn : \u00acP) :\n    ite P a b = b := by\n  cases d with | isTrue hp => exact False.elim (hn hp) | isFalse _ => rfl\n\nprivate theorem div_go_fuel : \u2200 (y : Nat) (hy : 0 < y) (f\u2081 f\u2082 x : Nat) (h\u2081 : x < f\u2081) (h\u2082 : x < f\u2082),\n    Nat.div.go y hy f\u2081 x h\u2081 = Nat.div.go y hy f\u2082 x h\u2082\n  | _, _, 0, _, _, h\u2081, _ => False.elim (Nat.not_lt_zero _ h\u2081)\n  | _, _, _, 0, _, _, h\u2082 => False.elim (Nat.not_lt_zero _ h\u2082)\n  | y, hy, f\u2081 + 1, f\u2082 + 1, x, h\u2081, h\u2082 => by\n    change (dite (y \u2264 x) (fun _ => Nat.div.go y hy f\u2081 (x - y) _ + 1) (fun _ => 0)) =\n           (dite (y \u2264 x) (fun _ => Nat.div.go y hy f\u2082 (x - y) _ + 1) (fun _ => 0))\n    cases Nat.decLe y x with\n    | isFalse _ => rfl\n    | isTrue _ => exact congrArg Nat.succ (div_go_fuel y hy f\u2081 f\u2082 (x - y) _ _)\n\nprivate theorem div_go_eq {y : Nat} {hy : 0 < y} {f\u2081 f\u2082 x\u2081 x\u2082 : Nat}\n    (hx : x\u2081 = x\u2082) (h\u2081 : x\u2081 < f\u2081) (h\u2082 : x\u2082 < f\u2082) :\n    Nat.div.go y hy f\u2081 x\u2081 h\u2081 = Nat.div.go y hy f\u2082 x\u2082 h\u2082 := by\n  subst hx; exact div_go_fuel y hy f\u2081 f\u2082 x\u2081 h\u2081 h\u2082\n\nprivate theorem div2_add2 (x : Nat) : (x + 2) / 2 = x / 2 + 1 := by\n  change Nat.div (x + 2) 2 = Nat.div x 2 + 1; unfold Nat.div\n  change dite (2 \u2264 x + 2)\n    (fun _ => Nat.div.go 2 (Nat.zero_lt_succ 1) (x + 2) ((x + 2) - 2) _ + 1) (fun _ => 0) = _\n  rw [dite_true_ez (Nat.le_add_left 2 x)]\n  exact congrArg Nat.succ\n    (div_go_eq (by rw [Nat.succ_sub_succ, Nat.succ_sub_succ, Nat.sub_zero]) _ _)\n\nprivate theorem mod_go_fuel : \u2200 (y : Nat) (hy : 0 < y) (f\u2081 f\u2082 x : Nat) (h\u2081 : x < f\u2081) (h\u2082 : x < f\u2082),\n    Nat.modCore.go y hy f\u2081 x h\u2081 = Nat.modCore.go y hy f\u2082 x h\u2082\n  | _, _, 0, _, _, h\u2081, _ => False.elim (Nat.not_lt_zero _ h\u2081)\n  | _, _, _, 0, _, _, h\u2082 => False.elim (Nat.not_lt_zero _ h\u2082)\n  | y, hy, f\u2081 + 1, f\u2082 + 1, x, h\u2081, h\u2082 => by\n    change (dite (y \u2264 x) (fun _ => Nat.modCore.go y hy f\u2081 (x - y) _) (fun _ => x)) =\n           (dite (y \u2264 x) (fun _ => Nat.modCore.go y hy f\u2082 (x - y) _) (fun _ => x))\n    cases Nat.decLe y x with\n    | isFalse _ => rfl\n    | isTrue _ => exact mod_go_fuel y hy f\u2081 f\u2082 (x - y) _ _\n\nprivate theorem mod_go_eq {y : Nat} {hy : 0 < y} {f\u2081 f\u2082 x\u2081 x\u2082 : Nat}\n    (hx : x\u2081 = x\u2082) (h\u2081 : x\u2081 < f\u2081) (h\u2082 : x\u2082 < f\u2082) :\n    Nat.modCore.go y hy f\u2081 x\u2081 h\u2081 = Nat.modCore.go y hy f\u2082 x\u2082 h\u2082 := by\n  subst hx; exact mod_go_fuel y hy f\u2081 f\u2082 x\u2081 h\u2081 h\u2082\n\nprivate theorem mod2_add2 (x : Nat) : (x + 2) % 2 = x % 2 := by\n  have hCore : \u2200 n : Nat, Nat.modCore (n + 2) 2 = Nat.modCore n 2 := fun n => by\n    unfold Nat.modCore\n    change dite (2 \u2264 n + 2)\n      (fun _ => Nat.modCore.go 2 (Nat.zero_lt_succ 1) (n + 2) ((n + 2) - 2)\n        (Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) (Nat.le_add_left 2 n))\n          (Nat.zero_lt_succ 1)))\n      (fun _ => n + 2) = _\n    rw [dite_true_ez (Nat.le_add_left 2 n)]\n    exact mod_go_eq (by rw [Nat.succ_sub_succ, Nat.succ_sub_succ, Nat.sub_zero]) _ _\n  cases x with\n  | zero => rfl\n  | succ k =>\n    cases k with\n    | zero => rfl\n    | succ m =>\n      change (if 2 \u2264 m + 4 then Nat.modCore (m + 4) 2 else m + 4) =\n             (if 2 \u2264 m + 2 then Nat.modCore (m + 2) 2 else m + 2)\n      rw [ite_true_ez (Nat.le_add_left 2 (m + 2)), ite_true_ez (Nat.le_add_left 2 m)]\n      exact hCore (m + 2)\n\nprivate theorem div2_two_mul : \u2200 k : Nat, (2 * k) / 2 = k\n  | 0 => rfl | k + 1 => (div2_add2 (2 * k)).trans (congrArg Nat.succ (div2_two_mul k))\n\nprivate theorem div2_two_mul_succ : \u2200 k : Nat, (2 * k + 1) / 2 = k\n  | 0 => rfl | k + 1 => (div2_add2 (2 * k + 1)).trans (congrArg Nat.succ (div2_two_mul_succ k))\n\nprivate theorem mod2_two_mul : \u2200 k : Nat, (2 * k) % 2 = 0\n  | 0 => rfl | k + 1 => (mod2_add2 (2 * k)).trans (mod2_two_mul k)\n\nprivate theorem mod2_two_mul_succ : \u2200 k : Nat, (2 * k + 1) % 2 = 1\n  | 0 => rfl | k + 1 => (mod2_add2 (2 * k + 1)).trans (mod2_two_mul_succ k)\n\nprivate theorem div2_add_mod2 : \u2200 x : Nat, 2 * (x / 2) + x % 2 = x\n  | 0 => rfl | 1 => rfl\n  | x + 2 => by\n    rw [div2_add2 x, mod2_add2 x]\n    change 2 * (x / 2) + 2 + x % 2 = x + 2\n    rw [Nat.add_assoc, Nat.add_comm 2 (x % 2), \u2190 Nat.add_assoc, div2_add_mod2 x]\n\nprivate theorem succ_sub_self_one : \u2200 k : Nat, (k + 1) - k = 1\n  | 0 => rfl | k + 1 => by rw [Nat.succ_sub_succ]; exact succ_sub_self_one k\n\nprivate theorem nat_even_or_odd (x : Nat) : x = 2 * (x / 2) \u2228 x = 2 * (x / 2) + 1 := by\n  have hModLt : x % 2 < 2 := Nat.mod_lt x (Nat.zero_lt_succ 1)\n  have hEq := div2_add_mod2 x\n  cases hm : x % 2 with\n  | zero => left; rw [hm, Nat.add_zero] at hEq; exact hEq.symm\n  | succ r =>\n    cases r with\n    | zero => right; rw [hm] at hEq; exact hEq.symm\n    | succ s =>\n      rw [hm] at hModLt\n      exact False.elim (Nat.not_lt_zero s (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hModLt)))\n\n/-- Off-diagonal observable invariant under simultaneous involution `(x\u2081, x\u2082) \u21a6 (\u03c4 x\u2081, \u03c4 x\u2082)`. -/\nstructure OffDiagInv (U : Type) (\u03c4 : U \u2192 U) : Type where\n  \u03bc : U \u2192 U \u2192 Nat\n  diag_inv : \u2200 x\u2081 x\u2082, x\u2081 \u2260 x\u2082 \u2192 \u03bc (\u03c4 x\u2081) (\u03c4 x\u2082) = \u03bc x\u2081 x\u2082\n\n/-- `K`-bucket gap-repulsion classifier forcing uniqueness within each bucket on `Sol`. -/\nstructure GapRepel (X : Type) (Sol : X \u2192 Prop) (K : Nat) : Type where\n  bucket : X \u2192 Fin K\n  repel : \u2200 x\u2081 x\u2082, Sol x\u2081 \u2192 Sol x\u2082 \u2192 bucket x\u2081 = bucket x\u2082 \u2192 x\u2081 = x\u2082\n\n/-- Constructive cardinality bound `|Sol| \u2264 K` from `K`-bucket gap repulsion via pigeonhole. -/\ntheorem gap_repel_card_bound {X : Type} {Sol : X \u2192 Prop} {K N : Nat}\n    (G : GapRepel X Sol K) (hKN : K < N) (pts : Fin N \u2192 X) (hSol : \u2200 i, Sol (pts i)) :\n    \u2203 i j : Fin N, i.val < j.val \u2227 pts i = pts j := by\n  have hCount : \u2200 n : Nat, countTrue (fun _ : Fin n => true) = n := fun n => by\n    induction n with\n    | zero => rfl\n    | succ n ih => dsimp only [countTrue]; rw [Nat.add_comm 1, ih]\n  have hGt : K < countTrue (fun _ : Fin N => true) := by rw [hCount N]; exact hKN\n  rcases fin_pigeonhole_subset (fun _ : Fin N => true) (fun i => G.bucket (pts i)) hGt with\n    \u27e8i, j, hij, _, _, hbeq\u27e9\n  exact \u27e8i, j, hij, G.repel (pts i) (pts j) (hSol i) (hSol j) hbeq\u27e9\n\n/-- Symmetric absolute distance on `Nat`. -/\ndef natDist (x y : Nat) : Nat := (x - y) + (y - x)\n\n/-- Fixed-point-free parity swap involution on `Nat`: `2n \u2194 2n + 1`. -/\ndef twinFlip (x : Nat) : Nat :=\n  if x % 2 = 0 then x + 1 else x - 1\n\nprivate theorem twinFlip_even (k : Nat) : twinFlip (2 * k) = 2 * k + 1 := by\n  dsimp only [twinFlip]; exact ite_true_ez (mod2_two_mul k)\n\nprivate theorem twinFlip_odd (k : Nat) : twinFlip (2 * k + 1) = 2 * k := by\n  dsimp only [twinFlip]\n  exact ite_false_ez (by rw [mod2_two_mul_succ]; exact fun h => Nat.noConfusion h)\n\nprivate theorem natDist_pair (k : Nat) :\n    natDist (2 * k) (2 * k + 1) = 1 \u2227 natDist (2 * k + 1) (2 * k) = 1 :=\n  \u27e8by dsimp only [natDist]; rw [n_sub_zero_of_le (Nat.le_succ _), succ_sub_self_one],\n   by dsimp only [natDist]; rw [n_sub_zero_of_le (Nat.le_succ _), succ_sub_self_one]\u27e9\n\n/-- Off-diagonal gap metric invariant under `twinFlip`. -/\ndef twinGapMetric : OffDiagInv Nat twinFlip where\n  \u03bc x\u2081 x\u2082 :=\n    if x\u2081 / 2 = x\u2082 / 2 then natDist x\u2081 x\u2082 else 2 * natDist (x\u2081 / 2) (x\u2082 / 2)\n  diag_inv x\u2081 x\u2082 _ := by\n    have hDivFlip : \u2200 x : Nat, twinFlip x / 2 = x / 2 := fun x => by\n      cases nat_even_or_odd x with\n      | inl he => rw [he, twinFlip_even, div2_two_mul_succ, div2_two_mul]\n      | inr ho => rw [ho, twinFlip_odd, div2_two_mul, div2_two_mul_succ]\n    have hDist0 : \u2200 k : Nat, natDist k k = 0 := fun k => by dsimp only [natDist]; rw [Nat.sub_self]\n    rw [hDivFlip x\u2081, hDivFlip x\u2082]\n    cases Nat.decEq (x\u2081 / 2) (x\u2082 / 2) with\n    | isFalse hne => rw [ite_false_ez hne, ite_false_ez hne]\n    | isTrue he =>\n      rw [ite_true_ez he, ite_true_ez he]\n      cases nat_even_or_odd x\u2081 with\n      | inl h1 =>\n        cases nat_even_or_odd x\u2082 with\n        | inl h2 => rw [h1, h2, he, twinFlip_even, hDist0, hDist0]\n        | inr h2 =>\n          rw [h1, h2, he, twinFlip_even, twinFlip_odd,\n              (natDist_pair (x\u2082 / 2)).2, (natDist_pair (x\u2082 / 2)).1]\n      | inr h1 =>\n        cases nat_even_or_odd x\u2082 with\n        | inl h2 =>\n          rw [h1, h2, he, twinFlip_odd, twinFlip_even,\n              (natDist_pair (x\u2082 / 2)).1, (natDist_pair (x\u2082 / 2)).2]\n        | inr h2 => rw [h1, h2, he, twinFlip_odd, hDist0, hDist0]\n\n/-- `\u03a3\u2070\u2081`-triggered twin solution locus `{2 n\u2080, 2 n\u2080 + 1}` at the first hit `n\u2080` of `\u03b1`. -/\ndef FirstHitTwin (\u03b1 : Nat \u2192 Bool) (x : Nat) : Prop :=\n  \u03b1 (x / 2) = true \u2227 \u2200 m : Nat, m < x / 2 \u2192 \u03b1 m = false\n\n/-- Two-bucket parity classifier `x \u21a6 x % 2 : Fin 2`. -/\ndef bucket2 (x : Nat) : Fin 2 := \u27e8x % 2, Nat.mod_lt x (Nat.zero_lt_succ 1)\u27e9\n\n/-- Parity gap-repulsion structure witnessing `|FirstHitTwin \u03b1| \u2264 2` for every stream `\u03b1`. -/\ndef firstHitGapRepel (\u03b1 : Nat \u2192 Bool) : GapRepel Nat (FirstHitTwin \u03b1) 2 where\n  bucket := bucket2\n  repel x\u2081 x\u2082 h1 h2 hb := by\n    have hDiv : x\u2081 / 2 = x\u2082 / 2 := by\n      cases n_lt_or_eq_or_gt (x\u2081 / 2) (x\u2082 / 2) with\n      | inl hlt =>\n        have hf := h2.2 (x\u2081 / 2) hlt; rw [h1.1] at hf; exact False.elim (Bool.noConfusion hf)\n      | inr hrest =>\n        cases hrest with\n        | inl heq => exact heq\n        | inr hgt =>\n          have hf := h1.2 (x\u2082 / 2) hgt; rw [h2.1] at hf; exact False.elim (Bool.noConfusion hf)\n    have hMod : x\u2081 % 2 = x\u2082 % 2 := congrArg Fin.val hb\n    rw [\u2190 div2_add_mod2 x\u2081, \u2190 div2_add_mod2 x\u2082, hDiv, hMod]\n\n/-- Search stream whose first hit occurs strictly beyond horizon `B` (at `n\u2080 = B + 1`). -/\ndef escapeStream (B : Nat) : Nat \u2192 Bool := fun n => Nat.beq n (B + 1)\n\n/-- Bounded Boolean prefix search checking whether `\u03b1` hits strictly below `k`. -/\ndef hasHitBelow (\u03b1 : Nat \u2192 Bool) : Nat \u2192 Bool\n  | 0 => false | k + 1 => hasHitBelow \u03b1 k || \u03b1 k\n\n/-- Total Boolean decision procedure reversing any height bound `H_max` into `\u03a3\u2070\u2081-LEM`. -/\ndef decideSigma01 (H_max : (Nat \u2192 Bool) \u2192 Nat) (\u03b1 : Nat \u2192 Bool) : Bool :=\n  hasHitBelow \u03b1 (H_max \u03b1 / 2 + 1)\n\n/-- Off-diagonal `Conf_2` cardinality bounds vs. unbounded `\u0394_U` `\u03a3\u2070\u2081-LEM` height reversal. -/\ntheorem diagonal_involution_descent_and_diophantine_gap :\n    ((\u2200 {X : Type} {Sol : X \u2192 Prop} {K N : Nat} (G : GapRepel X Sol K), K < N \u2192\n        \u2200 pts : Fin N \u2192 X, (\u2200 i, Sol (pts i)) \u2192\n        \u2203 i j : Fin N, i.val < j.val \u2227 pts i = pts j) \u2227\n     (\u2200 x : Nat, twinFlip (twinFlip x) = x \u2227 twinFlip x \u2260 x) \u2227\n     (\u2200 x\u2081 x\u2082 : Nat, x\u2081 \u2260 x\u2082 \u2192\n        twinGapMetric.\u03bc (twinFlip x\u2081) (twinFlip x\u2082) = twinGapMetric.\u03bc x\u2081 x\u2082)) \u2227\n    ((\u2200 (\u03b1 : Nat \u2192 Bool) (pts : Fin 3 \u2192 Nat), (\u2200 i, FirstHitTwin \u03b1 (pts i)) \u2192\n        \u2203 i j : Fin 3, i.val < j.val \u2227 pts i = pts j) \u2227\n     (\u2200 (\u03b1 : Nat \u2192 Bool) (x\u2081 x\u2082 : Nat),\n        FirstHitTwin \u03b1 x\u2081 \u2192 FirstHitTwin \u03b1 x\u2082 \u2192 x\u2081 \u2260 x\u2082 \u2192\n        natDist x\u2081 x\u2082 = 1 \u2227 twinFlip x\u2081 = x\u2082 \u2227 twinGapMetric.\u03bc x\u2081 x\u2082 = 1)) \u2227\n    (\u2200 B : Nat, FirstHitTwin (escapeStream B) (2 * (B + 1)) \u2227 B < 2 * (B + 1)) \u2227\n    (\u2200 H_max : (Nat \u2192 Bool) \u2192 Nat, (\u2200 \u03b1 x, FirstHitTwin \u03b1 x \u2192 x \u2264 H_max \u03b1) \u2192\n      \u2200 \u03b1 : Nat \u2192 Bool,\n        (decideSigma01 H_max \u03b1 = true \u2227 \u2203 n, \u03b1 n = true) \u2228\n        (decideSigma01 H_max \u03b1 = false \u2227 \u2200 n, \u03b1 n = false)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting uniform `\u2264 2` bound, horizon escape, and `\u03a3\u2070\u2081-LEM` reversal. -/\ntheorem diophantine_involution_unwinding_inhabited :\n    FirstHitTwin (escapeStream 0) 2 \u2227 twinGapMetric.\u03bc 2 3 = 1 \u2227\n    (\u2200 pts : Fin 3 \u2192 Nat, (\u2200 i, FirstHitTwin (escapeStream 0) (pts i)) \u2192\n      \u2203 i j : Fin 3, i.val < j.val \u2227 pts i = pts j) \u2227\n    (\u2200 H_max : (Nat \u2192 Bool) \u2192 Nat, (\u2200 \u03b1 x, FirstHitTwin \u03b1 x \u2192 x \u2264 H_max \u03b1) \u2192\n      decideSigma01 H_max (escapeStream 0) = true) := by\n  have h := diagonal_involution_descent_and_diophantine_gap\n  refine \u27e8(h.2.2.1 0).1, rfl, h.2.1.1 (escapeStream 0), fun H_max hH => ?_\u27e9\n  cases h.2.2.2 H_max hH (escapeStream 0) with\n  | inl ht => exact ht.1\n  | inr hf => exact False.elim (Bool.noConfusion (hf.2 1))\n"
+    },
+    {
+      "id": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Baer, Giraud, Mumford, Bombieri-Vaaler, Luckhardt, and Kohlenbach",
+      "chapter": "ch05",
+      "section": "5.3",
+      "seq_order": 560,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "b6bf6b3b88a88fb545614b1a57ecf8be0f3309b55ee79b8098596266cc94d8ce",
+      "body_hash": "ac297db1d06e01df7109247b3ffddbb9fa9f4dc24ac5011dbe5d3c87f76006a2",
+      "grounding_hash": "3cf6397f9270fa4e728eab368431a50d323704de65f06cc1aea0a876547d65e5",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/claim_baer_luckhardt_mumford_kohlenbach_synthesis.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a75.1-5.3 across six foundational references: Baer (1934, abelian extension sums motivating degree-2 Baer cancellation), Giraud (1971, non-abelian cohomology, bitorsors, and torsor contraction), Mumford (1965, off-diagonal gap principle for rational points on curves), Bombieri-Vaaler (1983, Siegel's lemma and quantitative height/cardinality estimates), Luckhardt (1989, Herbrand analyses of Roth's theorem yielding polynomial cardinality bounds without effective height bounds), and Kohlenbach (2008, applied proof theory and functional proof mining).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 5.1: Higher Configuration-Space Conf_k(U) Unwinding and Borromean (Z/2Z)^r Height Thresholds",
+      "chapter": "ch05",
+      "section": "5.4",
+      "seq_order": 570,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "581e7c0a90800ed0aec54fbba61ebe5f712a9b27b97d6bd890a248a09c60839b",
+      "body_hash": "2d995f650f0a364f1970198b88cf5c245b21ca92ae009ba0ae430cf16b7b847b",
+      "grounding_hash": "8aa6f2a962c03655d7b8ea06b0766ae37314fb3218d554345909f4ef7c51709a",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/prob_higher_configuration_confk_unwinding_and_borromean_heights.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 5.1: Extending Chapter 5's degree-2 off-diagonal Conf_2(U) gap-repulsion count bounds and diagonal Delta_U Sigma^0_1-LEM height reversals (and Borromean BV_4 triple cancellation), calibrate the constructive cardinality-vs.-height unwinding thresholds on k-point configuration spaces Conf_k(U) (k >= 3) carrying elementary abelian (Z/2Z)^r Borromean scars in Vojta and Subspace-Theorem proof mining: (1) characterize which k-ary symmetric observables descend across unknown (Z/2Z)^r twists to yield oracle-free solution-count bounds; (2) identify the exact arithmetic excluded-middle or LPO/LLPO principles equivalent to effective max-height bounds at rank r >= 2; and (3) separate Borromean triple-cancellation regimes from linearly independent (Z/2Z)^r witness loci.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 5.1: Chapter 5 Summary Ledger \u2014 Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV_4, & Diophantine Unwinding",
+      "chapter": "ch05",
+      "section": "5.4",
+      "seq_order": 580,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "6a83b2966a8518da75cabd3427d7a18f09836f13fc17bb75365c37968db7a485",
+      "body_hash": "3d78f882243d7d29f2f27487291e59d715691a0ba1a30041cd3ad33d30b8767e",
+      "grounding_hash": "623f07ce7c3a6f7aa54f6fc197ae19f2d317a6331d49d888d28c51bf9b7b0112",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch05/tab_ch05_degree2_baer_borromean_unwinding_ledger.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -2311,8 +2702,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2340,8 +2731,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2398,8 +2789,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2412,7 +2803,7 @@
       "kind": "pub_target",
       "is_core": false,
       "cohort": "Publication Sink",
-      "title": "Publication Sink: Standalone Chapter 1-4 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-5 Course Pack PDFs",
       "chapter": "ch00",
       "section": "PUB.5",
       "seq_order": 905,
@@ -2424,7 +2815,7 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "b9c4c6b62123486222cd145ade134fe8bf7f62d55e9f66f7d1a5f9c0c475ebc4",
+      "spec_hash": "a65fa5842f0d2e735f274d59379844c072c3d53fde6ff3e71c3ab4211ecf5f43",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "taint_status": "CLEAN",
@@ -3241,6 +3632,144 @@
       "metadata": {}
     },
     {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "dst": "pub:pdf:course-packs",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "sym:witness-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -3261,6 +3790,18 @@
     {
       "src": "vol1:def:residuum",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -3626,6 +4167,30 @@
     },
     {
       "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -3668,6 +4233,60 @@
     },
     {
       "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -4273,6 +4892,12 @@
       "metadata": {}
     },
     {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
       "dst": "ch04:claim:joyal-tierney-moerdijk-giraud-lax-descent",
       "fiber": "logical_dep",
@@ -4365,6 +4990,150 @@
     {
       "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
       "dst": "ch04:prob:profinite-lax-comma-lim1-and-2gerbe-codescent",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "pub:gh:issues-board",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -4483,6 +5252,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch05-degree2-baer-borromean",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch06-higher-bitorsors-discriminants",
       "dst": "plan:ch07-atg-spectral-wire-scotoma",
       "fiber": "logical_dep",
@@ -4491,6 +5266,12 @@
     {
       "src": "plan:ch06-higher-bitorsors-discriminants",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch06-higher-bitorsors-discriminants",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -4581,6 +5362,24 @@
     {
       "src": "vol1:def:residuum",
       "dst": "ch01:prose:vol3-2crm-overture-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -4677,6 +5476,12 @@
     {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch04:def:poset-circle-sheaves-and-stalk-surjection",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -5241,6 +6046,214 @@
       }
     },
     {
+      "src": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+      }
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+      }
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+      }
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+      }
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+      }
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights"
+      }
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights"
+      }
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index"
+      }
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:borromean-klein-four-witness-synthesis"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:borromean-klein-four-witness-synthesis"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:borromean-klein-four-witness-synthesis"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+      }
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+      }
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "baer-sum"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "baer-sum"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "conf2"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "baer-sum"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "isom-bitorsor"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "bv4"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "bv4"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "sigma01-lem"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "baer-sum"
+      }
+    },
+    {
       "src": "sym:cocycle-dialectica",
       "dst": "ch02:claim:shulman-kohlenbach-higuchi-pauly-dialectica-weihrauch",
       "fiber": "notation",
@@ -5561,6 +6574,22 @@
       }
     },
     {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol1:thm:boffa-twin-torsor"
+      }
+    },
+    {
+      "src": "vol1:thm:boffa-twin-torsor",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol1:thm:boffa-twin-torsor"
+      }
+    },
+    {
       "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
       "dst": "ch02:prose:part1-ch02-cocycle-dialectica-roadmap",
       "fiber": "notation",
@@ -5611,6 +6640,14 @@
     {
       "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
       "dst": "ch01:prose:vol3-2crm-overture-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+      }
+    },
+    {
+      "src": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
       "fiber": "notation",
       "metadata": {
         "ref_id": "vol2:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
@@ -6524,6 +7561,177 @@
         "locked_spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
         "scope_note": "Front-door summary of universal comonadic kernel bijection and OC-4 bridge"
       }
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b6bf6b3b88a88fb545614b1a57ecf8be0f3309b55ee79b8098596266cc94d8ce",
+        "scope_note": "Roadmap summary of Chapter 5 literature synthesis"
+      }
+    },
+    {
+      "src": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "b6bf6b3b88a88fb545614b1a57ecf8be0f3309b55ee79b8098596266cc94d8ce",
+        "scope_note": "Table 5.1 row for Chapter 5 literature synthesis"
+      }
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b",
+        "scope_note": "Roadmap summary of degree-2 Z/2Z torsors, BaerBitorsor, and self-cancellation"
+      }
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b",
+        "scope_note": "Table 5.1 row for degree-2 Z/2Z torsors, BaerBitorsor, and self-cancellation"
+      }
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b",
+        "scope_note": "Front-door summary of degree-2 Z/2Z torsors, BaerBitorsor, and self-cancellation"
+      }
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "581e7c0a90800ed0aec54fbba61ebe5f712a9b27b97d6bd890a248a09c60839b",
+        "scope_note": "Roadmap summary of Open Problem 5.1"
+      }
+    },
+    {
+      "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "581e7c0a90800ed0aec54fbba61ebe5f712a9b27b97d6bd890a248a09c60839b",
+        "scope_note": "Table 5.1 row for Open Problem 5.1"
+      }
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220",
+        "scope_note": "Roadmap summary of Russell 2-sock atomic simplicity and V_4 stabilizer obstruction"
+      }
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220",
+        "scope_note": "Table 5.1 row for Russell 2-sock atomic simplicity and V_4 stabilizer obstruction"
+      }
+    },
+    {
+      "src": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220",
+        "scope_note": "Front-door summary of Russell 2-sock atomic simplicity and V_4 stabilizer obstruction"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84",
+        "scope_note": "Roadmap summary of Borromean BV_4 triple synthesis vs. odd and rank-3 controls"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84",
+        "scope_note": "Table 5.1 row for Borromean BV_4 triple synthesis vs. odd and rank-3 controls"
+      }
+    },
+    {
+      "src": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84",
+        "scope_note": "Front-door summary of Borromean BV_4 triple synthesis vs. odd and rank-3 controls"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15",
+        "scope_note": "Roadmap summary of Conf_2 cardinality bounds vs. Delta_U Sigma^0_1-LEM reversal"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15",
+        "scope_note": "Table 5.1 row for Conf_2 cardinality bounds vs. Delta_U Sigma^0_1-LEM reversal"
+      }
+    },
+    {
+      "src": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15",
+        "scope_note": "Front-door summary of Conf_2 cardinality bounds vs. Delta_U Sigma^0_1-LEM reversal"
+      }
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
+        "scope_note": "Roadmap summary of Choice-free universe-polymorphic quotient Baer exponential splitting"
+      }
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
+        "scope_note": "Table 5.1 row for Choice-free universe-polymorphic quotient Baer exponential splitting"
+      }
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
+        "scope_note": "Front-door summary of Choice-free universe-polymorphic quotient Baer exponential splitting"
+      }
     }
   ],
   "work_items": [
@@ -6703,19 +7911,31 @@
       "milestone_num": 5,
       "slice_code": "Ch. 5",
       "target_modules": [
-        "HomotopyCRM.Vol3.Degree2BaerBorromean"
+        "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+        "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+        "HomotopyCRM.Vol3.DiophantineInvolutionUnwinding"
       ],
       "deliverable_nodes": [
-        "ch05:thm:baer-group-borromean-proof-synthesis"
+        "vol1:thm:boffa-twin-torsor",
+        "sym:baer-borromean-unwinding",
+        "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+        "ch05:thm:borromean-klein-four-witness-synthesis",
+        "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+        "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+        "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+        "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+        "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
       ],
       "guardrails": [
         "degree2_baer_vs_higher_bitorsors",
         "global_section_dc"
       ],
-      "summary": "North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 \u229e U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls.",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 1
+      "summary": "North Stars I, II, & V (Part III / Ch. 5 Complete, \u00a7\u00a75.1-5.4 + OC-3/OC-4/OC-5): Boffa twin torsor bridge; degree-2 Baer bitorsor isomorphism Isom(U_1,U_2) ~= U_1 + U_2 and self-cancellation; Choice-free Amber universe-polymorphic quotient Baer exponential splitting (Quot.sound); Borromean BV_4 triple cancellation vs. odd 3-copy and rank-3 controls; Russell 2-sock atomic simplicity vs. V_4 obstruction; off-diagonal Conf_2 gap-repulsion count bounds vs. unbounded first-hit twin Delta_U height reversal to Sigma^0_1-LEM; literature grounding, Open Problem 5.1, and Course Pack #5 ledger.",
+      "status": "VERIFIED",
+      "verified_deliverables": 11,
+      "total_deliverables": 11
     },
     {
       "id": "plan:ch06-higher-bitorsors-discriminants",
@@ -6735,7 +7955,7 @@
         "nom_not_iac"
       ],
       "summary": "North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars.",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -6812,8 +8032,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "ec6834b6fe9dce5be8427f57360653590d7e798544cbc8c27953d1d07db60684",
-      "pub_status": "CLEAN",
+      "cone_hash": "bf665c0e8e57d353dba33254f555ab9fc0364301249861ebacb50c9e79659a97",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -6821,8 +8041,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "942e664aa25ce49149f3020c1db8732667a831cd382a93f3368a1be52783cd9b",
-      "pub_status": "CLEAN",
+      "cone_hash": "5582334a965386790068091e826c609a257ec9b407fa0ba3a995494559a33d17",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -6841,7 +8061,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "153e0aea2ac7e23940c215c487fa7c61a357430944f60231a19c752527037dec",
+      "cone_hash": "7edc9c2a133861aadaefba01c0f6b1b9ead63d4b92cd394725f070c5b4604de8",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -6852,24 +8072,25 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "3f6b6f1d79f500e0857ef8048c48716d90fdcc3d83d7cbf764f7b84e2e3923d8",
-      "pub_status": "CLEAN",
+      "cone_hash": "b43f619cd752851197cd1b0f3bb8c42cc01ec4a2bf05a1b1cb7e0a3c89e5f3c0",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
     },
     {
       "id": "pub:pdf:course-packs",
-      "title": "Publication Sink: Standalone Chapter 1-4 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-5 Course Pack PDFs",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "0519b34dfeb2b46de01a58a35ef3dfcf136c0a4868d234e294d756b7fc339f68",
+      "cone_hash": "4512e97a9a5e6cc172db312c477390b3332ce92ef2cf9283f531b4dc3069e006",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
         "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
         "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
-        "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf"
+        "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
+        "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf"
       ]
     },
     {
@@ -6877,7 +8098,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "d49079023a32cad331c4264f72356351a840db139150bf0ce330be94bb70e5ec",
+      "cone_hash": "a666b4304ba958eb91839cd4d34f1cce4d0ce7790c3570da6a1bc312ad4eb403",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -6886,7 +8107,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "9c40c2efe372ab9e0967d278051d29a44928b340e6834774cad84a58cb6b2808",
+      "cone_hash": "a20aac16430458a7e0abd2dbb2e9c5663643c4f97f272a4718c73dac15438e80",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -8526,6 +9747,286 @@
       "decl": "HomotopyCRM.Vol3.z2TrivCover",
       "node_id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
       "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.BaerBitorsor",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.HasZ2Fixed",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2Torsor",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2Torsor.act",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2TorsorHom",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Z2TorsorIso",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baerBitorsorAct",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baerBitorsorId",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baerSum",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baerToBitorsor",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bitorsorToBaer",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.trivZ2Torsor",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2RegularTorsor",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2ScarGroup",
+      "node_id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.coverR",
+      "node_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+      "node_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited",
+      "node_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.twoSocksAuxCover",
+      "node_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.twoSocksCocycle",
+      "node_id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.borromean_klein_four_inhabited",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorB",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorE1",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorE2",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorE3",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorR",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.torsorRB",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.v4ScarGroup",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.z2CubeScarGroup",
+      "node_id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.FirstHitTwin",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.GapRepel",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.OffDiagInv",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bucket2",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.decideSigma01",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diagonal_involution_descent_and_diophantine_gap",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.escapeStream",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.firstHitGapRepel",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.gap_repel_card_bound",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.hasHitBelow",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.natDist",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.twinFlip",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.twinGapMetric",
+      "node_id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.BaerQuot",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Deg2Act",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Deg2InvolType",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.DiagInvStep",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.TruncInhab",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.baerQuotAct",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.boolDeg2",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.splitExp",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.uliftBoolDeg2",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.unsplitExp",
+      "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "lean_decl"
     }
   ],
   "symbols": [
@@ -8534,6 +10035,18 @@
       "node_id": "sym:cocycle-dialectica",
       "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
       "description": "Sheaf of fiberwise covariant witness automorphisms (local gauge group)"
+    },
+    {
+      "macro_key": "baer-sum",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\boxplus}",
+      "description": "Abelian degree-2 Baer sum on Z/2Z-torsors obtained via diagonal involution quotient"
+    },
+    {
+      "macro_key": "bv4",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\mathbf{B}V_4}",
+      "description": "Delooping / classifying groupoid of the Klein four-group V_4 = (Z/2Z)^2"
     },
     {
       "macro_key": "cech-h1",
@@ -8554,10 +10067,22 @@
       "description": "Universal comonadic Giraud kernel quotient measuring degree-1 torsor scars annihilated by p^*"
     },
     {
+      "macro_key": "conf2",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\mathrm{Conf}_2}",
+      "description": "Off-diagonal two-point configuration space supporting involution-invariant gap bounds"
+    },
+    {
       "macro_key": "deck-aut",
       "node_id": "sym:conservativity-scars",
       "latex": "\\ensuremath{\\mathrm{Aut}_{\\mathcal{E}_0}}",
       "description": "Base deck automorphism group acting on implicit witness fibers"
+    },
+    {
+      "macro_key": "diag-u",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\Delta_U}",
+      "description": "Diagonal locus of a degree-2 cover governing individual witness height bounds"
     },
     {
       "macro_key": "ext-t0",
@@ -8582,6 +10107,12 @@
       "node_id": "sym:conservativity-scars",
       "latex": "\\ensuremath{p^*}",
       "description": "Inverse-image pullback functor along a geometric morphism p"
+    },
+    {
+      "macro_key": "isom-bitorsor",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Isom}}_{\\mathcal{E}_0}}",
+      "description": "Internal equivariant isomorphism bitorsor reifying Hilbert's 'area between two routes'"
     },
     {
       "macro_key": "lax-comma",
@@ -8636,6 +10167,12 @@
       "node_id": "sym:conservativity-scars",
       "latex": "\\ensuremath{\\ker(p^*)}",
       "description": "Cut-elimination ghost scar kernel (non-trivial torsor classes annihilated by p^*)"
+    },
+    {
+      "macro_key": "sigma01-lem",
+      "node_id": "sym:baer-borromean-unwinding",
+      "latex": "\\ensuremath{\\Sigma^0_1\\text{-}\\mathsf{LEM}}",
+      "description": "Sigma^0_1 law of excluded middle reversing unbounded diagonal max-height bounds"
     },
     {
       "macro_key": "smith-probe",
@@ -8745,9 +10282,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Parts I & II Complete (Chs. 1\u20134): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p \u2193 p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
+      "description": "Volume III Parts I-II & Chapter 5 (Chs. 1\u20135): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p \u2193 p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), degree-2 Baer cohomology, Choice-free polymorphic exponential splitting (OC-3), Borromean BV_4 triads, 2-sock atomic simplicity, Diophantine involution unwinding, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 655.6
+      "size_kb": 699.8
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -8755,7 +10292,7 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 335.1
+      "size_kb": 342.6
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
@@ -8788,6 +10325,14 @@
       "description": "Chapter 4 (\u00a7\u00a74.1\u20134.4) curriculum-cone extract terminating at Table 4.1 (Poset Circle, Directed Lax Comma Nerves, Infinite Tower Escape, & Universal Comonadic Kernels Ledger).",
       "available": true,
       "size_kb": 385.2
+    },
+    {
+      "filename": "course_pack_ch05_baer_cohomology_and_unwinding.pdf",
+      "href": "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
+      "label": "Standalone Ch. 5 Course Pack",
+      "description": "Chapter 5 (\u00a7\u00a75.1\u20135.4) curriculum-cone extract terminating at Table 5.1 (Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding Ledger).",
+      "available": true,
+      "size_kb": 425.6
     }
   ],
   "kernel_tomography": {
@@ -8968,14 +10513,49 @@
         "id": "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
         "choice_skolem_signatures": [],
         "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch05:thm:borromean-klein-four-witness-synthesis",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "amber",
+        "id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 25
+    "audited_mathlib_nodes": 30
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 5,
+    "grid_count": 6,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -10499,6 +12079,381 @@
             "hyperedges": [
               {
                 "defect": "NonSurjectiveSubsiteInclusion",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch05_baer_borromean_diophantine_grid",
+        "title": "Chapter 5 Calibration Grid #6: Degree-2 Baer Cohomology, Borromean BV4 Triads, & Diophantine Involution Unwinding",
+        "chapter": "ch05",
+        "file_path": "nodes/matrices/ch05_baer_borromean_diophantine_grid.toml",
+        "grid_hash": "9489e48d3cf2a4c687519e7a7aa01e31d639bd3c4329759023ad7ab1943965a9",
+        "probes": [
+          {
+            "id": "UnsplitSingleRouteScar",
+            "label": "Unsplit Single-Route Degree-2 Witness Scar ([U] != 0)"
+          },
+          {
+            "id": "PairwiseBaerCancellation",
+            "label": "Pairwise Baer Sum Cancellation ([U_1] + [U_2] = 0)"
+          },
+          {
+            "id": "TripleBorromeanSynthesis",
+            "label": "Triple Borromean Baer Synthesis ([U_1] + [U_2] + [U_3] = 0)"
+          },
+          {
+            "id": "ConstructiveOffDiagCountBound",
+            "label": "Constructive Off-Diagonal Cardinality Bound (Gap Repulsion)"
+          },
+          {
+            "id": "ConstructiveMaxHeightBound",
+            "label": "Constructive Diagonal Max-Height Bound"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "SplitEffectiveWitness",
+            "k_ast": 1,
+            "label": "Trivial Split Degree-2 Cover (Effective Point, Count, & Height Bounds)",
+            "sat": [
+              "PairwiseBaerCancellation",
+              "TripleBorromeanSynthesis",
+              "ConstructiveOffDiagCountBound",
+              "ConstructiveMaxHeightBound"
+            ]
+          },
+          {
+            "id": "BoundedDomainTwinTorsor",
+            "k_ast": 1,
+            "label": "Matching Unsplit Degree-2 Twin Scars on Finite Bounded-Height Carrier",
+            "sat": [
+              "UnsplitSingleRouteScar",
+              "PairwiseBaerCancellation",
+              "ConstructiveOffDiagCountBound",
+              "ConstructiveMaxHeightBound"
+            ]
+          },
+          {
+            "id": "UnboundedDiophantineFirstHitPair",
+            "k_ast": 2,
+            "label": "Sigma^0_1-Triggered Unbounded N-Height First-Hit Twin Pair (OC-5)",
+            "sat": [
+              "UnsplitSingleRouteScar",
+              "PairwiseBaerCancellation",
+              "ConstructiveOffDiagCountBound"
+            ]
+          },
+          {
+            "id": "BorromeanKleinFourTriad",
+            "k_ast": 2,
+            "label": "Borromean Klein-Four Triad {U_R, U_B, U_{R xor B}} in BV_4",
+            "sat": [
+              "UnsplitSingleRouteScar",
+              "TripleBorromeanSynthesis",
+              "ConstructiveOffDiagCountBound"
+            ]
+          },
+          {
+            "id": "Rank3IndependentZ2Triad",
+            "k_ast": 2,
+            "label": "Linearly Independent Rank-3 Triad {U_{100}, U_{010}, U_{001}} in B(Z/2Z)^3",
+            "sat": [
+              "UnsplitSingleRouteScar",
+              "ConstructiveOffDiagCountBound"
+            ]
+          },
+          {
+            "id": "NonRepulsiveInfiniteWitnessLocus",
+            "k_ast": 1,
+            "label": "Unsplit Witness Family Lacking Off-Diagonal Gap Repulsion",
+            "sat": [
+              "UnsplitSingleRouteScar"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "BoundedDomainTwinTorsor",
+            "label": "Matching Unsplit Degree-2 Twin Scars on Finite Bounded-Height Carrier",
+            "minimal_cuts": 2,
+            "k_ast": 1,
+            "sg_exact": "2/1",
+            "sg_float": 2.0,
+            "cut_implications": [
+              "imp_pairwise_to_triple",
+              "imp_scar_offdiag_to_triple"
+            ]
+          },
+          {
+            "touchstone_id": "UnboundedDiophantineFirstHitPair",
+            "label": "Sigma^0_1-Triggered Unbounded N-Height First-Hit Twin Pair (OC-5)",
+            "minimal_cuts": 4,
+            "k_ast": 2,
+            "sg_exact": "2/1",
+            "sg_float": 2.0,
+            "cut_implications": [
+              "imp_offdiag_to_height",
+              "imp_pairwise_to_height",
+              "imp_pairwise_to_triple",
+              "imp_scar_offdiag_to_triple"
+            ]
+          },
+          {
+            "touchstone_id": "NonRepulsiveInfiniteWitnessLocus",
+            "label": "Unsplit Witness Family Lacking Off-Diagonal Gap Repulsion",
+            "minimal_cuts": 1,
+            "k_ast": 1,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_scar_to_offdiag"
+            ]
+          },
+          {
+            "touchstone_id": "BorromeanKleinFourTriad",
+            "label": "Borromean Klein-Four Triad {U_R, U_B, U_{R xor B}} in BV_4",
+            "minimal_cuts": 2,
+            "k_ast": 2,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_offdiag_to_height",
+              "imp_triple_to_pairwise"
+            ]
+          },
+          {
+            "touchstone_id": "Rank3IndependentZ2Triad",
+            "label": "Linearly Independent Rank-3 Triad {U_{100}, U_{010}, U_{001}} in B(Z/2Z)^3",
+            "minimal_cuts": 2,
+            "k_ast": 2,
+            "sg_exact": "1/1",
+            "sg_float": 1.0,
+            "cut_implications": [
+              "imp_offdiag_to_height",
+              "imp_scar_offdiag_to_triple"
+            ]
+          },
+          {
+            "touchstone_id": "SplitEffectiveWitness",
+            "label": "Trivial Split Degree-2 Cover (Effective Point, Count, & Height Bounds)",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_offdiag_to_height",
+            "premises": [
+              "ConstructiveOffDiagCountBound"
+            ],
+            "conclusion": "ConstructiveMaxHeightBound",
+            "description": "Unbounded first-hit twin pairs, Borromean triads, and rank-3 triads yield constructive count bounds without effective height bounds",
+            "core_K": [
+              "SplitEffectiveWitness",
+              "BoundedDomainTwinTorsor"
+            ],
+            "defects_W": [
+              "UnboundedDiophantineFirstHitPair",
+              "BorromeanKleinFourTriad",
+              "Rank3IndependentZ2Triad"
+            ],
+            "valid_candidate_probes": [
+              "PairwiseBaerCancellation"
+            ],
+            "hyperedges": [
+              {
+                "defect": "UnboundedDiophantineFirstHitPair",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "BorromeanKleinFourTriad",
+                "refuted_candidates": [
+                  "PairwiseBaerCancellation"
+                ]
+              },
+              {
+                "defect": "Rank3IndependentZ2Triad",
+                "refuted_candidates": [
+                  "PairwiseBaerCancellation"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_pairwise_to_height",
+            "premises": [
+              "PairwiseBaerCancellation"
+            ],
+            "conclusion": "ConstructiveMaxHeightBound",
+            "description": "Sigma^0_1-triggered first-hit pairs cancel pairwise while reversing max-height bounds to Sigma^0_1-LEM",
+            "core_K": [
+              "SplitEffectiveWitness",
+              "BoundedDomainTwinTorsor"
+            ],
+            "defects_W": [
+              "UnboundedDiophantineFirstHitPair"
+            ],
+            "valid_candidate_probes": [
+              "ConstructiveOffDiagCountBound"
+            ],
+            "hyperedges": [
+              {
+                "defect": "UnboundedDiophantineFirstHitPair",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_scar_to_offdiag",
+            "premises": [
+              "UnsplitSingleRouteScar"
+            ],
+            "conclusion": "ConstructiveOffDiagCountBound",
+            "description": "Unsplit witness families without off-diagonal gap repulsion lack constructive cardinality bounds",
+            "core_K": [
+              "BoundedDomainTwinTorsor",
+              "UnboundedDiophantineFirstHitPair",
+              "BorromeanKleinFourTriad",
+              "Rank3IndependentZ2Triad"
+            ],
+            "defects_W": [
+              "NonRepulsiveInfiniteWitnessLocus"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "NonRepulsiveInfiniteWitnessLocus",
+                "refuted_candidates": []
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_triple_to_pairwise",
+            "premises": [
+              "TripleBorromeanSynthesis"
+            ],
+            "conclusion": "PairwiseBaerCancellation",
+            "description": "Borromean Klein-four triads cancel in triples while every pairwise Baer sum stays unsplit",
+            "core_K": [
+              "SplitEffectiveWitness"
+            ],
+            "defects_W": [
+              "BorromeanKleinFourTriad"
+            ],
+            "valid_candidate_probes": [
+              "ConstructiveOffDiagCountBound",
+              "ConstructiveMaxHeightBound"
+            ],
+            "hyperedges": [
+              {
+                "defect": "BorromeanKleinFourTriad",
+                "refuted_candidates": [
+                  "ConstructiveMaxHeightBound"
+                ]
+              }
+            ],
+            "prime_transversals": [
+              [
+                "ConstructiveMaxHeightBound"
+              ]
+            ],
+            "maximal_extents": [
+              {
+                "extent": [
+                  "SplitEffectiveWitness",
+                  "BoundedDomainTwinTorsor"
+                ],
+                "generators": [
+                  [
+                    "ConstructiveMaxHeightBound"
+                  ]
+                ]
+              }
+            ],
+            "regime": "Unique Residuum (Singleton Reversal)"
+          },
+          {
+            "id": "imp_pairwise_to_triple",
+            "premises": [
+              "PairwiseBaerCancellation"
+            ],
+            "conclusion": "TripleBorromeanSynthesis",
+            "description": "Odd 3-copy twin torsor sums cancel pairwise while leaving 3-copy [U]+[U]+[U]=[U] != 0 unsplit",
+            "core_K": [
+              "SplitEffectiveWitness"
+            ],
+            "defects_W": [
+              "BoundedDomainTwinTorsor",
+              "UnboundedDiophantineFirstHitPair"
+            ],
+            "valid_candidate_probes": [
+              "ConstructiveOffDiagCountBound",
+              "ConstructiveMaxHeightBound"
+            ],
+            "hyperedges": [
+              {
+                "defect": "BoundedDomainTwinTorsor",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "UnboundedDiophantineFirstHitPair",
+                "refuted_candidates": [
+                  "ConstructiveMaxHeightBound"
+                ]
+              }
+            ],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Provable Scotoma"
+          },
+          {
+            "id": "imp_scar_offdiag_to_triple",
+            "premises": [
+              "UnsplitSingleRouteScar",
+              "ConstructiveOffDiagCountBound"
+            ],
+            "conclusion": "TripleBorromeanSynthesis",
+            "description": "Bounded twin torsors, first-hit pairs, and rank-3 independent triads fail triple Borromean cancellation",
+            "core_K": [
+              "BorromeanKleinFourTriad"
+            ],
+            "defects_W": [
+              "BoundedDomainTwinTorsor",
+              "UnboundedDiophantineFirstHitPair",
+              "Rank3IndependentZ2Triad"
+            ],
+            "valid_candidate_probes": [],
+            "hyperedges": [
+              {
+                "defect": "BoundedDomainTwinTorsor",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "UnboundedDiophantineFirstHitPair",
+                "refuted_candidates": []
+              },
+              {
+                "defect": "Rank3IndependentZ2Triad",
                 "refuted_candidates": []
               }
             ],

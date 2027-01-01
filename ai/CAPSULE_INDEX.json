@@ -108,14 +108,39 @@
         "none": 6
       },
       "theme": "Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)"
+    },
+    "ch05": {
+      "axes": [
+        "two_crm"
+      ],
+      "node_count": 11,
+      "node_ids": [
+        "vol1:thm:boffa-twin-torsor",
+        "sym:baer-borromean-unwinding",
+        "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+        "ch05:thm:borromean-klein-four-witness-synthesis",
+        "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+        "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+        "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+        "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+        "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
+      ],
+      "strata": {
+        "amber": 1,
+        "emerald": 5,
+        "none": 5
+      },
+      "theme": "Chapter 5 Complete (§§5.1–5.4): Degree-2 Baer Cohomology, Choice-Free Polymorphic Exp Splitting (OC-3), Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding (OC-5)"
     }
   },
   "counts": {
-    "core_nodes": 54,
+    "core_nodes": 65,
     "guardrails": 10,
-    "owned_declarations": 327,
-    "symbols": 23,
-    "touchstone_grids": 5
+    "owned_declarations": 383,
+    "symbols": 29,
+    "touchstone_grids": 6
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -196,10 +221,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 4",
+    "phase": "Phase 5",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.5.0-ch04",
+    "version": "0.6.0-ch05",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -207,8 +232,9 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "emerald": 28,
-    "none": 26
+    "amber": 1,
+    "emerald": 33,
+    "none": 31
   },
   "symbols": [
     {
@@ -216,6 +242,18 @@
       "key": "aut-sheaf",
       "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
       "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Abelian degree-2 Baer sum on Z/2Z-torsors obtained via diagonal involution quotient",
+      "key": "baer-sum",
+      "latex": "\\ensuremath{\\boxplus}",
+      "node_id": "sym:baer-borromean-unwinding"
+    },
+    {
+      "description": "Delooping / classifying groupoid of the Klein four-group V_4 = (Z/2Z)^2",
+      "key": "bv4",
+      "latex": "\\ensuremath{\\mathbf{B}V_4}",
+      "node_id": "sym:baer-borromean-unwinding"
     },
     {
       "description": "First Cech non-abelian cohomology set of overlap transition cocycles",
@@ -236,10 +274,22 @@
       "node_id": "sym:lax-comonadic-scars"
     },
     {
+      "description": "Off-diagonal two-point configuration space supporting involution-invariant gap bounds",
+      "key": "conf2",
+      "latex": "\\ensuremath{\\mathrm{Conf}_2}",
+      "node_id": "sym:baer-borromean-unwinding"
+    },
+    {
       "description": "Base deck automorphism group acting on implicit witness fibers",
       "key": "deck-aut",
       "latex": "\\ensuremath{\\mathrm{Aut}_{\\mathcal{E}_0}}",
       "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "Diagonal locus of a degree-2 cover governing individual witness height bounds",
+      "key": "diag-u",
+      "latex": "\\ensuremath{\\Delta_U}",
+      "node_id": "sym:baer-borromean-unwinding"
     },
     {
       "description": "Lattice of admissible oracle/theory extensions of T_0",
@@ -264,6 +314,12 @@
       "key": "inv-img",
       "latex": "\\ensuremath{p^*}",
       "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "Internal equivariant isomorphism bitorsor reifying Hilbert's 'area between two routes'",
+      "key": "isom-bitorsor",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Isom}}_{\\mathcal{E}_0}}",
+      "node_id": "sym:baer-borromean-unwinding"
     },
     {
       "description": "Directed lax comma nerve capturing non-invertible specialization 1-cells and cocycle 2-cells",
@@ -318,6 +374,12 @@
       "key": "scar-ker",
       "latex": "\\ensuremath{\\ker(p^*)}",
       "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "Sigma^0_1 law of excluded middle reversing unbounded diagonal max-height bounds",
+      "key": "sigma01-lem",
+      "latex": "\\ensuremath{\\Sigma^0_1\\text{-}\\mathsf{LEM}}",
+      "node_id": "sym:baer-borromean-unwinding"
     },
     {
       "description": "Local p-adic Smith invariant probe",
