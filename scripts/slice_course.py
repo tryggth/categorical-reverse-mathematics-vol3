@@ -54,6 +54,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Chapter~5 Curriculum Cone (\S\S 5.1--5.4)",
         "extra_note": r" (standalone Chapter~5 \S\S 5.1--5.4 course pack)",
     },
+    "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger": {
+        "stem": "course_pack_ch06_bitorsors_discriminants_tournaments",
+        "subtitle": r"Standalone Course Pack: Chapter~6 Non-Abelian Witness Bitorsors, Coherent Discriminants, Perfect $\mathbf{B}A_5$ Scars, \& Slice Tournaments",
+        "chapter_title": r"Non-Abelian Witness Bitorsors, Coherent Discriminants, Perfect $\mathbf{B}A_5$ Scars, and Slice Tournaments (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch06-bitorsors-discriminants-tournaments",
+        "section_title": r"Chapter~6 Curriculum Cone (\S\S 6.1--6.4)",
+        "extra_note": r" (standalone Chapter~6 \S\S 6.1--6.4 course pack closing Part~III)",
+    },
 }
 
 

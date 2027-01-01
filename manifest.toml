@@ -1,9 +1,9 @@
 working_title = "Categorical Reverse Mathematics — Volume III"
 working_subtitle = "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography"
 title_locked = false
-version = "0.6.0-ch05"
-phase = "Phase 5"
-active_slice = "Chapter 5 Complete — Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV4, & Diophantine Unwinding (v0.6.0-ch05)"
+version = "0.7.0-ch06"
+phase = "Phase 6"
+active_slice = "Part III & Chapter 6 Complete — Non-Abelian Witness Bitorsors, Coherent Discriminants, Perfect BA5 Scars, & Slice Tournaments (v0.7.0-ch06)"
 citation_date = "2026-12-20"
 author = "James F. Walters"
 location = "Port Townsend, Washington"

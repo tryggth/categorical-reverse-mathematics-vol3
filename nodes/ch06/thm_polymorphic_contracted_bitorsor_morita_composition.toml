@@ -1,0 +1,224 @@
+id = "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+kind = "theorem"
+title = "Choice-Free Universe-Polymorphic Contracted Bitorsor Morita Composition"
+chapter = "ch06"
+section = "6.1"
+seq_order = 630
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "amber"
+cite_keys = ["giraud1971", "breen2006_bitorsors", "serre1997_galois_cohomology"]
+
+[spec]
+statement = "Constructive Amber (stratum Amber, Choice-free Quot.sound only, zero Classical.choice and zero propext; Gate R2 witness polymorphic_bitorsor_composition_inhabited): across three independent universe levels u, v, w with U_1 : Type u, U_2 : Type v, U_3 : Type w, defines the contracted bitorsor product ContractedBitorsor U_1 U_2 U_3 = Quot (InnerAutStep U_1 U_2 U_3) identifying (psi, alpha o phi) ~ (psi o alpha, phi). Constructs composeBitorsor and, from a mere truncation inhabitant t_12 : TruncInhab (CoverBij U_1 U_2) with no chosen bijection, decomposeBitorsor; proves both two-sided inverse round-trips and full Gamma-equivariance under bitorsorConjAct across Type u x Type v x Type w, and instantiates Type 2 x Type 1 x Type 0 on ULift.{2} Bool, ULift.{1} Bool, and Bool."
+owned_declarations = [
+  "HomotopyCRM.Vol3.InnerAutStep",
+  "HomotopyCRM.Vol3.ContractedBitorsor",
+  "HomotopyCRM.Vol3.composeBitorsor",
+  "HomotopyCRM.Vol3.decomposeBitorsor",
+  "HomotopyCRM.Vol3.contractedBitorsorAct",
+  "HomotopyCRM.Vol3.ulift2To1Bij",
+  "HomotopyCRM.Vol3.ulift1To0Bij",
+  "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition",
+  "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors"
+imports = [
+  "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+  "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+]
+decl_names = [
+  "HomotopyCRM.Vol3.InnerAutStep",
+  "HomotopyCRM.Vol3.ContractedBitorsor",
+  "HomotopyCRM.Vol3.composeBitorsor",
+  "HomotopyCRM.Vol3.decomposeBitorsor",
+  "HomotopyCRM.Vol3.contractedBitorsorAct",
+  "HomotopyCRM.Vol3.ulift2To1Bij",
+  "HomotopyCRM.Vol3.ulift1To0Bij",
+  "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition",
+  "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+]
+expected_axioms = ["Quot.sound"]
+lean_signature = """
+private theorem coverBij_ext {A : Type u} {B : Type v} {f g : CoverBij A B}
+    (h : ∀ x, f.toFun x = g.toFun x) : f = g := by
+  have hFun : f.toFun = g.toFun := funext h
+  have hInv : f.invFun = g.invFun := funext fun y =>
+    calc f.invFun y = f.invFun (g.toFun (g.invFun y)) := by rw [g.right_inv y]
+      _ = f.invFun (f.toFun (g.invFun y)) := by rw [h (g.invFun y)]
+      _ = g.invFun y := f.left_inv (g.invFun y)
+  cases f
+  cases g
+  dsimp only at hFun hInv
+  subst hFun
+  subst hInv
+  rfl
+
+/-- Generating step identifying `(ψ, α ∘ φ) ~ (ψ ∘ α, φ)` over `CoverBij U₂ U₂`. -/
+inductive InnerAutStep (U₁ : Type u) (U₂ : Type v) (U₃ : Type w) :
+    (CoverBij U₂ U₃ × CoverBij U₁ U₂) → (CoverBij U₂ U₃ × CoverBij U₁ U₂) → Prop where
+  | slide (ψ : CoverBij U₂ U₃) (α : CoverBij U₂ U₂) (φ : CoverBij U₁ U₂) :
+      InnerAutStep U₁ U₂ U₃ (ψ, CoverBij.comp α φ) (CoverBij.comp ψ α, φ)
+/-- Contracted bitorsor quotient `Isom(U₂, U₃) ∧^{Aut(U₂)} Isom(U₁, U₂)`. -/
+def ContractedBitorsor (U₁ : Type u) (U₂ : Type v) (U₃ : Type w) : Type (max u v w) :=
+  Quot (InnerAutStep U₁ U₂ U₃)
+def composeBitorsor {U₁ : Type u} {U₂ : Type v} {U₃ : Type w}
+    (q : ContractedBitorsor U₁ U₂ U₃) : CoverBij U₁ U₃ :=
+  Quot.lift (fun p => CoverBij.comp p.1 p.2)
+    (fun _ _ hstep => by cases hstep with | slide _ _ _ => exact coverBij_ext fun _ => rfl) q
+/-- Choice-free decomposition lifted across `t₁₂ : TruncInhab (CoverBij U₁ U₂)`. -/
+def decomposeBitorsor {U₁ : Type u} {U₂ : Type v} {U₃ : Type w}
+    (t₁₂ : TruncInhab (CoverBij U₁ U₂)) (ξ : CoverBij U₁ U₃) :
+    ContractedBitorsor U₁ U₂ U₃ :=
+  Quot.lift (fun φ => Quot.mk _ (CoverBij.comp ξ (CoverBij.symm φ), φ))
+    (fun φ₁ φ₂ _ => by
+      let α : CoverBij U₂ U₂ := CoverBij.comp φ₁ (CoverBij.symm φ₂)
+      have h1 : CoverBij.comp α φ₂ = φ₁ :=
+        coverBij_ext fun x => congrArg φ₁.toFun (φ₂.left_inv x)
+      have h2 : CoverBij.comp (CoverBij.comp ξ (CoverBij.symm φ₁)) α =
+          CoverBij.comp ξ (CoverBij.symm φ₂) :=
+        coverBij_ext fun y => congrArg ξ.toFun (φ₁.left_inv (φ₂.invFun y))
+      have hStep := Quot.sound (InnerAutStep.slide (CoverBij.comp ξ (CoverBij.symm φ₁)) α φ₂)
+      rwa [h1, h2] at hStep)
+    t₁₂
+def contractedBitorsorAct {Γ : ScarGroup} {U₁ : Type u} {U₂ : Type v} {U₃ : Type w}
+    (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂) (C₃ : WitnessCover Γ U₃)
+    (g : Γ.G) (q : ContractedBitorsor U₁ U₂ U₃) : ContractedBitorsor U₁ U₂ U₃ :=
+  Quot.lift (fun p => Quot.mk _ (bitorsorConjAct C₂ C₃ g p.1, bitorsorConjAct C₁ C₂ g p.2))
+    (fun _ _ hstep => by
+      cases hstep with
+      | slide ψ α φ =>
+        have hL : bitorsorConjAct C₁ C₂ g (CoverBij.comp α φ) =
+            CoverBij.comp (innerAutAct C₂ g α) (bitorsorConjAct C₁ C₂ g φ) :=
+          coverBij_ext fun _ => by
+            dsimp only [bitorsorConjAct, innerAutAct, CoverBij.comp, WitnessCover.actInv]
+            rw [← C₂.act_mul (Γ.inv g) g, Γ.inv_mul, C₂.act_one]
+        have hR : bitorsorConjAct C₂ C₃ g (CoverBij.comp ψ α) =
+            CoverBij.comp (bitorsorConjAct C₂ C₃ g ψ) (innerAutAct C₂ g α) :=
+          coverBij_ext fun _ => by
+            dsimp only [bitorsorConjAct, innerAutAct, CoverBij.comp, WitnessCover.actInv]
+            rw [← C₂.act_mul (Γ.inv g) g, Γ.inv_mul, C₂.act_one]
+        dsimp only
+        rw [hL, hR]
+        exact Quot.sound (InnerAutStep.slide _ _ _))
+    q
+
+def ulift2To1Bij : CoverBij (ULift.{2} Bool) (ULift.{1} Bool) :=
+  ⟨fun x => ULift.up x.down, fun y => ULift.up y.down, fun _ => rfl, fun _ => rfl⟩
+def ulift1To0Bij : CoverBij (ULift.{1} Bool) Bool :=
+  ⟨ULift.down, ULift.up, fun _ => rfl, fun _ => rfl⟩
+
+/-- Choice-free (`Quot.sound` only) 3-universe contracted bitorsor Morita composition. -/
+theorem polymorphic_contracted_bitorsor_morita_composition :
+    (∀ {U₁ : Type u} {U₂ : Type v} {U₃ : Type w} (t₁₂ : TruncInhab (CoverBij U₁ U₂)),
+      (∀ ξ : CoverBij U₁ U₃, composeBitorsor (decomposeBitorsor t₁₂ ξ) = ξ) ∧
+      (∀ q : ContractedBitorsor U₁ U₂ U₃, decomposeBitorsor t₁₂ (composeBitorsor q) = q)) ∧
+    (∀ (Γ : ScarGroup) {U₁ : Type u} {U₂ : Type v} {U₃ : Type w}
+      (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂) (C₃ : WitnessCover Γ U₃)
+      (t₁₂ : TruncInhab (CoverBij U₁ U₂)) (g : Γ.G),
+      (∀ q, composeBitorsor (contractedBitorsorAct C₁ C₂ C₃ g q) =
+        bitorsorConjAct C₁ C₃ g (composeBitorsor q)) ∧
+      (∀ ξ, decomposeBitorsor t₁₂ (bitorsorConjAct C₁ C₃ g ξ) =
+        contractedBitorsorAct C₁ C₂ C₃ g (decomposeBitorsor t₁₂ ξ))) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness across distinct universes `Type 2 × Type 1 × Type 0`. -/
+theorem polymorphic_bitorsor_composition_inhabited :
+    let t₁₂ : TruncInhab (CoverBij (ULift.{2} Bool) (ULift.{1} Bool)) := Quot.mk _ ulift2To1Bij
+    let ξ : CoverBij (ULift.{2} Bool) Bool := CoverBij.comp ulift1To0Bij ulift2To1Bij
+    composeBitorsor (decomposeBitorsor t₁₂ ξ) = ξ ∧
+    decomposeBitorsor t₁₂ (composeBitorsor (Quot.mk _ (ulift1To0Bij, ulift2To1Bij))) =
+      Quot.mk (InnerAutStep (ULift.{2} Bool) (ULift.{1} Bool) Bool)
+        (ulift1To0Bij, ulift2To1Bij) := by
+  have h := polymorphic_contracted_bitorsor_morita_composition.{2, 1, 0}.1
+    (U₃ := Bool) (Quot.mk _ ulift2To1Bij)
+  exact ⟨h.1 (CoverBij.comp ulift1To0Bij ulift2To1Bij),
+    h.2 (Quot.mk _ (ulift1To0Bij, ulift2To1Bij))⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms polymorphic_contracted_bitorsor_morita_composition",
+  "/-- info: 'HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms polymorphic_bitorsor_composition_inhabited"
+]
+
+[body]
+lean_body = """
+  have hInv : ∀ {U₁ : Type u} {U₂ : Type v} {U₃ : Type w} (t₁₂ : TruncInhab (CoverBij U₁ U₂)),
+      (∀ ξ : CoverBij U₁ U₃, composeBitorsor (decomposeBitorsor t₁₂ ξ) = ξ) ∧
+      (∀ q : ContractedBitorsor U₁ U₂ U₃, decomposeBitorsor t₁₂ (composeBitorsor q) = q) := by
+    intro _ _ _ t₁₂
+    refine ⟨fun ξ => ?_, fun q => ?_⟩
+    · exact Quot.inductionOn t₁₂ fun φ => coverBij_ext fun x =>
+        congrArg ξ.toFun (φ.left_inv x)
+    · refine Quot.inductionOn q fun ⟨ψ, φ⟩ => Quot.inductionOn t₁₂ fun φ₀ => ?_
+      let α : CoverBij _ _ := CoverBij.comp φ (CoverBij.symm φ₀)
+      have h1 : CoverBij.comp α φ₀ = φ :=
+        coverBij_ext fun x => congrArg φ.toFun (φ₀.left_inv x)
+      have h2 : CoverBij.comp ψ α = CoverBij.comp (CoverBij.comp ψ φ) (CoverBij.symm φ₀) :=
+        coverBij_ext fun _ => rfl
+      have hStep := Quot.sound (InnerAutStep.slide ψ α φ₀)
+      rw [h1, h2] at hStep
+      exact hStep.symm
+  refine ⟨hInv, fun Γ _ _ _ C₁ C₂ C₃ t₁₂ g => ?_⟩
+  have hComp : ∀ q, composeBitorsor (contractedBitorsorAct C₁ C₂ C₃ g q) =
+      bitorsorConjAct C₁ C₃ g (composeBitorsor q) := fun q =>
+    Quot.inductionOn q fun _ => coverBij_ext fun _ => by
+      dsimp only [contractedBitorsorAct, composeBitorsor, bitorsorConjAct, CoverBij.comp,
+        WitnessCover.actInv]
+      rw [← C₂.act_mul (Γ.inv g) g, Γ.inv_mul, C₂.act_one]
+  refine ⟨hComp, fun ξ => ?_⟩
+  have hStep := congrArg (decomposeBitorsor t₁₂) (hComp (decomposeBitorsor t₁₂ ξ))
+  rw [(hInv t₁₂).2, (hInv t₁₂).1] at hStep
+  exact hStep.symm
+"""
+index_entries = [
+  "Contracted bitorsor product!Morita composition",
+  "Bitorsor!choice-free three-universe composition"
+]
+tex = """
+\\begin{theorem}[Choice-Free Universe-Polymorphic Contracted Bitorsor Morita Composition]\\label{ch06:thm:polymorphic-contracted-bitorsor-morita-composition}%
+\\uses{ch05:thm:polymorphic-quotient-baer-exponential-splitting,ch06:def:inner-twisted-aut-and-witness-bitorsor}%
+In constructive stratum \\textbf{Amber} (Choice-free, depending solely on \\texttt{Quot.sound}; zero \\texttt{Classical.choice} and zero \\texttt{propext}; Gate~R2 witness \\texttt{polymorphic\\_bitorsor\\_composition\\_inhabited} on $\\mathrm{ULift}_2(\\mathbf{2}), \\mathrm{ULift}_1(\\mathbf{2}), \\mathbf{2}$)~\\cite{giraud1971,breen2006_bitorsors,serre1997_galois_cohomology}, let $U_1 : \\mathrm{Type}\\,u$, $U_2 : \\mathrm{Type}\\,v$, and $U_3 : \\mathrm{Type}\\,w$ be witness fibers across three independent universes. Define the contracted bitorsor product
+\\[
+  \\begin{aligned}
+    &\\mathrm{CoverBij}(U_2, U_3) {{sym:contracted-prod}} \\mathrm{CoverBij}(U_1, U_2) \\\\
+    &\\qquad := \\mathrm{Quot}(\\mathrm{InnerAutStep}\\,U_1\\,U_2\\,U_3)
+  \\end{aligned}
+\\]
+identifying $(\\psi, \\alpha \\circ \\varphi) \\sim (\\psi \\circ \\alpha, \\varphi)$ for $\\alpha \\in {{sym:inner-aut}}(U_2)$. Given any mere truncation inhabitant $t_{12} : \\mathrm{TruncInhab}(\\mathrm{CoverBij}\\,U_1\\,U_2)$, \\texttt{composeBitorsor} and \\texttt{decomposeBitorsor} form a two-sided inverse equivalence with $\\mathrm{CoverBij}(U_1, U_3)$ that is $\\Gamma$-equivariant under any triple of witness-cover actions.
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition"
+purpose = "Choice-free three-universe contracted bitorsor composition equivalence and Gamma-equivariance"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+purpose = "AST Gate R2 witness instantiating Type 2 x Type 1 x Type 0"
+
+[edges]
+logical_dep = [
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+]
+lean_dep = [
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+]
+curriculum = ["ch06:def:inner-twisted-aut-and-witness-bitorsor"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Choice-free three-universe equivalence between contracted bitorsor product (psi, alpha o phi) ~ (psi o alpha, phi) and CoverBij U_1 U_3 lifted from TruncInhab."

@@ -18,6 +18,7 @@ CHAPTER_THEMES = {
     "ch03": "Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split",
     "ch04": "Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)",
     "ch05": "Chapter 5 Complete (§§5.1–5.4): Degree-2 Baer Cohomology, Choice-Free Polymorphic Exp Splitting (OC-3), Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding (OC-5)",
+    "ch06": "Part III & Chapter 6 Complete (§§6.1–6.4): Non-Abelian Witness Bitorsors (n >= 3), Choice-Free 3-Universe Morita Composition (OC-3), Coherent Discriminants, Perfect Simple BA_5 Scars, & C_2 <-> C_4 Slice Tournaments",
 }
 j_compact = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 j_pretty = lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False) + "\n"

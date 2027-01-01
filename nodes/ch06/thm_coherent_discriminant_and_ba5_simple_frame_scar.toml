@@ -1,0 +1,531 @@
+id = "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+kind = "theorem"
+title = "Coherent Frame Discriminants and Perfect Simple BA_5 Abelian-Blind Frame Scars"
+chapter = "ch06"
+section = "6.2"
+seq_order = 640
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["kmrt1998_involutions", "serre1997_galois_cohomology", "giraud1971"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald; Gate R2 witness discriminant_and_ba5_scar_inhabited): (i) Coherent Frame Discriminant Disc_3(U_3) = Fr_3(U_3)/A_3: defines inversion parity perm3Parity and frame3Parity, the surjective homomorphism s3DiscCocycle : Perm3 -> z2ScarGroup, and its Z2Torsor s3DiscTorsor, proving frame3Parity equivariance, unsplitness of s3DiscTorsor (W_-), and splitting of a3DiscTorsor over A_3 while Fin 3 remains without an A_3-fixed point; (ii) Perfect Simple BA_5 Frame Scar (W_+): constructs the 60-element concrete alternating group Alt5 (as 5-tuples with isEvenPerm5 = true and bool_eq_irrel) and alt5ScarGroup acting faithfully on Fin 5, proves single-commutator perfectness (every g : Alt5 equals u * v * u^{-1} * v^{-1}), deduces that every homomorphism into any universe-polymorphic commutative PolyAbGroup or commutative ScarGroup vanishes identically and every Z2Torsor alt5ScarGroup (including alt5DiscTorsor) splits and is isomorphic to trivZ2Torsor alt5ScarGroup, yet Fin 5 has no Alt5-fixed point, admits no surjection onto Alt5 (5 != 60), and the 60-element regular even frame torsor EvenFrame5 has no Alt5-fixed point."
+owned_declarations = [
+  "HomotopyCRM.Vol3.PolyAbGroup",
+  "HomotopyCRM.Vol3.perm3Parity",
+  "HomotopyCRM.Vol3.frame3Parity",
+  "HomotopyCRM.Vol3.s3DiscGroup",
+  "HomotopyCRM.Vol3.s3DiscCocycle",
+  "HomotopyCRM.Vol3.s3DiscTorsor",
+  "HomotopyCRM.Vol3.A3Sub",
+  "HomotopyCRM.Vol3.A3Sub.perm",
+  "HomotopyCRM.Vol3.a3SubGroup",
+  "HomotopyCRM.Vol3.a3DiscTorsor",
+  "HomotopyCRM.Vol3.isBij5",
+  "HomotopyCRM.Vol3.perm5Parity",
+  "HomotopyCRM.Vol3.isEvenPerm5",
+  "HomotopyCRM.Vol3.Alt5",
+  "HomotopyCRM.Vol3.alt5Act",
+  "HomotopyCRM.Vol3.alt5One",
+  "HomotopyCRM.Vol3.alt5Mul",
+  "HomotopyCRM.Vol3.alt5Inv",
+  "HomotopyCRM.Vol3.alt5ScarGroup",
+  "HomotopyCRM.Vol3.alt5DiscTorsor",
+  "HomotopyCRM.Vol3.alt5List",
+  "HomotopyCRM.Vol3.EvenFrame5",
+  "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar",
+  "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars"
+imports = [
+  "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+  "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+]
+decl_names = [
+  "HomotopyCRM.Vol3.PolyAbGroup",
+  "HomotopyCRM.Vol3.perm3Parity",
+  "HomotopyCRM.Vol3.frame3Parity",
+  "HomotopyCRM.Vol3.s3DiscGroup",
+  "HomotopyCRM.Vol3.s3DiscCocycle",
+  "HomotopyCRM.Vol3.s3DiscTorsor",
+  "HomotopyCRM.Vol3.A3Sub",
+  "HomotopyCRM.Vol3.A3Sub.perm",
+  "HomotopyCRM.Vol3.a3SubGroup",
+  "HomotopyCRM.Vol3.a3DiscTorsor",
+  "HomotopyCRM.Vol3.isBij5",
+  "HomotopyCRM.Vol3.perm5Parity",
+  "HomotopyCRM.Vol3.isEvenPerm5",
+  "HomotopyCRM.Vol3.Alt5",
+  "HomotopyCRM.Vol3.alt5Act",
+  "HomotopyCRM.Vol3.alt5One",
+  "HomotopyCRM.Vol3.alt5Mul",
+  "HomotopyCRM.Vol3.alt5Inv",
+  "HomotopyCRM.Vol3.alt5ScarGroup",
+  "HomotopyCRM.Vol3.alt5DiscTorsor",
+  "HomotopyCRM.Vol3.alt5List",
+  "HomotopyCRM.Vol3.EvenFrame5",
+  "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar",
+  "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+universe u
+/-- Universe-polymorphic abelian group interface (`0` axioms). -/
+structure PolyAbGroup : Type (u + 1) where
+  Carrier : Type u
+  one : Carrier
+  mul : Carrier → Carrier → Carrier
+  inv : Carrier → Carrier
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  inv_mul : ∀ a, mul (inv a) a = one
+  mul_inv : ∀ a, mul a (inv a) = one
+  mul_comm : ∀ a b, mul a b = mul b a
+
+private theorem bool_eq_irrel {b : Bool} (h₁ h₂ : b = true) : h₁ = h₂ := rfl
+private theorem band_t {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | exact Bool.noConfusion h
+private theorem nat_beq_refl : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => nat_beq_refl n
+private theorem fin_ne {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a ≠ b := by
+  intro he
+  rw [he, nat_beq_refl] at h
+  exact Bool.noConfusion h
+def perm3Parity : Perm3 → Bool
+  | .id | .c012 | .c021 => false
+  | .s01 | .s12 | .s02 => true
+def frame3Parity (fr : Frame3) : Bool :=
+  Bool.xor (Nat.blt fr.f1.val fr.f0.val)
+    (Bool.xor (Nat.blt fr.f2.val fr.f0.val) (Nat.blt fr.f2.val fr.f1.val))
+def s3DiscGroup : ScarGroup :=
+  ⟨Perm3, perm3Mul, .id, perm3Inv,
+   fun a b c => by cases a <;> cases b <;> cases c <;> rfl,
+   fun a => by cases a <;> rfl, fun a => by cases a <;> rfl,
+   fun a => by cases a <;> rfl, fun a => by cases a <;> rfl⟩
+def s3DiscCocycle : GroupCocycle s3DiscGroup z2ScarGroup :=
+  ⟨perm3Parity, rfl, fun a b => by cases a <;> cases b <;> rfl⟩
+def s3DiscTorsor : Z2Torsor s3DiscGroup := ⟨s3DiscCocycle⟩
+inductive A3Sub : Type where
+  | e0
+  | e1
+  | e2
+def A3Sub.perm : A3Sub → Perm3
+  | .e0 => .id
+  | .e1 => .c012
+  | .e2 => .c021
+def a3SubGroup : ScarGroup where
+  G := A3Sub
+  mul
+    | .e0, b => b
+    | .e1, .e0 => .e1
+    | .e1, .e1 => .e2
+    | .e1, .e2 => .e0
+    | .e2, .e0 => .e2
+    | .e2, .e1 => .e0
+    | .e2, .e2 => .e1
+  one := .e0
+  inv
+    | .e0 => .e0
+    | .e1 => .e2
+    | .e2 => .e1
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  one_mul a := by cases a <;> rfl
+  mul_one a := by cases a <;> rfl
+  inv_mul a := by cases a <;> rfl
+  mul_inv a := by cases a <;> rfl
+def a3DiscTorsor : Z2Torsor a3SubGroup :=
+  ⟨⟨fun a => perm3Parity a.perm, rfl, fun a b => by cases a <;> cases b <;> rfl⟩⟩
+private abbrev f0 : Fin 5 := ⟨0, Nat.zero_lt_succ 4⟩
+private abbrev f1 : Fin 5 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 3)⟩
+private abbrev f2 : Fin 5 := ⟨2, by decide⟩
+private abbrev f3 : Fin 5 := ⟨3, by decide⟩
+private abbrev f4 : Fin 5 := ⟨4, by decide⟩
+private abbrev Raw5 : Type := Fin 5 × Fin 5 × Fin 5 × Fin 5 × Fin 5
+private def allFin5 : List (Fin 5) := [f0, f1, f2, f3, f4]
+private theorem fin5_eq (i : Fin 5) : i = f0 ∨ i = f1 ∨ i = f2 ∨ i = f3 ∨ i = f4 :=
+  match iv : i.val, i.isLt with
+  | 0, _ => Or.inl (Fin.ext iv)
+  | 1, _ => Or.inr (Or.inl (Fin.ext iv))
+  | 2, _ => Or.inr (Or.inr (Or.inl (Fin.ext iv)))
+  | 3, _ => Or.inr (Or.inr (Or.inr (Or.inl (Fin.ext iv))))
+  | 4, _ => Or.inr (Or.inr (Or.inr (Or.inr (Fin.ext iv))))
+  | _ + 5, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 5 _) h)
+private theorem mem_allFin5 (x : Fin 5) : x ∈ allFin5 := by
+  rcases fin5_eq x with rfl | rfl | rfl | rfl | rfl <;>
+    first | exact .head _ | exact .tail _ (.head _) | exact .tail _ (.tail _ (.head _))
+          | exact .tail _ (.tail _ (.tail _ (.head _)))
+          | exact .tail _ (.tail _ (.tail _ (.tail _ (.head _))))
+private theorem lall {α : Type} {p : α → Bool} :
+    ∀ {l : List α}, l.all p = true → ∀ a ∈ l, p a = true
+  | _ :: _, h, _, ha => by
+    have ⟨hx, ht⟩ := band_t h
+    cases ha with
+    | head => exact hx
+    | tail _ hm => exact lall ht _ hm
+private theorem lany {α : Type} {p : α → Bool} :
+    ∀ {l : List α}, l.any p = true → ∃ a, a ∈ l ∧ p a = true
+  | x :: _, h => by
+    cases hx : p x with
+    | true => exact ⟨x, .head _, hx⟩
+    | false =>
+      rw [List.any_cons, hx] at h
+      let ⟨a, ha, hp⟩ := lany h
+      exact ⟨a, .tail _ ha, hp⟩
+private def apply5 (p : Raw5) (k : Fin 5) : Fin 5 :=
+  match k.val with
+  | 0 => p.1
+  | 1 => p.2.1
+  | 2 => p.2.2.1
+  | 3 => p.2.2.2.1
+  | _ => p.2.2.2.2
+private def comp5 (p q : Raw5) : Raw5 :=
+  (apply5 p q.1, apply5 p q.2.1, apply5 p q.2.2.1, apply5 p q.2.2.2.1, apply5 p q.2.2.2.2)
+private def id5 : Raw5 := (f0, f1, f2, f3, f4)
+private def inv5 (p : Raw5) : Raw5 :=
+  let g (k : Fin 5) : Fin 5 :=
+    if Nat.beq p.1.val k.val then f0 else if Nat.beq p.2.1.val k.val then f1
+    else if Nat.beq p.2.2.1.val k.val then f2 else if Nat.beq p.2.2.2.1.val k.val then f3 else f4
+  (g f0, g f1, g f2, g f3, g f4)
+def isBij5 (a b c d e : Fin 5) : Bool :=
+  !Nat.beq a.val b.val && !Nat.beq a.val c.val && !Nat.beq a.val d.val && !Nat.beq a.val e.val &&
+  !Nat.beq b.val c.val && !Nat.beq b.val d.val && !Nat.beq b.val e.val &&
+  !Nat.beq c.val d.val && !Nat.beq c.val e.val && !Nat.beq d.val e.val
+def perm5Parity (a b c d e : Fin 5) : Bool :=
+  Bool.xor (Nat.blt b.val a.val) (Bool.xor (Nat.blt c.val a.val) (Bool.xor (Nat.blt d.val a.val)
+  (Bool.xor (Nat.blt e.val a.val) (Bool.xor (Nat.blt c.val b.val) (Bool.xor (Nat.blt d.val b.val)
+  (Bool.xor (Nat.blt e.val b.val) (Bool.xor (Nat.blt d.val c.val)
+  (Bool.xor (Nat.blt e.val c.val) (Nat.blt e.val d.val)))))))))
+def isEvenPerm5 (a b c d e : Fin 5) : Bool := isBij5 a b c d e && !(perm5Parity a b c d e)
+private def isEvenR (p : Raw5) : Bool := isEvenPerm5 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2
+private def eq5 (p q : Raw5) : Bool :=
+  Nat.beq p.1.val q.1.val && Nat.beq p.2.1.val q.2.1.val && Nat.beq p.2.2.1.val q.2.2.1.val &&
+  Nat.beq p.2.2.2.1.val q.2.2.2.1.val && Nat.beq p.2.2.2.2.val q.2.2.2.2.val
+private theorem eq5_refl (p : Raw5) : eq5 p p = true := by
+  dsimp only [eq5]
+  rw [nat_beq_refl, nat_beq_refl, nat_beq_refl, nat_beq_refl, nat_beq_refl]
+  rfl
+private theorem eq5_eq : ∀ {p q : Raw5}, eq5 p q = true → p = q
+  | (_, _, _, _, _), (_, _, _, _, _), h => by
+    have ⟨h4, e5⟩ := band_t h
+    have ⟨h3, e4⟩ := band_t h4
+    have ⟨h2, e3⟩ := band_t h3
+    have ⟨e1, e2⟩ := band_t h2
+    exact Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e1))
+      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e2))
+      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e3))
+      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e4)) (Fin.ext (Nat.eq_of_beq_eq_true e5)))))
+private def perms5 : List Raw5 :=
+  allFin5.flatMap fun a => allFin5.flatMap fun b =>
+    if Nat.beq a.val b.val then [] else allFin5.flatMap fun c =>
+    if Nat.beq a.val c.val || Nat.beq b.val c.val then [] else allFin5.flatMap fun d =>
+    if Nat.beq a.val d.val || Nat.beq b.val d.val || Nat.beq c.val d.val then [] else
+    allFin5.filterMap fun e => if isEvenPerm5 a b c d e then some (a, b, c, d, e) else none
+private def allDist5 : List Raw5 → Bool
+  | [] => true
+  | x :: xs => (xs.all fun y => !(eq5 x y)) && allDist5 xs
+private theorem nodup_of_allDist : ∀ {l : List Raw5}, allDist5 l = true → l.Nodup
+  | [], _ => .nil
+  | _ :: _, h => by
+    let ⟨ha, hb⟩ := band_t h
+    refine List.pairwise_cons.mpr ⟨fun y hy he => ?_, nodup_of_allDist hb⟩
+    have ht := lall ha y hy
+    rw [he, eq5_refl] at ht
+    exact Bool.noConfusion ht
+private theorem mem_perms5 (p : Raw5) (hp : isEvenR p = true) : p ∈ perms5 := by
+  rcases p with ⟨a, b, c, d, e⟩
+  have hT : allFin5.all (fun x0 => allFin5.all (fun x1 => allFin5.all (fun x2 =>
+      allFin5.all (fun x3 => allFin5.all (fun x4 =>
+        if isEvenPerm5 x0 x1 x2 x3 x4 then perms5.any (eq5 (x0, x1, x2, x3, x4))
+        else true))))) = true := rfl
+  have hA := lall (lall (lall (lall (lall hT a (mem_allFin5 a)) b (mem_allFin5 b))
+    c (mem_allFin5 c)) d (mem_allFin5 d)) e (mem_allFin5 e)
+  have hp' : isEvenPerm5 a b c d e = true := hp
+  rw [hp'] at hA
+  rcases lany hA with ⟨q, hq, heq⟩
+  rw [eq5_eq heq]
+  exact hq
+/-- Concrete 60-element even permutation group `A₅` (`bool_eq_irrel` strict equality). -/
+structure Alt5 : Type where
+  v0 : Fin 5
+  v1 : Fin 5
+  v2 : Fin 5
+  v3 : Fin 5
+  v4 : Fin 5
+  ok : isEvenPerm5 v0 v1 v2 v3 v4 = true
+private def Alt5.toRaw (g : Alt5) : Raw5 := (g.v0, g.v1, g.v2, g.v3, g.v4)
+private theorem alt5_ext {a b : Alt5} (h : a.toRaw = b.toRaw) : a = b := by
+  rcases a with ⟨a0, a1, a2, a3, a4, ha⟩
+  rcases b with ⟨b0, b1, b2, b3, b4, hb⟩
+  cases h
+  exact congrArg _ (bool_eq_irrel ha hb)
+def alt5Act (g : Alt5) (x : Fin 5) : Fin 5 := apply5 g.toRaw x
+def alt5One : Alt5 := ⟨f0, f1, f2, f3, f4, rfl⟩
+def alt5Mul (g h : Alt5) : Alt5 :=
+  let r := comp5 g.toRaw h.toRaw
+  ⟨r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2,
+    lall (lall (rfl : perms5.all (fun x => perms5.all (fun y => isEvenR (comp5 x y))) = true)
+      g.toRaw (mem_perms5 g.toRaw g.ok)) h.toRaw (mem_perms5 h.toRaw h.ok)⟩
+def alt5Inv (g : Alt5) : Alt5 :=
+  let r := inv5 g.toRaw
+  ⟨r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2,
+    lall (rfl : perms5.all (fun x => isEvenR (inv5 x)) = true)
+      g.toRaw (mem_perms5 g.toRaw g.ok)⟩
+def alt5ScarGroup : ScarGroup :=
+  ⟨Alt5, alt5Mul, alt5One, alt5Inv,
+   fun a b c => alt5_ext <|
+     have hc : ∀ p q : Raw5, ∀ k : Fin 5, apply5 (comp5 p q) k = apply5 p (apply5 q k) :=
+       fun _ _ k => by rcases fin5_eq k with rfl | rfl | rfl | rfl | rfl <;> rfl
+     Prod.ext (hc a.toRaw b.toRaw c.v0) (Prod.ext (hc a.toRaw b.toRaw c.v1)
+       (Prod.ext (hc a.toRaw b.toRaw c.v2) (Prod.ext (hc a.toRaw b.toRaw c.v3)
+         (hc a.toRaw b.toRaw c.v4)))),
+   fun a => alt5_ext <|
+     have hi : ∀ k : Fin 5, apply5 id5 k = k := fun k => by
+       rcases fin5_eq k with rfl | rfl | rfl | rfl | rfl <;> rfl
+     Prod.ext (hi a.v0) (Prod.ext (hi a.v1) (Prod.ext (hi a.v2) (Prod.ext (hi a.v3) (hi a.v4)))),
+   fun _ => alt5_ext (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl rfl)))),
+   fun a => alt5_ext (eq5_eq (lall
+     (rfl : perms5.all (fun y => eq5 (comp5 (inv5 y) y) id5) = true)
+     a.toRaw (mem_perms5 a.toRaw a.ok))),
+   fun a => alt5_ext (eq5_eq (lall
+     (rfl : perms5.all (fun y => eq5 (comp5 y (inv5 y)) id5) = true)
+     a.toRaw (mem_perms5 a.toRaw a.ok)))⟩
+private theorem alt5_par_false (g : Alt5) : perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4 = false := by
+  cases hp : perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4 <;>
+    first | rfl | exact Bool.noConfusion (hp ▸ (band_t g.ok).2)
+def alt5DiscTorsor : Z2Torsor alt5ScarGroup :=
+  ⟨⟨fun g => perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4, rfl, fun a b =>
+    (alt5_par_false (alt5Mul a b)).trans
+      (congrArg₂ Bool.xor (alt5_par_false a) (alt5_par_false b)).symm⟩⟩
+private def mkAlt5List : ∀ l : List Raw5, (∀ r ∈ l, isEvenR r = true) → List Alt5
+  | [], _ => []
+  | r :: rs, h => ⟨r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2, h r (.head _)⟩ ::
+      mkAlt5List rs (fun x hx => h x (.tail _ hx))
+def alt5List : List Alt5 := mkAlt5List perms5 (lall (rfl : perms5.all isEvenR = true))
+abbrev EvenFrame5 : Type := Alt5
+private def comm5 (u v : Raw5) : Raw5 := comp5 (comp5 u v) (comp5 (inv5 u) (inv5 v))
+private def repPairs : List (Raw5 × Raw5) := [
+  ((f0,f1,f2,f3,f4),(f0,f1,f2,f3,f4)), ((f0,f2,f3,f1,f4),(f2,f0,f1,f3,f4)),
+  ((f0,f2,f1,f4,f3),(f1,f0,f2,f4,f3)), ((f0,f1,f3,f4,f2),(f3,f2,f0,f4,f1)),
+  ((f0,f1,f4,f2,f3),(f4,f2,f0,f1,f3))]
+
+private theorem alt5_comm (g : Alt5) : ∃ u v : Alt5,
+    g = alt5Mul (alt5Mul u v) (alt5Mul (alt5Inv u) (alt5Inv v)) := by
+  have hOk : perms5.all (fun x => perms5.any (fun h => repPairs.any (fun rp =>
+    eq5 (comm5 (comp5 (comp5 h rp.1) (inv5 h)) (comp5 (comp5 h rp.2) (inv5 h))) x))) =
+    true := rfl
+  have hRp : repPairs.all (fun rp => isEvenR rp.1 && isEvenR rp.2) = true := rfl
+  rcases lany (lall hOk g.toRaw (mem_perms5 g.toRaw g.ok)) with ⟨hR, hMH, hA⟩
+  rcases lany hA with ⟨⟨uR, vR⟩, hMR, hEqC⟩
+  let ⟨hU, hV⟩ := band_t (lall hRp (uR, vR) hMR)
+  let h0 : Alt5 := ⟨hR.1, hR.2.1, hR.2.2.1, hR.2.2.2.1, hR.2.2.2.2,
+    lall (rfl : perms5.all isEvenR = true) hR hMH⟩
+  exact ⟨alt5Mul (alt5Mul h0 ⟨uR.1, uR.2.1, uR.2.2.1, uR.2.2.2.1, uR.2.2.2.2, hU⟩) (alt5Inv h0),
+    alt5Mul (alt5Mul h0 ⟨vR.1, vR.2.1, vR.2.2.1, vR.2.2.2.1, vR.2.2.2.2, hV⟩) (alt5Inv h0),
+    alt5_ext (eq5_eq hEqC).symm⟩
+private theorem alt5_hom_trivial (A : PolyAbGroup.{u}) (χ : Alt5 → A.Carrier)
+    (hχ : ∀ x y, χ (alt5Mul x y) = A.mul (χ x) (χ y)) (g : Alt5) : χ g = A.one := by
+  have hC : ∀ a b c : A.Carrier, A.mul a b = A.mul a c → b = c := fun a _ _ h => by
+    have h1 := congrArg (A.mul (A.inv a)) h
+    rwa [← A.mul_assoc, ← A.mul_assoc, A.inv_mul, A.one_mul, A.one_mul] at h1
+  have h1 : χ alt5One = A.one :=
+    hC (χ alt5One) _ _ ((hχ alt5One alt5One).symm.trans
+      ((congrArg χ (alt5ScarGroup.one_mul alt5One)).trans (A.mul_one _).symm))
+  have hI : ∀ x, χ (alt5Inv x) = A.inv (χ x) := fun x =>
+    hC (χ x) _ _ ((hχ x (alt5Inv x)).symm.trans
+      ((congrArg χ (alt5ScarGroup.mul_inv x)).trans (h1.trans (A.mul_inv _).symm)))
+  rcases alt5_comm g with ⟨u, v, rfl⟩
+  rw [hχ, hχ, hχ, hI u, hI v, A.mul_comm (A.inv (χ u)) (A.inv (χ v)),
+      A.mul_assoc, ← A.mul_assoc (χ v), A.mul_inv, A.one_mul, A.mul_inv]
+/-- Coherent `Disc₃` vs. `BA₃` and perfect simple `BA₅` abelian-blind frame scar theorem. -/
+theorem coherent_discriminant_and_ba5_simple_frame_scar :
+    ((∀ (σ : Perm3) (fr : Frame3),
+        frame3Parity (actFrame3 σ fr) = Bool.xor (perm3Parity σ) (frame3Parity fr)) ∧
+      (∃ σ, s3DiscCocycle.c σ = true) ∧ (∃ τ, s3DiscCocycle.c τ = false) ∧
+      ¬ HasZ2Fixed s3DiscTorsor ∧ HasZ2Fixed a3DiscTorsor ∧
+      (∀ i : Fin 3, ∃ a : A3Sub, perm3Act a.perm i ≠ i)) ∧
+    (alt5List.length = 60 ∧ alt5List.Nodup ∧ ∀ g : Alt5, g ∈ alt5List) ∧
+    (∀ g : Alt5, ∃ u v : Alt5,
+      g = alt5Mul (alt5Mul u v) (alt5Mul (alt5Inv u) (alt5Inv v))) ∧
+    (∀ (A : PolyAbGroup.{u}) (χ : Alt5 → A.Carrier),
+      (∀ x y, χ (alt5Mul x y) = A.mul (χ x) (χ y)) → ∀ g, χ g = A.one) ∧
+    (∀ (A : ScarGroup), (∀ x y, A.mul x y = A.mul y x) →
+      ∀ χ : GroupCocycle alt5ScarGroup A, ∀ g, χ.c g = A.one) ∧
+    (∀ U : Z2Torsor alt5ScarGroup,
+      Nonempty (Z2TorsorIso U (trivZ2Torsor alt5ScarGroup)) ∧ HasZ2Fixed U) ∧
+    (HasZ2Fixed alt5DiscTorsor ∧
+      (∀ g h : Alt5, (∀ x : Fin 5, alt5Act g x = alt5Act h x) → g = h) ∧
+      (∀ x : Fin 5, ∃ g : Alt5, alt5Act g x ≠ x) ∧
+      (¬ ∃ f : Fin 5 → Alt5, ∀ g : Alt5, ∃ x : Fin 5, f x = g) ∧
+      (∀ fr : EvenFrame5, ∃ g : Alt5, alt5Mul g fr ≠ fr)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `Disc₃` separation and `BA₅` frame scars. -/
+theorem discriminant_and_ba5_scar_inhabited :
+    ¬ HasZ2Fixed s3DiscTorsor ∧ HasZ2Fixed a3DiscTorsor ∧ alt5List.length = 60 ∧
+    HasZ2Fixed alt5DiscTorsor ∧ (∀ fr : EvenFrame5, ∃ g : Alt5, alt5Mul g fr ≠ fr) ∧
+    alt5Act alt5One f0 = f0 := by
+  have h := coherent_discriminant_and_ba5_simple_frame_scar.{0}
+  exact ⟨h.1.2.2.2.1, h.1.2.2.2.2.1, h.2.1.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar' does not depend on any axioms -/\n#guard_msgs in\n#print axioms coherent_discriminant_and_ba5_simple_frame_scar",
+  "/-- info: 'HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms discriminant_and_ba5_scar_inhabited"
+]
+
+[body]
+lean_body = """
+  have hFin3 : ∀ i : Fin 3, i = ⟨0, Nat.zero_lt_succ 2⟩ ∨
+      i = ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ∨ i = ⟨2, by decide⟩ := fun i =>
+    match iv : i.val, i.isLt with
+    | 0, _ => .inl (Fin.ext iv)
+    | 1, _ => .inr (.inl (Fin.ext iv))
+    | 2, _ => .inr (.inr (Fin.ext iv))
+    | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+  have hDisc3 : ∀ (σ : Perm3) (fr : Frame3),
+      frame3Parity (actFrame3 σ fr) = Bool.xor (perm3Parity σ) (frame3Parity fr) := by
+    intro σ ⟨a, b, c, hab, hac, hbc⟩
+    rcases hFin3 a with rfl | rfl | rfl <;> rcases hFin3 b with rfl | rfl | rfl <;>
+      rcases hFin3 c with rfl | rfl | rfl
+    all_goals first | exact absurd rfl hab | exact absurd rfl hac | exact absurd rfl hbc
+                    | (cases σ <;> rfl)
+  have hScarKill : ∀ (A : ScarGroup), (∀ x y, A.mul x y = A.mul y x) →
+      ∀ χ : GroupCocycle alt5ScarGroup A, ∀ g, χ.c g = A.one := fun A hC χ =>
+    alt5_hom_trivial.{0} ⟨A.G, A.one, A.mul, A.inv, A.mul_assoc, A.one_mul, A.mul_one,
+      A.inv_mul, A.mul_inv, hC⟩ χ.c χ.map_mul
+  have hZ2Kill : ∀ U : Z2Torsor alt5ScarGroup,
+      Nonempty (Z2TorsorIso U (trivZ2Torsor alt5ScarGroup)) ∧ HasZ2Fixed U := fun U =>
+    let hz := hScarKill z2ScarGroup (fun a b => by cases a <;> cases b <;> rfl) U.cocycle
+    ⟨⟨⟨id, id, fun _ => rfl, fun _ => rfl, fun g x => congrArg (fun b => Bool.xor b x) (hz g)⟩⟩,
+     ⟨false, fun g => congrArg (fun b => Bool.xor b false) (hz g)⟩⟩
+  refine ⟨⟨hDisc3, ⟨.s01, rfl⟩, ⟨.id, rfl⟩,
+      fun ⟨b, hb⟩ => by cases b <;> exact Bool.noConfusion (hb .s01),
+      ⟨false, fun a => by cases a <;> rfl⟩,
+      fun i => ⟨.e1, by rcases hFin3 i with rfl | rfl | rfl <;> exact fin_ne rfl⟩⟩,
+    ⟨rfl, ?_, ?_⟩, alt5_comm, alt5_hom_trivial.{u}, hScarKill, hZ2Kill,
+    (hZ2Kill alt5DiscTorsor).2,
+    fun _ _ hf => alt5_ext (Prod.ext (hf f0) (Prod.ext (hf f1) (Prod.ext (hf f2)
+      (Prod.ext (hf f3) (hf f4))))),
+    ?_, ?_, ?_⟩
+  · have hSub : ∀ l hl (a : Alt5), a ∈ mkAlt5List l hl → a.toRaw ∈ l := fun l => by
+      induction l with
+      | nil => exact fun _ _ ha => nomatch ha
+      | cons _ _ ih =>
+        intro _ _ ha
+        cases ha with
+        | head => exact .head _
+        | tail _ hm => exact .tail _ (ih _ _ hm)
+    have hNod : ∀ l hl, l.Nodup → (mkAlt5List l hl).Nodup := fun l => by
+      induction l with
+      | nil => exact fun _ _ => .nil
+      | cons _ rs ih =>
+        intro hl hn
+        rcases List.pairwise_cons.mp hn with ⟨hh, ht⟩
+        exact List.pairwise_cons.mpr
+          ⟨fun a ha he => hh a.toRaw (hSub rs _ a ha) (congrArg Alt5.toRaw he), ih _ ht⟩
+    exact hNod perms5 _ (nodup_of_allDist rfl)
+  · intro g
+    have hMem : ∀ l hl, g.toRaw ∈ l → g ∈ mkAlt5List l hl := fun l => by
+      induction l with
+      | nil => exact fun _ hg => nomatch hg
+      | cons _ _ ih =>
+        intro _ hg
+        cases hg with
+        | head => exact Eq.mp (congrArg (· ∈ _) (alt5_ext rfl)) (.head _)
+        | tail _ hm => exact .tail _ (ih _ hm)
+    exact hMem perms5 _ (mem_perms5 g.toRaw g.ok)
+  · intro x
+    rcases fin5_eq x with rfl | rfl | rfl | rfl | rfl <;>
+      first | exact ⟨⟨f1, f2, f0, f3, f4, rfl⟩, fin_ne rfl⟩
+            | exact ⟨⟨f1, f2, f3, f4, f0, rfl⟩, fin_ne rfl⟩
+  · rintro ⟨f, hf⟩
+    let n6 : List Nat := [0, 1, 2, 3, 4, 5]
+    let tagR (r : Raw5) : Nat := if Nat.beq r.1.val 0 then r.2.1.val
+      else if Nat.beq r.1.val 1 && Nat.beq r.2.1.val 0 then 0 else 5
+    let t (i : Fin 5) : Nat := tagR (f i).toRaw
+    let cov (k : Nat) : Bool := Nat.beq k (t f0) || Nat.beq k (t f1) ||
+      Nat.beq k (t f2) || Nat.beq k (t f3) || Nat.beq k (t f4)
+    have hOr : ∀ a : Bool, (a || true) = true := fun a => by cases a <;> rfl
+    have hN6 : n6.all (fun a => n6.all fun b => n6.all fun c => n6.all fun d =>
+      n6.all fun e => !(n6.all fun k =>
+        Nat.beq k a || Nat.beq k b || Nat.beq k c || Nat.beq k d || Nat.beq k e)) = true := rfl
+    have hIn : ∀ i, t i ∈ n6 := fun i => by
+      have hR : perms5.all (fun r => n6.any (Nat.beq (tagR r))) = true := rfl
+      rcases lany (lall hR (f i).toRaw (mem_perms5 _ (f i).ok)) with ⟨m, hm, he⟩
+      exact Eq.mp (congrArg (· ∈ n6) (Nat.eq_of_beq_eq_true he).symm) hm
+    have hit : ∀ (k : Nat) (w : Alt5), tagR w.toRaw = k → cov k = true := fun k w hw => by
+      rcases hf w with ⟨x, hx⟩
+      rw [← hw]
+      rcases fin5_eq x with rfl | rfl | rfl | rfl | rfl <;>
+        dsimp only [cov, t] <;> rw [hx, nat_beq_refl] <;> first | rfl | rw [hOr] <;> rfl
+    have h6 : n6.all cov = true := by
+      dsimp only [n6, List.all]
+      rw [hit 0 ⟨f1,f0,f3,f2,f4,rfl⟩ rfl, hit 1 ⟨f0,f1,f2,f3,f4,rfl⟩ rfl,
+          hit 2 ⟨f0,f2,f3,f1,f4,rfl⟩ rfl, hit 3 ⟨f0,f3,f1,f2,f4,rfl⟩ rfl,
+          hit 4 ⟨f0,f4,f1,f3,f2,rfl⟩ rfl, hit 5 ⟨f2,f0,f1,f3,f4,rfl⟩ rfl]
+      rfl
+    have hBad := lall (lall (lall (lall (lall hN6 _ (hIn f0)) _ (hIn f1))
+      _ (hIn f2)) _ (hIn f3)) _ (hIn f4)
+    exact Bool.noConfusion (h6 ▸ hBad)
+  · intro fr
+    refine ⟨⟨f1, f2, f0, f3, f4, rfl⟩, fun h => ?_⟩
+    have hI : alt5Mul fr (alt5Inv fr) = alt5One := alt5ScarGroup.mul_inv fr
+    have h1 := (alt5ScarGroup.mul_assoc ⟨f1, f2, f0, f3, f4, rfl⟩ fr (alt5Inv fr)).symm.trans
+      (congrArg (fun z => alt5Mul z (alt5Inv fr)) h)
+    exact fin_ne rfl (congrArg Alt5.v0 ((alt5ScarGroup.mul_one _).symm.trans
+      ((congrArg (alt5Mul _) hI).symm.trans (h1.trans hI))))
+"""
+index_entries = [
+  "Coherent discriminant!degree-3 and degree-5",
+  "Perfect simple group!$\\mathbf{B}A_5$ frame scar"
+]
+tex = """
+\\begin{theorem}[Coherent Frame Discriminants and Perfect Simple $\\mathbf{B}A_5$ Frame Scars]\\label{ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar}%
+\\uses{vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology,ch03:prop:group-free-permutation-frame-scar-s3,ch05:def:degree2-involutive-cover-and-baer-bitorsor,ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting}%
+Constructively with zero axioms (stratum \\textbf{Emerald}; Gate~R2 witness \\texttt{discriminant\\_and\\_ba5\\_scar\\_inhabited})~\\cite{kmrt1998_involutions,serre1997_galois_cohomology,giraud1971}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\textbf{Coherent Frame Discriminant {{sym:coh-disc}}$(U_3) = \\mathrm{Fr}_3(U_3)/A_3$:} Inversion parity yields a surjective homomorphism $S_3 \\twoheadrightarrow \\mathbb{Z}/2\\mathbb{Z}$ satisfying $\\mathrm{par}(\\sigma \\cdot \\mathrm{fr}) = \\mathrm{par}(\\sigma) \\oplus \\mathrm{par}(\\mathrm{fr})$. Its degree-$2$ discriminant torsor over $S_3$ is unsplit ($W_-$), whereas restricting to $A_3$ splits the discriminant while leaving $\\mathrm{Fin}\\,3$ fixed-point-free.
+  \\item \\textbf{Perfect Simple {{sym:ba5}} Abelian-Blind Frame Scar ($W_+$):} The concrete $60$-element alternating group $A_5$ acts faithfully on $\\mathrm{Fin}\\,5$, and every $g \\in A_5$ equals a single commutator $u v u^{-1} v^{-1}$. Consequently, every homomorphism from $A_5$ into any universe-polymorphic abelian group vanishes identically, and every $\\mathbb{Z}/2\\mathbb{Z}$-torsor over {{sym:ba5}} (including {{sym:coh-disc}}$(U_5)$) splits and is isomorphic to the trivial torsor---yet $\\mathrm{Fin}\\,5$ has no $A_5$-fixed point, admits no surjection onto $A_5$ ($5 \\neq 60$), and the $60$-element even frame torsor $\\mathrm{EvenFrame5}$ has no $A_5$-fixed point.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Torsion Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar"
+purpose = "Zero-axiom proof of Disc_3 splitting dichotomy and BA_5 perfect-simple abelian-blind frame scar"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+purpose = "AST Gate R2 witness inhabiting Disc_3 separation and 60-element BA_5 frame scar"
+
+[edges]
+logical_dep = [
+  "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+]
+lean_dep = [
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+]
+curriculum = ["ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Disc_3 splits on A_3 not S_3; every element of 60-element A_5 is a commutator, blinding abelian/Z2 probes while Fin 5 and EvenFrame5 stay unsplit."

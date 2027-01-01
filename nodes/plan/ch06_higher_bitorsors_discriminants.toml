@@ -13,10 +13,26 @@ stratum = "none"
 milestone = "Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants"
 milestone_num = 6
 slice_code = "Ch. 6"
-target_modules = ["HomotopyCRM.Vol3.HigherBitorsorDiscriminants"]
-deliverable_nodes = ["ch06:thm:inner-twisted-bitorsor-discriminant-a5"]
+target_modules = [
+  "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors",
+  "HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars",
+  "HomotopyCRM.Vol3.SliceTournamentObstruction"
+]
+deliverable_nodes = [
+  "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+  "sym:bitorsors-discriminants-tournaments",
+  "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+  "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+  "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+  "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger"
+]
 guardrails = ["degree2_baer_vs_higher_bitorsors", "nom_not_iac"]
-summary = "North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars."
+summary = "North Star I (Hilbert's 24th Problem, Part III / Ch. 6 Complete, §§6.1-6.4): Vol. II ghost-scar bridge; symbol registry and Part III closing roadmap; inner-twisted automorphism bundles and witness bitorsors; global-section exactness, S_3 deck collapse, and BA_3 cyclic restoration; Choice-free Amber 3-universe contracted bitorsor Morita composition (Quot.sound); coherent frame discriminants Disc_3 and 60-element single-commutator perfect simple BA_5 abelian-blind frame scars; Mostowski-Truss C_2 <-> C_4 tournament selector, C_2 =/=> C_3, and BA_4 vs. BS_4/BA_5 etale slice tournament dichotomy; 6-citation Cohort III literature grounding, Open Problem 6.1 (auto-synced to GitHub Issues), and Table 6.1 (Course Pack #6 root)."
 
 [edges]
 logical_dep = ["plan:ch05-degree2-baer-borromean"]

@@ -1,0 +1,60 @@
+id = "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+kind = "vol2_external"
+title = "2-CRM Ghost Scars, Higher Bitorsors, Coherent Discriminants, and A_5/A_4 Frame Scars (Volume II)"
+chapter = "ch06"
+section = "6.1"
+seq_order = 600
+axis = "two_crm"
+grounding_tier = "pinned_vol2"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "breen2006_bitorsors",
+  "skorobogatov2001",
+  "kmrt1998_involutions",
+  "moerdijk_vermeulen2000",
+  "joyal_tierney1984"
+]
+
+[spec]
+vol2_root = "../categorical-reverse-mathematics-vol2"
+vol2_node_id = "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+vol2_node_path = "nodes/ch09/claim_two_crm_ghost_scars_and_baer_proof_cohomology.toml"
+vol2_spec_hash = "8f0cc694ac0089a0abe642f217a62ff71ca357f7c755a063b61b9a39848fc260"
+vol2_pinned_head = "f014d4ef"
+vol2_concept_doi = "10.5281/zenodo.25460784"
+contract = """
+Pinned read-only Volume II claim (ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology, tag v1.0.2 / commit f014d4ef, DOI 10.5281/zenodo.25460784, spec8 8f0cc694) calibrating the boundary between 1-CRM and Proof-Level 2-CRM. Part (3) specifies that beyond the abelian degree-2 Baer group (S_2 ~= Z/2Z), degree-n >= 3 witness transfers require inner-twisted (Aut(U_2), Aut(U_1))-bitorsors and twisted torsor descent, governed by the coherent discriminant Disc_n(U) = Fr_n(U)/A_n and A_5/A_4 frame scars in BA_5.
+"""
+
+[body]
+index_entries = [
+  "Bitorsor!Volume II ghost-scar contract",
+  "Coherent discriminant!Volume II contract"
+]
+tex = """
+\\begin{definition}[Volume~II Contract: Ghost Scars, Higher Bitorsors, and Coherent Discriminants]\\label{vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology}%
+Pinned read-only to Volume~II (\\texttt{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}, tag \\texttt{v1.0.2} / commit \\texttt{f014d4ef}, DOI \\texttt{10.5281/zenodo.25460784}, spec8 \\texttt{8f0cc694})~\\cite{breen2006_bitorsors,skorobogatov2001,kmrt1998_involutions,moerdijk_vermeulen2000,joyal_tierney1984}. Part~(3) sets the Chapter~6 scope boundary: beyond the abelian degree-$2$ Baer group ($S_2 \\cong \\mathbb{Z}/2\\mathbb{Z}$), degree-$n \\ge 3$ transfers require inner-twisted $(\\underline{\\mathrm{Aut}}(U_2), \\underline{\\mathrm{Aut}}(U_1))$-bitorsors and twisted torsor descent, governed by the coherent discriminant $\\mathrm{Disc}_n(U) = \\mathrm{Fr}_n(U)/A_n$ and $A_5/A_4$ frame scars in $\\mathbf{B}A_5$.
+\\end{definition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume II contract"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Torsion Obstruction", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol2_contract"
+ref = "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+locator = "nodes/ch09/claim_two_crm_ghost_scars_and_baer_proof_cohomology.toml"
+purpose = "Pinned read-only Volume II contract anchoring Chapter 6 higher bitorsors, coherent discriminants, and BA_5 frame scars"
+
+[capsule]
+geometric_cue = "Pinned Volume II claim linking degree-n >= 3 inner-twisted bitorsors, coherent discriminants Fr_n(U)/A_n, and A_5/A_4 frame scars."

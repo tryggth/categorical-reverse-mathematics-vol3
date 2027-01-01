@@ -60,6 +60,11 @@ CHAPTER_HEADERS = {
         r"\chapterepigraph{Between any two degree-$2$ routes lies a bitorsor whose diagonal quotient turns pairwise contradiction into Borromean cancellation and separates count from height.}{Part~III Opening Leitmotiv}",
         "",
     ],
+    "ch06": [
+        r"\chapter{Non-Abelian Witness Bitorsors, Coherent Discriminants, Perfect \texorpdfstring{$\mathbf{B}A_5$}{BA\_5} Scars, and Slice Tournaments}\label{ch:bitorsors-discriminants-tournaments}",
+        r"\chapterepigraph{Once $Z(S_n)$ collapses at degree three, untwisted Baer sums give way to inner-twisted bitorsors, abelian-blind frame scars, and tournament slice obstructions.}{Part~III Closing Leitmotiv}",
+        "",
+    ],
 }
 
 SECTION_TITLES = {
@@ -142,6 +147,22 @@ SECTION_TITLES = {
     "5.4": (
         r"Open Problem 5.1 and Chapter 5 Summary Ledger",
         "sec:ch05-open-problem-and-ledger",
+    ),
+    "6.1": (
+        r"Inner-Twisted Witness Bitorsors, $S_3$ Collapse, and Morita Composition",
+        "sec:ch06-bitorsors-morita-composition",
+    ),
+    "6.2": (
+        r"Coherent Frame Discriminants and Perfect Simple \texorpdfstring{$\mathbf{B}A_5$}{BA\_5} Scars",
+        "sec:ch06-discriminants-ba5-scars",
+    ),
+    "6.3": (
+        r"Mostowski--Truss \texorpdfstring{$\mathsf{C}_2 \iff \mathsf{C}_4$}{C2 iff C4} Selector and Slice Tournaments",
+        "sec:ch06-tournament-slice-dichotomy",
+    ),
+    "6.4": (
+        r"Open Problem 6.1 and Chapter 6 / Part III Closing Ledger",
+        "sec:ch06-open-problem-and-ledger",
     ),
 }
 

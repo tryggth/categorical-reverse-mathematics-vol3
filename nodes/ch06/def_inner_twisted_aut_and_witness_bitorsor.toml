@@ -1,0 +1,188 @@
+id = "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+kind = "definition"
+title = "Inner-Twisted Automorphism Bundles and Non-Abelian Witness Bitorsors"
+chapter = "ch06"
+section = "6.1"
+seq_order = 610
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["giraud1971", "breen2006_bitorsors", "serre1997_galois_cohomology"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald): defines universe-polymorphic explicit bijections CoverBij A B with identity, inverse, and composition; group-acted witness fibers WitnessCover Gamma U over a ScarGroup Gamma; global equivariant deck automorphisms GlobalDeckAut; the inner-twisted conjugation action bitorsorConjAct on CoverBij U_1 U_2 and innerAutAct on CoverBij U U; and left/right composition bimodule actions. Proves inverse-action laws, unit and multiplication laws for bitorsorConjAct, and equivariance of left/right inner-twisted actions with bimodule associativity."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors"
+imports = [
+  "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+  "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+]
+decl_names = [
+  "HomotopyCRM.Vol3.CoverBij",
+  "HomotopyCRM.Vol3.CoverBij.id",
+  "HomotopyCRM.Vol3.CoverBij.symm",
+  "HomotopyCRM.Vol3.CoverBij.comp",
+  "HomotopyCRM.Vol3.WitnessCover",
+  "HomotopyCRM.Vol3.WitnessCover.actInv",
+  "HomotopyCRM.Vol3.GlobalDeckAut",
+  "HomotopyCRM.Vol3.bitorsorConjAct",
+  "HomotopyCRM.Vol3.innerAutAct",
+  "HomotopyCRM.Vol3.bitorsorLeftAct",
+  "HomotopyCRM.Vol3.bitorsorRightAct",
+  "HomotopyCRM.Vol3.witness_bitorsor_action_laws"
+]
+expected_axioms = []
+lean_signature = """
+universe u v w
+
+/-- Universe-polymorphic explicit bijection between witness fibers. -/
+structure CoverBij (A : Type u) (B : Type v) : Type (max u v) where
+  toFun : A → B
+  invFun : B → A
+  left_inv : ∀ x, invFun (toFun x) = x
+  right_inv : ∀ y, toFun (invFun y) = y
+
+def CoverBij.id (A : Type u) : CoverBij A A :=
+  ⟨fun x => x, fun x => x, fun _ => rfl, fun _ => rfl⟩
+def CoverBij.symm {A : Type u} {B : Type v} (φ : CoverBij A B) : CoverBij B A :=
+  ⟨φ.invFun, φ.toFun, φ.right_inv, φ.left_inv⟩
+def CoverBij.comp {A : Type u} {B : Type v} {C : Type w}
+    (ψ : CoverBij B C) (φ : CoverBij A B) : CoverBij A C where
+  toFun x := ψ.toFun (φ.toFun x)
+  invFun z := φ.invFun (ψ.invFun z)
+  left_inv x := by rw [ψ.left_inv, φ.left_inv]
+  right_inv z := by rw [φ.right_inv, ψ.right_inv]
+/-- Left `Γ`-acted witness cover fiber in universe `u`. -/
+structure WitnessCover (Γ : ScarGroup) (U : Type u) : Type u where
+  act : Γ.G → U → U
+  act_one : ∀ x, act Γ.one x = x
+  act_mul : ∀ g₁ g₂ x, act (Γ.mul g₁ g₂) x = act g₁ (act g₂ x)
+def WitnessCover.actInv {Γ : ScarGroup} {U : Type u} (C : WitnessCover Γ U)
+    (g : Γ.G) (x : U) : U := C.act (Γ.inv g) x
+/-- Global `Γ`-equivariant deck automorphism of a witness cover. -/
+structure GlobalDeckAut {Γ : ScarGroup} {U : Type u} (C : WitnessCover Γ U) : Type u where
+  bij : CoverBij U U
+  equiv : ∀ g x, bij.toFun (C.act g x) = C.act g (bij.toFun x)
+/-- Conjugation `Γ`-action `(g • φ)(x) = g • φ(g⁻¹ • x)` on `CoverBij U₁ U₂`. -/
+def bitorsorConjAct {Γ : ScarGroup} {U₁ : Type u} {U₂ : Type v}
+    (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂)
+    (g : Γ.G) (φ : CoverBij U₁ U₂) : CoverBij U₁ U₂ where
+  toFun x := C₂.act g (φ.toFun (C₁.actInv g x))
+  invFun y := C₁.act g (φ.invFun (C₂.actInv g y))
+  left_inv x := by
+    dsimp only [WitnessCover.actInv]
+    rw [← C₂.act_mul (Γ.inv g) g, Γ.inv_mul, C₂.act_one, φ.left_inv,
+        ← C₁.act_mul g (Γ.inv g), Γ.mul_inv, C₁.act_one]
+  right_inv y := by
+    dsimp only [WitnessCover.actInv]
+    rw [← C₁.act_mul (Γ.inv g) g, Γ.inv_mul, C₁.act_one, φ.right_inv,
+        ← C₂.act_mul g (Γ.inv g), Γ.mul_inv, C₂.act_one]
+/-- Inner-twisted automorphism bundle action on `CoverBij U U`. -/
+def innerAutAct {Γ : ScarGroup} {U : Type u}
+    (C : WitnessCover Γ U) (g : Γ.G) (α : CoverBij U U) : CoverBij U U :=
+  bitorsorConjAct C C g α
+def bitorsorLeftAct {U₁ : Type u} {U₂ : Type v}
+    (β : CoverBij U₂ U₂) (φ : CoverBij U₁ U₂) : CoverBij U₁ U₂ := CoverBij.comp β φ
+def bitorsorRightAct {U₁ : Type u} {U₂ : Type v}
+    (φ : CoverBij U₁ U₂) (α : CoverBij U₁ U₁) : CoverBij U₁ U₂ := CoverBij.comp φ α
+
+/-- Zero-axiom laws for witness cover inverse actions and inner-twisted bitorsor actions. -/
+theorem witness_bitorsor_action_laws :
+    (∀ (Γ : ScarGroup) {U : Type u} (C : WitnessCover Γ U) (g : Γ.G) (x : U),
+      C.act g (C.actInv g x) = x ∧ C.actInv g (C.act g x) = x ∧ Γ.inv Γ.one = Γ.one) ∧
+    (∀ (Γ : ScarGroup) {U₁ : Type u} {U₂ : Type v}
+      (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂) (φ : CoverBij U₁ U₂),
+      (∀ x, (bitorsorConjAct C₁ C₂ Γ.one φ).toFun x = φ.toFun x) ∧
+      (∀ y, (bitorsorConjAct C₁ C₂ Γ.one φ).invFun y = φ.invFun y) ∧
+      (∀ g₁ g₂ x, (bitorsorConjAct C₁ C₂ (Γ.mul g₁ g₂) φ).toFun x =
+        (bitorsorConjAct C₁ C₂ g₁ (bitorsorConjAct C₁ C₂ g₂ φ)).toFun x)) ∧
+    (∀ (Γ : ScarGroup) {U₁ : Type u} {U₂ : Type v}
+      (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂)
+      (g : Γ.G) (β : CoverBij U₂ U₂) (φ : CoverBij U₁ U₂) (α : CoverBij U₁ U₁) (x : U₁),
+      (bitorsorConjAct C₁ C₂ g (bitorsorLeftAct β φ)).toFun x =
+        (bitorsorLeftAct (innerAutAct C₂ g β) (bitorsorConjAct C₁ C₂ g φ)).toFun x ∧
+      (bitorsorConjAct C₁ C₂ g (bitorsorRightAct φ α)).toFun x =
+        (bitorsorRightAct (bitorsorConjAct C₁ C₂ g φ) (innerAutAct C₁ g α)).toFun x ∧
+      (bitorsorLeftAct β (bitorsorRightAct φ α)).toFun x =
+        (bitorsorRightAct (bitorsorLeftAct β φ) α).toFun x) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.witness_bitorsor_action_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms witness_bitorsor_action_laws"
+]
+
+[body]
+lean_body = """
+  have hInvOne : ∀ (Γ : ScarGroup), Γ.inv Γ.one = Γ.one := fun Γ => by
+    have h := Γ.mul_one (Γ.inv Γ.one)
+    rw [Γ.inv_mul] at h
+    exact h.symm
+  refine ⟨fun Γ _ C g x => ⟨?_, ?_, hInvOne Γ⟩, fun Γ _ _ C₁ C₂ φ => ⟨?_, ?_, ?_⟩, ?_⟩
+  · dsimp only [WitnessCover.actInv]
+    rw [← C.act_mul g (Γ.inv g), Γ.mul_inv, C.act_one]
+  · dsimp only [WitnessCover.actInv]
+    rw [← C.act_mul (Γ.inv g) g, Γ.inv_mul, C.act_one]
+  · intro x
+    dsimp only [bitorsorConjAct, WitnessCover.actInv]
+    rw [hInvOne Γ, C₁.act_one, C₂.act_one]
+  · intro y
+    dsimp only [bitorsorConjAct, WitnessCover.actInv]
+    rw [hInvOne Γ, C₂.act_one, C₁.act_one]
+  · intro g₁ g₂ x
+    dsimp only [bitorsorConjAct, WitnessCover.actInv]
+    rw [scarGroup_inv_mul_rev Γ g₁ g₂, C₁.act_mul, C₂.act_mul]
+  · intro Γ _ _ C₁ C₂ g β φ α x
+    refine ⟨?_, ?_, rfl⟩
+    · dsimp only [bitorsorConjAct, bitorsorLeftAct, innerAutAct, CoverBij.comp,
+        WitnessCover.actInv]
+      rw [← C₂.act_mul (Γ.inv g) g, Γ.inv_mul, C₂.act_one]
+    · dsimp only [bitorsorConjAct, bitorsorRightAct, innerAutAct, CoverBij.comp,
+        WitnessCover.actInv]
+      rw [← C₁.act_mul (Γ.inv g) g, Γ.inv_mul, C₁.act_one]
+"""
+index_entries = [
+  "Inner-twisted automorphism bundle!definition",
+  "Witness bitorsor!definition"
+]
+tex = """
+\\begin{definition}[Inner-Twisted Automorphism Bundles and Non-Abelian Witness Bitorsors]\\label{ch06:def:inner-twisted-aut-and-witness-bitorsor}%
+\\uses{vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology,ch04:def:coset-section-and-comonadic-scar-orbit,ch05:def:degree2-involutive-cover-and-baer-bitorsor}%
+Constructively with zero axioms (stratum \\textbf{Emerald})~\\cite{giraud1971,breen2006_bitorsors,serre1997_galois_cohomology}, define universe-polymorphic explicit bijections $\\mathrm{CoverBij}\\,A\\,B$ (with identity, inverse, and composition) and left $\\Gamma$-acted witness fibers $\\mathrm{WitnessCover}\\,\\Gamma\\,U$ over any \\texttt{ScarGroup} $\\Gamma$ with inverse action $g^{-1}\\cdot x$. Let $\\mathrm{GlobalDeckAut}(C)$ collect $\\Gamma$-equivariant self-bijections of $U$. Equip $\\mathrm{CoverBij}\\,U_1\\,U_2$ with the conjugation action
+\\[
+  (g \\cdot \\varphi)(x) := g \\cdot \\varphi(g^{-1} \\cdot x),
+\\]
+specializing on $U_1 = U_2 = U$ to the inner-twisted automorphism bundle {{sym:inner-aut}}$(U)$ (\\texttt{innerAutAct}). Left composition by {{sym:inner-aut}}$(U_2)$ and right composition by {{sym:inner-aut}}$(U_1)$ commute and are $\\Gamma$-equivariant, making $\\mathrm{CoverBij}\\,U_1\\,U_2$ a $({{sym:inner-aut}}(U_2), {{sym:inner-aut}}(U_1))$-bitorsor.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.witness_bitorsor_action_laws"
+purpose = "Zero-axiom Lean 4 verification of inner-twisted automorphism and witness bitorsor bimodule laws"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "giraud1971"
+locator = "Ch. III, Sec. 1--2"
+purpose = "Non-abelian torsors, inner twists, and bitorsor bimodule actions"
+
+[edges]
+logical_dep = [
+  "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+]
+lean_dep = ["ch04:def:coset-section-and-comonadic-scar-orbit"]
+curriculum = ["vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Defines CoverBij, WitnessCover, GlobalDeckAut, conjugation bitorsorConjAct, innerAutAct, and commuting equivariant left/right bimodule actions with zero axioms."

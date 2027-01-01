@@ -1,0 +1,519 @@
+id = "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+kind = "theorem"
+title = "Mostowski-Truss C_2 <-> C_4 Tournament Selector and Etale Slice Tournament Dichotomy"
+chapter = "ch06"
+section = "6.3"
+seq_order = 650
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["mostowski1945_axiom_of_choice", "truss1973_finite_axiom_of_choice", "giraud1971"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald; Gate R2 witness tournament_c2_c4_and_slice_inhabited): (i) Mostowski-Truss C_2 <-> C_4 Equivariant Tournament Selector: defines Perm4 (24 permutations), Alt4 (12 even permutations), Tourn4 (64 irreflexive asymmetric total tournaments on Fin 4 stored as 6 upper-triangle Bool bits), left action actTourn4, and explicit selector tournSelect4 (unique outdegree-3 vertex, else unique outdegree-0 vertex, else the outdegree-2 vertex beating the other outdegree-2 vertex). Proves full Perm4-equivariance tournSelect4 (actTourn4 sigma T) = sigma.apply (tournSelect4 T) and deduces that any subgroup action on Fin 4 preserving a base tournament must fix a vertex, refuting base tournaments over fixed-point-free V_4, C_4, A_4, and S_4; (ii) C_2 =/=> C_3 and Etale Slice Dichotomy: proves Tourn3 admits an A_3-invariant cyclic tournament cycTourn3 while Fin 3 has no A_3-fixed point (refuting any A_3-equivariant selector Tourn3 -> Fin 3), constructs the explicit Alt4-equivariant 1-step etale slice tournament alt4SliceTourn : Fin 4 -> Tourn4 (W_+), refutes any Perm4-equivariant slice map Fin 4 -> Tourn4 (W_-), and proves via tournSelect4 on the embedded Alt4 stabilizer of 0 in Fin 5 that no alt5ScarGroup-equivariant 1-step slice tournament Fin 5 -> Tourn5 exists over BA_5."
+owned_declarations = [
+  "HomotopyCRM.Vol3.isBij4",
+  "HomotopyCRM.Vol3.isEvenPerm4",
+  "HomotopyCRM.Vol3.Perm4",
+  "HomotopyCRM.Vol3.Perm4.apply",
+  "HomotopyCRM.Vol3.Perm4.inv",
+  "HomotopyCRM.Vol3.Alt4",
+  "HomotopyCRM.Vol3.Alt4.toPerm4",
+  "HomotopyCRM.Vol3.Alt4.apply",
+  "HomotopyCRM.Vol3.Tourn4",
+  "HomotopyCRM.Vol3.Tourn4.beats",
+  "HomotopyCRM.Vol3.actTourn4",
+  "HomotopyCRM.Vol3.outdeg4",
+  "HomotopyCRM.Vol3.tournSelect4",
+  "HomotopyCRM.Vol3.Tourn3",
+  "HomotopyCRM.Vol3.Tourn3.beats",
+  "HomotopyCRM.Vol3.actTourn3",
+  "HomotopyCRM.Vol3.cycTourn3",
+  "HomotopyCRM.Vol3.alt4SliceTourn",
+  "HomotopyCRM.Vol3.Tourn5",
+  "HomotopyCRM.Vol3.Tourn5.beats",
+  "HomotopyCRM.Vol3.actTourn5",
+  "HomotopyCRM.Vol3.restrictTourn5To4",
+  "HomotopyCRM.Vol3.embedAlt4InAlt5",
+  "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+  "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.SliceTournamentObstruction"
+imports = ["HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars"]
+decl_names = [
+  "HomotopyCRM.Vol3.isBij4",
+  "HomotopyCRM.Vol3.isEvenPerm4",
+  "HomotopyCRM.Vol3.Perm4",
+  "HomotopyCRM.Vol3.Perm4.apply",
+  "HomotopyCRM.Vol3.Perm4.inv",
+  "HomotopyCRM.Vol3.Alt4",
+  "HomotopyCRM.Vol3.Alt4.toPerm4",
+  "HomotopyCRM.Vol3.Alt4.apply",
+  "HomotopyCRM.Vol3.Tourn4",
+  "HomotopyCRM.Vol3.Tourn4.beats",
+  "HomotopyCRM.Vol3.actTourn4",
+  "HomotopyCRM.Vol3.outdeg4",
+  "HomotopyCRM.Vol3.tournSelect4",
+  "HomotopyCRM.Vol3.Tourn3",
+  "HomotopyCRM.Vol3.Tourn3.beats",
+  "HomotopyCRM.Vol3.actTourn3",
+  "HomotopyCRM.Vol3.cycTourn3",
+  "HomotopyCRM.Vol3.alt4SliceTourn",
+  "HomotopyCRM.Vol3.Tourn5",
+  "HomotopyCRM.Vol3.Tourn5.beats",
+  "HomotopyCRM.Vol3.actTourn5",
+  "HomotopyCRM.Vol3.restrictTourn5To4",
+  "HomotopyCRM.Vol3.embedAlt4InAlt5",
+  "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+  "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+private theorem bool_irrel_t {b : Bool} (h₁ h₂ : b = true) : h₁ = h₂ := rfl
+private theorem band_t {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | exact Bool.noConfusion h
+private theorem nat_beq_refl_t : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => nat_beq_refl_t n
+private theorem fin_ne_t {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a ≠ b := by
+  intro he
+  rw [he, nat_beq_refl_t] at h
+  exact Bool.noConfusion h
+private abbrev t3f0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+private abbrev t3f1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+private abbrev t3f2 : Fin 3 := ⟨2, by decide⟩
+private abbrev q0 : Fin 4 := ⟨0, Nat.zero_lt_succ 3⟩
+private abbrev q1 : Fin 4 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 2)⟩
+private abbrev q2 : Fin 4 := ⟨2, by decide⟩
+private abbrev q3 : Fin 4 := ⟨3, by decide⟩
+private abbrev p0 : Fin 5 := ⟨0, Nat.zero_lt_succ 4⟩
+private abbrev p1 : Fin 5 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 3)⟩
+private abbrev p2 : Fin 5 := ⟨2, by decide⟩
+private abbrev p3 : Fin 5 := ⟨3, by decide⟩
+private abbrev p4 : Fin 5 := ⟨4, by decide⟩
+private def allFin4 : List (Fin 4) := [q0, q1, q2, q3]
+private def b2n (b : Bool) : Nat := if b then 1 else 0
+private theorem fin3_eq_t (i : Fin 3) : i = t3f0 ∨ i = t3f1 ∨ i = t3f2 :=
+  match iv : i.val, i.isLt with
+  | 0, _ => .inl (Fin.ext iv)
+  | 1, _ => .inr (.inl (Fin.ext iv))
+  | 2, _ => .inr (.inr (Fin.ext iv))
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+private theorem fin4_eq (i : Fin 4) : i = q0 ∨ i = q1 ∨ i = q2 ∨ i = q3 :=
+  match iv : i.val, i.isLt with
+  | 0, _ => .inl (Fin.ext iv)
+  | 1, _ => .inr (.inl (Fin.ext iv))
+  | 2, _ => .inr (.inr (.inl (Fin.ext iv)))
+  | 3, _ => .inr (.inr (.inr (Fin.ext iv)))
+  | _ + 4, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 4 _) h)
+private theorem lall_t {α : Type} {p : α → Bool} :
+    ∀ {l : List α}, l.all p = true → ∀ a ∈ l, p a = true
+  | _ :: _, h, _, ha => by
+    have ⟨hx, ht⟩ := band_t h
+    cases ha with
+    | head => exact hx
+    | tail _ hm => exact lall_t ht _ hm
+private theorem mem_allFin4 (x : Fin 4) : x ∈ allFin4 := by
+  rcases fin4_eq x with rfl | rfl | rfl | rfl <;>
+    first | exact .head _ | exact .tail _ (.head _) | exact .tail _ (.tail _ (.head _))
+          | exact .tail _ (.tail _ (.tail _ (.head _)))
+def isBij4 (a b c d : Fin 4) : Bool :=
+  !Nat.beq a.val b.val && !Nat.beq a.val c.val && !Nat.beq a.val d.val &&
+  !Nat.beq b.val c.val && !Nat.beq b.val d.val && !Nat.beq c.val d.val
+def isEvenPerm4 (a b c d : Fin 4) : Bool :=
+  isBij4 a b c d &&
+  !(Bool.xor (Nat.blt b.val a.val) (Bool.xor (Nat.blt c.val a.val)
+    (Bool.xor (Nat.blt d.val a.val) (Bool.xor (Nat.blt c.val b.val)
+    (Bool.xor (Nat.blt d.val b.val) (Nat.blt d.val c.val))))))
+/-- Symmetric group `S₄` represented as 4-tuples with `bool_eq_irrel` strict equality. -/
+structure Perm4 : Type where
+  v0 : Fin 4
+  v1 : Fin 4
+  v2 : Fin 4
+  v3 : Fin 4
+  ok : isBij4 v0 v1 v2 v3 = true
+def Perm4.apply (σ : Perm4) (k : Fin 4) : Fin 4 :=
+  match k.val with
+  | 0 => σ.v0
+  | 1 => σ.v1
+  | 2 => σ.v2
+  | _ => σ.v3
+private def inv4Raw (a b c _ k : Fin 4) : Fin 4 :=
+  if Nat.beq a.val k.val then q0 else if Nat.beq b.val k.val then q1
+  else if Nat.beq c.val k.val then q2 else q3
+private def perm4Raw : List (Fin 4 × Fin 4 × Fin 4 × Fin 4) := [
+  (q0,q1,q2,q3),(q0,q1,q3,q2),(q0,q2,q1,q3),(q0,q2,q3,q1),(q0,q3,q1,q2),(q0,q3,q2,q1),
+  (q1,q0,q2,q3),(q1,q0,q3,q2),(q1,q2,q0,q3),(q1,q2,q3,q0),(q1,q3,q0,q2),(q1,q3,q2,q0),
+  (q2,q0,q1,q3),(q2,q0,q3,q1),(q2,q1,q0,q3),(q2,q1,q3,q0),(q2,q3,q0,q1),(q2,q3,q1,q0),
+  (q3,q0,q1,q2),(q3,q0,q2,q1),(q3,q1,q0,q2),(q3,q1,q2,q0),(q3,q2,q0,q1),(q3,q2,q1,q0)]
+private def mkPerm4List : ∀ l : List (Fin 4 × Fin 4 × Fin 4 × Fin 4),
+    (∀ r ∈ l, isBij4 r.1 r.2.1 r.2.2.1 r.2.2.2 = true) → List Perm4
+  | [], _ => []
+  | r :: rs, h => ⟨r.1, r.2.1, r.2.2.1, r.2.2.2, h r (.head _)⟩ ::
+      mkPerm4List rs (fun x hx => h x (.tail _ hx))
+private def perm4List : List Perm4 :=
+  mkPerm4List perm4Raw
+    (lall_t (rfl : perm4Raw.all (fun r => isBij4 r.1 r.2.1 r.2.2.1 r.2.2.2) = true))
+private theorem perm4_eq {a b : Perm4} (h0 : a.v0 = b.v0) (h1 : a.v1 = b.v1)
+    (h2 : a.v2 = b.v2) (h3 : a.v3 = b.v3) : a = b := by
+  rcases a with ⟨a0, a1, a2, a3, ha⟩
+  rcases b with ⟨b0, b1, b2, b3, hb⟩
+  dsimp only at h0 h1 h2 h3
+  subst h0 h1 h2 h3
+  exact congrArg _ (bool_irrel_t ha hb)
+private def eq4 (τ : Perm4) (a b c d : Fin 4) : Bool :=
+  Nat.beq τ.v0.val a.val && Nat.beq τ.v1.val b.val &&
+  Nat.beq τ.v2.val c.val && Nat.beq τ.v3.val d.val
+private theorem mem_perm4List (σ : Perm4) : σ ∈ perm4List := by
+  have hT : allFin4.all (fun a => allFin4.all (fun b => allFin4.all (fun c =>
+    allFin4.all (fun d => if isBij4 a b c d then perm4List.any (fun τ => eq4 τ a b c d)
+      else true)))) = true := rfl
+  have hA := lall_t (lall_t (lall_t (lall_t hT σ.v0 (mem_allFin4 _))
+    σ.v1 (mem_allFin4 _)) σ.v2 (mem_allFin4 _)) σ.v3 (mem_allFin4 _)
+  rw [σ.ok] at hA
+  have hFind : ∀ {l : List Perm4},
+      l.any (fun τ => eq4 τ σ.v0 σ.v1 σ.v2 σ.v3) = true → σ ∈ l := fun {l} hl => by
+    induction l with
+    | nil => cases hl
+    | cons τ _ ih =>
+      cases he : eq4 τ σ.v0 σ.v1 σ.v2 σ.v3 with
+      | false =>
+        rw [List.any_cons, he] at hl
+        exact .tail _ (ih hl)
+      | true =>
+        have ⟨h012, h3⟩ := band_t he
+        have ⟨h01, h2⟩ := band_t h012
+        have ⟨h0, h1⟩ := band_t h01
+        exact (perm4_eq (Fin.ext (Nat.eq_of_beq_eq_true h0))
+          (Fin.ext (Nat.eq_of_beq_eq_true h1)) (Fin.ext (Nat.eq_of_beq_eq_true h2))
+          (Fin.ext (Nat.eq_of_beq_eq_true h3))) ▸ .head _
+  exact hFind hA
+def Perm4.inv (σ : Perm4) : Perm4 :=
+  let f := inv4Raw σ.v0 σ.v1 σ.v2 σ.v3
+  ⟨f q0, f q1, f q2, f q3, lall_t (rfl : perm4List.all (fun τ =>
+    let g := inv4Raw τ.v0 τ.v1 τ.v2 τ.v3
+    isBij4 (g q0) (g q1) (g q2) (g q3)) = true) σ (mem_perm4List σ)⟩
+/-- Alternating subgroup `A₄ ⊆ S₄` with `bool_eq_irrel` strict equality. -/
+structure Alt4 : Type where
+  v0 : Fin 4
+  v1 : Fin 4
+  v2 : Fin 4
+  v3 : Fin 4
+  ok : isEvenPerm4 v0 v1 v2 v3 = true
+def Alt4.toPerm4 (σ : Alt4) : Perm4 := ⟨σ.v0, σ.v1, σ.v2, σ.v3, (band_t σ.ok).1⟩
+def Alt4.apply (σ : Alt4) (k : Fin 4) : Fin 4 := σ.toPerm4.apply k
+private def filterAlt4 : List Perm4 → List Alt4
+  | [] => []
+  | τ :: τs => if h : isEvenPerm4 τ.v0 τ.v1 τ.v2 τ.v3 = true then
+      ⟨τ.v0, τ.v1, τ.v2, τ.v3, h⟩ :: filterAlt4 τs
+    else filterAlt4 τs
+private def alt4List : List Alt4 := filterAlt4 perm4List
+private theorem mem_alt4List (σ : Alt4) : σ ∈ alt4List := by
+  have hGo : ∀ l : List Perm4, σ.toPerm4 ∈ l → σ ∈ filterAlt4 l := fun l hl => by
+    induction l with
+    | nil => cases hl
+    | cons _ _ ih =>
+      dsimp only [filterAlt4]
+      split
+      · cases hl with
+        | head =>
+          rcases σ with ⟨_, _, _, _, ha⟩
+          exact Eq.mp (congrArg (· ∈ _) (congrArg (Alt4.mk _ _ _ _) (bool_irrel_t _ ha))) (.head _)
+        | tail _ hm => exact .tail _ (ih hm)
+      · rename_i hne
+        cases hl with
+        | head => exact False.elim (hne σ.ok)
+        | tail _ hm => exact ih hm
+  exact hGo perm4List (mem_perm4List σ.toPerm4)
+/-- Irreflexive asymmetric total tournament on `Fin 4` (6 upper-triangle bits). -/
+structure Tourn4 : Type where
+  e01 : Bool
+  e02 : Bool
+  e03 : Bool
+  e12 : Bool
+  e13 : Bool
+  e23 : Bool
+private def Tourn4.upper (T : Tourn4) (i j : Nat) : Bool :=
+  match i, j with
+  | 0, 1 => T.e01
+  | 0, 2 => T.e02
+  | 0, 3 => T.e03
+  | 1, 2 => T.e12
+  | 1, 3 => T.e13
+  | 2, 3 => T.e23
+  | _, _ => false
+def Tourn4.beats (T : Tourn4) (i j : Fin 4) : Bool :=
+  if Nat.blt i.val j.val then T.upper i.val j.val
+  else if Nat.blt j.val i.val then !(T.upper j.val i.val)
+  else false
+def actTourn4 (σ : Perm4) (T : Tourn4) : Tourn4 :=
+  let s := σ.inv
+  ⟨T.beats (s.apply q0) (s.apply q1), T.beats (s.apply q0) (s.apply q2),
+   T.beats (s.apply q0) (s.apply q3), T.beats (s.apply q1) (s.apply q2),
+   T.beats (s.apply q1) (s.apply q3), T.beats (s.apply q2) (s.apply q3)⟩
+def outdeg4 (T : Tourn4) (i : Fin 4) : Nat :=
+  b2n (T.beats i q0) + b2n (T.beats i q1) + b2n (T.beats i q2) + b2n (T.beats i q3)
+/-- Explicit `Perm4`-equivariant tournament selector realizing `C₂ ⇒ C₄`. -/
+def tournSelect4 (T : Tourn4) : Fin 4 :=
+  let d0 := outdeg4 T q0
+  let d1 := outdeg4 T q1
+  let d2 := outdeg4 T q2
+  let d3 := outdeg4 T q3
+  if Nat.beq d0 3 then q0 else if Nat.beq d1 3 then q1
+  else if Nat.beq d2 3 then q2 else if Nat.beq d3 3 then q3
+  else if Nat.beq d0 0 then q0 else if Nat.beq d1 0 then q1
+  else if Nat.beq d2 0 then q2 else if Nat.beq d3 0 then q3
+  else if Nat.beq d0 2 && Nat.beq d1 2 then (if T.beats q0 q1 then q0 else q1)
+  else if Nat.beq d0 2 && Nat.beq d2 2 then (if T.beats q0 q2 then q0 else q2)
+  else if Nat.beq d0 2 && Nat.beq d3 2 then (if T.beats q0 q3 then q0 else q3)
+  else if Nat.beq d1 2 && Nat.beq d2 2 then (if T.beats q1 q2 then q1 else q2)
+  else if Nat.beq d1 2 && Nat.beq d3 2 then (if T.beats q1 q3 then q1 else q3)
+  else if T.beats q2 q3 then q2 else q3
+/-- Irreflexive asymmetric total tournament on `Fin 3` (3 upper-triangle bits). -/
+structure Tourn3 : Type where
+  e01 : Bool
+  e02 : Bool
+  e12 : Bool
+private def Tourn3.upper (T : Tourn3) (i j : Nat) : Bool :=
+  match i, j with
+  | 0, 1 => T.e01
+  | 0, 2 => T.e02
+  | 1, 2 => T.e12
+  | _, _ => false
+def Tourn3.beats (T : Tourn3) (i j : Fin 3) : Bool :=
+  if Nat.blt i.val j.val then T.upper i.val j.val
+  else if Nat.blt j.val i.val then !(T.upper j.val i.val)
+  else false
+def actTourn3 (σ : Perm3) (T : Tourn3) : Tourn3 :=
+  let s := perm3Inv σ
+  ⟨T.beats (perm3Act s t3f0) (perm3Act s t3f1), T.beats (perm3Act s t3f0) (perm3Act s t3f2),
+   T.beats (perm3Act s t3f1) (perm3Act s t3f2)⟩
+def cycTourn3 : Tourn3 := ⟨true, false, true⟩
+def alt4SliceTourn (u : Fin 4) : Tourn4 :=
+  match u.val with
+  | 0 => ⟨true, true, true, true, false, true⟩
+  | 1 => ⟨false, false, true, true, true, false⟩
+  | 2 => ⟨true, false, false, false, true, true⟩
+  | _ => ⟨false, true, false, false, false, false⟩
+/-- Irreflexive asymmetric total tournament on `Fin 5` (10 upper-triangle bits). -/
+structure Tourn5 : Type where
+  e01 : Bool
+  e02 : Bool
+  e03 : Bool
+  e04 : Bool
+  sub : Tourn4
+private def Tourn5.upper (T : Tourn5) (i j : Nat) : Bool :=
+  match i with
+  | 0 =>
+    match j with
+    | 1 => T.e01
+    | 2 => T.e02
+    | 3 => T.e03
+    | 4 => T.e04
+    | _ => false
+  | i' + 1 =>
+    match j with
+    | 0 => false
+    | j' + 1 => T.sub.upper i' j'
+def Tourn5.beats (T : Tourn5) (i j : Fin 5) : Bool :=
+  if Nat.blt i.val j.val then T.upper i.val j.val
+  else if Nat.blt j.val i.val then !(T.upper j.val i.val)
+  else false
+def actTourn5 (g : Alt5) (T : Tourn5) : Tourn5 :=
+  let s := alt5Inv g
+  ⟨T.beats (alt5Act s p0) (alt5Act s p1), T.beats (alt5Act s p0) (alt5Act s p2),
+   T.beats (alt5Act s p0) (alt5Act s p3), T.beats (alt5Act s p0) (alt5Act s p4),
+   ⟨T.beats (alt5Act s p1) (alt5Act s p2), T.beats (alt5Act s p1) (alt5Act s p3),
+    T.beats (alt5Act s p1) (alt5Act s p4), T.beats (alt5Act s p2) (alt5Act s p3),
+    T.beats (alt5Act s p2) (alt5Act s p4), T.beats (alt5Act s p3) (alt5Act s p4)⟩⟩
+def restrictTourn5To4 (T : Tourn5) : Tourn4 := T.sub
+private def shift4 (k : Fin 4) : Fin 5 :=
+  match k.val with
+  | 0 => p1
+  | 1 => p2
+  | 2 => p3
+  | _ => p4
+def embedAlt4InAlt5 (σ : Alt4) : Alt5 :=
+  ⟨p0, shift4 σ.v0, shift4 σ.v1, shift4 σ.v2, shift4 σ.v3,
+    lall_t (rfl : alt4List.all (fun τ =>
+      isEvenPerm5 p0 (shift4 τ.v0) (shift4 τ.v1) (shift4 τ.v2) (shift4 τ.v3)) = true)
+      σ (mem_alt4List σ)⟩
+
+/-- Mostowski-Truss `C₂ ↔ C₄` selector, `C₂ ⇏ C₃`, and étale slice tournament dichotomy. -/
+theorem c2_iff_c4_tournament_retraction_and_slice_dichotomy :
+    (∀ (σ : Perm4) (T : Tourn4), tournSelect4 (actTourn4 σ T) = σ.apply (tournSelect4 T)) ∧
+    (∀ (Γ : ScarGroup) (ρ : Γ.G → Perm4) (T : Tourn4),
+      (∀ g, actTourn4 (ρ g) T = T) → ∃ v : Fin 4, ∀ g, (ρ g).apply v = v) ∧
+    (¬ ∃ T : Tourn4,
+      actTourn4 ⟨q1,q0,q3,q2,rfl⟩ T = T ∧ actTourn4 ⟨q2,q3,q0,q1,rfl⟩ T = T) ∧
+    (¬ ∃ T : Tourn4, actTourn4 ⟨q1,q2,q3,q0,rfl⟩ T = T) ∧
+    (¬ ∃ T : Tourn4, ∀ σ : Alt4, actTourn4 σ.toPerm4 T = T) ∧
+    (¬ ∃ T : Tourn4, ∀ σ : Perm4, actTourn4 σ T = T) ∧
+    ((∀ σ : Perm3, perm3Parity σ = false → actTourn3 σ cycTourn3 = cycTourn3) ∧
+      (∀ i : Fin 3, perm3Act .c012 i ≠ i) ∧
+      ¬ ∃ sel : Tourn3 → Fin 3,
+        ∀ σ : Perm3, perm3Parity σ = false → ∀ T : Tourn3,
+          sel (actTourn3 σ T) = perm3Act σ (sel T)) ∧
+    (∀ (σ : Alt4) (u : Fin 4),
+      alt4SliceTourn (σ.apply u) = actTourn4 σ.toPerm4 (alt4SliceTourn u)) ∧
+    (¬ ∃ S : Fin 4 → Tourn4, ∀ (σ : Perm4) (u : Fin 4),
+      S (σ.apply u) = actTourn4 σ (S u)) ∧
+    (∀ (σ : Alt4) (T : Tourn5),
+      restrictTourn5To4 (actTourn5 (embedAlt4InAlt5 σ) T) =
+        actTourn4 σ.toPerm4 (restrictTourn5To4 T)) ∧
+    (¬ ∃ S : Fin 5 → Tourn5, ∀ (g : Alt5) (u : Fin 5),
+      S (alt5Act g u) = actTourn5 g (S u)) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `tournSelect4`, `cycTourn3`, `alt4SliceTourn`, and `BA₅`. -/
+theorem tournament_c2_c4_and_slice_inhabited :
+    tournSelect4 (alt4SliceTourn q0) = q0 ∧
+    (∀ σ : Perm3, perm3Parity σ = false → actTourn3 σ cycTourn3 = cycTourn3) ∧
+    (∀ σ : Alt4, ∀ u : Fin 4,
+      alt4SliceTourn (σ.apply u) = actTourn4 σ.toPerm4 (alt4SliceTourn u)) ∧
+    (¬ ∃ S : Fin 5 → Tourn5, ∀ (g : Alt5) (u : Fin 5),
+      S (alt5Act g u) = actTourn5 g (S u)) ∧
+    alt5Act (embedAlt4InAlt5 ⟨q1, q2, q0, q3, rfl⟩) p0 = p0 := by
+  have h := c2_iff_c4_tournament_retraction_and_slice_dichotomy
+  exact ⟨rfl, h.2.2.2.2.2.2.1.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy' does not depend on any axioms -/\n#guard_msgs in\n#print axioms c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+  "/-- info: 'HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms tournament_c2_c4_and_slice_inhabited"
+]
+
+[body]
+lean_body = """
+  have hMB : ∀ b : Bool, b ∈ [false, true] :=
+    fun b => by cases b <;> first | exact .head _ | exact .tail _ (.head _)
+  have hEqv : ∀ (σ : Perm4) (T : Tourn4),
+      tournSelect4 (actTourn4 σ T) = σ.apply (tournSelect4 T) := by
+    have hChk : perm4List.all (fun σ =>
+      [false, true].all fun b0 => [false, true].all fun b1 => [false, true].all fun b2 =>
+      [false, true].all fun b3 => [false, true].all fun b4 => [false, true].all fun b5 =>
+        let T : Tourn4 := ⟨b0, b1, b2, b3, b4, b5⟩
+        Nat.beq (tournSelect4 (actTourn4 σ T)).val (σ.apply (tournSelect4 T)).val) = true := rfl
+    intro σ ⟨b0, b1, b2, b3, b4, b5⟩
+    exact Fin.ext (Nat.eq_of_beq_eq_true (lall_t (lall_t (lall_t (lall_t (lall_t (lall_t
+      (lall_t hChk σ (mem_perm4List σ)) b0 (hMB b0)) b1 (hMB b1)) b2 (hMB b2))
+      b3 (hMB b3)) b4 (hMB b4)) b5 (hMB b5)))
+  have hNoV4 : ¬ ∃ T : Tourn4,
+      actTourn4 ⟨q1,q0,q3,q2,rfl⟩ T = T ∧ actTourn4 ⟨q2,q3,q0,q1,rfl⟩ T = T := fun ⟨T, h1, _⟩ => by
+    have hf := (hEqv ⟨q1,q0,q3,q2,rfl⟩ T).symm.trans (congrArg tournSelect4 h1)
+    rcases fin4_eq (tournSelect4 T) with hv | hv | hv | hv <;> exact fin_ne_t rfl (hv ▸ hf)
+  have hNoC4 : ¬ ∃ T : Tourn4, actTourn4 ⟨q1,q2,q3,q0,rfl⟩ T = T := fun ⟨T, h1⟩ => by
+    have hf := (hEqv ⟨q1,q2,q3,q0,rfl⟩ T).symm.trans (congrArg tournSelect4 h1)
+    rcases fin4_eq (tournSelect4 T) with hv | hv | hv | hv <;> exact fin_ne_t rfl (hv ▸ hf)
+  have hCycInv : ∀ σ : Perm3, perm3Parity σ = false → actTourn3 σ cycTourn3 = cycTourn3 :=
+    fun σ hp => by cases σ <;> first | rfl | exact False.elim (Bool.noConfusion hp)
+  have hNoFixC3 : ∀ i : Fin 3, perm3Act .c012 i ≠ i := fun i => by
+    rcases fin3_eq_t i with rfl | rfl | rfl <;> exact fin_ne_t rfl
+  have hSliceA4 : ∀ (σ : Alt4) (u : Fin 4),
+      alt4SliceTourn (σ.apply u) = actTourn4 σ.toPerm4 (alt4SliceTourn u) := by
+    have hB : ∀ {x y : Bool}, (x == y) = true → x = y := fun {x y} hx => by
+      cases x <;> cases y <;> first | rfl | exact Bool.noConfusion hx
+    have hEqT : ∀ a b : Tourn4,
+        (a.e01 == b.e01 && a.e02 == b.e02 && a.e03 == b.e03 &&
+         a.e12 == b.e12 && a.e13 == b.e13 && a.e23 == b.e23) = true → a = b := by
+      rintro ⟨_, _, _, _, _, _⟩ ⟨_, _, _, _, _, _⟩ h
+      dsimp only at h
+      have ⟨h5, e6⟩ := band_t h
+      have ⟨h4, e5⟩ := band_t h5
+      have ⟨h3, e4⟩ := band_t h4
+      have ⟨h2, e3⟩ := band_t h3
+      have ⟨e1, e2⟩ := band_t h2
+      rw [hB e1, hB e2, hB e3, hB e4, hB e5, hB e6]
+    have hChk : alt4List.all (fun σ => allFin4.all (fun u =>
+      let a := alt4SliceTourn (σ.apply u)
+      let b := actTourn4 σ.toPerm4 (alt4SliceTourn u)
+      a.e01 == b.e01 && a.e02 == b.e02 && a.e03 == b.e03 &&
+      a.e12 == b.e12 && a.e13 == b.e13 && a.e23 == b.e23)) = true := rfl
+    exact fun σ u => hEqT _ _ (lall_t (lall_t hChk σ (mem_alt4List σ)) u (mem_allFin4 u))
+  have hRes : ∀ (σ : Alt4) (T : Tourn5),
+      restrictTourn5To4 (actTourn5 (embedAlt4InAlt5 σ) T) =
+        actTourn4 σ.toPerm4 (restrictTourn5To4 T) := by
+    have hInvE : ∀ (σ : Alt4) (k : Fin 4),
+        alt5Act (alt5Inv (embedAlt4InAlt5 σ)) (shift4 k) = shift4 (σ.toPerm4.inv.apply k) := by
+      have hChk : alt4List.all (fun σ => allFin4.all (fun k =>
+        Nat.beq (alt5Act (alt5Inv (embedAlt4InAlt5 σ)) (shift4 k)).val
+          (shift4 (σ.toPerm4.inv.apply k)).val)) = true := rfl
+      exact fun σ k => Fin.ext (Nat.eq_of_beq_eq_true
+        (lall_t (lall_t hChk σ (mem_alt4List σ)) k (mem_allFin4 k)))
+    have hBeat : ∀ (T : Tourn5) (i j : Fin 4),
+        T.beats (shift4 i) (shift4 j) = T.sub.beats i j := fun _ i j => by
+      rcases fin4_eq i with rfl | rfl | rfl | rfl <;>
+      rcases fin4_eq j with rfl | rfl | rfl | rfl <;> rfl
+    intro σ T
+    dsimp only [restrictTourn5To4, actTourn5, actTourn4]
+    rw [show p1 = shift4 q0 from rfl, show p2 = shift4 q1 from rfl,
+        show p3 = shift4 q2 from rfl, show p4 = shift4 q3 from rfl,
+        hInvE σ q0, hInvE σ q1, hInvE σ q2, hInvE σ q3,
+        hBeat, hBeat, hBeat, hBeat, hBeat, hBeat]
+  have hNoA4 : ¬ ∃ T : Tourn4, ∀ σ : Alt4, actTourn4 σ.toPerm4 T = T :=
+    fun ⟨T, hT⟩ => hNoV4 ⟨T, hT ⟨q1,q0,q3,q2,rfl⟩, hT ⟨q2,q3,q0,q1,rfl⟩⟩
+  refine ⟨hEqv, fun _ ρ T hInv => ⟨tournSelect4 T, fun g => by rw [← hEqv (ρ g) T, hInv g]⟩,
+    hNoV4, hNoC4, hNoA4, fun ⟨T, hT⟩ => hNoC4 ⟨T, hT ⟨q1,q2,q3,q0,rfl⟩⟩,
+    ⟨hCycInv, hNoFixC3, ?_⟩, hSliceA4, ?_, hRes, ?_⟩
+  · rintro ⟨sel, hs⟩
+    have h1 := hs .c012 rfl cycTourn3
+    rw [hCycInv .c012 rfl] at h1
+    exact hNoFixC3 (sel cycTourn3) h1.symm
+  · rintro ⟨S, hS⟩
+    have h0 := congrArg Tourn4.e12 (hS ⟨q0, q2, q1, q3, rfl⟩ q0)
+    change (S q0).e12 = !(S q0).e12 at h0
+    cases hb : (S q0).e12 <;> exact Bool.noConfusion (hb ▸ h0)
+  · rintro ⟨S, hS⟩
+    exact hNoA4 ⟨restrictTourn5To4 (S p0), fun σ => by
+      rw [← hRes σ (S p0), ← hS (embedAlt4InAlt5 σ) p0]
+      rfl⟩
+"""
+index_entries = [
+  "Mostowski--Truss!C2 iff C4 selector",
+  "Slice tournament!BA4 vs. BS4 and BA5"
+]
+tex = """
+\\begin{theorem}[Mostowski--Truss $\\mathsf{C}_2 \\iff \\mathsf{C}_4$ Tournament Selector and \\'Etale Slice Dichotomy]\\label{ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy}%
+\\uses{ch03:prop:group-free-permutation-frame-scar-s3,ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar}%
+Constructively with zero axioms (stratum \\textbf{Emerald}; Gate~R2 witness \\texttt{tournament\\_c2\\_c4\\_and\\_slice\\_inhabited})~\\cite{mostowski1945_axiom_of_choice,truss1973_finite_axiom_of_choice,giraud1971}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\textbf{$\\mathsf{C}_2 \\iff \\mathsf{C}_4$ Equivariant Selector:} On the $64$ irreflexive asymmetric total tournaments $\\mathrm{Tourn4}$ over $\\mathrm{Fin}\\,4$, the explicit rule \\texttt{tournSelect4} (unique outdegree-$3$ vertex, else unique outdegree-$0$ vertex, else the outdegree-$2$ vertex beating the other outdegree-$2$ vertex) satisfies $\\mathrm{sel}(\\sigma \\cdot T) = \\sigma(\\mathrm{sel}(T))$ for every $\\sigma \\in S_4$. Hence any subgroup preserving a base tournament fixes a vertex of $\\mathrm{Fin}\\,4$, refuting base tournaments over $V_4$, $C_4$, $A_4$, and $S_4$.
+  \\item \\textbf{$\\mathsf{C}_2 \\not\\implies \\mathsf{C}_3$ and \\'Etale Slice Dichotomy:} On $\\mathrm{Fin}\\,3$, the cyclic tournament $0 \\to 1 \\to 2 \\to 0$ is $A_3$-invariant while $\\mathrm{Fin}\\,3$ has no $A_3$-fixed point, blocking any $A_3$-equivariant selector $\\mathrm{Tourn3} \\to \\mathrm{Fin}\\,3$. Over degree~$4$ and~$5$, $\\mathbf{B}A_4$ admits an equivariant $1$-step \\'etale slice tournament ($W_+$) in {{sym:tourn-bundle}}, whereas both $\\mathbf{B}S_4$ (via the transposition $(1\\,2)$ fixing $0$) and {{sym:ba5}} (via \\texttt{tournSelect4} on the $A_4$-stabilizer of $0 \\in \\mathrm{Fin}\\,5$) block $1$-step slice tournaments ($W_-$).
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Counterexample / Disproof", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy"
+purpose = "Zero-axiom proof of C_2 <-> C_4 selector, C_2 =/=> C_3, and BA_4 / BS_4 / BA_5 slice dichotomy"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+purpose = "AST Gate R2 witness inhabiting tournSelect4, cycTourn3, alt4SliceTourn, and BA_5 slice block"
+
+[edges]
+logical_dep = [
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+]
+lean_dep = [
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+]
+curriculum = ["ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "S_4-equivariant tournSelect4 realizes C_2 <-> C_4, cyclic Tourn3 shows C_2 =/=> C_3, BA_4 admits slice tournaments while BS_4 and BA_5 block them."

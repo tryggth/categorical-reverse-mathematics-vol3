@@ -183,3 +183,28 @@ scope_note = "Front-door summary of Russell 2-sock atomic simplicity and V_4 sta
 target_id = "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
 locked_spec_hash = "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15"
 scope_note = "Front-door summary of Conf_2 cardinality bounds vs. Delta_U Sigma^0_1-LEM reversal"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+locked_spec_hash = "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731"
+scope_note = "Front-door summary of inner-twisted automorphism bundles and witness bitorsors"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+locked_spec_hash = "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260"
+scope_note = "Front-door summary of global section exactness, S_3 collapse, and BA_3 restoration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+locked_spec_hash = "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed"
+scope_note = "Front-door summary of Choice-free 3-universe contracted bitorsor composition"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+locked_spec_hash = "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51"
+scope_note = "Front-door summary of Disc_3 dichotomy and perfect simple BA_5 frame scars"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+locked_spec_hash = "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7"
+scope_note = "Front-door summary of C_2 <=> C_4 selector, C_2 =/=> C_3, and slice tournament dichotomy"

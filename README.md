@@ -4,10 +4,10 @@
 [![Glass-Box Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol3/badges/observatory.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/) [![Yoneda AI Capsule](https://tryggth.github.io/categorical-reverse-mathematics-vol3/badges/ai_capsule.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt)
 
 > **[Live Interactive Glass-Box Observatory (GitHub Pages)](https://tryggth.github.io/categorical-reverse-mathematics-vol3/)** · **[Methodology & R1–R4 Gates (`PROCESS.md`)](PROCESS.md)** · **[10-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  
-> **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_monograph.pdf) · [Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf)  
+> **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_monograph.pdf) · [Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/crm_vol3_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch01_witness_quantales_and_atg.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf)  
 > **Issue Tracker:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol3/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol3/milestones)
 
-> **Dual-Pin 5-Fiber 2-CRM Network (`Phase 5`, `v0.6.0-ch05`)**  
+> **Dual-Pin 5-Fiber 2-CRM Network (`Phase 6`, `v0.7.0-ch06`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Title Locked:** `false`  
 > **Upstream Vol. I Pin:** `61de48cd` · Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)  
 > **Upstream Vol. II Pin:** `f014d4ef` · Concept DOI [`10.5281/zenodo.25460784`](https://doi.org/10.5281/zenodo.25460784)
@@ -36,6 +36,7 @@ Volume III develops **Proof-Level 2-CRM**, cut-elimination scars, and quantitati
 | **Standalone Ch. 3 Course Pack PDF** | `gh-pages` PDF | [course_pack_ch03_conservativity_and_choice_scars.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf) |
 | **Standalone Ch. 4 Course Pack PDF** | `gh-pages` PDF | [course_pack_ch04_lax_comma_and_comonadic_scars.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf) |
 | **Standalone Ch. 5 Course Pack PDF** | `gh-pages` PDF | [course_pack_ch05_baer_cohomology_and_unwinding.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf) |
+| **Standalone Ch. 6 Course Pack PDF** | `gh-pages` PDF | [course_pack_ch06_bitorsors_discriminants_tournaments.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol3/pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf) |
 | **Methodology & Gates R1–R4** | Repository Doc | [PROCESS.md](PROCESS.md) |
 | **10-Slice Volume III Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |
 
@@ -47,20 +48,20 @@ Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose a
 |---|---|---|
 | **`llms.txt`** (also [`./llms.txt`](llms.txt) on `main`) | `llmstxt.org` Markdown router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt](https://tryggth.github.io/categorical-reverse-mathematics-vol3/llms.txt) |
 | **`ai/CAPSULE_INDEX.json`** | Progressive-disclosure JSON router | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json) |
-| **`ai/claims.skeleton.jsonl`** | 65 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl) |
-| **`ai/declarations.lean4.jsonl`** | 383 Lean 4 declaration index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl) |
+| **`ai/claims.skeleton.jsonl`** | 76 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/claims.skeleton.jsonl) |
+| **`ai/declarations.lean4.jsonl`** | 465 Lean 4 declaration index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/declarations.lean4.jsonl) |
 | **`ai/touchstones.yoneda.jsonl`** | Separation matrix & prime transversals | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/touchstones.yoneda.jsonl) |
 | **`ai/croissant.json`** | MLCommons Croissant 1.0 / Schema.org JSON-LD | [https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json](https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/croissant.json) |
 | **Branch `lean-export`** | Standalone `mathlib_vol3/` workspace | [branch `lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol3/tree/lean-export) |
 
 ## Current Verification Telemetry
 
-- **Core Nodes:** `65` (`65` CLEAN, `0` TAINTED across `699` directed edges)
-- **10-Slice Blueprint (`nodes/plan/*.toml`):** `6 VERIFIED`, `1 ACTIVE`, `3 PLANNED` — active slice: `plan:ch06-higher-bitorsors-discriminants` (Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U))
+- **Core Nodes:** `76` (`76` CLEAN, `0` TAINTED across `825` directed edges)
+- **10-Slice Blueprint (`nodes/plan/*.toml`):** `7 VERIFIED`, `1 ACTIVE`, `2 PLANNED` — active slice: `plan:ch07-atg-spectral-wire-scotoma` (Chapter 7: Quantitative Vergleichsstellensatze, Wire Prices, Flattening Scotoma, & Smith Stasis)
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks with `0` outgoing core edges
-- **Formal Package (`mathlib_vol3`, `leanprover/lean4:v4.28.0`):** `383` disjoint Lean 4 declarations across `30` formal nodes (29 Emerald `[]`, 1 constructive Amber Choice-free, 0 Crimson; `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)
-- **Four-Color Stratum:** Emerald=33, Amber=1, Crimson=0, Prose/Symbol/Benchmark=31
-- **Cohorts:** I=22, II=24, III=7, IV=12
+- **Formal Package (`mathlib_vol3`, `leanprover/lean4:v4.28.0`):** `465` disjoint Lean 4 declarations across `35` formal nodes (33 Emerald `[]`, 2 constructive Amber Choice-free, 0 Crimson; `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)
+- **Four-Color Stratum:** Emerald=37, Amber=2, Crimson=0, Prose/Symbol/Benchmark=37
+- **Cohorts:** I=26, II=28, III=8, IV=14
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -96,6 +97,11 @@ Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose a
 | `ch05:thm:borromean-klein-four-witness-synthesis` | Borromean Klein-Four BV_4 Witness Synthesis vs. Odd 3-Copy and Rank-3 Controls | Emerald (Axiom-Free) | `lean_ok` | `776b0072` |
 | `ch05:prop:russell-two-socks-atomic-simplicity-vs-index` | Atomic Simplicity of the 2-Sock Oracle on Degree-2 Scars vs. V_4 Stabilizer-Parity Obstruction | Emerald (Axiom-Free) | `lean_ok` | `a9d10348` |
 | `ch05:thm:diagonal-involution-descent-and-diophantine-gap` | Diagonal Involution Descent, Off-Diagonal Gap Repulsion, and Sigma^0_1-LEM Reversal of Max-Height Bounds | Emerald (Axiom-Free) | `lean_ok` | `60c8a77b` |
+| `ch06:def:inner-twisted-aut-and-witness-bitorsor` | Inner-Twisted Automorphism Bundles and Non-Abelian Witness Bitorsors | Emerald (Axiom-Free) | `lean_ok` | `08d6d1ce` |
+| `ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting` | Global Section Exactness, Degree-3 S_3 Untwisted Baer Collapse, and BA_3 Cyclic Restoration | Emerald (Axiom-Free) | `lean_ok` | `41ad78ff` |
+| `ch06:thm:polymorphic-contracted-bitorsor-morita-composition` | Choice-Free Universe-Polymorphic Contracted Bitorsor Morita Composition | Amber (`propext` / `Quot.sound`) | `lean_ok` | `7ad4acd0` |
+| `ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar` | Coherent Frame Discriminants and Perfect Simple BA_5 Abelian-Blind Frame Scars | Emerald (Axiom-Free) | `lean_ok` | `ce2b68d4` |
+| `ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy` | Mostowski-Truss C_2 <-> C_4 Tournament Selector and Etale Slice Tournament Dichotomy | Emerald (Axiom-Free) | `lean_ok` | `86efb743` |
 
 ## Quickstart & Local Verification
 

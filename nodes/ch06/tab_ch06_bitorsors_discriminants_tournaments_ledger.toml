@@ -1,0 +1,108 @@
+id = "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger"
+kind = "summary_table"
+title = "Table 6.1: Chapter 6 & Part III Closing Summary Ledger — Non-Abelian Bitorsors, Coherent Discriminants, Perfect BA_5 Scars, & Slice Tournaments"
+chapter = "ch06"
+section = "6.4"
+seq_order = 680
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Bitorsor!Table 6.1 Ch. 6 and Part III ledger}%
+\\index{Slice tournament!Table 6.1 Ch. 6 ledger}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Chapter~6 \\& Part~III Closing Summary Ledger (\\S\\S 6.1--6.4): Non-Abelian Witness Bitorsors, Choice-Free Morita Composition, Coherent Discriminants, Perfect {{sym:ba5}} Scars, and $\\mathsf{C}_2 \\iff \\mathsf{C}_4$ Slice Tournaments.}\\label{ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 6.1 Vol.~II Pin & Pinned Vol.~II & Ghost-scar boundary separating degree-$2$ Baer sums from degree-$n \\ge 3$ bitorsors, {{sym:coh-disc}}, and {{sym:ba5}} frame scars. & {{ref:vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology}} \\\\
+\\S 6.1 Bitorsor Def. & Emerald ($0$ ax.) & \\texttt{CoverBij}, \\texttt{WitnessCover}, \\texttt{GlobalDeckAut}, conjugation \\texttt{bitorsorConjAct}, {{sym:inner-aut}}, and bimodule laws. & {{ref:ch06:def:inner-twisted-aut-and-witness-bitorsor}} \\\\
+\\S 6.1 $S_3$ Collapse & Emerald ($0$ ax.) & Conjugation fixed points equal equivariant bijections; $S_3$ deck collapses to $\\{\\mathrm{id}\\}$ while $A_3$ restores $3$ rotations; \\texttt{degree3\\_baer\\_collapse\\_and\\_bitorsor\\_inhabited}. & {{ref:ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting}} \\\\
+\\S 6.1 Morita Comp. & Amber (\\texttt{Quot.sound}) & Choice-free $3$-universe contracted product {{sym:contracted-prod}} equivalence with \\texttt{CoverBij}; \\texttt{polymorphic\\_bitorsor\\_composition\\_inhabited}. & {{ref:ch06:thm:polymorphic-contracted-bitorsor-morita-composition}} \\\\
+\\S 6.2 {{sym:coh-disc}} \\& {{sym:ba5}} & Emerald ($0$ ax.) & \\texttt{Disc\\_3} splits on $A_3$ not $S_3$; $60$-element $A_5$ is single-commutator perfect, blinding abelian/$\\mathbb{Z}_2$ probes; \\texttt{discriminant\\_and\\_ba5\\_scar\\_inhabited}. & {{ref:ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar}} \\\\
+\\S 6.3 Tournaments & Emerald ($0$ ax.) & $S_4$-equivariant \\texttt{tournSelect4} ($\\mathsf{C}_2 \\iff \\mathsf{C}_4$), cyclic \\texttt{Tourn3} ($\\mathsf{C}_2 \\not\\implies \\mathsf{C}_3$), $\\mathbf{B}A_4$ slice vs.\\ $\\mathbf{B}S_4$/{{sym:ba5}}; \\texttt{tournament\\_c2\\_c4\\_and\\_slice\\_inhabited}. & {{ref:ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy}} \\\\
+\\S 6.3 Literature & Cohort~III & Six citations: Giraud, Serre, Breen, KMRT, Mostowski, and Truss. & {{ref:ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice}} \\\\
+\\S 6.4 Open Problem~6.1 & Open Problem & Gerbe band obstructions $H^2(\\mathcal{E}_0, Z({{sym:inner-aut}}(U)))$ and higher Conway--Guy--Truss $\\mathsf{C}_n$ thresholds. & {{ref:ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+  "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+  "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+locked_spec_hash = "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731"
+scope_note = "Table 6.1 row for inner-twisted automorphism bundles and witness bitorsors"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+locked_spec_hash = "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260"
+scope_note = "Table 6.1 row for global section exactness, S_3 collapse, and BA_3 restoration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+locked_spec_hash = "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed"
+scope_note = "Table 6.1 row for Choice-free 3-universe contracted bitorsor composition"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+locked_spec_hash = "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51"
+scope_note = "Table 6.1 row for Disc_3 dichotomy and perfect simple BA_5 frame scars"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+locked_spec_hash = "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7"
+scope_note = "Table 6.1 row for C_2 <=> C_4 selector, C_2 =/=> C_3, and slice tournament dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+locked_spec_hash = "1cd1143c6ecadc3211061375bce76a3c29317588c73014e50435dc7bfcf3c47a"
+scope_note = "Table 6.1 row for Chapter 6 literature context"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds"
+locked_spec_hash = "6c5c28e2c680b61c29a71290fd8a262e3270aafafe47f007ece98980d378c43e"
+scope_note = "Table 6.1 row for Open Problem 6.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+purpose = "Table 6.1 locked to §6.2 coherent discriminants and BA_5 frame scars"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+purpose = "Table 6.1 locked to §6.3 tournament selector and slice dichotomy"
+
+[capsule]
+geometric_cue = "Master Chapter 6 and Part III closing ledger indexing non-abelian bitorsors, Morita composition, Disc_n, BA_5 frame scars, slice tournaments, and Open Problem 6.1."

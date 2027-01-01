@@ -1,0 +1,97 @@
+id = "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+kind = "inline_claim"
+title = "Literature Context: Giraud, Serre, Breen, KMRT, Mostowski, and Truss"
+chapter = "ch06"
+section = "6.3"
+seq_order = 660
+axis = "two_crm"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "giraud1971",
+  "serre1997_galois_cohomology",
+  "breen2006_bitorsors",
+  "kmrt1998_involutions",
+  "mostowski1945_axiom_of_choice",
+  "truss1973_finite_axiom_of_choice"
+]
+
+[spec]
+statement = "External Cohort III literature synthesis anchoring §§6.1-6.3 across six foundational references: Giraud (1971, non-abelian cohomology, bitorsors, and contracted products), Serre (1997, Galois cohomology and inner twisting of automorphism groups), Breen (2006, bitorsors and non-abelian gerbe composition), Knus-Merkurjev-Rost-Tignol (1998, discriminant torsors of degree-n etale algebras), Mostowski (1945, axiom of choice for finite sets and permutation models), and Truss (1973, finite axioms of choice including C_2 <=> C_4 and C_2 =/=> C_3)."
+
+[body]
+index_entries = [
+  "Bitorsor!literature context",
+  "Mostowski-Truss choice equivalence!literature context"
+]
+tex = """
+\\begin{inlineclaim}[Literature Context: Giraud, Serre, Breen, KMRT, Mostowski, and Truss]\\label{ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice}%
+\\uses{vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology,ch06:def:inner-twisted-aut-and-witness-bitorsor,ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting,ch06:thm:polymorphic-contracted-bitorsor-morita-composition,ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar,ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy}%
+Chapter~6 situates its five mechanized pillars within six classical references. Giraud~\\cite[Ch.~III--IV]{giraud1971} founded non-abelian cohomology, bitorsors, and contracted products {{sym:contracted-prod}}; Serre~\\cite[Ch.~I, \\S 5]{serre1997_galois_cohomology} formulated inner twisting of automorphism bundles {{sym:inner-aut}} by non-abelian $1$-cocycles; and Breen~\\cite[Sec.~1--3]{breen2006_bitorsors} developed bitorsor composition for non-abelian gerbes. For higher-degree invariants, Knus--Merkurjev--Rost--Tignol~\\cite[Ch.~IV, \\S 18]{kmrt1998_involutions} systematized the discriminant $\\mathbb{Z}/2\\mathbb{Z}$-torsor {{sym:coh-disc}}$(U) = \\mathrm{Fr}_n(U)/A_n$ of degree-$n$ \\'etale covers. On the finite-choice side, Mostowski~\\cite[Sec.~1--4, pp.~137--168]{mostowski1945_axiom_of_choice} initiated the permutation-model classification of $\\mathsf{C}_n$, and Truss~\\cite[Sec.~2--4, pp.~147--176]{truss1973_finite_axiom_of_choice} established the finite-choice implication pattern encompassing $\\mathsf{C}_2 \\iff \\mathsf{C}_4$ and $\\mathsf{C}_2 \\not\\implies \\mathsf{C}_3$.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Choice Calibration", "Torsion Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "giraud1971"
+locator = "Ch. III--IV, pp. 105--225"
+purpose = "Non-abelian cohomology, bitorsors, and contracted products"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "serre1997_galois_cohomology"
+locator = "Ch. I, Sec. 5, pp. 44--58"
+purpose = "Galois cohomology and inner twisting of automorphism groups"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--3 (arXiv:math/0611317)"
+purpose = "Bitorsor composition and non-abelian gerbes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kmrt1998_involutions"
+locator = "Ch. IV, Sec. 18, pp. 290--305"
+purpose = "Coherent discriminant torsors of degree-n etale covers"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "mostowski1945_axiom_of_choice"
+locator = "Sec. 1--4, pp. 137--168"
+purpose = "Axiom of choice for finite sets and permutation-model invariants"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "truss1973_finite_axiom_of_choice"
+locator = "Sec. 2--4, pp. 147--176"
+purpose = "Finite axioms of choice C_2 <=> C_4 and C_2 =/=> C_3"
+
+[edges]
+logical_dep = [
+  "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+]
+lean_dep = []
+curriculum = [
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Indexes Giraud, Serre, Breen, KMRT, Mostowski, and Truss grounding non-abelian bitorsors, Galois inner twists, coherent discriminants, and finite-choice tournament thresholds."

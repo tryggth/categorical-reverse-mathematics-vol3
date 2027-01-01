@@ -1,0 +1,253 @@
+id = "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+kind = "theorem"
+title = "Global Section Exactness, Degree-3 S_3 Untwisted Baer Collapse, and BA_3 Cyclic Restoration"
+chapter = "ch06"
+section = "6.1"
+seq_order = 620
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["giraud1971", "breen2006_bitorsors", "serre1997_galois_cohomology"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald; Gate R2 witness degree3_baer_collapse_and_bitorsor_inhabited): (i) Global Section Exactness: a bijection phi : CoverBij U_1 U_2 is a Gamma-fixed point of bitorsorConjAct iff it is Gamma-equivariant, and CoverBij.id U is a canonical Gamma-fixed global section of innerAutAct C; (ii) Degree-3 Untwisted Deck-Involution Collapse (W_+) vs. Abelian BA_3 Restoration (W_-): over Perm3 (S_3) acting on Fin 3, every equivariant map f : Fin 3 -> Fin 3 is the identity, so GlobalDeckAut s3Fin3Cover collapses to {id} with no fixed-point-free untwisted Baer involution, while innerAutAct acts non-trivially on the 6 distinct bijections perm3ToBij; restricting to the alternating subgroup Alt3 = {id, c012, c021} restores 3 distinct global equivariant deck automorphisms including the fixed-point-free cyclic rotation alt3DeckRot1."
+owned_declarations = [
+  "HomotopyCRM.Vol3.perm3ScarGroup",
+  "HomotopyCRM.Vol3.s3Fin3Cover",
+  "HomotopyCRM.Vol3.perm3ToBij",
+  "HomotopyCRM.Vol3.Alt3",
+  "HomotopyCRM.Vol3.alt3ToPerm3",
+  "HomotopyCRM.Vol3.alt3ScarGroup",
+  "HomotopyCRM.Vol3.alt3Fin3Cover",
+  "HomotopyCRM.Vol3.alt3DeckId",
+  "HomotopyCRM.Vol3.alt3DeckRot1",
+  "HomotopyCRM.Vol3.alt3DeckRot2",
+  "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+  "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors"
+imports = [
+  "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+  "HomotopyCRM.Vol3.SplitVsUnsplitCutScars"
+]
+decl_names = [
+  "HomotopyCRM.Vol3.perm3ScarGroup",
+  "HomotopyCRM.Vol3.s3Fin3Cover",
+  "HomotopyCRM.Vol3.perm3ToBij",
+  "HomotopyCRM.Vol3.Alt3",
+  "HomotopyCRM.Vol3.alt3ToPerm3",
+  "HomotopyCRM.Vol3.alt3ScarGroup",
+  "HomotopyCRM.Vol3.alt3Fin3Cover",
+  "HomotopyCRM.Vol3.alt3DeckId",
+  "HomotopyCRM.Vol3.alt3DeckRot1",
+  "HomotopyCRM.Vol3.alt3DeckRot2",
+  "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+  "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+private theorem nat_beq_refl_d3 : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => nat_beq_refl_d3 n
+private theorem fin_ne_d3 {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a ≠ b := by
+  intro he
+  rw [he, nat_beq_refl_d3] at h
+  exact Bool.noConfusion h
+private abbrev d3f0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+private abbrev d3f1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+private abbrev d3f2 : Fin 3 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+private theorem d3_fin3_eq (i : Fin 3) : i = d3f0 ∨ i = d3f1 ∨ i = d3f2 :=
+  match iv : i.val, i.isLt with
+  | 0, _ => Or.inl (Fin.ext iv)
+  | 1, _ => Or.inr (Or.inl (Fin.ext iv))
+  | 2, _ => Or.inr (Or.inr (Fin.ext iv))
+  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+/-- Concrete symmetric group `S₃` packaged as a `ScarGroup`. -/
+def perm3ScarGroup : ScarGroup where
+  G := Perm3
+  mul := perm3Mul
+  one := .id
+  inv := perm3Inv
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  one_mul a := by cases a <;> rfl
+  mul_one a := by cases a <;> rfl
+  inv_mul a := by cases a <;> rfl
+  mul_inv a := by cases a <;> rfl
+/-- Standard degree-3 witness cover `Fin 3` over `perm3ScarGroup`. -/
+def s3Fin3Cover : WitnessCover perm3ScarGroup (Fin 3) where
+  act := perm3Act
+  act_one x := by rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl
+  act_mul g₁ g₂ x := by
+    cases g₁ <;> cases g₂ <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl
+def perm3ToBij (σ : Perm3) : CoverBij (Fin 3) (Fin 3) where
+  toFun := perm3Act σ
+  invFun := perm3Act (perm3Inv σ)
+  left_inv x := by cases σ <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl
+  right_inv y := by cases σ <;> rcases d3_fin3_eq y with rfl | rfl | rfl <;> rfl
+/-- Alternating subgroup `A₃ = {id, c012, c021}` of `S₃`. -/
+inductive Alt3 : Type where
+  | e0
+  | e1
+  | e2
+def alt3ToPerm3 : Alt3 → Perm3
+  | .e0 => .id
+  | .e1 => .c012
+  | .e2 => .c021
+def alt3ScarGroup : ScarGroup where
+  G := Alt3
+  mul
+    | .e0, b => b
+    | .e1, .e0 => .e1
+    | .e1, .e1 => .e2
+    | .e1, .e2 => .e0
+    | .e2, .e0 => .e2
+    | .e2, .e1 => .e0
+    | .e2, .e2 => .e1
+  one := .e0
+  inv
+    | .e0 => .e0
+    | .e1 => .e2
+    | .e2 => .e1
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  one_mul a := by cases a <;> rfl
+  mul_one a := by cases a <;> rfl
+  inv_mul a := by cases a <;> rfl
+  mul_inv a := by cases a <;> rfl
+def alt3Fin3Cover : WitnessCover alt3ScarGroup (Fin 3) where
+  act g x := perm3Act (alt3ToPerm3 g) x
+  act_one x := by rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl
+  act_mul g₁ g₂ x := by
+    cases g₁ <;> cases g₂ <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl
+
+def alt3DeckId : GlobalDeckAut alt3Fin3Cover :=
+  ⟨perm3ToBij .id, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl⟩
+def alt3DeckRot1 : GlobalDeckAut alt3Fin3Cover :=
+  ⟨perm3ToBij .c012, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl⟩
+def alt3DeckRot2 : GlobalDeckAut alt3Fin3Cover :=
+  ⟨perm3ToBij .c021, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl⟩
+
+/-- Global section exactness, `S₃` deck collapse (`W_+`), and `BA₃` restoration (`W_-`). -/
+theorem degree3_untwisted_baer_collapse_and_bitorsor_splitting :
+    (∀ (Γ : ScarGroup) {U₁ : Type u} {U₂ : Type v}
+      (C₁ : WitnessCover Γ U₁) (C₂ : WitnessCover Γ U₂) (φ : CoverBij U₁ U₂),
+      (∀ g x, (bitorsorConjAct C₁ C₂ g φ).toFun x = φ.toFun x) ↔
+        (∀ g x, φ.toFun (C₁.act g x) = C₂.act g (φ.toFun x))) ∧
+    (∀ (Γ : ScarGroup) {U : Type u} (C : WitnessCover Γ U) (g : Γ.G) (x : U),
+      (innerAutAct C g (CoverBij.id U)).toFun x = (CoverBij.id U).toFun x) ∧
+    (∀ f : Fin 3 → Fin 3, (∀ σ x, f (perm3Act σ x) = perm3Act σ (f x)) → ∀ x, f x = x) ∧
+    (∀ α : GlobalDeckAut s3Fin3Cover, ∀ x, α.bij.toFun x = x) ∧
+    (¬ ∃ α : GlobalDeckAut s3Fin3Cover, ∀ x, α.bij.toFun x ≠ x) ∧
+    (∀ σ τ : Perm3, (∀ x, (perm3ToBij σ).toFun x = (perm3ToBij τ).toFun x) → σ = τ) ∧
+    ((innerAutAct s3Fin3Cover .s01 (perm3ToBij .s12)).toFun d3f0 ≠
+      (perm3ToBij .s12).toFun d3f0) ∧
+    (alt3DeckId.bij.toFun d3f0 ≠ alt3DeckRot1.bij.toFun d3f0 ∧
+     alt3DeckId.bij.toFun d3f0 ≠ alt3DeckRot2.bij.toFun d3f0 ∧
+     alt3DeckRot1.bij.toFun d3f0 ≠ alt3DeckRot2.bij.toFun d3f0 ∧
+     ∀ x : Fin 3, alt3DeckRot1.bij.toFun x ≠ x) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `S₃` deck collapse and `BA₃` cyclic restoration. -/
+theorem degree3_baer_collapse_and_bitorsor_inhabited :
+    (¬ ∃ α : GlobalDeckAut s3Fin3Cover, ∀ x, α.bij.toFun x ≠ x) ∧
+    ((innerAutAct s3Fin3Cover .s01 (perm3ToBij .s12)).toFun d3f0 ≠
+      (perm3ToBij .s12).toFun d3f0) ∧
+    (∀ x : Fin 3, alt3DeckRot1.bij.toFun x ≠ x) ∧
+    alt3Fin3Cover.act .e1 d3f0 = d3f1 := by
+  have h := degree3_untwisted_baer_collapse_and_bitorsor_splitting.{0, 0}
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting' does not depend on any axioms -/\n#guard_msgs in\n#print axioms degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+  "/-- info: 'HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms degree3_baer_collapse_and_bitorsor_inhabited"
+]
+
+[body]
+lean_body = """
+  have hRig : ∀ f : Fin 3 → Fin 3,
+      (∀ σ x, f (perm3Act σ x) = perm3Act σ (f x)) → ∀ x, f x = x := fun f hf x => by
+    have hf0 : f d3f0 = d3f0 := by
+      have hs := hf .s12 d3f0
+      rcases d3_fin3_eq (f d3f0) with hv | hv | hv
+      · exact hv
+      · exact False.elim (fin_ne_d3 rfl (hv ▸ hs))
+      · exact False.elim (fin_ne_d3 rfl (hv ▸ hs))
+    rcases d3_fin3_eq x with rfl | rfl | rfl
+    · exact hf0
+    · exact (hf .c012 d3f0).trans (congrArg (perm3Act .c012) hf0)
+    · exact (hf .c021 d3f0).trans (congrArg (perm3Act .c021) hf0)
+  have hDeckId : ∀ α : GlobalDeckAut s3Fin3Cover, ∀ x, α.bij.toFun x = x :=
+    fun α => hRig α.bij.toFun α.equiv
+  refine ⟨?_, ?_, hRig, hDeckId, fun ⟨α, hα⟩ => hα d3f0 (hDeckId α d3f0), ?_,
+    fin_ne_d3 rfl, fin_ne_d3 rfl, fin_ne_d3 rfl, fin_ne_d3 rfl,
+    fun x => by rcases d3_fin3_eq x with rfl | rfl | rfl <;> exact fin_ne_d3 rfl⟩
+  · intro Γ _ _ C₁ C₂ φ
+    refine ⟨fun h g x => ?_, fun h g x => ?_⟩
+    · have hg := h g (C₁.act g x)
+      dsimp only [bitorsorConjAct, WitnessCover.actInv] at hg
+      rw [← C₁.act_mul (Γ.inv g) g, Γ.inv_mul, C₁.act_one] at hg
+      exact hg.symm
+    · dsimp only [bitorsorConjAct, WitnessCover.actInv]
+      rw [← h g (C₁.act (Γ.inv g) x), ← C₁.act_mul g (Γ.inv g), Γ.mul_inv, C₁.act_one]
+  · intro Γ _ C g x
+    dsimp only [innerAutAct, bitorsorConjAct, CoverBij.id, WitnessCover.actInv]
+    rw [← C.act_mul g (Γ.inv g), Γ.mul_inv, C.act_one]
+  · intro σ τ h
+    have h0 := congrArg Fin.val (h d3f0)
+    have h1 := congrArg Fin.val (h d3f1)
+    cases σ <;> cases τ <;> first
+      | rfl
+      | exact False.elim (Nat.noConfusion h0)
+      | exact False.elim (Nat.noConfusion (Nat.succ.inj h0))
+      | exact False.elim (Nat.noConfusion h1)
+      | exact False.elim (Nat.noConfusion (Nat.succ.inj h1))
+"""
+index_entries = [
+  "Degree-3 Baer collapse!$S_3$ vs. $A_3$",
+  "Global section exactness!witness bitorsor"
+]
+tex = """
+\\begin{theorem}[Global Section Exactness, $S_3$ Untwisted Baer Collapse, and $\\mathbf{B}A_3$ Restoration]\\label{ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting}%
+\\uses{ch03:prop:group-free-permutation-frame-scar-s3,ch05:def:degree2-involutive-cover-and-baer-bitorsor,ch06:def:inner-twisted-aut-and-witness-bitorsor}%
+Constructively with zero axioms (stratum \\textbf{Emerald}; Gate~R2 witness \\texttt{degree3\\_baer\\_collapse\\_and\\_bitorsor\\_inhabited})~\\cite{giraud1971,breen2006_bitorsors,serre1997_galois_cohomology}:
+\\begin{enumerate}[label=\\textup{(\\roman*)},leftmargin=2.0em]
+  \\item \\textbf{Global Section Exactness:} A bijection $\\varphi : \\mathrm{CoverBij}\\,U_1\\,U_2$ is fixed by the conjugation action of Definition~{{ref:ch06:def:inner-twisted-aut-and-witness-bitorsor}} if and only if $\\varphi$ is $\\Gamma$-equivariant. In particular, $\\mathrm{id}_U$ is a canonical $\\Gamma$-fixed global section of {{sym:inner-aut}}$(U)$.
+  \\item \\textbf{$S_3$ Deck Collapse ($W_+$) vs.\\ $\\mathbf{B}A_3$ Restoration ($W_-$):} Over $S_3$ acting on $\\mathrm{Fin}\\,3$, every $S_3$-equivariant self-map is the identity, collapsing $\\mathrm{GlobalDeckAut}(U_3)$ to $\\{\\mathrm{id}\\}$ with no fixed-point-free untwisted Baer involution, whereas {{sym:inner-aut}} acts non-trivially on the $6$ distinct permutations of $\\mathrm{Fin}\\,3$. Restricting to $A_3 = \\{\\mathrm{id}, (0\\,1\\,2), (0\\,2\\,1)\\}$ restores $3$ distinct global equivariant deck automorphisms, including the fixed-point-free cyclic rotation.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Categorical Equivalence", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting"
+purpose = "Zero-axiom proof of global section exactness, S_3 deck collapse, and A_3 cyclic deck restoration"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+purpose = "AST Gate R2 witness inhabiting S_3 collapse and BA_3 cyclic deck restoration"
+
+[edges]
+logical_dep = [
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+]
+lean_dep = [
+  "ch03:prop:group-free-permutation-frame-scar-s3",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+]
+curriculum = ["ch06:def:inner-twisted-aut-and-witness-bitorsor"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Conjugation fixed points equal equivariant bijections; over S_3, global deck automorphisms collapse to {id} while innerAutAct moves permutations, and A_3 restores 3 cyclic rotations."

@@ -1,0 +1,89 @@
+grid_id = "ch06_bitorsors_discriminants_tournaments_grid"
+title = "Chapter 6 Calibration Grid #7: Non-Abelian Bitorsors, Coherent Discriminants, Perfect BA_5 Scars, & Slice Tournaments"
+chapter = "ch06"
+
+[[probes]]
+id = "UnsplitBaseWitnessScar"
+label = "Unsplit Base Witness Scar (No Global Section in U)"
+
+[[probes]]
+id = "NonTrivialGlobalDeckAut"
+label = "Non-Trivial Global Equivariant Deck Automorphisms (Aut_Gamma(U) != {id})"
+
+[[probes]]
+id = "SplitCoherentDiscriminant"
+label = "Split Coherent Discriminant (Disc_n(U) = Fr_n(U)/A_n Admits Global Section)"
+
+[[probes]]
+id = "VanishingAbelianCohomology"
+label = "Vanishing Abelian Cohomology (Hom(Gamma, A) = {1} for All Abelian A)"
+
+[[probes]]
+id = "AdmitsEtaleSliceTournament"
+label = "Admits Gamma-Equivariant 1-Step Etale Slice Tournament (U -> Tourn(U))"
+
+[[touchstones]]
+id = "TrivialSplitThreeCover"
+label = "Split 3-Sheeted Cover (1 + 1 + 1) over B{1}"
+k_ast = 1
+sat = [
+  "NonTrivialGlobalDeckAut",
+  "SplitCoherentDiscriminant",
+  "VanishingAbelianCohomology",
+  "AdmitsEtaleSliceTournament"
+]
+
+[[touchstones]]
+id = "AbelianCyclicThreeTorsor_BA3"
+label = "Cyclic 3-Torsor U_3 = Fin 3 over BA_3 ~= B(Z/3Z)"
+k_ast = 1
+sat = [
+  "UnsplitBaseWitnessScar",
+  "NonTrivialGlobalDeckAut",
+  "SplitCoherentDiscriminant",
+  "AdmitsEtaleSliceTournament"
+]
+
+[[touchstones]]
+id = "Degree2SignTorsor_BS3"
+label = "Degree-2 Sign Cover U_sgn = Fin 2 over BS_3"
+k_ast = 1
+sat = [
+  "UnsplitBaseWitnessScar",
+  "NonTrivialGlobalDeckAut",
+  "AdmitsEtaleSliceTournament"
+]
+
+[[touchstones]]
+id = "NonAbelianFrameCover_BS3"
+label = "Standard 3-Element Cover U_3 = Fin 3 over BS_3 (Rigid Deck Group)"
+k_ast = 2
+sat = [
+  "UnsplitBaseWitnessScar"
+]
+
+[[touchstones]]
+id = "TetrahedralAlternatingCover_BA4"
+label = "Tetrahedral Cover U_4 = Fin 4 over BA_4 (Oriented BC_3 Slice Tournament)"
+k_ast = 2
+sat = [
+  "UnsplitBaseWitnessScar",
+  "SplitCoherentDiscriminant",
+  "AdmitsEtaleSliceTournament"
+]
+
+[[touchstones]]
+id = "IcosahedralPerfectSimpleCover_BA5"
+label = "Icosahedral Cover U_5 = Fin 5 over Perfect Simple BA_5"
+k_ast = 2
+sat = [
+  "UnsplitBaseWitnessScar",
+  "SplitCoherentDiscriminant",
+  "VanishingAbelianCohomology"
+]
+
+[[implications]]
+id = "imp_vanishing_abelian_to_split_disc"
+premises = ["VanishingAbelianCohomology"]
+conclusion = "SplitCoherentDiscriminant"
+description = "Universal Horn law: vanishing abelian cohomology Hom(Gamma, A) = {1} kills the Z/2Z-valued sign homomorphism and forces the coherent discriminant Disc_n(U) to split"

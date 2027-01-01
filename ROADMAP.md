@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 5`, `v0.6.0-ch05`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 6`, `v0.7.0-ch06`).
 
-- **Total Slices:** `10` · **VERIFIED:** `6` · **ACTIVE:** `1` · **PLANNED:** `3`
+- **Total Slices:** `10` · **VERIFIED:** `7` · **ACTIVE:** `1` · **PLANNED:** `2`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -20,8 +20,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 | 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.SurjectionConnectedConservativity`, `HomotopyCRM.Vol3.SplitVsUnsplitCutScars`, `HomotopyCRM.Vol3.RelativeBethAndChoiceScars` | `nonopen_pi2_joins_vs_etale_giraud`, `nom_not_iac` |
 | 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.PosetCircleSymmetricCollapse`, `HomotopyCRM.Vol3.DirectedLaxCommaDescent`, `HomotopyCRM.Vol3.UniversalComonadicKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
 | 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.Degree2BaerProofCohomology`, `HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity`, `HomotopyCRM.Vol3.DiophantineInvolutionUnwinding` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
-| 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
-| 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
+| 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.NonAbelianWitnessBitorsors`, `HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars`, `HomotopyCRM.Vol3.SliceTournamentObstruction` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
+| 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
 | 9 | `Ch. 8` (`plan:ch08-cross-proof-tomography-class-2crm`) | Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.CrossProofTomography` | `eltop_cic_vs_2ltt_univalence`, `ltt_eff_muchnik_meets` |
 | 10 | `Release v1.0` (`plan:vol3-rc1-cohesion-v1`) | Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule) | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.All` | `nom_not_iac`, `eltop_cic_vs_2ltt_univalence`, `atg_preprint_scientific_neutrality` |
 
@@ -64,13 +64,13 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Scope:** North Stars I, II, & V (Part III / Ch. 5 Complete, §§5.1-5.4 + OC-3/OC-4/OC-5): Boffa twin torsor bridge; degree-2 Baer bitorsor isomorphism Isom(U_1,U_2) ~= U_1 + U_2 and self-cancellation; Choice-free Amber universe-polymorphic quotient Baer exponential splitting (Quot.sound); Borromean BV_4 triple cancellation vs. odd 3-copy and rank-3 controls; Russell 2-sock atomic simplicity vs. V_4 obstruction; off-diagonal Conf_2 gap-repulsion count bounds vs. unbounded first-hit twin Delta_U height reversal to Sigma^0_1-LEM; literature grounding, Open Problem 5.1, and Course Pack #5 ledger.
 
 ### 7. Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U) (`plan:ch06-higher-bitorsors-discriminants`)
-- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.HigherBitorsorDiscriminants`
-- **Deliverables:** `ch06:thm:inner-twisted-bitorsor-discriminant-a5`
-- **Scope:** North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars.
+- **Status:** `VERIFIED` (`11/11` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.NonAbelianWitnessBitorsors`, `HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars`, `HomotopyCRM.Vol3.SliceTournamentObstruction`
+- **Deliverables:** `vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology`, `sym:bitorsors-discriminants-tournaments`, `ch06:prose:part3-ch06-bitorsors-discriminants-roadmap`, `ch06:def:inner-twisted-aut-and-witness-bitorsor`, `ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting`, `ch06:thm:polymorphic-contracted-bitorsor-morita-composition`, `ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar`, `ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy`, `ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice`, `ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds`, `ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger`
+- **Scope:** North Star I (Hilbert's 24th Problem, Part III / Ch. 6 Complete, §§6.1-6.4): Vol. II ghost-scar bridge; symbol registry and Part III closing roadmap; inner-twisted automorphism bundles and witness bitorsors; global-section exactness, S_3 deck collapse, and BA_3 cyclic restoration; Choice-free Amber 3-universe contracted bitorsor Morita composition (Quot.sound); coherent frame discriminants Disc_3 and 60-element single-commutator perfect simple BA_5 abelian-blind frame scars; Mostowski-Truss C_2 <-> C_4 tournament selector, C_2 =/=> C_3, and BA_4 vs. BS_4/BA_5 etale slice tournament dichotomy; 6-citation Cohort III literature grounding, Open Problem 6.1 (auto-synced to GitHub Issues), and Table 6.1 (Course Pack #6 root).
 
 ### 8. Chapter 7: Quantitative Vergleichsstellensatze, Wire Prices, Flattening Scotoma, & Smith Stasis (`plan:ch07-atg-spectral-wire-scotoma`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.ATGSpectralWireTomography`
 - **Deliverables:** `ch07:thm:spectral-wire-smith-scotoma-full`
 - **Scope:** North Star III (Strassen-Zuiddam-Fritz Quantitative Vergleichsstellensatze): TR_+ -> B semiring probe hierarchy, planar convex-hull wire prices W(S) log_2 q, 3-site Flattening Scotoma, I = Z + G + L robust cut rank, and Smith-factor L_p(M) Stasis under strict scientific neutrality.

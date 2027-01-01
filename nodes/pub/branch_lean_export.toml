@@ -49,7 +49,12 @@ lean_dep = [
   "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
   "ch05:thm:borromean-klein-four-witness-synthesis",
   "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
-  "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+  "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
 ]
 curriculum = []
 prose_paraphrase = []

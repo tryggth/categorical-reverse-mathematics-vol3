@@ -1,0 +1,74 @@
+id = "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds"
+kind = "problem"
+title = "Open Problem 6.1: Gerbe Band Obstructions H^2(E_0, Z(Aut(U))) and Higher Conway-Guy-Truss C_n Thresholds"
+chapter = "ch06"
+section = "6.4"
+seq_order = 670
+axis = "two_crm"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "giraud1971",
+  "breen2006_bitorsors",
+  "mostowski1945_axiom_of_choice",
+  "truss1973_finite_axiom_of_choice"
+]
+
+[spec]
+statement = "Open Problem 6.1: Extending Chapter 6's degree-n >= 3 inner-twisted bitorsor composition, abelian-blind BA_5 frame scars, and C_2 <=> C_4 / BA_4 vs. BS_4 & BA_5 slice tournament dichotomy: (1) classify the degree-2 gerbe band obstructions H^2(E_0, Z(Aut^{tw}(U))) arising when local route equivalences in a non-abelian witness bitorsor fail to glue across triple overlaps; (2) formalize and calibrate higher Conway-Guy-Truss finite-choice thresholds (such as C_{2,3} =/=> C_5 via BA_5 and odd-prime cyclic covers) inside constructive 2-CRM witness toposes; and (3) characterize which higher-arity orientation bundles beyond binary tournaments detect non-abelian simple frame scars invisible to all abelian cohomology probes."
+
+[body]
+index_entries = [
+  "Open Problem 6.1",
+  "Gerbe band obstruction!$H^2(\\mathcal{E}_0, Z(\\mathrm{Aut}))$"
+]
+tex = """
+\\begin{problem}[Gerbe Band Obstructions and Higher Conway--Guy--Truss $\\mathsf{C}_n$ Thresholds]\\label{ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds}%
+\\uses{ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting,ch06:thm:polymorphic-contracted-bitorsor-morita-composition,ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar,ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy,ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice}%
+Theorems~{{ref:ch06:thm:polymorphic-contracted-bitorsor-morita-composition}}, {{ref:ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar}}, and~{{ref:ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy}} classify degree-$n$ witness bitorsors, abelian-blind {{sym:ba5}} scars, and binary tournament slice obstructions~\\cite{giraud1971,breen2006_bitorsors,mostowski1945_axiom_of_choice,truss1973_finite_axiom_of_choice}. Three problems remain open in constructive $2$-CRM witness toposes:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item classify degree-$2$ gerbe band obstructions $H^2(\\mathcal{E}_0, Z({{sym:inner-aut}}(U)))$ when local bitorsor route equivalences fail to glue coherently across triple overlaps;
+  \\item formalize higher Conway--Guy--Truss finite-choice separations (such as $\\mathsf{C}_{\\{2,3\\}} \\not\\implies \\mathsf{C}_5$ mediated by {{sym:ba5}}) without classical choice axioms; and
+  \\item determine which higher-arity orientation or combinatorial bundles beyond {{sym:tourn-bundle}} detect perfect simple frame scars invisible to all abelian cohomology probes.
+\\end{enumerate}
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.alt5ScarGroup"
+purpose = "Concrete 60-element perfect simple A_5 witness motivating C_{2,3} =/=> C_5 and higher orientation probes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "truss1973_finite_axiom_of_choice"
+locator = "Sec. 2--4, pp. 147--176"
+purpose = "Finite-choice classification framing higher Conway-Guy-Truss separations"
+
+[edges]
+logical_dep = [
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+  "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+]
+lean_dep = []
+curriculum = [
+  "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+  "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+  "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+  "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+  "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: classify degree-2 gerbe band obstructions H^2(E_0, Z(Aut(U))) and higher Conway-Guy-Truss finite-choice thresholds such as C_{2,3} =/=> C_5 via BA_5."

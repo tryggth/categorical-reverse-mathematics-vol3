@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter 1-5 Course Pack PDFs"
+title = "Publication Sink: Standalone Chapter 1-6 Course Pack PDFs"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -23,7 +23,9 @@ outputs = [
   "build/tex/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
   "build/gh_pages/pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
   "build/tex/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
-  "build/gh_pages/pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf"
+  "build/gh_pages/pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
+  "build/tex/course_pack_ch06_bitorsors_discriminants_tournaments.pdf",
+  "build/gh_pages/pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf"
 ]
 
 [edges]
@@ -34,6 +36,7 @@ curriculum = [
   "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
   "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
   "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
-  "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
+  "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger",
+  "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger"
 ]
 prose_paraphrase = []
