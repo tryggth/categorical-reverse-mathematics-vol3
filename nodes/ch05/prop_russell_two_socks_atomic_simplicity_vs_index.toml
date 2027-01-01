@@ -1,0 +1,243 @@
+id = "ch05:prop:russell-two-socks-atomic-simplicity-vs-index"
+kind = "proposition"
+title = "Atomic Simplicity of the 2-Sock Oracle on Degree-2 Scars vs. V_4 Stabilizer-Parity Obstruction"
+chapter = "ch05"
+section = "5.2"
+seq_order = 540
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["giraud1971", "boffa1969", "johnstone2002"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness russell_two_socks_simplicity_inhabited): importing UniversalComonadicKernel, defines twoSocksAuxCover (regular Bool swap cover over z2ScarGroup), twoSocksCocycle (identity cocycle), and coverR (quotient 2-element V_4-cover acting via first coordinate). Proves (a) Atomic Simplicity of T_{2-socks}: every GroupCocycle z2ScarGroup z2ScarGroup equals pointwise either oneCocycle or twoSocksCocycle (exact H^1 cardinality 2), both are TrivializedOnCover twoSocksAuxCover, and every unsplit Z2Torsor z2ScarGroup trivialized on twoSocksAuxCover is Z2TorsorIso to z2RegularTorsor so baerSum z2RegularTorsor W ~= trivZ2Torsor z2ScarGroup (zero intermediate degree-2 sub-scars); (b) Stabilizer-Parity Obstruction over V_4 (W_-): coverR trivializes precisely {1, torsorR.cocycle} and leaves both torsorB.cocycle and torsorRB.cocycle unsplit."
+owned_declarations = [
+  "HomotopyCRM.Vol3.twoSocksAuxCover",
+  "HomotopyCRM.Vol3.twoSocksCocycle",
+  "HomotopyCRM.Vol3.coverR",
+  "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+  "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity"
+imports = ["HomotopyCRM.Vol3.Degree2BaerProofCohomology"]
+decl_names = [
+  "HomotopyCRM.Vol3.twoSocksAuxCover",
+  "HomotopyCRM.Vol3.twoSocksCocycle",
+  "HomotopyCRM.Vol3.coverR",
+  "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+  "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Regular 2-sock auxiliary cover `U_socks` over `z2ScarGroup`. -/
+def twoSocksAuxCover : AuxCover z2ScarGroup where
+  U := Bool
+  u0 := false
+  act g b := Bool.xor g b
+  act_one b := by cases b <;> rfl
+  act_mul g₁ g₂ b := by cases g₁ <;> cases g₂ <;> cases b <;> rfl
+
+/-- Non-trivial swap `1`-cocycle `Z/2Z → Z/2Z`. -/
+def twoSocksCocycle : GroupCocycle z2ScarGroup z2ScarGroup where
+  c := id
+  map_one := rfl
+  map_mul _ _ := rfl
+
+/-- Quotient 2-element `V_4`-cover acting through the first coordinate `(a, b) • x = xor a x`. -/
+def coverR : AuxCover v4ScarGroup where
+  U := Bool
+  u0 := false
+  act g b := Bool.xor g.1 b
+  act_one b := by cases b <;> rfl
+  act_mul g₁ g₂ b := by
+    cases g₁ with
+    | mk a1 a2 =>
+      cases g₂ with
+      | mk b1 b2 =>
+        cases a1 <;> cases b1 <;> cases b <;> rfl
+
+/-- Atomic simplicity of `2`-sock choice on `Z/2Z` scars vs. `V_4` stabilizer obstruction. -/
+theorem russell_two_socks_atomic_simplicity_vs_index :
+    ((∀ c : GroupCocycle z2ScarGroup z2ScarGroup,
+        (∀ g, c.c g = (oneCocycle z2ScarGroup z2ScarGroup).c g) ∨
+        (∀ g, c.c g = twoSocksCocycle.c g)) ∧
+     twoSocksCocycle.c true ≠ (oneCocycle z2ScarGroup z2ScarGroup).c true ∧
+     TrivializedOnCover twoSocksAuxCover (oneCocycle z2ScarGroup z2ScarGroup) ∧
+     TrivializedOnCover twoSocksAuxCover twoSocksCocycle ∧
+     (∀ W : Z2Torsor z2ScarGroup,
+        ¬ HasZ2Fixed W →
+        TrivializedOnCover twoSocksAuxCover W.cocycle →
+        Nonempty (Z2TorsorIso W z2RegularTorsor) ∧
+        Nonempty (Z2TorsorIso (baerSum z2RegularTorsor W) (trivZ2Torsor z2ScarGroup)))) ∧
+    (TrivializedOnCover coverR (oneCocycle v4ScarGroup z2ScarGroup) ∧
+     TrivializedOnCover coverR torsorR.cocycle ∧
+     (∀ c : GroupCocycle v4ScarGroup z2ScarGroup,
+        TrivializedOnCover coverR c →
+        (∀ g, c.c g = (oneCocycle v4ScarGroup z2ScarGroup).c g) ∨
+        (∀ g, c.c g = torsorR.cocycle.c g)) ∧
+     ¬ TrivializedOnCover coverR torsorB.cocycle ∧
+     ¬ TrivializedOnCover coverR torsorRB.cocycle) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting `2`-sock simplicity and `V_4` stabilizer obstruction. -/
+theorem russell_two_socks_simplicity_inhabited :
+    TrivializedOnCover twoSocksAuxCover twoSocksCocycle ∧
+    TrivializedOnCover coverR torsorR.cocycle ∧
+    ¬ TrivializedOnCover coverR torsorB.cocycle ∧
+    ¬ TrivializedOnCover coverR torsorRB.cocycle := by
+  have h := russell_two_socks_atomic_simplicity_vs_index
+  exact ⟨h.1.2.2.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index' does not depend on any axioms -/\n#guard_msgs in\n#print axioms russell_two_socks_atomic_simplicity_vs_index",
+  "/-- info: 'HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms russell_two_socks_simplicity_inhabited"
+]
+
+[body]
+lean_body = """
+  have hClass : ∀ c : GroupCocycle z2ScarGroup z2ScarGroup,
+      (∀ g, c.c g = (oneCocycle z2ScarGroup z2ScarGroup).c g) ∨
+      (∀ g, c.c g = twoSocksCocycle.c g) := by
+    intro c
+    cases ht : c.c true with
+    | false =>
+      left
+      intro g
+      cases g
+      · exact c.map_one
+      · exact ht
+    | true =>
+      right
+      intro g
+      cases g
+      · exact c.map_one
+      · exact ht
+  have hNoInter : ∀ W : Z2Torsor z2ScarGroup,
+      ¬ HasZ2Fixed W →
+      TrivializedOnCover twoSocksAuxCover W.cocycle →
+      Nonempty (Z2TorsorIso W z2RegularTorsor) ∧
+      Nonempty (Z2TorsorIso (baerSum z2RegularTorsor W) (trivZ2Torsor z2ScarGroup)) := by
+    intro W hUnsplit _
+    cases hEq : hClass W.cocycle with
+    | inl hOne =>
+      exfalso
+      apply hUnsplit
+      refine ⟨false, fun g => ?_⟩
+      dsimp only [Z2Torsor.act]
+      rw [hOne g]
+      rfl
+    | inr hId =>
+      refine ⟨⟨⟨id, id, fun _ => rfl, fun _ => rfl, fun g b => ?_⟩⟩,
+              ⟨⟨id, id, fun _ => rfl, fun _ => rfl, fun g b => ?_⟩⟩⟩
+      · dsimp only [Z2Torsor.act, z2RegularTorsor, twoSocksCocycle] at hId ⊢
+        rw [hId g]; rfl
+      · dsimp only [Z2Torsor.act, baerSum, z2RegularTorsor, trivZ2Torsor,
+          oneCocycle, z2ScarGroup, twoSocksCocycle] at hId ⊢
+        rw [hId g]
+        cases g <;> cases b <;> rfl
+  have hCoverRClass : ∀ c : GroupCocycle v4ScarGroup z2ScarGroup,
+      TrivializedOnCover coverR c →
+      (∀ g, c.c g = (oneCocycle v4ScarGroup z2ScarGroup).c g) ∨
+      (∀ g, c.c g = torsorR.cocycle.c g) := by
+    intro c ⟨ψ, hψ⟩
+    have hbFalse : c.c (false, true) = false := by
+      have h0 : ψ false = Bool.xor (c.c (false, true)) (ψ false) := hψ (false, true) false
+      cases hval : c.c (false, true) <;> cases hp : ψ false <;> rw [hval, hp] at h0
+      all_goals first | rfl | exact Bool.noConfusion h0
+    have hEqFirst : ∀ a b : Bool, c.c (a, b) = c.c (a, false) := by
+      intro a b
+      have hm := c.map_mul (a, false) (false, b)
+      have hPair : v4ScarGroup.mul (a, false) (false, b) = (a, b) := by
+        cases a <;> cases b <;> rfl
+      rw [hPair] at hm
+      rw [hm]
+      cases b
+      · rw [show c.c (false, false) = false from c.map_one]
+        cases c.c (a, false) <;> rfl
+      · rw [hbFalse]
+        cases c.c (a, false) <;> rfl
+    cases ha : c.c (true, false) with
+    | false =>
+      left
+      intro ⟨a, b⟩
+      rw [hEqFirst a b]
+      cases a
+      · exact c.map_one
+      · exact ha
+    | true =>
+      right
+      intro ⟨a, b⟩
+      rw [hEqFirst a b]
+      cases a
+      · exact c.map_one
+      · exact ha
+  have hNotB : ¬ TrivializedOnCover coverR torsorB.cocycle := by
+    rintro ⟨ψ, hψ⟩
+    have h0 : ψ false = Bool.xor true (ψ false) := hψ (false, true) false
+    cases hp : ψ false <;> rw [hp] at h0 <;> exact Bool.noConfusion h0
+  have hNotRB : ¬ TrivializedOnCover coverR torsorRB.cocycle := by
+    rintro ⟨ψ, hψ⟩
+    have h0 : ψ false = Bool.xor true (ψ false) := hψ (false, true) false
+    cases hp : ψ false <;> rw [hp] at h0 <;> exact Bool.noConfusion h0
+  refine ⟨⟨hClass,
+           fun h => Bool.noConfusion h,
+           ⟨fun _ => false, fun _ _ => rfl⟩,
+           ⟨id, fun _ _ => rfl⟩,
+           hNoInter⟩,
+          ⟨⟨fun _ => false, fun _ _ => rfl⟩,
+           ⟨id, fun _ _ => rfl⟩,
+           hCoverRClass,
+           hNotB,
+           hNotRB⟩⟩
+"""
+index_entries = [
+  "Russell's socks!atomic simplicity on degree-2 scars",
+  "Stabilizer-parity obstruction!Klein four-group $V_4$"
+]
+tex = """
+\\begin{proposition}[Atomic Simplicity of the $2$-Sock Oracle vs.\\ $V_4$ Stabilizer-Parity Obstruction]\\label{ch05:prop:russell-two-socks-atomic-simplicity-vs-index}%
+\\uses{ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge,ch05:def:degree2-involutive-cover-and-baer-bitorsor,ch05:thm:borromean-klein-four-witness-synthesis}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{russell\\_two\\_socks\\_simplicity\\_inhabited})~\\cite{giraud1971,boffa1969,johnstone2002}, define the regular $2$-sock cover \\texttt{twoSocksAuxCover} over \\texttt{z2ScarGroup}, its swap cocycle \\texttt{twoSocksCocycle}, and the $2$-element quotient cover \\texttt{coverR} over $V_4$:
+\\begin{enumerate}[label=\\textup{(\\alph*)},leftmargin=2.0em]
+  \\item \\emph{Atomic simplicity of $T_{\\text{2-socks}}$:} Every \\texttt{GroupCocycle} $\\mathbb{Z}/2\\mathbb{Z} \\to \\mathbb{Z}/2\\mathbb{Z}$ agrees pointwise with \\texttt{oneCocycle} or \\texttt{twoSocksCocycle} (so $\\ker(p_{U_{\\mathrm{socks}}}^*)$ has exact cardinality~$2$), and any unsplit degree-$2$ witness $W$ trivialized by $U_{\\mathrm{socks}}$ is already isomorphic to \\texttt{z2RegularTorsor}, giving $U_{\\mathrm{socks}} {{sym:baer-sum}} W \\simeq 1 \\sqcup 1$ with zero strictly intermediate degree-$2$ sub-scars.
+  \\item \\emph{Stabilizer-parity obstruction ($W_-$):} Over {{sym:bv4}}, pulling back along \\texttt{coverR} trivializes precisely $\\{1, U_R\\}$ and leaves both $U_B$ and $U_{R\\oplus B}$ unsplit, showing why a single $2$-sock choice oracle cannot split orthogonal degree-$2$ scars.
+\\end{enumerate}
+\\end{proposition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Torsion Obstruction", "Cohomological / Spectral Obstruction", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index"
+purpose = "Zero-axiom atomic simplicity of 2-sock trivialization vs. V_4 stabilizer-parity obstruction"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+purpose = "AST Gate R2 witness inhabiting twoSocksAuxCover, coverR, and unsplit torsorB/torsorRB"
+
+[edges]
+logical_dep = [
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:borromean-klein-four-witness-synthesis"
+]
+lean_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:borromean-klein-four-witness-synthesis"
+]
+curriculum = ["ch05:thm:borromean-klein-four-witness-synthesis"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Proves H^1(BZ/2Z, Z/2Z) has size 2 with no intermediate sub-scars on twoSocksAuxCover, while coverR splits only {1, U_R} over V_4."

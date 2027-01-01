@@ -46,6 +46,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Chapter~4 Curriculum Cone (\S\S 4.1--4.4)",
         "extra_note": r" (standalone Chapter~4 \S\S 4.1--4.4 course pack)",
     },
+    "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger": {
+        "stem": "course_pack_ch05_baer_cohomology_and_unwinding",
+        "subtitle": r"Standalone Course Pack: Chapter~5 Degree-$2$ Baer Cohomology, Choice-Free Exp Splitting, Borromean $\mathbf{B}V_4$, \& Diophantine Unwinding",
+        "chapter_title": r"Degree-$2$ Baer Cohomology, Choice-Free Exponential Splitting, Borromean $\mathbf{B}V_4$ Triads, and Diophantine Unwinding (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch05-baer-borromean-unwinding",
+        "section_title": r"Chapter~5 Curriculum Cone (\S\S 5.1--5.4)",
+        "extra_note": r" (standalone Chapter~5 \S\S 5.1--5.4 course pack)",
+    },
 }
 
 

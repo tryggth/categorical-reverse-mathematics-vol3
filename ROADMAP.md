@@ -1,8 +1,8 @@
 # Volume III Project Roadmap — 10-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 4`, `v0.5.0-ch04`).
+Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse Mathematics — Volume III** (`Phase 5`, `v0.6.0-ch05`).
 
-- **Total Slices:** `10` · **VERIFIED:** `5` · **ACTIVE:** `1` · **PLANNED:** `4`
+- **Total Slices:** `10` · **VERIFIED:** `6` · **ACTIVE:** `1` · **PLANNED:** `3`
 
 ## Five Celestial North Stars & Four-Part Architecture
 
@@ -19,8 +19,8 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 | 3 | `Ch. 2` (`plan:ch02-overlap-cocycles-weihrauch`) | Part I / Ch. 2: Overlap Cocycles, Tagging, & 2-Chu-Dialectica Unwinding | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.OverlapCocycleObstruction`, `HomotopyCRM.Vol3.TwoChuDialecticaUnwinding`, `HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation` | `weihrauch_vs_medvedev_tagging`, `geometric_1crm_principality_vs_2crm_pi3` |
 | 4 | `Ch. 3` (`plan:ch03-surjection-connected-conservativity`) | Part II / Ch. 3: Surjections, Pi_2 Joins, & Connected 2-Conservativity | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.SurjectionConnectedConservativity`, `HomotopyCRM.Vol3.SplitVsUnsplitCutScars`, `HomotopyCRM.Vol3.RelativeBethAndChoiceScars` | `nonopen_pi2_joins_vs_etale_giraud`, `nom_not_iac` |
 | 5 | `Ch. 4` (`plan:ch04-lax-comma-comonadic-scars`) | Part II / Ch. 4: Directed Lax-Comma Descent & Cut-Elimination H^1 Scars | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.PosetCircleSymmetricCollapse`, `HomotopyCRM.Vol3.DirectedLaxCommaDescent`, `HomotopyCRM.Vol3.UniversalComonadicKernel` | `lax_comma_comonadic_vs_symmetric_pullback` |
-| 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.Degree2BaerBorromean` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
-| 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
+| 6 | `Ch. 5` (`plan:ch05-degree2-baer-borromean`) | Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U | `VERIFIED` | `11/11` | `HomotopyCRM.Vol3.Degree2BaerProofCohomology`, `HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity`, `HomotopyCRM.Vol3.DiophantineInvolutionUnwinding` | `degree2_baer_vs_higher_bitorsors`, `global_section_dc` |
+| 7 | `Ch. 6` (`plan:ch06-higher-bitorsors-discriminants`) | Part III / Ch. 6: Higher Inner-Twisted Bitorsors & Coherent Discriminants | `ACTIVE` | `0/1` | `HomotopyCRM.Vol3.HigherBitorsorDiscriminants` | `degree2_baer_vs_higher_bitorsors`, `nom_not_iac` |
 | 8 | `Ch. 7` (`plan:ch07-atg-spectral-wire-scotoma`) | Part IV / Ch. 7: Strassen-Zuiddam-Fritz Probes, Wire Prices, & Smith Stasis | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.ATGSpectralWireTomography` | `atg_preprint_scientific_neutrality` |
 | 9 | `Ch. 8` (`plan:ch08-cross-proof-tomography-class-2crm`) | Part IV / Ch. 8: Tao Math 2.0 Proof Tomography & Class-Level 2-CRM | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.CrossProofTomography` | `eltop_cic_vs_2ltt_univalence`, `ltt_eff_muchnik_meets` |
 | 10 | `Release v1.0` (`plan:vol3-rc1-cohesion-v1`) | Release Closure: Volume III v1.0 (Five North Stars & Yoneda AI Capsule) | `PLANNED` | `0/1` | `HomotopyCRM.Vol3.All` | `nom_not_iac`, `eltop_cic_vs_2ltt_univalence`, `atg_preprint_scientific_neutrality` |
@@ -58,13 +58,13 @@ Generated deterministically from `build/vol3.duckdb` for **Categorical Reverse M
 - **Scope:** North Stars I & V (Part II / Ch. 4 Complete, §§4.1-4.4 + OC-2/OC-4/OC-5): four-point poset circle symmetric pullback collapse vs. open 2-star Joyal-Tierney gluing; directed lax comma (p downarrow p) codescent equivalence and countable N^op infinite tower escape; universal comonadic Giraud kernel bijection and OC-4 bridge joining Chapters 1-4; Capsule Schema v2 geometric_cue backfill; literature grounding, Open Problem 4.1, and Course Pack #4 ledger.
 
 ### 6. Chapter 5: Isom_(E_0)(U_1, U_2), Degree-2 Baer Sums, & 2-Chu-Dialectica Walls (`plan:ch05-degree2-baer-borromean`)
-- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
-- **Target Modules:** `HomotopyCRM.Vol3.Degree2BaerBorromean`
-- **Deliverables:** `ch05:thm:baer-group-borromean-proof-synthesis`
-- **Scope:** North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 ⊞ U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls.
+- **Status:** `VERIFIED` (`11/11` deliverables `CLEAN`)
+- **Target Modules:** `HomotopyCRM.Vol3.Degree2BaerProofCohomology`, `HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity`, `HomotopyCRM.Vol3.DiophantineInvolutionUnwinding`
+- **Deliverables:** `vol1:thm:boffa-twin-torsor`, `sym:baer-borromean-unwinding`, `ch05:prose:part3-ch05-baer-unwinding-roadmap`, `ch05:def:degree2-involutive-cover-and-baer-bitorsor`, `ch05:thm:polymorphic-quotient-baer-exponential-splitting`, `ch05:thm:borromean-klein-four-witness-synthesis`, `ch05:prop:russell-two-socks-atomic-simplicity-vs-index`, `ch05:thm:diagonal-involution-descent-and-diophantine-gap`, `ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis`, `ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights`, `ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger`
+- **Scope:** North Stars I, II, & V (Part III / Ch. 5 Complete, §§5.1-5.4 + OC-3/OC-4/OC-5): Boffa twin torsor bridge; degree-2 Baer bitorsor isomorphism Isom(U_1,U_2) ~= U_1 + U_2 and self-cancellation; Choice-free Amber universe-polymorphic quotient Baer exponential splitting (Quot.sound); Borromean BV_4 triple cancellation vs. odd 3-copy and rank-3 controls; Russell 2-sock atomic simplicity vs. V_4 obstruction; off-diagonal Conf_2 gap-repulsion count bounds vs. unbounded first-hit twin Delta_U height reversal to Sigma^0_1-LEM; literature grounding, Open Problem 5.1, and Course Pack #5 ledger.
 
 ### 7. Chapter 6: Degree-n >= 3 Inner-Twisted Bitorsors & Coherent Discriminants Disc(U) (`plan:ch06-higher-bitorsors-discriminants`)
-- **Status:** `PLANNED` (`0/1` deliverables `CLEAN`)
+- **Status:** `ACTIVE` (`0/1` deliverables `CLEAN`)
 - **Target Modules:** `HomotopyCRM.Vol3.HigherBitorsorDiscriminants`
 - **Deliverables:** `ch06:thm:inner-twisted-bitorsor-discriminant-a5`
 - **Scope:** North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars.

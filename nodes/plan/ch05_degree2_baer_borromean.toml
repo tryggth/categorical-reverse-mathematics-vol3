@@ -13,10 +13,26 @@ stratum = "none"
 milestone = "Part III / Ch. 5: Degree-2 Baer Sums, Borromean Cancellation, & Conf_2/Delta_U"
 milestone_num = 5
 slice_code = "Ch. 5"
-target_modules = ["HomotopyCRM.Vol3.Degree2BaerBorromean"]
-deliverable_nodes = ["ch05:thm:baer-group-borromean-proof-synthesis"]
+target_modules = [
+  "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+  "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+  "HomotopyCRM.Vol3.DiophantineInvolutionUnwinding"
+]
+deliverable_nodes = [
+  "vol1:thm:boffa-twin-torsor",
+  "sym:baer-borromean-unwinding",
+  "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+  "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+  "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
+  "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
+]
 guardrails = ["degree2_baer_vs_higher_bitorsors", "global_section_dc"]
-summary = "North Stars I & II (Part III): reify 'the area lying between two routes' via Isom_(E_0)(U_1, U_2) and degree-2 abelian Baer sums U_1 ⊞ U_2 (S_2 ~= Z/2Z), Borromean triple cancellations, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height walls."
+summary = "North Stars I, II, & V (Part III / Ch. 5 Complete, §§5.1-5.4 + OC-3/OC-4/OC-5): Boffa twin torsor bridge; degree-2 Baer bitorsor isomorphism Isom(U_1,U_2) ~= U_1 + U_2 and self-cancellation; Choice-free Amber universe-polymorphic quotient Baer exponential splitting (Quot.sound); Borromean BV_4 triple cancellation vs. odd 3-copy and rank-3 controls; Russell 2-sock atomic simplicity vs. V_4 obstruction; off-diagonal Conf_2 gap-repulsion count bounds vs. unbounded first-hit twin Delta_U height reversal to Sigma^0_1-LEM; literature grounding, Open Problem 5.1, and Course Pack #5 ledger."
 
 [edges]
 logical_dep = ["plan:ch04-lax-comma-comonadic-scars"]

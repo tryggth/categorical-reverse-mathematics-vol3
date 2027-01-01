@@ -48,6 +48,7 @@ logical_dep = [
   "plan:ch02-overlap-cocycles-weihrauch",
   "plan:ch03-surjection-connected-conservativity",
   "plan:ch04-lax-comma-comonadic-scars",
+  "plan:ch05-degree2-baer-borromean",
   "ch01:prose:vol3-2crm-overture-roadmap",
   "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
   "ch01:prose:ch01-truncation-and-transparency-synthesis",
@@ -57,13 +58,16 @@ logical_dep = [
   "ch03:prose:part2-ch03-conservativity-scars-roadmap",
   "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
   "ch04:prose:part2-ch04-lax-comma-roadmap",
-  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
+  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+  "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+  "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
 ]
 lean_dep = []
 curriculum = [
   "ch01:tab:ch01-complete-witness-quantale-atlas",
   "ch02:tab:ch02-cocycle-dialectica-weihrauch-ledger",
   "ch03:tab:ch03-conservativity-beth-and-choice-scars-ledger",
-  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger"
+  "ch04:tab:ch04-lax-comma-and-comonadic-scars-ledger",
+  "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
 ]
 prose_paraphrase = []

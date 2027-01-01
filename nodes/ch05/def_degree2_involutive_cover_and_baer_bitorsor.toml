@@ -1,0 +1,241 @@
+id = "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+kind = "definition"
+title = "Degree-2 Z/2Z-Torsors, Baer Bitorsors Isom_(E_0)(U_1, U_2), and Hilbert-24 Self-Cancellation"
+chapter = "ch05"
+section = "5.1"
+seq_order = 510
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["baer1934_erweiterung", "giraud1971", "boffa1969"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, importing UniversalComonadicKernel): defines z2ScarGroup (Bool under xor), degree-2 Gamma-torsors Z2Torsor Gamma (1-cocycles Gamma -> z2ScarGroup acting via xor (c g) b), fixed-point predicate HasZ2Fixed, equivariant maps Z2TorsorHom and isomorphisms Z2TorsorIso, trivZ2Torsor, z2RegularTorsor, baerSum, and equivariant bijection bitorsor BaerBitorsor U_1 U_2 with conjugation action baerBitorsorAct. Proves baer_bitorsor_and_group_laws: (1) Z2Torsor action laws commuting with Bool.not; (2) canonical Gamma-equivariant isomorphism BaerBitorsor U_1 U_2 ~= baerSum U_1 U_2; (3) abelian 2-torsion group laws up to Z2TorsorIso; and (4) Hilbert-24 self-cancellation (baerBitorsorId is Gamma-fixed and baerSum U U splits via false, even for unsplit z2RegularTorsor)."
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.Degree2BaerProofCohomology"
+imports = ["HomotopyCRM.Vol3.UniversalComonadicKernel"]
+decl_names = [
+  "HomotopyCRM.Vol3.z2ScarGroup",
+  "HomotopyCRM.Vol3.Z2Torsor",
+  "HomotopyCRM.Vol3.Z2Torsor.act",
+  "HomotopyCRM.Vol3.HasZ2Fixed",
+  "HomotopyCRM.Vol3.Z2TorsorHom",
+  "HomotopyCRM.Vol3.Z2TorsorIso",
+  "HomotopyCRM.Vol3.trivZ2Torsor",
+  "HomotopyCRM.Vol3.z2RegularTorsor",
+  "HomotopyCRM.Vol3.baerSum",
+  "HomotopyCRM.Vol3.BaerBitorsor",
+  "HomotopyCRM.Vol3.baerBitorsorAct",
+  "HomotopyCRM.Vol3.bitorsorToBaer",
+  "HomotopyCRM.Vol3.baerToBitorsor",
+  "HomotopyCRM.Vol3.baerBitorsorId",
+  "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws"
+]
+expected_axioms = []
+lean_signature = """
+/-- Zero-axiom cyclic group `Z/2Z` on `Bool` under `xor` for Chapter 5 Baer cohomology. -/
+def z2ScarGroup : ScarGroup where
+  G := Bool
+  mul := Bool.xor
+  one := false
+  inv := id
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  one_mul a := by cases a <;> rfl
+  mul_one a := by cases a <;> rfl
+  inv_mul a := by cases a <;> rfl
+  mul_inv a := by cases a <;> rfl
+
+/-- Degree-2 `Γ`-torsor encoded by a `1`-cocycle `Γ → Z/2Z` acting on `Bool` via `xor`. -/
+structure Z2Torsor (Γ : ScarGroup) : Type where
+  cocycle : GroupCocycle Γ z2ScarGroup
+
+/-- Left `Γ`-action on the fiber `Bool` of a degree-2 torsor. -/
+def Z2Torsor.act {Γ : ScarGroup} (U : Z2Torsor Γ) (g : Γ.G) (b : Bool) : Bool :=
+  Bool.xor (U.cocycle.c g) b
+
+/-- Existence of a `Γ`-fixed global witness section in a degree-2 torsor. -/
+def HasZ2Fixed {Γ : ScarGroup} (U : Z2Torsor Γ) : Prop :=
+  ∃ b : Bool, ∀ g : Γ.G, U.act g b = b
+
+/-- `Γ`-equivariant morphism between degree-2 torsors. -/
+structure Z2TorsorHom {Γ : ScarGroup} (U₁ U₂ : Z2Torsor Γ) : Type where
+  fn : Bool → Bool
+  equiv : ∀ g b, fn (U₁.act g b) = U₂.act g (fn b)
+
+/-- `Γ`-equivariant isomorphism between degree-2 torsors. -/
+structure Z2TorsorIso {Γ : ScarGroup} (U₁ U₂ : Z2Torsor Γ) : Type where
+  toFun : Bool → Bool
+  invFun : Bool → Bool
+  left_inv : ∀ b, invFun (toFun b) = b
+  right_inv : ∀ b, toFun (invFun b) = b
+  equiv : ∀ g b, toFun (U₁.act g b) = U₂.act g (toFun b)
+
+/-- Trivial split degree-2 `Γ`-torsor `1 ⊔ 1`. -/
+def trivZ2Torsor (Γ : ScarGroup) : Z2Torsor Γ := ⟨oneCocycle Γ z2ScarGroup⟩
+
+/-- Regular unsplit `Z/2Z`-torsor over `z2ScarGroup`. -/
+def z2RegularTorsor : Z2Torsor z2ScarGroup := ⟨⟨id, rfl, fun _ _ => rfl⟩⟩
+
+/-- Degree-2 Baer sum `U₁ ⊞ U₂` induced by pointwise `xor` of `1`-cocycles. -/
+def baerSum {Γ : ScarGroup} (U₁ U₂ : Z2Torsor Γ) : Z2Torsor Γ where
+  cocycle :=
+    { c := fun g => Bool.xor (U₁.cocycle.c g) (U₂.cocycle.c g)
+      map_one := by rw [U₁.cocycle.map_one, U₂.cocycle.map_one]; rfl
+      map_mul := fun g₁ g₂ => by
+        rw [U₁.cocycle.map_mul, U₂.cocycle.map_mul]
+        cases U₁.cocycle.c g₁ <;> cases U₁.cocycle.c g₂ <;>
+          cases U₂.cocycle.c g₁ <;> cases U₂.cocycle.c g₂ <;> rfl }
+
+/-- Involution-preserving bijections `Isom(U₁, U₂)` between degree-2 fibers. -/
+structure BaerBitorsor {Γ : ScarGroup} (U₁ U₂ : Z2Torsor Γ) : Type where
+  φ : Bool → Bool
+  comm_not : ∀ b, φ (!b) = !(φ b)
+
+/-- Induced conjugation `Γ`-action `(g • φ)(b) = U₂.act g (φ (U₁.act g⁻¹ b))`. -/
+def baerBitorsorAct {Γ : ScarGroup} {U₁ U₂ : Z2Torsor Γ}
+    (g : Γ.G) (m : BaerBitorsor U₁ U₂) : BaerBitorsor U₁ U₂ where
+  φ b := U₂.act g (m.φ (U₁.act (Γ.inv g) b))
+  comm_not b := by
+    have h1 : U₁.act (Γ.inv g) (!b) = !(U₁.act (Γ.inv g) b) := by
+      dsimp only [Z2Torsor.act]; cases U₁.cocycle.c (Γ.inv g) <;> cases b <;> rfl
+    have h2 : ∀ x, U₂.act g (!x) = !(U₂.act g x) := fun x => by
+      dsimp only [Z2Torsor.act]; cases U₂.cocycle.c g <;> cases x <;> rfl
+    rw [h1, m.comm_not, h2]
+
+/-- Evaluate an involution-preserving bijection at `false` to land in `baerSum U₁ U₂`. -/
+def bitorsorToBaer {Γ : ScarGroup} {U₁ U₂ : Z2Torsor Γ} (m : BaerBitorsor U₁ U₂) : Bool :=
+  m.φ false
+
+/-- Construct an involution-preserving bijection from a fiber bit in `baerSum U₁ U₂`. -/
+def baerToBitorsor {Γ : ScarGroup} {U₁ U₂ : Z2Torsor Γ} (k : Bool) : BaerBitorsor U₁ U₂ where
+  φ b := Bool.xor k b
+  comm_not b := by cases k <;> cases b <;> rfl
+
+/-- Canonical identity element in `BaerBitorsor U U` witnessing Hilbert-24 self-cancellation. -/
+def baerBitorsorId {Γ : ScarGroup} (U : Z2Torsor Γ) : BaerBitorsor U U := ⟨id, fun _ => rfl⟩
+
+/-- Zero-axiom laws: bitorsor isomorphism, abelian `2`-torsion Baer group, and self-cancellation. -/
+theorem baer_bitorsor_and_group_laws :
+    (∀ (Γ : ScarGroup) (U : Z2Torsor Γ),
+      (∀ b, U.act Γ.one b = b) ∧ (∀ g₁ g₂ b, U.act (Γ.mul g₁ g₂) b = U.act g₁ (U.act g₂ b)) ∧
+      (∀ g b, U.act g (!b) = !(U.act g b)) ∧ (∀ b : Bool, (!b) ≠ b)) ∧
+    (∀ (Γ : ScarGroup) (U₁ U₂ : Z2Torsor Γ),
+      (∀ (m : BaerBitorsor U₁ U₂) b,
+        (baerToBitorsor (U₁ := U₁) (U₂ := U₂) (bitorsorToBaer m)).φ b = m.φ b) ∧
+      (∀ k : Bool, bitorsorToBaer (U₁ := U₁) (U₂ := U₂) (baerToBitorsor k) = k) ∧
+      (∀ g (m : BaerBitorsor U₁ U₂),
+        bitorsorToBaer (baerBitorsorAct g m) = (baerSum U₁ U₂).act g (bitorsorToBaer m)) ∧
+      (∀ g k b, (baerBitorsorAct g (baerToBitorsor (U₁ := U₁) (U₂ := U₂) k)).φ b =
+        (baerToBitorsor (U₁ := U₁) (U₂ := U₂) ((baerSum U₁ U₂).act g k)).φ b)) ∧
+    (∀ (Γ : ScarGroup) (U₁ U₂ U₃ : Z2Torsor Γ),
+      Nonempty (Z2TorsorIso (baerSum U₁ U₂) (baerSum U₂ U₁)) ∧
+      Nonempty (Z2TorsorIso (baerSum (baerSum U₁ U₂) U₃) (baerSum U₁ (baerSum U₂ U₃))) ∧
+      Nonempty (Z2TorsorIso (baerSum (trivZ2Torsor Γ) U₁) U₁) ∧
+      Nonempty (Z2TorsorIso (baerSum U₁ (trivZ2Torsor Γ)) U₁) ∧
+      Nonempty (Z2TorsorIso (baerSum U₁ U₁) (trivZ2Torsor Γ))) ∧
+    ((∀ (Γ : ScarGroup) (U : Z2Torsor Γ),
+      (∀ g b, (baerBitorsorAct g (baerBitorsorId U)).φ b = (baerBitorsorId U).φ b) ∧
+      (∀ g, (baerSum U U).act g false = false) ∧ HasZ2Fixed (baerSum U U)) ∧
+     ¬ HasZ2Fixed z2RegularTorsor ∧ HasZ2Fixed (baerSum z2RegularTorsor z2RegularTorsor)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.baer_bitorsor_and_group_laws' does not depend on any axioms -/\n#guard_msgs in\n#print axioms baer_bitorsor_and_group_laws"
+]
+
+[body]
+lean_body = """
+  have hCocInv : ∀ (Γ : ScarGroup) (c : GroupCocycle Γ z2ScarGroup) g, c.c (Γ.inv g) = c.c g := by
+    intro Γ c g
+    have hm := c.map_mul (Γ.inv g) g
+    rw [Γ.inv_mul, c.map_one] at hm
+    cases ha : c.c (Γ.inv g) <;> cases hb : c.c g <;> rw [ha, hb] at hm
+    all_goals first | rfl | exact Bool.noConfusion hm
+  have hIdIso : ∀ {Γ : ScarGroup} {U₁ U₂ : Z2Torsor Γ},
+      (∀ g, U₁.cocycle.c g = U₂.cocycle.c g) → Nonempty (Z2TorsorIso U₁ U₂) := fun h =>
+    ⟨⟨id, id, fun _ => rfl, fun _ => rfl, fun g b => by dsimp only [Z2Torsor.act, id]; rw [h g]⟩⟩
+  refine ⟨?_, ?_, ?_, ⟨?_, ?_, ?_⟩⟩
+  · intro Γ U
+    refine ⟨fun b => by dsimp only [Z2Torsor.act]; rw [U.cocycle.map_one]; cases b <;> rfl,
+      fun g₁ g₂ b => by
+        dsimp only [Z2Torsor.act]; rw [U.cocycle.map_mul]
+        cases U.cocycle.c g₁ <;> cases U.cocycle.c g₂ <;> cases b <;> rfl,
+      fun g b => by dsimp only [Z2Torsor.act]; cases U.cocycle.c g <;> cases b <;> rfl,
+      fun b h => by cases b <;> exact Bool.noConfusion h⟩
+  · intro Γ U₁ U₂
+    have hEval : ∀ (m : BaerBitorsor U₁ U₂) b,
+        (baerToBitorsor (U₁ := U₁) (U₂ := U₂) (bitorsorToBaer m)).φ b = m.φ b := fun m b => by
+      cases b with
+      | false => dsimp only [baerToBitorsor, bitorsorToBaer]; cases m.φ false <;> rfl
+      | true =>
+        dsimp only [baerToBitorsor, bitorsorToBaer]
+        have hm : m.φ true = !(m.φ false) := m.comm_not false
+        rw [hm]; cases m.φ false <;> rfl
+    refine ⟨hEval, fun k => by cases k <;> rfl, fun g m => ?_, fun g k b => ?_⟩
+    · dsimp only [bitorsorToBaer, baerBitorsorAct, Z2Torsor.act, baerSum]
+      rw [hCocInv Γ U₁.cocycle g, ← hEval m (Bool.xor (U₁.cocycle.c g) false)]
+      dsimp only [baerToBitorsor, bitorsorToBaer]
+      cases U₁.cocycle.c g <;> cases U₂.cocycle.c g <;> cases m.φ false <;> rfl
+    · dsimp only [baerBitorsorAct, baerToBitorsor, Z2Torsor.act, baerSum]
+      rw [hCocInv Γ U₁.cocycle g]
+      cases U₁.cocycle.c g <;> cases U₂.cocycle.c g <;> cases k <;> cases b <;> rfl
+  · intro Γ U₁ U₂ U₃
+    refine ⟨hIdIso fun g => by dsimp only [baerSum]; cases U₁.cocycle.c g <;> cases U₂.cocycle.c g <;> rfl,
+      hIdIso fun g => by
+        dsimp only [baerSum]
+        cases U₁.cocycle.c g <;> cases U₂.cocycle.c g <;> cases U₃.cocycle.c g <;> rfl,
+      hIdIso fun g => by dsimp only [baerSum, trivZ2Torsor, oneCocycle, z2ScarGroup]; cases U₁.cocycle.c g <;> rfl,
+      hIdIso fun g => by dsimp only [baerSum, trivZ2Torsor, oneCocycle, z2ScarGroup]; cases U₁.cocycle.c g <;> rfl,
+      hIdIso fun g => by dsimp only [baerSum, trivZ2Torsor, oneCocycle, z2ScarGroup]; cases U₁.cocycle.c g <;> rfl⟩
+  · intro Γ U
+    have hFix : ∀ g, (baerSum U U).act g false = false := fun g => by
+      dsimp only [Z2Torsor.act, baerSum]; cases U.cocycle.c g <;> rfl
+    refine ⟨fun g b => by
+      dsimp only [baerBitorsorAct, baerBitorsorId, Z2Torsor.act]
+      rw [hCocInv Γ U.cocycle g]; cases U.cocycle.c g <;> cases b <;> rfl, hFix, ⟨false, hFix⟩⟩
+  · rintro ⟨b, hb⟩; have ht := hb true; cases b <;> exact Bool.noConfusion ht
+  · exact ⟨false, fun g => by dsimp only [Z2Torsor.act, baerSum, z2RegularTorsor]; cases g <;> rfl⟩
+"""
+index_entries = [
+  "Baer sum!degree-2 Z/2Z-torsor definition",
+  "Bitorsor!Isom$(U_1, U_2)$ Hilbert-24 self-cancellation"
+]
+tex = """
+\\begin{definition}[Degree-$2$ $\\mathbb{Z}/2\\mathbb{Z}$-Torsors, Baer Bitorsors, and Hilbert-24 Self-Cancellation]\\label{ch05:def:degree2-involutive-cover-and-baer-bitorsor}%
+\\uses{vol1:thm:boffa-twin-torsor,ch04:def:coset-section-and-comonadic-scar-orbit,ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge}%
+Importing \\texttt{UniversalComonadicKernel} (\\texttt{OC-4} Part~II$\\to$III bridge; stratum \\textbf{Emerald}, $0$ axioms)~\\cite{baer1934_erweiterung,giraud1971,boffa1969}, define \\texttt{z2ScarGroup} ($\\mathbb{Z}/2\\mathbb{Z}$ on \\texttt{Bool} under \\texttt{xor}), degree-$2$ $\\Gamma$-torsors \\texttt{Z2Torsor} $\\Gamma$ given by $1$-cocycles $\\Gamma \\to \\mathbb{Z}/2\\mathbb{Z}$, fixed-point witnesses \\texttt{HasZ2Fixed}, equivariant maps \\texttt{Z2TorsorHom} and isomorphisms \\texttt{Z2TorsorIso}, the Baer sum \\texttt{baerSum} $U_1 {{sym:baer-sum}} U_2$ (pointwise \\texttt{xor} of cocycles), and the bitorsor \\texttt{BaerBitorsor} $U_1\\;U_2$ modeling {{sym:isom-bitorsor}}$(U_1, U_2)$ under conjugation $(g \\cdot \\varphi)(b) = U_2(g)\\,\\varphi(U_1(g^{-1})b)$. Theorem \\texttt{baer\\_bitorsor\\_and\\_group\\_laws} establishes: (1)~torsor action laws commuting with \\texttt{Bool.not}; (2)~a canonical $\\Gamma$-equivariant isomorphism {{sym:isom-bitorsor}}$(U_1, U_2) \\cong U_1 {{sym:baer-sum}} U_2$; (3)~abelian $2$-torsion group laws up to \\texttt{Z2TorsorIso}; and (4)~\\emph{Hilbert-24 self-cancellation}: the identity map \\texttt{baerBitorsorId} splits $U {{sym:baer-sum}} U \\simeq 1 \\sqcup 1$ even when $U$ (such as \\texttt{z2RegularTorsor}) has zero $\\Gamma$-fixed points.
+\\end{definition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Framework Definition", "Categorical Equivalence", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.BaerBitorsor"
+purpose = "Internal equivariant isomorphism bitorsor modeling Hilbert's area between two degree-2 routes"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws"
+purpose = "Zero-axiom isomorphism Isom(U_1, U_2) ~= U_1 + U_2, abelian 2-torsion group laws, and self-cancellation"
+
+[edges]
+logical_dep = [
+  "vol1:thm:boffa-twin-torsor",
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+]
+lean_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit"
+]
+curriculum = ["vol1:thm:boffa-twin-torsor"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Defines Z2Torsor, baerSum, and BaerBitorsor Isom(U_1,U_2), proves equivariant isomorphism to U_1 + U_2 with abelian 2-torsion laws, and splits U + U via id."

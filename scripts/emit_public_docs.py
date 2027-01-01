@@ -88,6 +88,7 @@ def _pdf_labels(rel_path: str) -> tuple[str, str, str]:
         "course_pack_ch02_overlap_cocycles_and_dialectica.pdf": ("Ch. 2 Course Pack PDF", "Standalone Ch. 2 Course Pack PDF"),
         "course_pack_ch03_conservativity_and_choice_scars.pdf": ("Ch. 3 Course Pack PDF", "Standalone Ch. 3 Course Pack PDF"),
         "course_pack_ch04_lax_comma_and_comonadic_scars.pdf": ("Ch. 4 Course Pack PDF", "Standalone Ch. 4 Course Pack PDF"),
+        "course_pack_ch05_baer_cohomology_and_unwinding.pdf": ("Ch. 5 Course Pack PDF", "Standalone Ch. 5 Course Pack PDF"),
     }
     if fname in known:
         return known[fname][0], known[fname][1], fname
@@ -110,6 +111,10 @@ def render_readme(ctx: dict[str, Any]) -> str:
     cohort_counts = Counter(n["cohort"] for n in core)
     clean_count = sum(1 for n in core if n["taint_status"] == "CLEAN")
     tainted_count = sum(1 for n in core if n["taint_status"] == "TAINTED")
+    formal_nodes = [n for n in core if n["formal_pkg"] == "mathlib_vol3"]
+    f_em = sum(1 for n in formal_nodes if n["stratum"] == "emerald")
+    f_am = sum(1 for n in formal_nodes if n["stratum"] == "amber")
+    f_cr = sum(1 for n in formal_nodes if n["stratum"] == "crimson")
     active_wi = next((w for w in wis if w["status"] == "ACTIVE"), None)
 
     pdf_rels = [
@@ -119,6 +124,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
         "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
         "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
+        "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
     ]
     inline_pdf_links = " · ".join(f"[{_pdf_labels(rp)[0]}]({pages_base}/{rp})" for rp in pdf_rels)
     table_pdf_rows = [f"| **{_pdf_labels(rp)[1]}** | `gh-pages` PDF | [{_pdf_labels(rp)[2]}]({pages_base}/{rp}) |" for rp in pdf_rels]
@@ -176,7 +182,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         f"- **10-Slice Blueprint (`nodes/plan/*.toml`):** `{wi_counts.get('VERIFIED', 0)} VERIFIED`, `{wi_counts.get('ACTIVE', 0)} ACTIVE`, `{wi_counts.get('PLANNED', 0)} PLANNED`"
         + (f" — active slice: `{active_wi['id']}` ({active_wi['title']})" if active_wi else ""),
         f"- **Publication Sinks (`nodes/pub/*.toml`):** `{len(ctx['pub_targets'])}` sinks with `0` outgoing core edges",
-        f"- **Formal Package (`mathlib_vol3`, `{m['lean_toolchain']}`):** `{ctx['decl_count']}` disjoint Emerald Lean 4 declarations (`0` axioms, `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)",
+        f"- **Formal Package (`mathlib_vol3`, `{m['lean_toolchain']}`):** `{ctx['decl_count']}` disjoint Lean 4 declarations across `{len(formal_nodes)}` formal nodes ({f_em} Emerald `[]`, {f_am} constructive Amber Choice-free, {f_cr} Crimson; `<= 450` lines/file, AST anti-triviality Gate R2 `_inhabited` witnesses)",
         f"- **Four-Color Stratum:** Emerald={stratum_counts.get('emerald', 0)}, Amber={stratum_counts.get('amber', 0)}, Crimson={stratum_counts.get('crimson', 0)}, Prose/Symbol/Benchmark={stratum_counts.get('none', 0)}",
         f"- **Cohorts:** I={cohort_counts.get('Cohort I', 0)}, II={cohort_counts.get('Cohort II', 0)}, III={cohort_counts.get('Cohort III', 0)}, IV={cohort_counts.get('Cohort IV', 0)}",
         "",
@@ -227,7 +233,7 @@ def render_process(ctx: dict[str, Any]) -> str:
         "1. **`Gate R1` (Forgetful Differential Audit -> `logs/redteam_r1_forgetful_diff.json`):** Compares each node's stripped skeleton `F(node)` (`[spec]`, `witness_scope`, `stratum`) against `[body].tex`, asserting zero undefined `{{sym:...}}` macros, zero unguarded universal over-claims violating `witness_scope`/neutrality, verified `OC-2` `geometric_cue` (`1..25` words, zero rhetorical filler) on every non-`symbol` core node, and 100% locked `prose_paraphrase` `spec_hash` parity.",
         "2. **`Gate R2` (Mandatory `Σ₁` Premise-Inhabitation Witness + AST Anti-Triviality):** Every Cohort I formal node (`mathlib_vol3`, kinds `theorem`/`proposition`/`counterexample`/`lemma`/`corollary`) MUST declare at least one owned declaration ending in `_inhabited`, verified statically in `compile_db.py` and in `.olean` via `AuditEnv.lean` with `0` `sorry`, matching axiom stratum, and AST anti-triviality (`GATE_R2_TRIVIAL_WITNESS`: forbids bare trivial types `True`/`Bool`/`Nat`/`Int`/`Unit`/`PUnit`, forbids `Empty`/`PEmpty` in the type, and requires mentioning at least one primary non-`_inhabited` declaration owned by that node).",
         "3. **`Gate R3` (Anti-Poisson-Bulging Statement Lock -> `logs/redteam_r3_poisson_lock.json`):** Under `gatekeeper.py --strict-spec`, any mutation to a previously locked `spec_hash` without a matching `(node_id, old_spec_hash, new_spec_hash, separating_touchstone, rationale)` entry in `manifest/basis_change_ledger.toml` fails immediately with `POISSON_BULGE_DETECTED`.",
-        "4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `6/6` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.",
+        "4. **`Gate R4` (Seamless Cumulative Obligation Sieve -> `logs/redteam_r4_obligation_sieve.json`):** Enforces `unused_structure_projections == []` (`Tomography.lean`), `unseparated_pairs == 0` (`mine_transversals.py`), `overfull_boxes == 0` across all `7/7` Royal Octavo PDFs, and `emit_ai_capsule.py --check` `PASS`.",
         "",
         "## 4. Ten Precision Guardrails (`manifest/guardrails.toml`)",
         "",

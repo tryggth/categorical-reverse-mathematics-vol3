@@ -1,0 +1,50 @@
+id = "vol1:thm:boffa-twin-torsor"
+kind = "vol1_external"
+title = "Boffa Twin Quine Torsor and Quotient-Orbit Cocycle (Volume I)"
+chapter = "ch05"
+section = "5.1"
+seq_order = 500
+axis = "two_crm"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["boffa1969", "giraud1971", "johnstone2002"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/ch07_sets_residuum.tex:260"
+vol1_label = "prop:boffa-torsors"
+vol1_lean_symbol = "HomotopyCRM.SetsResiduum.boffa_twin_torsor, HomotopyCRM.SetsResiduum.boffa_twin_addTorsor"
+vol1_pinned_head = "61de48cd"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Pinned read-only Volume I contract (prop:boffa-torsors, HomotopyCRM/SetsResiduum.lean:1002 & :1096, commit 61de48cd, DOI 10.5281/zenodo.24238086): (1) boffa_twin_torsor (axiom-free Bool/xor core) proves that Z/2Z acts freely and simply transitively on OrderedTwinPair without any swap-fixed point; (2) boffa_twin_addTorsor (Choice-free [propext, Quot.sound]) realizes OrderedTwinPair as an AddTorsor (ZMod 2) collapsing two distinct ordered twins to a single unordered orbit [Q_2]^2 with nonzero cocycle 1 and no equivariant global section.
+"""
+
+[body]
+tex = """
+\\begin{definition}[Volume~I Contract: Boffa Twin Quine Torsor and Quotient-Orbit Cocycle]\\label{vol1:thm:boffa-twin-torsor}%
+Pinned read-only to Volume~I (\\texttt{prop:boffa-torsors}, \\texttt{docs/ch07\\_sets\\_residuum.tex:260}, commit \\texttt{61de48cd}, DOI \\texttt{10.5281/zenodo.24238086})~\\cite{boffa1969,giraud1971,johnstone2002}. Formalized in \\texttt{HomotopyCRM/SetsResiduum.lean} at lines~1002 and~1096: (1)~\\texttt{boffa\\_twin\\_torsor} (zero axioms) shows that the swap group $\\mathbb{Z}/2\\mathbb{Z}$ acts freely and simply transitively on \\texttt{OrderedTwinPair} with no swap-fixed point; and (2)~\\texttt{boffa\\_twin\\_addTorsor} (Choice-free, \\texttt{[propext, Quot.sound]}) packages \\texttt{OrderedTwinPair} as an \\texttt{AddTorsor (ZMod 2)} whose unordered-pair orbit $[Q_2]^2$ carries nonzero cocycle $1$ and admits no equivariant global section.
+\\end{definition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Torsion Obstruction", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prop:boffa-torsors"
+locator = "docs/ch07_sets_residuum.tex:260"
+purpose = "Pinned read-only Volume I contract anchoring degree-2 Z/2Z twin torsors and Choice-free quotient orbits"
+
+[capsule]
+geometric_cue = "Free transitive Z/2Z swap action on ordered Boffa twins yields an unsplit AddTorsor (ZMod 2) over the unordered pair orbit with nonzero cocycle 1."

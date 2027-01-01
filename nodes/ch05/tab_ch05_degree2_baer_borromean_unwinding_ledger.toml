@@ -1,0 +1,108 @@
+id = "ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger"
+kind = "summary_table"
+title = "Table 5.1: Chapter 5 Summary Ledger — Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV_4, & Diophantine Unwinding"
+chapter = "ch05"
+section = "5.4"
+seq_order = 580
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[body]
+index_entries = []
+tex = """
+\\index{Baer sum!Table 5.1 Ch. 5 ledger}%
+\\index{Diophantine unwinding!Table 5.1 Ch. 5 ledger}%
+{\\scriptsize\\setlength{\\tabcolsep}{2.4pt}\\renewcommand{\\arraystretch}{1.14}
+\\begin{xltabular}{\\textwidth}{@{}P{0.19\\textwidth}P{0.18\\textwidth}YP{0.21\\textwidth}@{}}
+\\caption{Chapter~5 Summary Ledger (\\S\\S 5.1--5.4): Degree-$2$ Baer Cohomology, Choice-Free Exponential Splitting (\\texttt{OC-3}), Borromean {{sym:bv4}} Triads, and Diophantine Involution Unwinding (\\texttt{OC-5}).}\\label{ch05:tab:ch05-degree2-baer-borromean-unwinding-ledger}\\\\
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Sec.\\ / Node Regime} & \\textbf{Stratum / Status} & \\textbf{Core Content \\& Gate~R2 / Separation Witness} & \\textbf{Anchor} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+\\S 5.1 Vol.~I Pin & Pinned Vol.~I & Boffa twin Quine torsor (\\texttt{boffa\\_twin\\_torsor}, \\texttt{boffa\\_twin\\_addTorsor}) over unordered orbit $[Q_2]^2$ with nonzero cocycle~$1$. & {{ref:vol1:thm:boffa-twin-torsor}} \\\\
+\\S 5.1 Baer Def. & Emerald ($0$ ax.) & \\texttt{Z2Torsor}, \\texttt{baerSum}, and {{sym:isom-bitorsor}}$(U_1, U_2)$ isomorphism to $U_1 {{sym:baer-sum}} U_2$; abelian $2$-torsion laws and $U {{sym:baer-sum}} U$ self-cancellation. & {{ref:ch05:def:degree2-involutive-cover-and-baer-bitorsor}} \\\\
+\\S 5.1 Exp Split (\\texttt{OC-3}) & Amber (\\texttt{Quot.sound}) & Choice-free universe-polymorphic $(U_1 \\to U_2) \\simeq U_2 \\sqcup (U_1 {{sym:baer-sum}} U_2)$ lifted from \\texttt{TruncInhab}; \\texttt{polymorphic\\_baer\\_exp\\_splitting\\_inhabited}. & {{ref:ch05:thm:polymorphic-quotient-baer-exponential-splitting}} \\\\
+\\S 5.2 Borromean {{sym:bv4}} & Emerald ($0$ ax.) & Triad $\\{U_R, U_B, U_{R\\oplus B}\\}$ with empty pairwise Homs and unsplit pairs whose triple sum splits vs.\\ odd $3$-copy and rank-$3$ controls; \\texttt{borromean\\_klein\\_four\\_inhabited}. & {{ref:ch05:thm:borromean-klein-four-witness-synthesis}} \\\\
+\\S 5.2 2-Sock Simplicity & Emerald ($0$ ax.) & Atomic simplicity of \\texttt{twoSocksAuxCover} ($|H^1|=2$, zero intermediate sub-scars) vs.\\ $V_4$ \\texttt{coverR} obstruction; \\texttt{russell\\_two\\_socks\\_simplicity\\_inhabited}. & {{ref:ch05:prop:russell-two-socks-atomic-simplicity-vs-index}} \\\\
+\\S 5.3 Gap \\& {{sym:sigma01-lem}} & Emerald ($0$ ax.) & Off-diagonal {{sym:conf2}} count bound via pigeonhole and parity repulsion vs.\\ unbounded \\texttt{escapeStream} reversing {{sym:diag-u}} height bounds to {{sym:sigma01-lem}}; \\texttt{diophantine\\_involution\\_unwinding\\_inhabited}. & {{ref:ch05:thm:diagonal-involution-descent-and-diophantine-gap}} \\\\
+\\S 5.3 Literature & Cohort~III & Six citations: Baer, Giraud, Mumford, Bombieri--Vaaler, Luckhardt, and Kohlenbach. & {{ref:ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis}} \\\\
+\\S 5.4 Open Problem~5.1 & Open Problem & Configuration-space $\\mathrm{Conf}_k(U)$ ($k \\ge 3$) unwinding and Borromean $(\\mathbb{Z}/2\\mathbb{Z})^r$ height thresholds. & {{ref:ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights}} \\\\
+\\end{xltabular}}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch05:prose:part3-ch05-baer-unwinding-roadmap",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+  "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
+  "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+locked_spec_hash = "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b"
+scope_note = "Table 5.1 row for degree-2 Z/2Z torsors, BaerBitorsor, and self-cancellation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+locked_spec_hash = "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba"
+scope_note = "Table 5.1 row for Choice-free universe-polymorphic quotient Baer exponential splitting"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borromean-klein-four-witness-synthesis"
+locked_spec_hash = "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84"
+scope_note = "Table 5.1 row for Borromean BV_4 triple synthesis vs. odd and rank-3 controls"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:prop:russell-two-socks-atomic-simplicity-vs-index"
+locked_spec_hash = "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220"
+scope_note = "Table 5.1 row for Russell 2-sock atomic simplicity and V_4 stabilizer obstruction"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+locked_spec_hash = "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15"
+scope_note = "Table 5.1 row for Conf_2 cardinality bounds vs. Delta_U Sigma^0_1-LEM reversal"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+locked_spec_hash = "b6bf6b3b88a88fb545614b1a57ecf8be0f3309b55ee79b8098596266cc94d8ce"
+scope_note = "Table 5.1 row for Chapter 5 literature synthesis"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights"
+locked_spec_hash = "581e7c0a90800ed0aec54fbba61ebe5f712a9b27b97d6bd890a248a09c60839b"
+scope_note = "Table 5.1 row for Open Problem 5.1"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:borromean-klein-four-witness-synthesis"
+purpose = "Table 5.1 locked to §5.2 Borromean BV_4 witness synthesis"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+purpose = "Table 5.1 locked to §5.3 Conf_2 vs. Delta_U unwinding theorem"
+
+[capsule]
+geometric_cue = "Master Chapter 5 summary ledger indexing Boffa torsors, Baer bitorsors, Choice-free exp splitting, Borromean BV_4 synthesis, 2-sock simplicity, Diophantine unwinding, and Open Problem 5.1."

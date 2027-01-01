@@ -1,0 +1,72 @@
+id = "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights"
+kind = "problem"
+title = "Open Problem 5.1: Higher Configuration-Space Conf_k(U) Unwinding and Borromean (Z/2Z)^r Height Thresholds"
+chapter = "ch05"
+section = "5.4"
+seq_order = 570
+axis = "two_crm"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "mumford1965_remark",
+  "bombieri_vaaler1983_thue",
+  "luckhardt1989_herbrand_roth",
+  "kohlenbach2008_proof_mining"
+]
+
+[spec]
+statement = "Open Problem 5.1: Extending Chapter 5's degree-2 off-diagonal Conf_2(U) gap-repulsion count bounds and diagonal Delta_U Sigma^0_1-LEM height reversals (and Borromean BV_4 triple cancellation), calibrate the constructive cardinality-vs.-height unwinding thresholds on k-point configuration spaces Conf_k(U) (k >= 3) carrying elementary abelian (Z/2Z)^r Borromean scars in Vojta and Subspace-Theorem proof mining: (1) characterize which k-ary symmetric observables descend across unknown (Z/2Z)^r twists to yield oracle-free solution-count bounds; (2) identify the exact arithmetic excluded-middle or LPO/LLPO principles equivalent to effective max-height bounds at rank r >= 2; and (3) separate Borromean triple-cancellation regimes from linearly independent (Z/2Z)^r witness loci."
+
+[body]
+index_entries = [
+  "Open Problem 5.1",
+  "Configuration space Conf$_k(U)$!Borromean height thresholds"
+]
+tex = """
+\\begin{problem}[Higher Configuration-Space $\\mathrm{Conf}_k(U)$ Unwinding and Borromean $(\\mathbb{Z}/2\\mathbb{Z})^r$ Height Thresholds]\\label{ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights}%
+\\uses{ch05:thm:borromean-klein-four-witness-synthesis,ch05:prop:russell-two-socks-atomic-simplicity-vs-index,ch05:thm:diagonal-involution-descent-and-diophantine-gap,ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis}%
+Theorem~{{ref:ch05:thm:diagonal-involution-descent-and-diophantine-gap}} separates off-diagonal {{sym:conf2}} cardinality bounds from diagonal {{sym:diag-u}} height bounds reversing to {{sym:sigma01-lem}}, while Theorem~{{ref:ch05:thm:borromean-klein-four-witness-synthesis}} exhibits triple cancellation in {{sym:bv4}}. For $k$-point configuration spaces $\\mathrm{Conf}_k(U)$ ($k \\ge 3$) under elementary abelian $(\\mathbb{Z}/2\\mathbb{Z})^r$ Borromean scars in Vojta and Subspace-Theorem proof mining~\\cite{mumford1965_remark,bombieri_vaaler1983_thue,luckhardt1989_herbrand_roth,kohlenbach2008_proof_mining}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item classify which $k$-ary observables descend across unknown $(\\mathbb{Z}/2\\mathbb{Z})^r$ phase twists to produce oracle-free cardinality bounds;
+  \\item calibrate the exact constructive excluded-middle thresholds reversing effective max-height bounds at rank $r \\ge 2$; and
+  \\item determine whether Borromean $m$-wise cancellations yield sharper quantitative count constants than linearly independent $(\\mathbb{Z}/2\\mathbb{Z})^r$ witness loci.
+\\end{enumerate}
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction", "Inhabitation & Finiteness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.FirstHitTwin"
+purpose = "Sigma^0_1-triggered unbounded twin family exhibiting the Conf_2 count vs. Delta_U height split"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "luckhardt1989_herbrand_roth"
+purpose = "Roth/Subspace-Theorem Herbrand unwinding context for Conf_k (k >= 3)"
+locator = "Sec. 2--4, pp. 234--263"
+
+[edges]
+logical_dep = [
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+  "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+]
+lean_dep = []
+curriculum = [
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+  "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Open problem: calibrate constructive cardinality-vs.-height unwinding thresholds on Conf_k(U) (k >= 3) under (Z/2Z)^r Borromean scars in Subspace-Theorem proof mining."

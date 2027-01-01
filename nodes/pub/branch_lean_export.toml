@@ -44,7 +44,12 @@ lean_dep = [
   "ch04:thm:symmetric-point-pullback-collapse-vs-open-cover",
   "ch04:thm:directed-lax-comma-codescent-and-infinite-tower-escape",
   "ch04:def:coset-section-and-comonadic-scar-orbit",
-  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge"
+  "ch04:thm:universal-comonadic-kernel-and-part1-part2-bridge",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
 ]
 curriculum = []
 prose_paraphrase = []

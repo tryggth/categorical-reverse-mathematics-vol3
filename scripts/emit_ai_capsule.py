@@ -17,6 +17,7 @@ CHAPTER_THEMES = {
     "ch02": "Chapter 2 Complete (§§2.1–2.4): Overlap 1-Cocycles on Pi_2-Subtoposes, 2-Chu-Dialectica Pairings, & Weihrauch-Medvedev Bifurcation",
     "ch03": "Chapter 3 Complete (§§3.1–3.4): Surjective vs. Connected Conservativity, Unsplit Cut-Elimination Scars, S_3 Frame Torsors, & Beth/Diaconescu Choice Split",
     "ch04": "Chapter 4 Complete (§§4.1–4.4): Four-Point Poset Circle, Directed Lax Comma Nerves (p ↓ p), Infinite Tower Escape (OC-5), & Universal Comonadic Kernels (OC-4 Bridge)",
+    "ch05": "Chapter 5 Complete (§§5.1–5.4): Degree-2 Baer Cohomology, Choice-Free Polymorphic Exp Splitting (OC-3), Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding (OC-5)",
 }
 j_compact = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 j_pretty = lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False) + "\n"

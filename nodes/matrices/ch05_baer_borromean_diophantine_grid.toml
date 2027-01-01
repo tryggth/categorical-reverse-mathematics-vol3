@@ -1,0 +1,116 @@
+grid_id = "ch05_baer_borromean_diophantine_grid"
+title = "Chapter 5 Calibration Grid #6: Degree-2 Baer Cohomology, Borromean BV4 Triads, & Diophantine Involution Unwinding"
+chapter = "ch05"
+
+[[probes]]
+id = "UnsplitSingleRouteScar"
+label = "Unsplit Single-Route Degree-2 Witness Scar ([U] != 0)"
+
+[[probes]]
+id = "PairwiseBaerCancellation"
+label = "Pairwise Baer Sum Cancellation ([U_1] + [U_2] = 0)"
+
+[[probes]]
+id = "TripleBorromeanSynthesis"
+label = "Triple Borromean Baer Synthesis ([U_1] + [U_2] + [U_3] = 0)"
+
+[[probes]]
+id = "ConstructiveOffDiagCountBound"
+label = "Constructive Off-Diagonal Cardinality Bound (Gap Repulsion)"
+
+[[probes]]
+id = "ConstructiveMaxHeightBound"
+label = "Constructive Diagonal Max-Height Bound"
+
+[[touchstones]]
+id = "SplitEffectiveWitness"
+label = "Trivial Split Degree-2 Cover (Effective Point, Count, & Height Bounds)"
+k_ast = 1
+sat = [
+  "PairwiseBaerCancellation",
+  "TripleBorromeanSynthesis",
+  "ConstructiveOffDiagCountBound",
+  "ConstructiveMaxHeightBound"
+]
+
+[[touchstones]]
+id = "BoundedDomainTwinTorsor"
+label = "Matching Unsplit Degree-2 Twin Scars on Finite Bounded-Height Carrier"
+k_ast = 1
+sat = [
+  "UnsplitSingleRouteScar",
+  "PairwiseBaerCancellation",
+  "ConstructiveOffDiagCountBound",
+  "ConstructiveMaxHeightBound"
+]
+
+[[touchstones]]
+id = "UnboundedDiophantineFirstHitPair"
+label = "Sigma^0_1-Triggered Unbounded N-Height First-Hit Twin Pair (OC-5)"
+k_ast = 2
+sat = [
+  "UnsplitSingleRouteScar",
+  "PairwiseBaerCancellation",
+  "ConstructiveOffDiagCountBound"
+]
+
+[[touchstones]]
+id = "BorromeanKleinFourTriad"
+label = "Borromean Klein-Four Triad {U_R, U_B, U_{R xor B}} in BV_4"
+k_ast = 2
+sat = [
+  "UnsplitSingleRouteScar",
+  "TripleBorromeanSynthesis",
+  "ConstructiveOffDiagCountBound"
+]
+
+[[touchstones]]
+id = "Rank3IndependentZ2Triad"
+label = "Linearly Independent Rank-3 Triad {U_{100}, U_{010}, U_{001}} in B(Z/2Z)^3"
+k_ast = 2
+sat = [
+  "UnsplitSingleRouteScar",
+  "ConstructiveOffDiagCountBound"
+]
+
+[[touchstones]]
+id = "NonRepulsiveInfiniteWitnessLocus"
+label = "Unsplit Witness Family Lacking Off-Diagonal Gap Repulsion"
+k_ast = 1
+sat = ["UnsplitSingleRouteScar"]
+
+[[implications]]
+id = "imp_offdiag_to_height"
+premises = ["ConstructiveOffDiagCountBound"]
+conclusion = "ConstructiveMaxHeightBound"
+description = "Unbounded first-hit twin pairs, Borromean triads, and rank-3 triads yield constructive count bounds without effective height bounds"
+
+[[implications]]
+id = "imp_pairwise_to_height"
+premises = ["PairwiseBaerCancellation"]
+conclusion = "ConstructiveMaxHeightBound"
+description = "Sigma^0_1-triggered first-hit pairs cancel pairwise while reversing max-height bounds to Sigma^0_1-LEM"
+
+[[implications]]
+id = "imp_scar_to_offdiag"
+premises = ["UnsplitSingleRouteScar"]
+conclusion = "ConstructiveOffDiagCountBound"
+description = "Unsplit witness families without off-diagonal gap repulsion lack constructive cardinality bounds"
+
+[[implications]]
+id = "imp_triple_to_pairwise"
+premises = ["TripleBorromeanSynthesis"]
+conclusion = "PairwiseBaerCancellation"
+description = "Borromean Klein-four triads cancel in triples while every pairwise Baer sum stays unsplit"
+
+[[implications]]
+id = "imp_pairwise_to_triple"
+premises = ["PairwiseBaerCancellation"]
+conclusion = "TripleBorromeanSynthesis"
+description = "Odd 3-copy twin torsor sums cancel pairwise while leaving 3-copy [U]+[U]+[U]=[U] != 0 unsplit"
+
+[[implications]]
+id = "imp_scar_offdiag_to_triple"
+premises = ["UnsplitSingleRouteScar", "ConstructiveOffDiagCountBound"]
+conclusion = "TripleBorromeanSynthesis"
+description = "Bounded twin torsors, first-hit pairs, and rank-3 independent triads fail triple Borromean cancellation"

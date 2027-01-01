@@ -1,0 +1,334 @@
+id = "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+kind = "theorem"
+title = "Choice-Free Universe-Polymorphic Quotient Baer Exponential Splitting (OC-3)"
+chapter = "ch05"
+section = "5.1"
+seq_order = 520
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "amber"
+cite_keys = ["baer1934_erweiterung", "giraud1971", "johnstone2002"]
+
+[spec]
+statement = "Constructive Amber (stratum Amber, Choice-free Quot.sound only, zero Classical.choice; Gate R2 witness polymorphic_baer_exp_splitting_inhabited): over arbitrary universe-polymorphic degree-2 involutive types (U_1 : Type u, tau_1) and (U_2 : Type v, tau_2) (Deg2InvolType: DecidableEq, invol, no_fix, two_cov) with a mere truncation inhabitant t_1 : TruncInhab U_1 = Quot (fun _ _ => True) (no chosen basepoint), defines the genuine quotient Baer sum BaerQuot tau_1 tau_2 = Quot (DiagInvStep tau_1 tau_2). Constructs explicit maps splitExp : (U_1 -> U_2) -> Sum U_2 (BaerQuot tau_1 tau_2) (via Quot.lift over t_1) and unsplitExp : Sum U_2 (BaerQuot tau_1 tau_2) -> (U_1 -> U_2), proves two-sided inverse equivalence and Gamma-equivariance under any Deg2Act pair, and instantiates the cross-universe (Type 1, Type 0) witness ULift.{1} Bool -> Bool."
+owned_declarations = [
+  "HomotopyCRM.Vol3.Deg2InvolType",
+  "HomotopyCRM.Vol3.Deg2Act",
+  "HomotopyCRM.Vol3.DiagInvStep",
+  "HomotopyCRM.Vol3.BaerQuot",
+  "HomotopyCRM.Vol3.TruncInhab",
+  "HomotopyCRM.Vol3.splitExp",
+  "HomotopyCRM.Vol3.unsplitExp",
+  "HomotopyCRM.Vol3.baerQuotAct",
+  "HomotopyCRM.Vol3.uliftBoolDeg2",
+  "HomotopyCRM.Vol3.boolDeg2",
+  "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+  "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.Degree2BaerProofCohomology"
+imports = ["HomotopyCRM.Vol3.UniversalComonadicKernel"]
+decl_names = [
+  "HomotopyCRM.Vol3.Deg2InvolType",
+  "HomotopyCRM.Vol3.Deg2Act",
+  "HomotopyCRM.Vol3.DiagInvStep",
+  "HomotopyCRM.Vol3.BaerQuot",
+  "HomotopyCRM.Vol3.TruncInhab",
+  "HomotopyCRM.Vol3.splitExp",
+  "HomotopyCRM.Vol3.unsplitExp",
+  "HomotopyCRM.Vol3.baerQuotAct",
+  "HomotopyCRM.Vol3.uliftBoolDeg2",
+  "HomotopyCRM.Vol3.boolDeg2",
+  "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+  "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+]
+expected_axioms = ["Quot.sound"]
+lean_signature = """
+universe u v
+
+/-- Arbitrary degree-2 involutive type `(U, τ)` with decidable equality and free `2`-sheet cover. -/
+structure Deg2InvolType (U : Type u) (τ : U → U) : Type u where
+  decEq : DecidableEq U
+  invol : ∀ x, τ (τ x) = x
+  no_fix : ∀ x, τ x ≠ x
+  two_cov : ∀ x y, y = x ∨ y = τ x
+
+/-- Commuting left `Γ`-action on a degree-2 involutive type `(U, τ)`. -/
+structure Deg2Act (Γ : ScarGroup) {U : Type u} (τ : U → U) : Type u where
+  act : Γ.G → U → U
+  act_one : ∀ x, act Γ.one x = x
+  act_mul : ∀ g₁ g₂ x, act (Γ.mul g₁ g₂) x = act g₁ (act g₂ x)
+  act_comm : ∀ g x, act g (τ x) = τ (act g x)
+
+/-- Generating step of the diagonal involution quotient `(x, y) ~ (τ₁ x, τ₂ y)`. -/
+inductive DiagInvStep {U₁ : Type u} {U₂ : Type v}
+    (τ₁ : U₁ → U₁) (τ₂ : U₂ → U₂) : (U₁ × U₂) → (U₁ × U₂) → Prop where
+  | refl (p : U₁ × U₂) : DiagInvStep τ₁ τ₂ p p
+  | flip (x : U₁) (y : U₂) : DiagInvStep τ₁ τ₂ (x, y) (τ₁ x, τ₂ y)
+
+/-- Genuine quotient Baer sum `(U₁ × U₂) / Δ_{τ₁,τ₂}` across arbitrary universes. -/
+def BaerQuot {U₁ : Type u} {U₂ : Type v} (τ₁ : U₁ → U₁) (τ₂ : U₂ → U₂) : Type (max u v) :=
+  Quot (DiagInvStep τ₁ τ₂)
+
+/-- Constructive truncation inhabitant carrying no chosen basepoint. -/
+def TruncInhab (U : Type u) : Type u := Quot (fun (_ _ : U) => True)
+
+/-- Choice-free splitting map `(U₁ → U₂) → U₂ ⊕ (U₁ ⊞ U₂)` lifted across `t₁ : TruncInhab U₁`. -/
+def splitExp {U₁ : Type u} {U₂ : Type v} {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂}
+    (D₁ : Deg2InvolType U₁ τ₁) (D₂ : Deg2InvolType U₂ τ₂)
+    (t₁ : TruncInhab U₁) (f : U₁ → U₂) : Sum U₂ (BaerQuot τ₁ τ₂) :=
+  Quot.lift
+    (fun x => match D₂.decEq (f (τ₁ x)) (f x) with
+      | isTrue _ => Sum.inl (f x)
+      | isFalse _ => Sum.inr (Quot.mk (DiagInvStep τ₁ τ₂) (x, f x)))
+    (fun x₁ x₂ _ => by
+      cases D₁.two_cov x₁ x₂ with
+      | inl hx => rw [hx]
+      | inr hx =>
+        subst hx; dsimp only
+        have hI : f (τ₁ (τ₁ x₁)) = f x₁ := congrArg f (D₁.invol x₁)
+        cases D₂.decEq (f (τ₁ x₁)) (f x₁) with
+        | isTrue heq =>
+          cases D₂.decEq (f (τ₁ (τ₁ x₁))) (f (τ₁ x₁)) with
+          | isTrue _ => exact congrArg Sum.inl heq.symm
+          | isFalse hne => exact False.elim (hne (hI.trans heq.symm))
+        | isFalse hne =>
+          cases D₂.decEq (f (τ₁ (τ₁ x₁))) (f (τ₁ x₁)) with
+          | isTrue heq => exact False.elim (hne (heq.symm.trans hI))
+          | isFalse _ =>
+            cases D₂.two_cov (f x₁) (f (τ₁ x₁)) with
+            | inl heq => exact False.elim (hne heq)
+            | inr hf =>
+              dsimp only
+              exact congrArg Sum.inr (hf.symm ▸ Quot.sound (DiagInvStep.flip x₁ (f x₁))))
+    t₁
+
+/-- Inverse reconstruction map `U₂ ⊕ (U₁ ⊞ U₂) → (U₁ → U₂)` descending from `BaerQuot`. -/
+def unsplitExp {U₁ : Type u} {U₂ : Type v} {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂}
+    (D₁ : Deg2InvolType U₁ τ₁) (D₂ : Deg2InvolType U₂ τ₂) :
+    Sum U₂ (BaerQuot τ₁ τ₂) → (U₁ → U₂)
+  | Sum.inl y => fun _ => y
+  | Sum.inr q =>
+    Quot.lift
+      (fun p x => match D₁.decEq x p.1 with | isTrue _ => p.2 | isFalse _ => τ₂ p.2)
+      (fun p₁ p₂ hstep => by
+        cases hstep with
+        | refl _ => rfl
+        | flip a b =>
+          funext x; dsimp only
+          cases D₁.two_cov a x with
+          | inl hx =>
+            rw [hx]
+            cases D₁.decEq a a with
+            | isFalse hne => exact False.elim (hne rfl)
+            | isTrue _ =>
+              cases D₁.decEq a (τ₁ a) with
+              | isTrue heq => exact False.elim (D₁.no_fix a heq.symm)
+              | isFalse _ => exact (D₂.invol b).symm
+          | inr hx =>
+            rw [hx]
+            cases D₁.decEq (τ₁ a) a with
+            | isTrue heq => exact False.elim (D₁.no_fix a heq)
+            | isFalse _ =>
+              cases D₁.decEq (τ₁ a) (τ₁ a) with
+              | isFalse hne => exact False.elim (hne rfl)
+              | isTrue _ => rfl)
+      q
+
+/-- Induced `Γ`-action on the quotient Baer sum `BaerQuot τ₁ τ₂`. -/
+def baerQuotAct {Γ : ScarGroup} {U₁ : Type u} {U₂ : Type v}
+    {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂} (A₁ : Deg2Act Γ τ₁) (A₂ : Deg2Act Γ τ₂)
+    (g : Γ.G) : BaerQuot τ₁ τ₂ → BaerQuot τ₁ τ₂ :=
+  Quot.lift (fun p => Quot.mk (DiagInvStep τ₁ τ₂) (A₁.act g p.1, A₂.act g p.2))
+    (fun _ _ hstep => by
+      cases hstep with
+      | refl _ => rfl
+      | flip a b =>
+        dsimp only; rw [A₁.act_comm g a, A₂.act_comm g b]
+        exact Quot.sound (DiagInvStep.flip (A₁.act g a) (A₂.act g b)))
+
+/-- Cross-universe degree-2 involutive structure on `ULift.{1} Bool`. -/
+def uliftBoolDeg2 : Deg2InvolType (ULift.{1} Bool) (fun x => ULift.up (!x.down)) where
+  decEq a b := match a, b with
+    | ⟨false⟩, ⟨false⟩ | ⟨true⟩, ⟨true⟩ => isTrue rfl
+    | ⟨false⟩, ⟨true⟩ | ⟨true⟩, ⟨false⟩ =>
+      isFalse (fun h => Bool.noConfusion (congrArg ULift.down h))
+  invol x := by cases x with | up b => cases b <;> rfl
+  no_fix x := by
+    cases x with
+    | up b => cases b <;> intro h <;> exact Bool.noConfusion (congrArg ULift.down h)
+  two_cov x y := by
+    cases x with | up a => cases y with | up b =>
+      cases a <;> cases b <;> first | exact Or.inl rfl | exact Or.inr rfl
+
+/-- Degree-2 involutive structure on `Bool` under `Bool.not`. -/
+def boolDeg2 : Deg2InvolType Bool Bool.not where
+  decEq := inferInstance
+  invol b := by cases b <;> rfl
+  no_fix b := by cases b <;> intro h <;> exact Bool.noConfusion h
+  two_cov x y := by cases x <;> cases y <;> first | exact Or.inl rfl | exact Or.inr rfl
+
+/-- Choice-free (`Quot.sound` only) universe-polymorphic quotient Baer exponential splitting. -/
+theorem polymorphic_quotient_baer_exponential_splitting :
+    (∀ {U₁ : Type u} {U₂ : Type v} {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂}
+      (D₁ : Deg2InvolType U₁ τ₁) (D₂ : Deg2InvolType U₂ τ₂) (t₁ : TruncInhab U₁),
+      (∀ f : U₁ → U₂, unsplitExp D₁ D₂ (splitExp D₁ D₂ t₁ f) = f) ∧
+      (∀ s : Sum U₂ (BaerQuot τ₁ τ₂), splitExp D₁ D₂ t₁ (unsplitExp D₁ D₂ s) = s)) ∧
+    (∀ (Γ : ScarGroup) {U₁ : Type u} {U₂ : Type v} {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂}
+      (D₁ : Deg2InvolType U₁ τ₁) (D₂ : Deg2InvolType U₂ τ₂)
+      (A₁ : Deg2Act Γ τ₁) (A₂ : Deg2Act Γ τ₂) (t₁ : TruncInhab U₁) (g : Γ.G),
+      (∀ s, unsplitExp D₁ D₂ (Sum.map (A₂.act g) (baerQuotAct A₁ A₂ g) s) =
+        fun x => A₂.act g (unsplitExp D₁ D₂ s (A₁.act (Γ.inv g) x))) ∧
+      (∀ f, splitExp D₁ D₂ t₁ (fun x => A₂.act g (f (A₁.act (Γ.inv g) x))) =
+        Sum.map (A₂.act g) (baerQuotAct A₁ A₂ g) (splitExp D₁ D₂ t₁ f))) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness on `ULift.{1} Bool → Bool` (`Type 1` × `Type 0`). -/
+theorem polymorphic_baer_exp_splitting_inhabited :
+    let t₁ : TruncInhab (ULift.{1} Bool) := Quot.mk _ (ULift.up false)
+    splitExp uliftBoolDeg2 boolDeg2 t₁ (fun _ => false) = Sum.inl false ∧
+    splitExp uliftBoolDeg2 boolDeg2 t₁ ULift.down =
+      Sum.inr (Quot.mk (DiagInvStep (fun x => ULift.up (!x.down)) Bool.not)
+        (ULift.up false, false)) ∧
+    unsplitExp uliftBoolDeg2 boolDeg2 (splitExp uliftBoolDeg2 boolDeg2 t₁ ULift.down) =
+      ULift.down ∧
+    splitExp uliftBoolDeg2 boolDeg2 t₁ (unsplitExp uliftBoolDeg2 boolDeg2 (Sum.inl true)) =
+      Sum.inl true := by
+  have h := polymorphic_quotient_baer_exponential_splitting.{1, 0}.1
+    uliftBoolDeg2 boolDeg2 (Quot.mk _ (ULift.up false))
+  exact ⟨rfl, rfl, h.1 ULift.down, h.2 (Sum.inl true)⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms polymorphic_quotient_baer_exponential_splitting",
+  "/-- info: 'HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms polymorphic_baer_exp_splitting_inhabited"
+]
+
+[body]
+lean_body = """
+  have hInv : ∀ {U₁ : Type u} {U₂ : Type v} {τ₁ : U₁ → U₁} {τ₂ : U₂ → U₂}
+      (D₁ : Deg2InvolType U₁ τ₁) (D₂ : Deg2InvolType U₂ τ₂) (t₁ : TruncInhab U₁),
+      (∀ f : U₁ → U₂, unsplitExp D₁ D₂ (splitExp D₁ D₂ t₁ f) = f) ∧
+      (∀ s : Sum U₂ (BaerQuot τ₁ τ₂), splitExp D₁ D₂ t₁ (unsplitExp D₁ D₂ s) = s) := by
+    intro U₁ U₂ τ₁ τ₂ D₁ D₂ t₁
+    refine ⟨?_, ?_⟩
+    · intro f; revert t₁; refine Quot.ind fun a => ?_
+      dsimp only [splitExp]
+      cases D₂.decEq (f (τ₁ a)) (f a) with
+      | isTrue heq =>
+        dsimp only [unsplitExp]; funext x
+        cases D₁.two_cov a x with | inl hx => rw [hx] | inr hx => rw [hx, heq]
+      | isFalse hn =>
+        dsimp only [unsplitExp]; funext x
+        cases D₁.two_cov a x with
+        | inl hx =>
+          rw [hx]; cases D₁.decEq a a with
+          | isTrue _ => rfl | isFalse hnn => exact False.elim (hnn rfl)
+        | inr hx =>
+          rw [hx]; cases D₁.decEq (τ₁ a) a with
+          | isTrue ht => exact False.elim (D₁.no_fix a ht)
+          | isFalse _ =>
+            cases D₂.two_cov (f a) (f (τ₁ a)) with
+            | inl hfeq => exact False.elim (hn hfeq) | inr hff => exact hff.symm
+    · intro s; revert t₁; refine Quot.ind fun a => ?_
+      cases s with
+      | inl y =>
+        dsimp only [unsplitExp, splitExp]
+        cases D₂.decEq y y with | isTrue _ => rfl | isFalse hn => exact False.elim (hn rfl)
+      | inr q =>
+        revert q; refine Quot.ind fun p => ?_
+        let g := unsplitExp D₁ D₂ (Sum.inr (Quot.mk (DiagInvStep τ₁ τ₂) p))
+        have hSplitNeq : ∀ (x : U₁) (h : U₁ → U₂), h (τ₁ x) ≠ h x →
+            splitExp D₁ D₂ (Quot.mk _ x) h = Sum.inr (Quot.mk (DiagInvStep τ₁ τ₂) (x, h x)) := by
+          intro x h hne; dsimp only [splitExp]
+          cases D₂.decEq (h (τ₁ x)) (h x) with
+          | isTrue ht => exact False.elim (hne ht) | isFalse _ => rfl
+        have hVal : ∀ x : U₁, g x =
+            match D₁.decEq x p.1 with | isTrue _ => p.2 | isFalse _ => τ₂ p.2 := fun _ => rfl
+        cases D₁.two_cov p.1 a with
+        | inl hap =>
+          have h1 : g a = p.2 := by
+            rw [hVal, hap]; cases D₁.decEq p.1 p.1 with
+            | isTrue _ => rfl | isFalse hn => exact False.elim (hn rfl)
+          have h2 : g (τ₁ a) = τ₂ p.2 := by
+            rw [hVal, hap]; cases D₁.decEq (τ₁ p.1) p.1 with
+            | isTrue ht => exact False.elim (D₁.no_fix p.1 ht) | isFalse _ => rfl
+          exact (hSplitNeq a g (by rw [h1, h2]; exact D₂.no_fix p.2)).trans (by rw [h1, hap])
+        | inr hτ =>
+          have h1 : g a = τ₂ p.2 := by
+            rw [hVal, hτ]; cases D₁.decEq (τ₁ p.1) p.1 with
+            | isTrue ht => exact False.elim (D₁.no_fix p.1 ht) | isFalse _ => rfl
+          have h2 : g (τ₁ a) = p.2 := by
+            rw [hVal, hτ]; cases D₁.decEq (τ₁ (τ₁ p.1)) p.1 with
+            | isTrue _ => rfl | isFalse hn => exact False.elim (hn (D₁.invol p.1))
+          exact ((hSplitNeq a g (by rw [h1, h2]; exact fun h => D₂.no_fix p.2 h.symm)).trans
+            (by rw [h1, hτ])).trans (congrArg Sum.inr (Quot.sound (DiagInvStep.flip p.1 p.2)).symm)
+  refine ⟨hInv, fun Γ {U₁ U₂ τ₁ τ₂} D₁ D₂ A₁ A₂ t₁ g => ?_⟩
+  have hUn : ∀ s : Sum U₂ (BaerQuot τ₁ τ₂),
+      unsplitExp D₁ D₂ (Sum.map (A₂.act g) (baerQuotAct A₁ A₂ g) s) =
+        fun x => A₂.act g (unsplitExp D₁ D₂ s (A₁.act (Γ.inv g) x)) := by
+    intro s; cases s with
+    | inl _ => rfl
+    | inr q =>
+      revert q; refine Quot.ind fun p => ?_
+      dsimp only [Sum.map, Sum.elim, Function.comp, baerQuotAct, unsplitExp]; funext x
+      have hIff : x = A₁.act g p.1 ↔ A₁.act (Γ.inv g) x = p.1 :=
+        ⟨fun hx => by rw [hx, ← A₁.act_mul, Γ.inv_mul, A₁.act_one],
+         fun hx => by rw [← hx, ← A₁.act_mul, Γ.mul_inv, A₁.act_one]⟩
+      cases D₁.decEq x (A₁.act g p.1) with
+      | isTrue hx =>
+        cases D₁.decEq (A₁.act (Γ.inv g) x) p.1 with
+        | isTrue _ => rfl | isFalse hn => exact False.elim (hn (hIff.mp hx))
+      | isFalse hn =>
+        cases D₁.decEq (A₁.act (Γ.inv g) x) p.1 with
+        | isTrue hx => exact False.elim (hn (hIff.mpr hx))
+        | isFalse _ => exact (A₂.act_comm g p.2).symm
+  refine ⟨hUn, fun f => ?_⟩
+  have hPair := hInv D₁ D₂ t₁
+  have hStep := congrArg (splitExp D₁ D₂ t₁) (hUn (splitExp D₁ D₂ t₁ f))
+  rw [hPair.2, hPair.1] at hStep; exact hStep.symm
+"""
+index_entries = [
+  "Baer sum!choice-free polymorphic exponential splitting",
+  "OC-3!universe-polymorphic quotient Baer sum"
+]
+tex = """
+\\begin{theorem}[Choice-Free Universe-Polymorphic Quotient Baer Exponential Splitting]\\label{ch05:thm:polymorphic-quotient-baer-exponential-splitting}%
+\\uses{ch05:def:degree2-involutive-cover-and-baer-bitorsor}%
+In constructive stratum \\textbf{Amber} (Choice-free, depending only on \\texttt{Quot.sound}; zero \\texttt{Classical.choice}; Gate~R2 witness \\texttt{polymorphic\\_baer\\_exp\\_splitting\\_inhabited} on $\\mathrm{ULift}_1(\\mathbf{2}) \\to \\mathbf{2}$)~\\cite{baer1934_erweiterung,giraud1971,johnstone2002}, let $(U_1, \\tau_1)$ in $\\mathrm{Type}\\,u$ and $(U_2, \\tau_2)$ in $\\mathrm{Type}\\,v$ be arbitrary degree-$2$ involutive types (\\texttt{Deg2InvolType}: decidable equality, fixed-point-free involution, $2$-sheet coverage) equipped with a mere truncation inhabitant $t_1 : \\mathrm{TruncInhab}\\,U_1 = \\mathrm{Quot}\\,(\\lambda\\,\\_\\,\\_.\\,\\top)$ carrying no chosen basepoint. Let {{sym:baer-sum}} denote the genuine quotient Baer sum $\\mathrm{BaerQuot}\\,\\tau_1\\,\\tau_2 = (U_1 \\times U_2) / \\Delta_{\\tau_1,\\tau_2}$ generated by $(x, y) \\sim (\\tau_1 x, \\tau_2 y)$. Then \\texttt{splitExp} and \\texttt{unsplitExp} establish a canonical equivalence
+\\[
+  (U_1 \\to U_2) \\;\\simeq\\; U_2 \\sqcup \\bigl(U_1 {{sym:baer-sum}} U_2\\bigr)
+\\]
+that is $\\Gamma$-equivariant under any pair of commuting $\\Gamma$-actions (\\texttt{Deg2Act}) on $(U_1, \\tau_1)$ and $(U_2, \\tau_2)$.
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting"
+purpose = "Choice-free universe-polymorphic quotient Baer exponential splitting and Gamma-equivariance"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+purpose = "Cross-universe Type 1 x Type 0 Gate R2 witness on ULift.{1} Bool -> Bool"
+
+[edges]
+logical_dep = ["ch05:def:degree2-involutive-cover-and-baer-bitorsor"]
+lean_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+]
+curriculum = ["ch05:def:degree2-involutive-cover-and-baer-bitorsor"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Choice-free universe-polymorphic equivalence (U_1 -> U_2) ~= U_2 + (U_1 x U_2)/Delta lifted from mere truncation Quot(True) with Gamma-equivariance."

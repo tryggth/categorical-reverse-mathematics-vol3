@@ -1,0 +1,97 @@
+id = "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis"
+kind = "inline_claim"
+title = "Literature Context: Baer, Giraud, Mumford, Bombieri-Vaaler, Luckhardt, and Kohlenbach"
+chapter = "ch05"
+section = "5.3"
+seq_order = 560
+axis = "two_crm"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "baer1934_erweiterung",
+  "giraud1971",
+  "mumford1965_remark",
+  "bombieri_vaaler1983_thue",
+  "luckhardt1989_herbrand_roth",
+  "kohlenbach2008_proof_mining"
+]
+
+[spec]
+statement = "External Cohort III literature synthesis anchoring §§5.1-5.3 across six foundational references: Baer (1934, abelian extension sums motivating degree-2 Baer cancellation), Giraud (1971, non-abelian cohomology, bitorsors, and torsor contraction), Mumford (1965, off-diagonal gap principle for rational points on curves), Bombieri-Vaaler (1983, Siegel's lemma and quantitative height/cardinality estimates), Luckhardt (1989, Herbrand analyses of Roth's theorem yielding polynomial cardinality bounds without effective height bounds), and Kohlenbach (2008, applied proof theory and functional proof mining)."
+
+[body]
+index_entries = [
+  "Baer sum!literature context",
+  "Diophantine unwinding!literature context"
+]
+tex = """
+\\begin{inlineclaim}[Literature Context: Baer, Giraud, Mumford, Bombieri--Vaaler, Luckhardt, and Kohlenbach]\\label{ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis}%
+\\uses{vol1:thm:boffa-twin-torsor,ch05:def:degree2-involutive-cover-and-baer-bitorsor,ch05:thm:polymorphic-quotient-baer-exponential-splitting,ch05:thm:borromean-klein-four-witness-synthesis,ch05:prop:russell-two-socks-atomic-simplicity-vs-index,ch05:thm:diagonal-involution-descent-and-diophantine-gap}%
+Chapter~5 connects six classical pillars linking proof cohomology to quantitative proof mining. Baer~\\cite[Sec.~1--3, pp.~375--416]{baer1934_erweiterung} introduced the abelian extension sum underlying our degree-$2$ group law {{sym:baer-sum}}, while Giraud~\\cite[Ch.~III--IV]{giraud1971} developed contracted products and bitorsors modeling {{sym:isom-bitorsor}}$(U_1, U_2)$. On the Diophantine side, Mumford~\\cite[Sec.~1, pp.~1007--1016]{mumford1965_remark} established the off-diagonal gap principle for rational points on curves, Bombieri and Vaaler~\\cite[Thm.~1--2, pp.~11--32]{bombieri_vaaler1983_thue} formalized quantitative Siegel-lemma height/geometry-of-numbers bounds, Luckhardt~\\cite[Sec.~2--4, pp.~234--263]{luckhardt1989_herbrand_roth} extracted polynomial solution-count bounds from Herbrand analyses of Roth's theorem without eliminating height ineffectivity, and Kohlenbach~\\cite[Ch.~1--3, Ch.~17]{kohlenbach2008_proof_mining} systematized functional proof mining and uniform bound extraction.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Inhabitation & Finiteness", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "baer1934_erweiterung"
+locator = "Sec. 1--3, pp. 375--416"
+purpose = "Abelian group extension sum motivating degree-2 Baer cancellation"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "giraud1971"
+locator = "Ch. III--IV, pp. 105--225"
+purpose = "Contracted products, torsors, and equivariant isomorphism bitorsors"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "mumford1965_remark"
+locator = "Sec. 1, pp. 1007--1016"
+purpose = "Off-diagonal gap principle separating cardinality bounds from height bounds"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "bombieri_vaaler1983_thue"
+locator = "Thm. 1--2, pp. 11--32"
+purpose = "Quantitative Siegel's lemma and Diophantine height estimates"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "luckhardt1989_herbrand_roth"
+locator = "Sec. 2--4, pp. 234--263"
+purpose = "Herbrand analysis of Roth's theorem yielding effective count bounds"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kohlenbach2008_proof_mining"
+locator = "Ch. 1--3, Ch. 17"
+purpose = "Applied proof theory and functional proof-mining unwinding methodology"
+
+[edges]
+logical_dep = [
+  "vol1:thm:boffa-twin-torsor",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+]
+lean_dep = []
+curriculum = [
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+  "ch05:thm:borromean-klein-four-witness-synthesis",
+  "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+  "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Indexes Baer, Giraud, Mumford, Bombieri-Vaaler, Luckhardt, and Kohlenbach linking degree-2 bitorsor synthesis to constructive off-diagonal count bounds vs. height ineffectivity."

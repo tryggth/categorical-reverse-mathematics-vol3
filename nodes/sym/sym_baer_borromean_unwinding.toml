@@ -1,0 +1,55 @@
+id = "sym:baer-borromean-unwinding"
+kind = "symbol"
+title = "Degree-2 Baer Sum, Isom Bitorsor, Klein-Four BV_4, Configuration Space, and Sigma^0_1-LEM Notation Registry"
+chapter = "ch05"
+section = "5.1"
+seq_order = 505
+axis = "two_crm"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "baer-sum"
+latex = "\\ensuremath{\\boxplus}"
+description = "Abelian degree-2 Baer sum on Z/2Z-torsors obtained via diagonal involution quotient"
+
+[[spec.exports]]
+key = "isom-bitorsor"
+latex = "\\ensuremath{\\underline{\\mathrm{Isom}}_{\\mathcal{E}_0}}"
+description = "Internal equivariant isomorphism bitorsor reifying Hilbert's 'area between two routes'"
+
+[[spec.exports]]
+key = "bv4"
+latex = "\\ensuremath{\\mathbf{B}V_4}"
+description = "Delooping / classifying groupoid of the Klein four-group V_4 = (Z/2Z)^2"
+
+[[spec.exports]]
+key = "conf2"
+latex = "\\ensuremath{\\mathrm{Conf}_2}"
+description = "Off-diagonal two-point configuration space supporting involution-invariant gap bounds"
+
+[[spec.exports]]
+key = "diag-u"
+latex = "\\ensuremath{\\Delta_U}"
+description = "Diagonal locus of a degree-2 cover governing individual witness height bounds"
+
+[[spec.exports]]
+key = "sigma01-lem"
+latex = "\\ensuremath{\\Sigma^0_1\\text{-}\\mathsf{LEM}}"
+description = "Sigma^0_1 law of excluded middle reversing unbounded diagonal max-height bounds"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Baer Sums, Bitorsors, $\\mathbf{B}V_4$, \\& Diophantine Unwinding]\\label{sym:baer-borromean-unwinding}%
+Registers Chapter~5 notation: degree-$2$ Baer sum {{sym:baer-sum}}, internal isomorphism bitorsor {{sym:isom-bitorsor}}, Klein four-group classifying stack {{sym:bv4}}, off-diagonal $2$-point configuration space {{sym:conf2}}, diagonal locus {{sym:diag-u}}, and bounded-search excluded middle {{sym:sigma01-lem}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

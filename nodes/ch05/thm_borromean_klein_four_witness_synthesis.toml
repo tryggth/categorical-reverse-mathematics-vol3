@@ -1,0 +1,278 @@
+id = "ch05:thm:borromean-klein-four-witness-synthesis"
+kind = "theorem"
+title = "Borromean Klein-Four BV_4 Witness Synthesis vs. Odd 3-Copy and Rank-3 Controls"
+chapter = "ch05"
+section = "5.2"
+seq_order = 530
+axis = "two_crm"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol3"
+stratum = "emerald"
+cite_keys = ["baer1934_erweiterung", "giraud1971"]
+
+[spec]
+statement = "Constructively (Emerald, 0 axioms, AST Gate R2 witness borromean_klein_four_inhabited): defines the Klein four-group v4ScarGroup = (Z/2Z)^2 and the three degree-2 witness covers torsorR (a), torsorB (b), torsorRB (xor a b), plus the cube group z2CubeScarGroup = (Z/2Z)^3 and independent basis covers torsorE1, torsorE2, torsorE3. Proves (a) Individual & Pairwise Obstruction (W_+): none of torsorR, torsorB, torsorRB has a V_4-fixed point, all six off-diagonal Z2TorsorHom U_i U_j (i != j) are empty, and all three pairwise Baer sums remain unsplit; (b) Borromean Triple Cancellation vs. Controls (W_-): the triple Baer sum torsorR + torsorB + torsorRB splits constructively with two explicit global fixed witnesses (false and true) and is Z2TorsorIso to trivZ2Torsor v4ScarGroup, whereas the 3-copy odd sum torsorR + torsorR + torsorR (W_{-,1}) and the rank-3 independent triad torsorE1 + torsorE2 + torsorE3 (and its pairwise sums, W_{-,2}) have zero global fixed points."
+owned_declarations = [
+  "HomotopyCRM.Vol3.v4ScarGroup",
+  "HomotopyCRM.Vol3.torsorR",
+  "HomotopyCRM.Vol3.torsorB",
+  "HomotopyCRM.Vol3.torsorRB",
+  "HomotopyCRM.Vol3.z2CubeScarGroup",
+  "HomotopyCRM.Vol3.torsorE1",
+  "HomotopyCRM.Vol3.torsorE2",
+  "HomotopyCRM.Vol3.torsorE3",
+  "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+  "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+]
+inhabitation_decls = ["HomotopyCRM.Vol3.borromean_klein_four_inhabited"]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity"
+imports = ["HomotopyCRM.Vol3.Degree2BaerProofCohomology"]
+decl_names = [
+  "HomotopyCRM.Vol3.v4ScarGroup",
+  "HomotopyCRM.Vol3.torsorR",
+  "HomotopyCRM.Vol3.torsorB",
+  "HomotopyCRM.Vol3.torsorRB",
+  "HomotopyCRM.Vol3.z2CubeScarGroup",
+  "HomotopyCRM.Vol3.torsorE1",
+  "HomotopyCRM.Vol3.torsorE2",
+  "HomotopyCRM.Vol3.torsorE3",
+  "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+  "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+]
+expected_axioms = []
+lean_signature = """
+/-- Klein four-group `V_4 = (Z/2Z)^2` on `Bool × Bool` under componentwise `xor`. -/
+def v4ScarGroup : ScarGroup where
+  G := Bool × Bool
+  mul p q := (Bool.xor p.1 q.1, Bool.xor p.2 q.2)
+  one := (false, false)
+  inv := id
+  mul_assoc a b c := by
+    cases a with
+    | mk a1 a2 =>
+      cases b with
+      | mk b1 b2 =>
+        cases c with
+        | mk c1 c2 =>
+          cases a1 <;> cases a2 <;> cases b1 <;> cases b2 <;> cases c1 <;> cases c2 <;> rfl
+  one_mul a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl
+  mul_one a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl
+  inv_mul a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl
+  mul_inv a := by cases a with | mk a1 a2 => cases a1 <;> cases a2 <;> rfl
+
+/-- First Klein-four degree-2 character `χ_R(a, b) = a`. -/
+def torsorR : Z2Torsor v4ScarGroup where
+  cocycle :=
+    { c := fun g => g.1
+      map_one := rfl
+      map_mul := fun _ _ => rfl }
+
+/-- Second Klein-four degree-2 character `χ_B(a, b) = b`. -/
+def torsorB : Z2Torsor v4ScarGroup where
+  cocycle :=
+    { c := fun g => g.2
+      map_one := rfl
+      map_mul := fun _ _ => rfl }
+
+/-- Diagonal Klein-four degree-2 character `χ_{RB}(a, b) = xor a b`. -/
+def torsorRB : Z2Torsor v4ScarGroup where
+  cocycle :=
+    { c := fun g => Bool.xor g.1 g.2
+      map_one := rfl
+      map_mul := fun p q => by
+        cases p with
+        | mk p1 p2 =>
+          cases q with
+          | mk q1 q2 =>
+            cases p1 <;> cases p2 <;> cases q1 <;> cases q2 <;> rfl }
+
+/-- Elementary abelian rank-3 group `(Z/2Z)^3` on `Bool × Bool × Bool`. -/
+def z2CubeScarGroup : ScarGroup where
+  G := Bool × Bool × Bool
+  mul p q := (Bool.xor p.1 q.1, Bool.xor p.2.1 q.2.1, Bool.xor p.2.2 q.2.2)
+  one := (false, false, false)
+  inv := id
+  mul_assoc a b c := by
+    rcases a with ⟨a1, a2, a3⟩
+    rcases b with ⟨b1, b2, b3⟩
+    rcases c with ⟨c1, c2, c3⟩
+    cases a1 <;> cases b1 <;> cases c1 <;>
+      cases a2 <;> cases b2 <;> cases c2 <;>
+      cases a3 <;> cases b3 <;> cases c3 <;> rfl
+  one_mul a := by
+    rcases a with ⟨a1, a2, a3⟩
+    cases a1 <;> cases a2 <;> cases a3 <;> rfl
+  mul_one a := by
+    rcases a with ⟨a1, a2, a3⟩
+    cases a1 <;> cases a2 <;> cases a3 <;> rfl
+  inv_mul a := by
+    rcases a with ⟨a1, a2, a3⟩
+    cases a1 <;> cases a2 <;> cases a3 <;> rfl
+  mul_inv a := by
+    rcases a with ⟨a1, a2, a3⟩
+    cases a1 <;> cases a2 <;> cases a3 <;> rfl
+
+/-- First independent basis character `e₁(a, b, c) = a` over `(Z/2Z)^3`. -/
+def torsorE1 : Z2Torsor z2CubeScarGroup where
+  cocycle :=
+    { c := fun g => g.1
+      map_one := rfl
+      map_mul := fun _ _ => rfl }
+
+/-- Second independent basis character `e₂(a, b, c) = b` over `(Z/2Z)^3`. -/
+def torsorE2 : Z2Torsor z2CubeScarGroup where
+  cocycle :=
+    { c := fun g => g.2.1
+      map_one := rfl
+      map_mul := fun _ _ => rfl }
+
+/-- Third independent basis character `e₃(a, b, c) = c` over `(Z/2Z)^3`. -/
+def torsorE3 : Z2Torsor z2CubeScarGroup where
+  cocycle :=
+    { c := fun g => g.2.2
+      map_one := rfl
+      map_mul := fun _ _ => rfl }
+
+/-- Borromean `BV_4` triple witness synthesis vs. odd 3-copy and rank-3 independent controls. -/
+theorem borromean_klein_four_witness_synthesis :
+    ((¬ HasZ2Fixed torsorR ∧ ¬ HasZ2Fixed torsorB ∧ ¬ HasZ2Fixed torsorRB) ∧
+     ((Z2TorsorHom torsorR torsorB → False) ∧
+      (Z2TorsorHom torsorB torsorR → False) ∧
+      (Z2TorsorHom torsorR torsorRB → False) ∧
+      (Z2TorsorHom torsorRB torsorR → False) ∧
+      (Z2TorsorHom torsorB torsorRB → False) ∧
+      (Z2TorsorHom torsorRB torsorB → False)) ∧
+     (¬ HasZ2Fixed (baerSum torsorR torsorB) ∧
+      ¬ HasZ2Fixed (baerSum torsorR torsorRB) ∧
+      ¬ HasZ2Fixed (baerSum torsorB torsorRB))) ∧
+    (((∀ g, (baerSum (baerSum torsorR torsorB) torsorRB).act g false = false) ∧
+      (∀ g, (baerSum (baerSum torsorR torsorB) torsorRB).act g true = true) ∧
+      Nonempty (Z2TorsorIso (baerSum (baerSum torsorR torsorB) torsorRB)
+        (trivZ2Torsor v4ScarGroup))) ∧
+     ¬ HasZ2Fixed (baerSum (baerSum torsorR torsorR) torsorR) ∧
+     (¬ HasZ2Fixed (baerSum torsorE1 torsorE2) ∧
+      ¬ HasZ2Fixed (baerSum torsorE1 torsorE3) ∧
+      ¬ HasZ2Fixed (baerSum torsorE2 torsorE3) ∧
+      ¬ HasZ2Fixed (baerSum (baerSum torsorE1 torsorE2) torsorE3))) := by
+  {{LEAN_BODY}}
+
+/-- AST Gate R2 witness inhabiting Borromean `BV_4` synthesis and its non-Borromean controls. -/
+theorem borromean_klein_four_inhabited :
+    (Z2TorsorHom torsorR torsorB → False) ∧
+    ¬ HasZ2Fixed (baerSum torsorR torsorB) ∧
+    Nonempty (Z2TorsorIso (baerSum (baerSum torsorR torsorB) torsorRB)
+      (trivZ2Torsor v4ScarGroup)) ∧
+    ¬ HasZ2Fixed (baerSum (baerSum torsorR torsorR) torsorR) ∧
+    ¬ HasZ2Fixed (baerSum (baerSum torsorE1 torsorE2) torsorE3) := by
+  have h := borromean_klein_four_witness_synthesis
+  exact ⟨h.1.2.1.1, h.1.2.2.1, h.2.1.2.2, h.2.2.1, h.2.2.2.2.2.2⟩
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis' does not depend on any axioms -/\n#guard_msgs in\n#print axioms borromean_klein_four_witness_synthesis",
+  "/-- info: 'HomotopyCRM.Vol3.borromean_klein_four_inhabited' does not depend on any axioms -/\n#guard_msgs in\n#print axioms borromean_klein_four_inhabited"
+]
+
+[body]
+lean_body = """
+  have hNoHom : ∀ {Γ : ScarGroup} {U₁ U₂ : Z2Torsor Γ} (g : Γ.G),
+      U₁.cocycle.c g = false → U₂.cocycle.c g = true → Z2TorsorHom U₁ U₂ → False := by
+    intro Γ U₁ U₂ g h1 h2 ⟨fn, heq⟩
+    have h0 := heq g false
+    dsimp only [Z2Torsor.act] at h0
+    rw [h1, h2] at h0
+    cases hf0 : fn false
+    · have h0' : fn false = Bool.xor true (fn false) := h0
+      rw [hf0] at h0'; exact Bool.noConfusion h0'
+    · have h0' : fn false = Bool.xor true (fn false) := h0
+      rw [hf0] at h0'; exact Bool.noConfusion h0'
+  have hNoFix : ∀ {Γ : ScarGroup} {U : Z2Torsor Γ} (g : Γ.G),
+      U.cocycle.c g = true → ¬ HasZ2Fixed U := by
+    intro Γ U g ht ⟨b, hb⟩
+    have h0 := hb g
+    dsimp only [Z2Torsor.act] at h0
+    rw [ht] at h0
+    cases b <;> exact Bool.noConfusion h0
+  have hTripFalse : ∀ g : v4ScarGroup.G,
+      (baerSum (baerSum torsorR torsorB) torsorRB).act g false = false := by
+    intro ⟨a, b⟩
+    dsimp only [Z2Torsor.act, baerSum, torsorR, torsorB, torsorRB]
+    cases a <;> cases b <;> rfl
+  have hTripTrue : ∀ g : v4ScarGroup.G,
+      (baerSum (baerSum torsorR torsorB) torsorRB).act g true = true := by
+    intro ⟨a, b⟩
+    dsimp only [Z2Torsor.act, baerSum, torsorR, torsorB, torsorRB]
+    cases a <;> cases b <;> rfl
+  have hTripIso : Nonempty (Z2TorsorIso (baerSum (baerSum torsorR torsorB) torsorRB)
+      (trivZ2Torsor v4ScarGroup)) := by
+    refine ⟨⟨id, id, fun _ => rfl, fun _ => rfl, fun g b => ?_⟩⟩
+    cases g with
+    | mk g1 g2 =>
+      dsimp only [Z2Torsor.act, baerSum, torsorR, torsorB, torsorRB, trivZ2Torsor,
+        oneCocycle, z2ScarGroup]
+      cases g1 <;> cases g2 <;> cases b <;> rfl
+  refine ⟨⟨⟨hNoFix (true, false) rfl,
+            hNoFix (false, true) rfl,
+            hNoFix (true, false) rfl⟩,
+           ⟨hNoHom (false, true) rfl rfl,
+            hNoHom (true, false) rfl rfl,
+            hNoHom (false, true) rfl rfl,
+            hNoHom (true, true) rfl rfl,
+            hNoHom (true, false) rfl rfl,
+            hNoHom (true, true) rfl rfl⟩,
+           ⟨hNoFix (true, false) rfl,
+            hNoFix (false, true) rfl,
+            hNoFix (true, false) rfl⟩⟩,
+          ⟨⟨hTripFalse, hTripTrue, hTripIso⟩,
+           hNoFix (true, false) rfl,
+           ⟨hNoFix (true, false, false) rfl,
+            hNoFix (true, false, false) rfl,
+            hNoFix (false, true, false) rfl,
+            hNoFix (true, false, false) rfl⟩⟩⟩
+"""
+index_entries = [
+  "Borromean triad!Klein four-group $\\mathbf{B}V_4$ witness synthesis",
+  "Baer sum!triple cancellation vs. rank-3 control"
+]
+tex = """
+\\begin{theorem}[Borromean Klein-Four {{sym:bv4}} Witness Synthesis vs.\\ Controls]\\label{ch05:thm:borromean-klein-four-witness-synthesis}%
+\\uses{ch05:def:degree2-involutive-cover-and-baer-bitorsor,ch05:thm:polymorphic-quotient-baer-exponential-splitting}%
+Constructively (stratum \\textbf{Emerald}, $0$ axioms, Gate~R2 witness \\texttt{borromean\\_klein\\_four\\_inhabited})~\\cite{baer1934_erweiterung,giraud1971}, define the Klein four-group \\texttt{v4ScarGroup} ($V_4 = (\\mathbb{Z}/2\\mathbb{Z})^2$) with characters \\texttt{torsorR} ($a$), \\texttt{torsorB} ($b$), and \\texttt{torsorRB} ($a \\oplus b$), together with the rank-$3$ group \\texttt{z2CubeScarGroup} ($(\\mathbb{Z}/2\\mathbb{Z})^3$) and basis torsors \\texttt{torsorE1}, \\texttt{torsorE2}, \\texttt{torsorE3}:
+\\begin{enumerate}[label=\\textup{(\\alph*)},leftmargin=2.0em]
+  \\item \\emph{Individual and pairwise obstruction ($W_+$):} None of $U_R, U_B, U_{R\\oplus B}$ has a $V_4$-fixed point, all six off-diagonal \\texttt{Z2TorsorHom} sets ($i \\neq j$) are empty, and all three pairwise Baer sums $U_i {{sym:baer-sum}} U_j$ remain unsplit.
+  \\item \\emph{Borromean triple cancellation ($W_+$) vs.\\ controls ($W_-$):} The triple Baer sum $(U_R {{sym:baer-sum}} U_B) {{sym:baer-sum}} U_{R\\oplus B}$ splits constructively with two explicit $V_4$-fixed witnesses (\\texttt{false}, \\texttt{true}) and is isomorphic to $1 \\sqcup 1$. By contrast, the odd $3$-copy sum $(U_R {{sym:baer-sum}} U_R) {{sym:baer-sum}} U_R$ ($W_{-,1}$) and the independent rank-$3$ triad $U_{e_1} {{sym:baer-sum}} U_{e_2} {{sym:baer-sum}} U_{e_3}$ together with all of its pairwise sums ($W_{-,2}$) have zero global fixed points.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Torsion Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis"
+purpose = "Zero-axiom Borromean BV_4 triple cancellation vs. odd 3-copy and rank-3 independent controls"
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+purpose = "AST Gate R2 witness inhabiting empty pairwise Hom, triple split, and both non-Borromean controls"
+
+[edges]
+logical_dep = [
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+  "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+]
+lean_dep = [
+  "ch04:def:coset-section-and-comonadic-scar-orbit",
+  "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+]
+curriculum = ["ch05:thm:polymorphic-quotient-baer-exponential-splitting"]
+prose_paraphrase = []
+
+[capsule]
+geometric_cue = "Exhibits Borromean BV_4 triad with empty pairwise Homs and unsplit pairwise sums whose triple Baer sum splits, separating odd 3-copy and independent rank-3 controls."

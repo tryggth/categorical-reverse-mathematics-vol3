@@ -54,6 +54,12 @@ CHAPTER_HEADERS = {
         r"\chapterepigraph{Where symmetric pullbacks collapse to the diagonal, directed lax comma nerves preserve every specialization edge and comonadic coset orbits classify every $0$-truncated scar.}{Part~II Closing Leitmotiv}",
         "",
     ],
+    "ch05": [
+        r"\part*{Part III: ``The Area Between Two Routes'': Baer Synthesis, Bitorsors, and Unwinding}",
+        r"\chapter{Degree-\texorpdfstring{$2$}{2} Baer Proof Cohomology, Choice-Free Exponential Splitting, Borromean \texorpdfstring{$\mathbf{B}V_4$}{BV\_4} Triads, and Diophantine Involution Unwinding}\label{ch:degree2-baer-borromean-unwinding}",
+        r"\chapterepigraph{Between any two degree-$2$ routes lies a bitorsor whose diagonal quotient turns pairwise contradiction into Borromean cancellation and separates count from height.}{Part~III Opening Leitmotiv}",
+        "",
+    ],
 }
 
 SECTION_TITLES = {
@@ -121,6 +127,22 @@ SECTION_TITLES = {
         r"Open Problem 4.1 and Chapter 4 / Part II Closing Ledger",
         "sec:ch04-open-problem-and-ledger",
     ),
+    "5.1": (
+        r"Degree-$2$ Baer Bitorsors and Choice-Free Polymorphic Exponential Splitting",
+        "sec:ch05-baer-bitorsors-exp-splitting",
+    ),
+    "5.2": (
+        r"Borromean \texorpdfstring{$\mathbf{B}V_4$}{BV\_4} Witness Synthesis and Russell $2$-Sock Atomic Simplicity",
+        "sec:ch05-borromean-bv4-sock-simplicity",
+    ),
+    "5.3": (
+        r"Diagonal Involution Descent, Off-Diagonal Gap Repulsion, and \texorpdfstring{$\Sigma^0_1\text{-}\mathsf{LEM}$}{Sigma0\_1-LEM} Reversal",
+        "sec:ch05-diophantine-involution-unwinding",
+    ),
+    "5.4": (
+        r"Open Problem 5.1 and Chapter 5 Summary Ledger",
+        "sec:ch05-open-problem-and-ledger",
+    ),
 }
 
 
@@ -151,6 +173,7 @@ def tex_escape(s: str) -> str:
         "₀": r"\textsubscript{0}", "₁": r"\textsubscript{1}", "₂": r"\textsubscript{2}",
         "₃": r"\textsubscript{3}", "μ": r"$\mu$", "ν": r"$\nu$", "é": r"\'e", "ó": r"\'o",
         "⟨": r"$\langle$", "⟩": r"$\rangle$", "§": r"\S{}", "–": "--", "—": "---",
+        "⊞": r"$\boxplus$", "⊕": r"$\oplus$", "Γ": r"$\Gamma$", "Δ": r"$\Delta$",
     }
     for u, rep in unicode_map.items():
         out = out.replace(u, rep)
