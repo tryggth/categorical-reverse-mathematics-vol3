@@ -133,14 +133,39 @@
         "none": 5
       },
       "theme": "Chapter 5 Complete (§§5.1–5.4): Degree-2 Baer Cohomology, Choice-Free Polymorphic Exp Splitting (OC-3), Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding (OC-5)"
+    },
+    "ch06": {
+      "axes": [
+        "two_crm"
+      ],
+      "node_count": 11,
+      "node_ids": [
+        "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+        "sym:bitorsors-discriminants-tournaments",
+        "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+        "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+        "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+        "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+        "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+        "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+        "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+        "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+        "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger"
+      ],
+      "strata": {
+        "amber": 1,
+        "emerald": 4,
+        "none": 6
+      },
+      "theme": "Part III & Chapter 6 Complete (§§6.1–6.4): Non-Abelian Witness Bitorsors (n >= 3), Choice-Free 3-Universe Morita Composition (OC-3), Coherent Discriminants, Perfect Simple BA_5 Scars, & C_2 <-> C_4 Slice Tournaments"
     }
   },
   "counts": {
-    "core_nodes": 65,
+    "core_nodes": 76,
     "guardrails": 10,
-    "owned_declarations": 383,
-    "symbols": 29,
-    "touchstone_grids": 6
+    "owned_declarations": 465,
+    "symbols": 34,
+    "touchstone_grids": 7
   },
   "endpoints": {
     "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol3/ai/CAPSULE_INDEX.json",
@@ -221,10 +246,10 @@
     "lean_toolchain": "leanprover/lean4:v4.28.0",
     "license": "CC-BY-4.0",
     "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol3",
-    "phase": "Phase 5",
+    "phase": "Phase 6",
     "subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
     "title": "Categorical Reverse Mathematics — Volume III",
-    "version": "0.6.0-ch05",
+    "version": "0.7.0-ch06",
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "vol1_pinned_head": "61de48cd",
     "vol2_concept_doi": "10.5281/zenodo.25460784",
@@ -232,9 +257,9 @@
   },
   "schema": "vol3.yoneda_ai_capsule_index.v1",
   "strata": {
-    "amber": 1,
-    "emerald": 33,
-    "none": 31
+    "amber": 2,
+    "emerald": 37,
+    "none": 37
   },
   "symbols": [
     {
@@ -242,6 +267,12 @@
       "key": "aut-sheaf",
       "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
       "node_id": "sym:cocycle-dialectica"
+    },
+    {
+      "description": "Classifying groupoid of the 60-element perfect simple alternating group A_5",
+      "key": "ba5",
+      "latex": "\\ensuremath{\\mathbf{B}A_5}",
+      "node_id": "sym:bitorsors-discriminants-tournaments"
     },
     {
       "description": "Abelian degree-2 Baer sum on Z/2Z-torsors obtained via diagonal involution quotient",
@@ -268,6 +299,12 @@
       "node_id": "sym:cocycle-dialectica"
     },
     {
+      "description": "Coherent frame discriminant Z/2Z-torsor Fr_n(U)/A_n associated to a degree-n witness cover",
+      "key": "coh-disc",
+      "latex": "\\ensuremath{\\mathrm{Disc}_n}",
+      "node_id": "sym:bitorsors-discriminants-tournaments"
+    },
+    {
       "description": "Universal comonadic Giraud kernel quotient measuring degree-1 torsor scars annihilated by p^*",
       "key": "comonad-ker",
       "latex": "\\ensuremath{H^0(\\mathcal{E}_0, (p_* p^* G)/G)/H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)}",
@@ -278,6 +315,12 @@
       "key": "conf2",
       "latex": "\\ensuremath{\\mathrm{Conf}_2}",
       "node_id": "sym:baer-borromean-unwinding"
+    },
+    {
+      "description": "Contracted bitorsor product identifying (psi, alpha o phi) ~ (psi o alpha, phi)",
+      "key": "contracted-prod",
+      "latex": "\\ensuremath{\\wedge^{\\underline{\\mathrm{Aut}}}}",
+      "node_id": "sym:bitorsors-discriminants-tournaments"
     },
     {
       "description": "Base deck automorphism group acting on implicit witness fibers",
@@ -308,6 +351,12 @@
       "key": "geom-surj",
       "latex": "\\ensuremath{\\twoheadrightarrow_{\\mathrm{geom}}}",
       "node_id": "sym:conservativity-scars"
+    },
+    {
+      "description": "Inner-twisted automorphism bundle acting by conjugation g . alpha(x) = g . alpha(g^{-1} . x)",
+      "key": "inner-aut",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}^{\\mathrm{tw}}}",
+      "node_id": "sym:bitorsors-discriminants-tournaments"
     },
     {
       "description": "Inverse-image pullback functor along a geometric morphism p",
@@ -392,6 +441,12 @@
       "key": "sym-pullback",
       "latex": "\\ensuremath{(\\mathcal{E}_{\\mathrm{aux}} \\times_{\\mathcal{E}_0} \\mathcal{E}_{\\mathrm{aux}})}",
       "node_id": "sym:lax-comonadic-scars"
+    },
+    {
+      "description": "Bundle of irreflexive asymmetric total tournaments supporting slice orientation probes",
+      "key": "tourn-bundle",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Tourn}}}",
+      "node_id": "sym:bitorsors-discriminants-tournaments"
     },
     {
       "description": "Propositional (-1)-truncation operator",

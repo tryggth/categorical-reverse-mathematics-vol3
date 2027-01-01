@@ -3,9 +3,9 @@
   "meta": {
     "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
     "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
-    "version": "0.6.0-ch05",
-    "phase": "Phase 5",
-    "active_slice": "Chapter 5 Complete \u2014 Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV4, & Diophantine Unwinding (v0.6.0-ch05)",
+    "version": "0.7.0-ch06",
+    "phase": "Phase 6",
+    "active_slice": "Part III & Chapter 6 Complete \u2014 Non-Abelian Witness Bitorsors, Coherent Discriminants, Perfect BA5 Scars, & Slice Tournaments (v0.7.0-ch06)",
     "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "license": "CC BY 4.0",
@@ -20,32 +20,32 @@
     "lean_export_commit": "4635d561a0a48e0e2fd0efe9b5be6bd2cb9b3c3f"
   },
   "metrics": {
-    "total_nodes": 82,
-    "core_nodes": 65,
-    "core_clean": 65,
+    "total_nodes": 93,
+    "core_nodes": 76,
+    "core_clean": 76,
     "core_tainted": 0,
     "work_items_total": 10,
     "work_items_counts": {
-      "VERIFIED": 6,
+      "VERIFIED": 7,
       "ACTIVE": 1,
-      "PLANNED": 3
+      "PLANNED": 2
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
-    "total_edges": 699,
+    "pub_targets_clean": 4,
+    "total_edges": 825,
     "edges_by_fiber": {
-      "curriculum": 167,
-      "lean_dep": 67,
-      "logical_dep": 199,
-      "notation": 146,
-      "prose_paraphrase": 120
+      "curriculum": 193,
+      "lean_dep": 83,
+      "logical_dep": 234,
+      "notation": 176,
+      "prose_paraphrase": 139
     },
     "strata": {
-      "emerald": 33,
-      "none": 31,
-      "amber": 1
+      "emerald": 37,
+      "none": 37,
+      "amber": 2
     },
-    "decl_ownership_count": 383
+    "decl_ownership_count": 465
   },
   "nodes": [
     {
@@ -326,11 +326,11 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "d67e66087f744aa0f57c9200b43384ce9034bd62b1b8d2b1abf6f45fb4ba9a7b",
+      "spec_hash": "19ec7253ccd9b79e7e0e36143c49106159f70d2801eaea82a0788a8e5d1a6ef0",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "ACTIVE",
-      "taint_reason": "0/1 deliverables CLEAN",
+      "taint_status": "VERIFIED",
+      "taint_reason": "11/11 deliverables CLEAN",
       "file_path": "nodes/plan/ch06_higher_bitorsors_discriminants.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -387,7 +387,7 @@
       "spec_hash": "264c795f5176a9a6505ab901d716f1a0d71576fb3ca38f6b8590d088afb6c5f6",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "PLANNED",
+      "taint_status": "ACTIVE",
       "taint_reason": "0/1 deliverables CLEAN",
       "file_path": "nodes/plan/ch07_atg_spectral_wire_scotoma.toml",
       "primary_category": "",
@@ -2683,6 +2683,422 @@
       "lean_signature": ""
     },
     {
+      "id": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "kind": "vol2_external",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "2-CRM Ghost Scars, Higher Bitorsors, Coherent Discriminants, and A_5/A_4 Frame Scars (Volume II)",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 600,
+      "axis": "two_crm",
+      "grounding_tier": "pinned_vol2",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "91c2e2f72b560db889f1aeeffa92ce69ea46cb8745ae964f16a8c851442b7055",
+      "body_hash": "c4e77340484c16239abd9c5681c6dba81da00feeb756eb7ed447b81ab3463a96",
+      "grounding_hash": "15061acb8b69902a758b77b9396a8bd99cefd5952215dfe6bc58002edc7546aa",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/vol2/claim_two_crm_ghost_scars_and_baer_proof_cohomology.toml",
+      "primary_category": "Pinned Volume II contract",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Pinned read-only Volume II claim (ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology, tag v1.0.2 / commit f014d4ef, DOI 10.5281/zenodo.25460784, spec8 8f0cc694) calibrating the boundary between 1-CRM and Proof-Level 2-CRM. Part (3) specifies that beyond the abelian degree-2 Baer group (S_2 ~= Z/2Z), degree-n >= 3 witness transfers require inner-twisted (Aut(U_2), Aut(U_1))-bitorsors and twisted torsor descent, governed by the coherent discriminant Disc_n(U) = Fr_n(U)/A_n and A_5/A_4 frame scars in BA_5.\n",
+      "lean_signature": ""
+    },
+    {
+      "id": "sym:bitorsors-discriminants-tournaments",
+      "kind": "symbol",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Inner-Twisted Automorphism Bundles, Contracted Products, Coherent Discriminants, BA_5, and Slice Tournaments Notation Registry",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 605,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "6e9eb0070fea7d46b51fd170777038ac0b2ebbdc68c1691752a984a85f3a66b4",
+      "body_hash": "e574f6951cd4f9c57781782448f8b3bf58a6dd0a44ef839d763ad10345619668",
+      "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/sym/sym_bitorsors_discriminants_tournaments.toml",
+      "primary_category": "",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "kind": "prose_block",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Chapter 6 Roadmap (Closing Part III): From Abelian Baer Sums to Non-Abelian Bitorsors, Discriminants, BA_5 Scars, and Slice Tournaments",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 608,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "73946c54c1e290fa5bb86347f4ea2ec107e5dbbfdbc5c27d86c6005aacd1a0e2",
+      "body_hash": "d44d28746a6a93931121f9f4b2e20b43b0f3cae2966a52074538f7b7b3c33c32",
+      "grounding_hash": "66791f73673e96478757e41f0f2ffc9c392b18a7f99014e41e475d12a1a4a026",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/prose_part3_ch06_bitorsors_discriminants_roadmap.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "definition",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Inner-Twisted Automorphism Bundles and Non-Abelian Witness Bitorsors",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 610,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors",
+      "decl_names": [
+        "HomotopyCRM.Vol3.CoverBij",
+        "HomotopyCRM.Vol3.CoverBij.id",
+        "HomotopyCRM.Vol3.CoverBij.symm",
+        "HomotopyCRM.Vol3.CoverBij.comp",
+        "HomotopyCRM.Vol3.WitnessCover",
+        "HomotopyCRM.Vol3.WitnessCover.actInv",
+        "HomotopyCRM.Vol3.GlobalDeckAut",
+        "HomotopyCRM.Vol3.bitorsorConjAct",
+        "HomotopyCRM.Vol3.innerAutAct",
+        "HomotopyCRM.Vol3.bitorsorLeftAct",
+        "HomotopyCRM.Vol3.bitorsorRightAct",
+        "HomotopyCRM.Vol3.witness_bitorsor_action_laws"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731",
+      "body_hash": "9516f297b96088a147b35c20a541c4250fafb62f6e9456c534e7949a919464d3",
+      "grounding_hash": "3c6c75b3f1582f211434bea44e3914914374d2c1664f9b78dd8170b5b9ccbbf8",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/def_inner_twisted_aut_and_witness_bitorsor.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively with zero axioms (stratum Emerald): defines universe-polymorphic explicit bijections CoverBij A B with identity, inverse, and composition; group-acted witness fibers WitnessCover Gamma U over a ScarGroup Gamma; global equivariant deck automorphisms GlobalDeckAut; the inner-twisted conjugation action bitorsorConjAct on CoverBij U_1 U_2 and innerAutAct on CoverBij U U; and left/right composition bimodule actions. Proves inverse-action laws, unit and multiplication laws for bitorsorConjAct, and equivariance of left/right inner-twisted actions with bimodule associativity.",
+      "lean_signature": "universe u v w\n\n/-- Universe-polymorphic explicit bijection between witness fibers. -/\nstructure CoverBij (A : Type u) (B : Type v) : Type (max u v) where\n  toFun : A \u2192 B\n  invFun : B \u2192 A\n  left_inv : \u2200 x, invFun (toFun x) = x\n  right_inv : \u2200 y, toFun (invFun y) = y\n\ndef CoverBij.id (A : Type u) : CoverBij A A :=\n  \u27e8fun x => x, fun x => x, fun _ => rfl, fun _ => rfl\u27e9\ndef CoverBij.symm {A : Type u} {B : Type v} (\u03c6 : CoverBij A B) : CoverBij B A :=\n  \u27e8\u03c6.invFun, \u03c6.toFun, \u03c6.right_inv, \u03c6.left_inv\u27e9\ndef CoverBij.comp {A : Type u} {B : Type v} {C : Type w}\n    (\u03c8 : CoverBij B C) (\u03c6 : CoverBij A B) : CoverBij A C where\n  toFun x := \u03c8.toFun (\u03c6.toFun x)\n  invFun z := \u03c6.invFun (\u03c8.invFun z)\n  left_inv x := by rw [\u03c8.left_inv, \u03c6.left_inv]\n  right_inv z := by rw [\u03c6.right_inv, \u03c8.right_inv]\n/-- Left `\u0393`-acted witness cover fiber in universe `u`. -/\nstructure WitnessCover (\u0393 : ScarGroup) (U : Type u) : Type u where\n  act : \u0393.G \u2192 U \u2192 U\n  act_one : \u2200 x, act \u0393.one x = x\n  act_mul : \u2200 g\u2081 g\u2082 x, act (\u0393.mul g\u2081 g\u2082) x = act g\u2081 (act g\u2082 x)\ndef WitnessCover.actInv {\u0393 : ScarGroup} {U : Type u} (C : WitnessCover \u0393 U)\n    (g : \u0393.G) (x : U) : U := C.act (\u0393.inv g) x\n/-- Global `\u0393`-equivariant deck automorphism of a witness cover. -/\nstructure GlobalDeckAut {\u0393 : ScarGroup} {U : Type u} (C : WitnessCover \u0393 U) : Type u where\n  bij : CoverBij U U\n  equiv : \u2200 g x, bij.toFun (C.act g x) = C.act g (bij.toFun x)\n/-- Conjugation `\u0393`-action `(g \u2022 \u03c6)(x) = g \u2022 \u03c6(g\u207b\u00b9 \u2022 x)` on `CoverBij U\u2081 U\u2082`. -/\ndef bitorsorConjAct {\u0393 : ScarGroup} {U\u2081 : Type u} {U\u2082 : Type v}\n    (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082)\n    (g : \u0393.G) (\u03c6 : CoverBij U\u2081 U\u2082) : CoverBij U\u2081 U\u2082 where\n  toFun x := C\u2082.act g (\u03c6.toFun (C\u2081.actInv g x))\n  invFun y := C\u2081.act g (\u03c6.invFun (C\u2082.actInv g y))\n  left_inv x := by\n    dsimp only [WitnessCover.actInv]\n    rw [\u2190 C\u2082.act_mul (\u0393.inv g) g, \u0393.inv_mul, C\u2082.act_one, \u03c6.left_inv,\n        \u2190 C\u2081.act_mul g (\u0393.inv g), \u0393.mul_inv, C\u2081.act_one]\n  right_inv y := by\n    dsimp only [WitnessCover.actInv]\n    rw [\u2190 C\u2081.act_mul (\u0393.inv g) g, \u0393.inv_mul, C\u2081.act_one, \u03c6.right_inv,\n        \u2190 C\u2082.act_mul g (\u0393.inv g), \u0393.mul_inv, C\u2082.act_one]\n/-- Inner-twisted automorphism bundle action on `CoverBij U U`. -/\ndef innerAutAct {\u0393 : ScarGroup} {U : Type u}\n    (C : WitnessCover \u0393 U) (g : \u0393.G) (\u03b1 : CoverBij U U) : CoverBij U U :=\n  bitorsorConjAct C C g \u03b1\ndef bitorsorLeftAct {U\u2081 : Type u} {U\u2082 : Type v}\n    (\u03b2 : CoverBij U\u2082 U\u2082) (\u03c6 : CoverBij U\u2081 U\u2082) : CoverBij U\u2081 U\u2082 := CoverBij.comp \u03b2 \u03c6\ndef bitorsorRightAct {U\u2081 : Type u} {U\u2082 : Type v}\n    (\u03c6 : CoverBij U\u2081 U\u2082) (\u03b1 : CoverBij U\u2081 U\u2081) : CoverBij U\u2081 U\u2082 := CoverBij.comp \u03c6 \u03b1\n\n/-- Zero-axiom laws for witness cover inverse actions and inner-twisted bitorsor actions. -/\ntheorem witness_bitorsor_action_laws :\n    (\u2200 (\u0393 : ScarGroup) {U : Type u} (C : WitnessCover \u0393 U) (g : \u0393.G) (x : U),\n      C.act g (C.actInv g x) = x \u2227 C.actInv g (C.act g x) = x \u2227 \u0393.inv \u0393.one = \u0393.one) \u2227\n    (\u2200 (\u0393 : ScarGroup) {U\u2081 : Type u} {U\u2082 : Type v}\n      (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082) (\u03c6 : CoverBij U\u2081 U\u2082),\n      (\u2200 x, (bitorsorConjAct C\u2081 C\u2082 \u0393.one \u03c6).toFun x = \u03c6.toFun x) \u2227\n      (\u2200 y, (bitorsorConjAct C\u2081 C\u2082 \u0393.one \u03c6).invFun y = \u03c6.invFun y) \u2227\n      (\u2200 g\u2081 g\u2082 x, (bitorsorConjAct C\u2081 C\u2082 (\u0393.mul g\u2081 g\u2082) \u03c6).toFun x =\n        (bitorsorConjAct C\u2081 C\u2082 g\u2081 (bitorsorConjAct C\u2081 C\u2082 g\u2082 \u03c6)).toFun x)) \u2227\n    (\u2200 (\u0393 : ScarGroup) {U\u2081 : Type u} {U\u2082 : Type v}\n      (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082)\n      (g : \u0393.G) (\u03b2 : CoverBij U\u2082 U\u2082) (\u03c6 : CoverBij U\u2081 U\u2082) (\u03b1 : CoverBij U\u2081 U\u2081) (x : U\u2081),\n      (bitorsorConjAct C\u2081 C\u2082 g (bitorsorLeftAct \u03b2 \u03c6)).toFun x =\n        (bitorsorLeftAct (innerAutAct C\u2082 g \u03b2) (bitorsorConjAct C\u2081 C\u2082 g \u03c6)).toFun x \u2227\n      (bitorsorConjAct C\u2081 C\u2082 g (bitorsorRightAct \u03c6 \u03b1)).toFun x =\n        (bitorsorRightAct (bitorsorConjAct C\u2081 C\u2082 g \u03c6) (innerAutAct C\u2081 g \u03b1)).toFun x \u2227\n      (bitorsorLeftAct \u03b2 (bitorsorRightAct \u03c6 \u03b1)).toFun x =\n        (bitorsorRightAct (bitorsorLeftAct \u03b2 \u03c6) \u03b1).toFun x) := by\n  {{LEAN_BODY}}\n"
+    },
+    {
+      "id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Global Section Exactness, Degree-3 S_3 Untwisted Baer Collapse, and BA_3 Cyclic Restoration",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 620,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors",
+      "decl_names": [
+        "HomotopyCRM.Vol3.perm3ScarGroup",
+        "HomotopyCRM.Vol3.s3Fin3Cover",
+        "HomotopyCRM.Vol3.perm3ToBij",
+        "HomotopyCRM.Vol3.Alt3",
+        "HomotopyCRM.Vol3.alt3ToPerm3",
+        "HomotopyCRM.Vol3.alt3ScarGroup",
+        "HomotopyCRM.Vol3.alt3Fin3Cover",
+        "HomotopyCRM.Vol3.alt3DeckId",
+        "HomotopyCRM.Vol3.alt3DeckRot1",
+        "HomotopyCRM.Vol3.alt3DeckRot2",
+        "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+        "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited"
+      ],
+      "spec_hash": "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260",
+      "body_hash": "9e99776f92e132b8911455f18bacbad8f37f4f58364baf55ccee9d37937899e2",
+      "grounding_hash": "45b2ec3e309c7c95f0341c0112e3705cb598b4b633df80a0a527658c1e435bae",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/thm_degree3_untwisted_baer_collapse_and_bitorsor_splitting.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively with zero axioms (stratum Emerald; Gate R2 witness degree3_baer_collapse_and_bitorsor_inhabited): (i) Global Section Exactness: a bijection phi : CoverBij U_1 U_2 is a Gamma-fixed point of bitorsorConjAct iff it is Gamma-equivariant, and CoverBij.id U is a canonical Gamma-fixed global section of innerAutAct C; (ii) Degree-3 Untwisted Deck-Involution Collapse (W_+) vs. Abelian BA_3 Restoration (W_-): over Perm3 (S_3) acting on Fin 3, every equivariant map f : Fin 3 -> Fin 3 is the identity, so GlobalDeckAut s3Fin3Cover collapses to {id} with no fixed-point-free untwisted Baer involution, while innerAutAct acts non-trivially on the 6 distinct bijections perm3ToBij; restricting to the alternating subgroup Alt3 = {id, c012, c021} restores 3 distinct global equivariant deck automorphisms including the fixed-point-free cyclic rotation alt3DeckRot1.",
+      "lean_signature": "private theorem nat_beq_refl_d3 : \u2200 n : Nat, Nat.beq n n = true\n  | 0 => rfl\n  | n + 1 => nat_beq_refl_d3 n\nprivate theorem fin_ne_d3 {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a \u2260 b := by\n  intro he\n  rw [he, nat_beq_refl_d3] at h\n  exact Bool.noConfusion h\nprivate abbrev d3f0 : Fin 3 := \u27e80, Nat.zero_lt_succ 2\u27e9\nprivate abbrev d3f1 : Fin 3 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 1)\u27e9\nprivate abbrev d3f2 : Fin 3 := \u27e82, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))\u27e9\nprivate theorem d3_fin3_eq (i : Fin 3) : i = d3f0 \u2228 i = d3f1 \u2228 i = d3f2 :=\n  match iv : i.val, i.isLt with\n  | 0, _ => Or.inl (Fin.ext iv)\n  | 1, _ => Or.inr (Or.inl (Fin.ext iv))\n  | 2, _ => Or.inr (Or.inr (Fin.ext iv))\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\n/-- Concrete symmetric group `S\u2083` packaged as a `ScarGroup`. -/\ndef perm3ScarGroup : ScarGroup where\n  G := Perm3\n  mul := perm3Mul\n  one := .id\n  inv := perm3Inv\n  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl\n  one_mul a := by cases a <;> rfl\n  mul_one a := by cases a <;> rfl\n  inv_mul a := by cases a <;> rfl\n  mul_inv a := by cases a <;> rfl\n/-- Standard degree-3 witness cover `Fin 3` over `perm3ScarGroup`. -/\ndef s3Fin3Cover : WitnessCover perm3ScarGroup (Fin 3) where\n  act := perm3Act\n  act_one x := by rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\n  act_mul g\u2081 g\u2082 x := by\n    cases g\u2081 <;> cases g\u2082 <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\ndef perm3ToBij (\u03c3 : Perm3) : CoverBij (Fin 3) (Fin 3) where\n  toFun := perm3Act \u03c3\n  invFun := perm3Act (perm3Inv \u03c3)\n  left_inv x := by cases \u03c3 <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\n  right_inv y := by cases \u03c3 <;> rcases d3_fin3_eq y with rfl | rfl | rfl <;> rfl\n/-- Alternating subgroup `A\u2083 = {id, c012, c021}` of `S\u2083`. -/\ninductive Alt3 : Type where\n  | e0\n  | e1\n  | e2\ndef alt3ToPerm3 : Alt3 \u2192 Perm3\n  | .e0 => .id\n  | .e1 => .c012\n  | .e2 => .c021\ndef alt3ScarGroup : ScarGroup where\n  G := Alt3\n  mul\n    | .e0, b => b\n    | .e1, .e0 => .e1\n    | .e1, .e1 => .e2\n    | .e1, .e2 => .e0\n    | .e2, .e0 => .e2\n    | .e2, .e1 => .e0\n    | .e2, .e2 => .e1\n  one := .e0\n  inv\n    | .e0 => .e0\n    | .e1 => .e2\n    | .e2 => .e1\n  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl\n  one_mul a := by cases a <;> rfl\n  mul_one a := by cases a <;> rfl\n  inv_mul a := by cases a <;> rfl\n  mul_inv a := by cases a <;> rfl\ndef alt3Fin3Cover : WitnessCover alt3ScarGroup (Fin 3) where\n  act g x := perm3Act (alt3ToPerm3 g) x\n  act_one x := by rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\n  act_mul g\u2081 g\u2082 x := by\n    cases g\u2081 <;> cases g\u2082 <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\n\ndef alt3DeckId : GlobalDeckAut alt3Fin3Cover :=\n  \u27e8perm3ToBij .id, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\u27e9\ndef alt3DeckRot1 : GlobalDeckAut alt3Fin3Cover :=\n  \u27e8perm3ToBij .c012, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\u27e9\ndef alt3DeckRot2 : GlobalDeckAut alt3Fin3Cover :=\n  \u27e8perm3ToBij .c021, fun g x => by cases g <;> rcases d3_fin3_eq x with rfl | rfl | rfl <;> rfl\u27e9\n\n/-- Global section exactness, `S\u2083` deck collapse (`W_+`), and `BA\u2083` restoration (`W_-`). -/\ntheorem degree3_untwisted_baer_collapse_and_bitorsor_splitting :\n    (\u2200 (\u0393 : ScarGroup) {U\u2081 : Type u} {U\u2082 : Type v}\n      (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082) (\u03c6 : CoverBij U\u2081 U\u2082),\n      (\u2200 g x, (bitorsorConjAct C\u2081 C\u2082 g \u03c6).toFun x = \u03c6.toFun x) \u2194\n        (\u2200 g x, \u03c6.toFun (C\u2081.act g x) = C\u2082.act g (\u03c6.toFun x))) \u2227\n    (\u2200 (\u0393 : ScarGroup) {U : Type u} (C : WitnessCover \u0393 U) (g : \u0393.G) (x : U),\n      (innerAutAct C g (CoverBij.id U)).toFun x = (CoverBij.id U).toFun x) \u2227\n    (\u2200 f : Fin 3 \u2192 Fin 3, (\u2200 \u03c3 x, f (perm3Act \u03c3 x) = perm3Act \u03c3 (f x)) \u2192 \u2200 x, f x = x) \u2227\n    (\u2200 \u03b1 : GlobalDeckAut s3Fin3Cover, \u2200 x, \u03b1.bij.toFun x = x) \u2227\n    (\u00ac \u2203 \u03b1 : GlobalDeckAut s3Fin3Cover, \u2200 x, \u03b1.bij.toFun x \u2260 x) \u2227\n    (\u2200 \u03c3 \u03c4 : Perm3, (\u2200 x, (perm3ToBij \u03c3).toFun x = (perm3ToBij \u03c4).toFun x) \u2192 \u03c3 = \u03c4) \u2227\n    ((innerAutAct s3Fin3Cover .s01 (perm3ToBij .s12)).toFun d3f0 \u2260\n      (perm3ToBij .s12).toFun d3f0) \u2227\n    (alt3DeckId.bij.toFun d3f0 \u2260 alt3DeckRot1.bij.toFun d3f0 \u2227\n     alt3DeckId.bij.toFun d3f0 \u2260 alt3DeckRot2.bij.toFun d3f0 \u2227\n     alt3DeckRot1.bij.toFun d3f0 \u2260 alt3DeckRot2.bij.toFun d3f0 \u2227\n     \u2200 x : Fin 3, alt3DeckRot1.bij.toFun x \u2260 x) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `S\u2083` deck collapse and `BA\u2083` cyclic restoration. -/\ntheorem degree3_baer_collapse_and_bitorsor_inhabited :\n    (\u00ac \u2203 \u03b1 : GlobalDeckAut s3Fin3Cover, \u2200 x, \u03b1.bij.toFun x \u2260 x) \u2227\n    ((innerAutAct s3Fin3Cover .s01 (perm3ToBij .s12)).toFun d3f0 \u2260\n      (perm3ToBij .s12).toFun d3f0) \u2227\n    (\u2200 x : Fin 3, alt3DeckRot1.bij.toFun x \u2260 x) \u2227\n    alt3Fin3Cover.act .e1 d3f0 = d3f1 := by\n  have h := degree3_untwisted_baer_collapse_and_bitorsor_splitting.{0, 0}\n  exact \u27e8h.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl\u27e9\n"
+    },
+    {
+      "id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Choice-Free Universe-Polymorphic Contracted Bitorsor Morita Composition",
+      "chapter": "ch06",
+      "section": "6.1",
+      "seq_order": 630,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors",
+      "decl_names": [
+        "HomotopyCRM.Vol3.InnerAutStep",
+        "HomotopyCRM.Vol3.ContractedBitorsor",
+        "HomotopyCRM.Vol3.composeBitorsor",
+        "HomotopyCRM.Vol3.decomposeBitorsor",
+        "HomotopyCRM.Vol3.contractedBitorsorAct",
+        "HomotopyCRM.Vol3.ulift2To1Bij",
+        "HomotopyCRM.Vol3.ulift1To0Bij",
+        "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition",
+        "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+      ],
+      "actual_axioms": [
+        "Quot.sound"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited"
+      ],
+      "spec_hash": "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed",
+      "body_hash": "0fdc56da720682e7f7ccab7a0f50a58bd0fb16b7f46b324e728c7c289fa84538",
+      "grounding_hash": "7e3cd937ff9f15dc5005fbed8cc200d5868e6edfdd5e2a1cb4a9b00f6fecb5b9",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/thm_polymorphic_contracted_bitorsor_morita_composition.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructive Amber (stratum Amber, Choice-free Quot.sound only, zero Classical.choice and zero propext; Gate R2 witness polymorphic_bitorsor_composition_inhabited): across three independent universe levels u, v, w with U_1 : Type u, U_2 : Type v, U_3 : Type w, defines the contracted bitorsor product ContractedBitorsor U_1 U_2 U_3 = Quot (InnerAutStep U_1 U_2 U_3) identifying (psi, alpha o phi) ~ (psi o alpha, phi). Constructs composeBitorsor and, from a mere truncation inhabitant t_12 : TruncInhab (CoverBij U_1 U_2) with no chosen bijection, decomposeBitorsor; proves both two-sided inverse round-trips and full Gamma-equivariance under bitorsorConjAct across Type u x Type v x Type w, and instantiates Type 2 x Type 1 x Type 0 on ULift.{2} Bool, ULift.{1} Bool, and Bool.",
+      "lean_signature": "private theorem coverBij_ext {A : Type u} {B : Type v} {f g : CoverBij A B}\n    (h : \u2200 x, f.toFun x = g.toFun x) : f = g := by\n  have hFun : f.toFun = g.toFun := funext h\n  have hInv : f.invFun = g.invFun := funext fun y =>\n    calc f.invFun y = f.invFun (g.toFun (g.invFun y)) := by rw [g.right_inv y]\n      _ = f.invFun (f.toFun (g.invFun y)) := by rw [h (g.invFun y)]\n      _ = g.invFun y := f.left_inv (g.invFun y)\n  cases f\n  cases g\n  dsimp only at hFun hInv\n  subst hFun\n  subst hInv\n  rfl\n\n/-- Generating step identifying `(\u03c8, \u03b1 \u2218 \u03c6) ~ (\u03c8 \u2218 \u03b1, \u03c6)` over `CoverBij U\u2082 U\u2082`. -/\ninductive InnerAutStep (U\u2081 : Type u) (U\u2082 : Type v) (U\u2083 : Type w) :\n    (CoverBij U\u2082 U\u2083 \u00d7 CoverBij U\u2081 U\u2082) \u2192 (CoverBij U\u2082 U\u2083 \u00d7 CoverBij U\u2081 U\u2082) \u2192 Prop where\n  | slide (\u03c8 : CoverBij U\u2082 U\u2083) (\u03b1 : CoverBij U\u2082 U\u2082) (\u03c6 : CoverBij U\u2081 U\u2082) :\n      InnerAutStep U\u2081 U\u2082 U\u2083 (\u03c8, CoverBij.comp \u03b1 \u03c6) (CoverBij.comp \u03c8 \u03b1, \u03c6)\n/-- Contracted bitorsor quotient `Isom(U\u2082, U\u2083) \u2227^{Aut(U\u2082)} Isom(U\u2081, U\u2082)`. -/\ndef ContractedBitorsor (U\u2081 : Type u) (U\u2082 : Type v) (U\u2083 : Type w) : Type (max u v w) :=\n  Quot (InnerAutStep U\u2081 U\u2082 U\u2083)\ndef composeBitorsor {U\u2081 : Type u} {U\u2082 : Type v} {U\u2083 : Type w}\n    (q : ContractedBitorsor U\u2081 U\u2082 U\u2083) : CoverBij U\u2081 U\u2083 :=\n  Quot.lift (fun p => CoverBij.comp p.1 p.2)\n    (fun _ _ hstep => by cases hstep with | slide _ _ _ => exact coverBij_ext fun _ => rfl) q\n/-- Choice-free decomposition lifted across `t\u2081\u2082 : TruncInhab (CoverBij U\u2081 U\u2082)`. -/\ndef decomposeBitorsor {U\u2081 : Type u} {U\u2082 : Type v} {U\u2083 : Type w}\n    (t\u2081\u2082 : TruncInhab (CoverBij U\u2081 U\u2082)) (\u03be : CoverBij U\u2081 U\u2083) :\n    ContractedBitorsor U\u2081 U\u2082 U\u2083 :=\n  Quot.lift (fun \u03c6 => Quot.mk _ (CoverBij.comp \u03be (CoverBij.symm \u03c6), \u03c6))\n    (fun \u03c6\u2081 \u03c6\u2082 _ => by\n      let \u03b1 : CoverBij U\u2082 U\u2082 := CoverBij.comp \u03c6\u2081 (CoverBij.symm \u03c6\u2082)\n      have h1 : CoverBij.comp \u03b1 \u03c6\u2082 = \u03c6\u2081 :=\n        coverBij_ext fun x => congrArg \u03c6\u2081.toFun (\u03c6\u2082.left_inv x)\n      have h2 : CoverBij.comp (CoverBij.comp \u03be (CoverBij.symm \u03c6\u2081)) \u03b1 =\n          CoverBij.comp \u03be (CoverBij.symm \u03c6\u2082) :=\n        coverBij_ext fun y => congrArg \u03be.toFun (\u03c6\u2081.left_inv (\u03c6\u2082.invFun y))\n      have hStep := Quot.sound (InnerAutStep.slide (CoverBij.comp \u03be (CoverBij.symm \u03c6\u2081)) \u03b1 \u03c6\u2082)\n      rwa [h1, h2] at hStep)\n    t\u2081\u2082\ndef contractedBitorsorAct {\u0393 : ScarGroup} {U\u2081 : Type u} {U\u2082 : Type v} {U\u2083 : Type w}\n    (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082) (C\u2083 : WitnessCover \u0393 U\u2083)\n    (g : \u0393.G) (q : ContractedBitorsor U\u2081 U\u2082 U\u2083) : ContractedBitorsor U\u2081 U\u2082 U\u2083 :=\n  Quot.lift (fun p => Quot.mk _ (bitorsorConjAct C\u2082 C\u2083 g p.1, bitorsorConjAct C\u2081 C\u2082 g p.2))\n    (fun _ _ hstep => by\n      cases hstep with\n      | slide \u03c8 \u03b1 \u03c6 =>\n        have hL : bitorsorConjAct C\u2081 C\u2082 g (CoverBij.comp \u03b1 \u03c6) =\n            CoverBij.comp (innerAutAct C\u2082 g \u03b1) (bitorsorConjAct C\u2081 C\u2082 g \u03c6) :=\n          coverBij_ext fun _ => by\n            dsimp only [bitorsorConjAct, innerAutAct, CoverBij.comp, WitnessCover.actInv]\n            rw [\u2190 C\u2082.act_mul (\u0393.inv g) g, \u0393.inv_mul, C\u2082.act_one]\n        have hR : bitorsorConjAct C\u2082 C\u2083 g (CoverBij.comp \u03c8 \u03b1) =\n            CoverBij.comp (bitorsorConjAct C\u2082 C\u2083 g \u03c8) (innerAutAct C\u2082 g \u03b1) :=\n          coverBij_ext fun _ => by\n            dsimp only [bitorsorConjAct, innerAutAct, CoverBij.comp, WitnessCover.actInv]\n            rw [\u2190 C\u2082.act_mul (\u0393.inv g) g, \u0393.inv_mul, C\u2082.act_one]\n        dsimp only\n        rw [hL, hR]\n        exact Quot.sound (InnerAutStep.slide _ _ _))\n    q\n\ndef ulift2To1Bij : CoverBij (ULift.{2} Bool) (ULift.{1} Bool) :=\n  \u27e8fun x => ULift.up x.down, fun y => ULift.up y.down, fun _ => rfl, fun _ => rfl\u27e9\ndef ulift1To0Bij : CoverBij (ULift.{1} Bool) Bool :=\n  \u27e8ULift.down, ULift.up, fun _ => rfl, fun _ => rfl\u27e9\n\n/-- Choice-free (`Quot.sound` only) 3-universe contracted bitorsor Morita composition. -/\ntheorem polymorphic_contracted_bitorsor_morita_composition :\n    (\u2200 {U\u2081 : Type u} {U\u2082 : Type v} {U\u2083 : Type w} (t\u2081\u2082 : TruncInhab (CoverBij U\u2081 U\u2082)),\n      (\u2200 \u03be : CoverBij U\u2081 U\u2083, composeBitorsor (decomposeBitorsor t\u2081\u2082 \u03be) = \u03be) \u2227\n      (\u2200 q : ContractedBitorsor U\u2081 U\u2082 U\u2083, decomposeBitorsor t\u2081\u2082 (composeBitorsor q) = q)) \u2227\n    (\u2200 (\u0393 : ScarGroup) {U\u2081 : Type u} {U\u2082 : Type v} {U\u2083 : Type w}\n      (C\u2081 : WitnessCover \u0393 U\u2081) (C\u2082 : WitnessCover \u0393 U\u2082) (C\u2083 : WitnessCover \u0393 U\u2083)\n      (t\u2081\u2082 : TruncInhab (CoverBij U\u2081 U\u2082)) (g : \u0393.G),\n      (\u2200 q, composeBitorsor (contractedBitorsorAct C\u2081 C\u2082 C\u2083 g q) =\n        bitorsorConjAct C\u2081 C\u2083 g (composeBitorsor q)) \u2227\n      (\u2200 \u03be, decomposeBitorsor t\u2081\u2082 (bitorsorConjAct C\u2081 C\u2083 g \u03be) =\n        contractedBitorsorAct C\u2081 C\u2082 C\u2083 g (decomposeBitorsor t\u2081\u2082 \u03be))) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness across distinct universes `Type 2 \u00d7 Type 1 \u00d7 Type 0`. -/\ntheorem polymorphic_bitorsor_composition_inhabited :\n    let t\u2081\u2082 : TruncInhab (CoverBij (ULift.{2} Bool) (ULift.{1} Bool)) := Quot.mk _ ulift2To1Bij\n    let \u03be : CoverBij (ULift.{2} Bool) Bool := CoverBij.comp ulift1To0Bij ulift2To1Bij\n    composeBitorsor (decomposeBitorsor t\u2081\u2082 \u03be) = \u03be \u2227\n    decomposeBitorsor t\u2081\u2082 (composeBitorsor (Quot.mk _ (ulift1To0Bij, ulift2To1Bij))) =\n      Quot.mk (InnerAutStep (ULift.{2} Bool) (ULift.{1} Bool) Bool)\n        (ulift1To0Bij, ulift2To1Bij) := by\n  have h := polymorphic_contracted_bitorsor_morita_composition.{2, 1, 0}.1\n    (U\u2083 := Bool) (Quot.mk _ ulift2To1Bij)\n  exact \u27e8h.1 (CoverBij.comp ulift1To0Bij ulift2To1Bij),\n    h.2 (Quot.mk _ (ulift1To0Bij, ulift2To1Bij))\u27e9\n"
+    },
+    {
+      "id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Coherent Frame Discriminants and Perfect Simple BA_5 Abelian-Blind Frame Scars",
+      "chapter": "ch06",
+      "section": "6.2",
+      "seq_order": 640,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars",
+      "decl_names": [
+        "HomotopyCRM.Vol3.PolyAbGroup",
+        "HomotopyCRM.Vol3.perm3Parity",
+        "HomotopyCRM.Vol3.frame3Parity",
+        "HomotopyCRM.Vol3.s3DiscGroup",
+        "HomotopyCRM.Vol3.s3DiscCocycle",
+        "HomotopyCRM.Vol3.s3DiscTorsor",
+        "HomotopyCRM.Vol3.A3Sub",
+        "HomotopyCRM.Vol3.A3Sub.perm",
+        "HomotopyCRM.Vol3.a3SubGroup",
+        "HomotopyCRM.Vol3.a3DiscTorsor",
+        "HomotopyCRM.Vol3.isBij5",
+        "HomotopyCRM.Vol3.perm5Parity",
+        "HomotopyCRM.Vol3.isEvenPerm5",
+        "HomotopyCRM.Vol3.Alt5",
+        "HomotopyCRM.Vol3.alt5Act",
+        "HomotopyCRM.Vol3.alt5One",
+        "HomotopyCRM.Vol3.alt5Mul",
+        "HomotopyCRM.Vol3.alt5Inv",
+        "HomotopyCRM.Vol3.alt5ScarGroup",
+        "HomotopyCRM.Vol3.alt5DiscTorsor",
+        "HomotopyCRM.Vol3.alt5List",
+        "HomotopyCRM.Vol3.EvenFrame5",
+        "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar",
+        "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited"
+      ],
+      "spec_hash": "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51",
+      "body_hash": "8948684c94959973cef18e7c68568b13921fc982201338606c7aecc906b2f41e",
+      "grounding_hash": "4dd7258bb82f880b9a4d486d9f83e80faa757c4165ee41165f392670371f3115",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/thm_coherent_discriminant_and_ba5_simple_frame_scar.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively with zero axioms (stratum Emerald; Gate R2 witness discriminant_and_ba5_scar_inhabited): (i) Coherent Frame Discriminant Disc_3(U_3) = Fr_3(U_3)/A_3: defines inversion parity perm3Parity and frame3Parity, the surjective homomorphism s3DiscCocycle : Perm3 -> z2ScarGroup, and its Z2Torsor s3DiscTorsor, proving frame3Parity equivariance, unsplitness of s3DiscTorsor (W_-), and splitting of a3DiscTorsor over A_3 while Fin 3 remains without an A_3-fixed point; (ii) Perfect Simple BA_5 Frame Scar (W_+): constructs the 60-element concrete alternating group Alt5 (as 5-tuples with isEvenPerm5 = true and bool_eq_irrel) and alt5ScarGroup acting faithfully on Fin 5, proves single-commutator perfectness (every g : Alt5 equals u * v * u^{-1} * v^{-1}), deduces that every homomorphism into any universe-polymorphic commutative PolyAbGroup or commutative ScarGroup vanishes identically and every Z2Torsor alt5ScarGroup (including alt5DiscTorsor) splits and is isomorphic to trivZ2Torsor alt5ScarGroup, yet Fin 5 has no Alt5-fixed point, admits no surjection onto Alt5 (5 != 60), and the 60-element regular even frame torsor EvenFrame5 has no Alt5-fixed point.",
+      "lean_signature": "universe u\n/-- Universe-polymorphic abelian group interface (`0` axioms). -/\nstructure PolyAbGroup : Type (u + 1) where\n  Carrier : Type u\n  one : Carrier\n  mul : Carrier \u2192 Carrier \u2192 Carrier\n  inv : Carrier \u2192 Carrier\n  mul_assoc : \u2200 a b c, mul (mul a b) c = mul a (mul b c)\n  one_mul : \u2200 a, mul one a = a\n  mul_one : \u2200 a, mul a one = a\n  inv_mul : \u2200 a, mul (inv a) a = one\n  mul_inv : \u2200 a, mul a (inv a) = one\n  mul_comm : \u2200 a b, mul a b = mul b a\n\nprivate theorem bool_eq_irrel {b : Bool} (h\u2081 h\u2082 : b = true) : h\u2081 = h\u2082 := rfl\nprivate theorem band_t {a b : Bool} (h : (a && b) = true) : a = true \u2227 b = true := by\n  cases a <;> cases b <;> first | exact \u27e8rfl, rfl\u27e9 | exact Bool.noConfusion h\nprivate theorem nat_beq_refl : \u2200 n : Nat, Nat.beq n n = true\n  | 0 => rfl\n  | n + 1 => nat_beq_refl n\nprivate theorem fin_ne {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a \u2260 b := by\n  intro he\n  rw [he, nat_beq_refl] at h\n  exact Bool.noConfusion h\ndef perm3Parity : Perm3 \u2192 Bool\n  | .id | .c012 | .c021 => false\n  | .s01 | .s12 | .s02 => true\ndef frame3Parity (fr : Frame3) : Bool :=\n  Bool.xor (Nat.blt fr.f1.val fr.f0.val)\n    (Bool.xor (Nat.blt fr.f2.val fr.f0.val) (Nat.blt fr.f2.val fr.f1.val))\ndef s3DiscGroup : ScarGroup :=\n  \u27e8Perm3, perm3Mul, .id, perm3Inv,\n   fun a b c => by cases a <;> cases b <;> cases c <;> rfl,\n   fun a => by cases a <;> rfl, fun a => by cases a <;> rfl,\n   fun a => by cases a <;> rfl, fun a => by cases a <;> rfl\u27e9\ndef s3DiscCocycle : GroupCocycle s3DiscGroup z2ScarGroup :=\n  \u27e8perm3Parity, rfl, fun a b => by cases a <;> cases b <;> rfl\u27e9\ndef s3DiscTorsor : Z2Torsor s3DiscGroup := \u27e8s3DiscCocycle\u27e9\ninductive A3Sub : Type where\n  | e0\n  | e1\n  | e2\ndef A3Sub.perm : A3Sub \u2192 Perm3\n  | .e0 => .id\n  | .e1 => .c012\n  | .e2 => .c021\ndef a3SubGroup : ScarGroup where\n  G := A3Sub\n  mul\n    | .e0, b => b\n    | .e1, .e0 => .e1\n    | .e1, .e1 => .e2\n    | .e1, .e2 => .e0\n    | .e2, .e0 => .e2\n    | .e2, .e1 => .e0\n    | .e2, .e2 => .e1\n  one := .e0\n  inv\n    | .e0 => .e0\n    | .e1 => .e2\n    | .e2 => .e1\n  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl\n  one_mul a := by cases a <;> rfl\n  mul_one a := by cases a <;> rfl\n  inv_mul a := by cases a <;> rfl\n  mul_inv a := by cases a <;> rfl\ndef a3DiscTorsor : Z2Torsor a3SubGroup :=\n  \u27e8\u27e8fun a => perm3Parity a.perm, rfl, fun a b => by cases a <;> cases b <;> rfl\u27e9\u27e9\nprivate abbrev f0 : Fin 5 := \u27e80, Nat.zero_lt_succ 4\u27e9\nprivate abbrev f1 : Fin 5 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 3)\u27e9\nprivate abbrev f2 : Fin 5 := \u27e82, by decide\u27e9\nprivate abbrev f3 : Fin 5 := \u27e83, by decide\u27e9\nprivate abbrev f4 : Fin 5 := \u27e84, by decide\u27e9\nprivate abbrev Raw5 : Type := Fin 5 \u00d7 Fin 5 \u00d7 Fin 5 \u00d7 Fin 5 \u00d7 Fin 5\nprivate def allFin5 : List (Fin 5) := [f0, f1, f2, f3, f4]\nprivate theorem fin5_eq (i : Fin 5) : i = f0 \u2228 i = f1 \u2228 i = f2 \u2228 i = f3 \u2228 i = f4 :=\n  match iv : i.val, i.isLt with\n  | 0, _ => Or.inl (Fin.ext iv)\n  | 1, _ => Or.inr (Or.inl (Fin.ext iv))\n  | 2, _ => Or.inr (Or.inr (Or.inl (Fin.ext iv)))\n  | 3, _ => Or.inr (Or.inr (Or.inr (Or.inl (Fin.ext iv))))\n  | 4, _ => Or.inr (Or.inr (Or.inr (Or.inr (Fin.ext iv))))\n  | _ + 5, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 5 _) h)\nprivate theorem mem_allFin5 (x : Fin 5) : x \u2208 allFin5 := by\n  rcases fin5_eq x with rfl | rfl | rfl | rfl | rfl <;>\n    first | exact .head _ | exact .tail _ (.head _) | exact .tail _ (.tail _ (.head _))\n          | exact .tail _ (.tail _ (.tail _ (.head _)))\n          | exact .tail _ (.tail _ (.tail _ (.tail _ (.head _))))\nprivate theorem lall {\u03b1 : Type} {p : \u03b1 \u2192 Bool} :\n    \u2200 {l : List \u03b1}, l.all p = true \u2192 \u2200 a \u2208 l, p a = true\n  | _ :: _, h, _, ha => by\n    have \u27e8hx, ht\u27e9 := band_t h\n    cases ha with\n    | head => exact hx\n    | tail _ hm => exact lall ht _ hm\nprivate theorem lany {\u03b1 : Type} {p : \u03b1 \u2192 Bool} :\n    \u2200 {l : List \u03b1}, l.any p = true \u2192 \u2203 a, a \u2208 l \u2227 p a = true\n  | x :: _, h => by\n    cases hx : p x with\n    | true => exact \u27e8x, .head _, hx\u27e9\n    | false =>\n      rw [List.any_cons, hx] at h\n      let \u27e8a, ha, hp\u27e9 := lany h\n      exact \u27e8a, .tail _ ha, hp\u27e9\nprivate def apply5 (p : Raw5) (k : Fin 5) : Fin 5 :=\n  match k.val with\n  | 0 => p.1\n  | 1 => p.2.1\n  | 2 => p.2.2.1\n  | 3 => p.2.2.2.1\n  | _ => p.2.2.2.2\nprivate def comp5 (p q : Raw5) : Raw5 :=\n  (apply5 p q.1, apply5 p q.2.1, apply5 p q.2.2.1, apply5 p q.2.2.2.1, apply5 p q.2.2.2.2)\nprivate def id5 : Raw5 := (f0, f1, f2, f3, f4)\nprivate def inv5 (p : Raw5) : Raw5 :=\n  let g (k : Fin 5) : Fin 5 :=\n    if Nat.beq p.1.val k.val then f0 else if Nat.beq p.2.1.val k.val then f1\n    else if Nat.beq p.2.2.1.val k.val then f2 else if Nat.beq p.2.2.2.1.val k.val then f3 else f4\n  (g f0, g f1, g f2, g f3, g f4)\ndef isBij5 (a b c d e : Fin 5) : Bool :=\n  !Nat.beq a.val b.val && !Nat.beq a.val c.val && !Nat.beq a.val d.val && !Nat.beq a.val e.val &&\n  !Nat.beq b.val c.val && !Nat.beq b.val d.val && !Nat.beq b.val e.val &&\n  !Nat.beq c.val d.val && !Nat.beq c.val e.val && !Nat.beq d.val e.val\ndef perm5Parity (a b c d e : Fin 5) : Bool :=\n  Bool.xor (Nat.blt b.val a.val) (Bool.xor (Nat.blt c.val a.val) (Bool.xor (Nat.blt d.val a.val)\n  (Bool.xor (Nat.blt e.val a.val) (Bool.xor (Nat.blt c.val b.val) (Bool.xor (Nat.blt d.val b.val)\n  (Bool.xor (Nat.blt e.val b.val) (Bool.xor (Nat.blt d.val c.val)\n  (Bool.xor (Nat.blt e.val c.val) (Nat.blt e.val d.val)))))))))\ndef isEvenPerm5 (a b c d e : Fin 5) : Bool := isBij5 a b c d e && !(perm5Parity a b c d e)\nprivate def isEvenR (p : Raw5) : Bool := isEvenPerm5 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2\nprivate def eq5 (p q : Raw5) : Bool :=\n  Nat.beq p.1.val q.1.val && Nat.beq p.2.1.val q.2.1.val && Nat.beq p.2.2.1.val q.2.2.1.val &&\n  Nat.beq p.2.2.2.1.val q.2.2.2.1.val && Nat.beq p.2.2.2.2.val q.2.2.2.2.val\nprivate theorem eq5_refl (p : Raw5) : eq5 p p = true := by\n  dsimp only [eq5]\n  rw [nat_beq_refl, nat_beq_refl, nat_beq_refl, nat_beq_refl, nat_beq_refl]\n  rfl\nprivate theorem eq5_eq : \u2200 {p q : Raw5}, eq5 p q = true \u2192 p = q\n  | (_, _, _, _, _), (_, _, _, _, _), h => by\n    have \u27e8h4, e5\u27e9 := band_t h\n    have \u27e8h3, e4\u27e9 := band_t h4\n    have \u27e8h2, e3\u27e9 := band_t h3\n    have \u27e8e1, e2\u27e9 := band_t h2\n    exact Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e1))\n      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e2))\n      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e3))\n      (Prod.ext (Fin.ext (Nat.eq_of_beq_eq_true e4)) (Fin.ext (Nat.eq_of_beq_eq_true e5)))))\nprivate def perms5 : List Raw5 :=\n  allFin5.flatMap fun a => allFin5.flatMap fun b =>\n    if Nat.beq a.val b.val then [] else allFin5.flatMap fun c =>\n    if Nat.beq a.val c.val || Nat.beq b.val c.val then [] else allFin5.flatMap fun d =>\n    if Nat.beq a.val d.val || Nat.beq b.val d.val || Nat.beq c.val d.val then [] else\n    allFin5.filterMap fun e => if isEvenPerm5 a b c d e then some (a, b, c, d, e) else none\nprivate def allDist5 : List Raw5 \u2192 Bool\n  | [] => true\n  | x :: xs => (xs.all fun y => !(eq5 x y)) && allDist5 xs\nprivate theorem nodup_of_allDist : \u2200 {l : List Raw5}, allDist5 l = true \u2192 l.Nodup\n  | [], _ => .nil\n  | _ :: _, h => by\n    let \u27e8ha, hb\u27e9 := band_t h\n    refine List.pairwise_cons.mpr \u27e8fun y hy he => ?_, nodup_of_allDist hb\u27e9\n    have ht := lall ha y hy\n    rw [he, eq5_refl] at ht\n    exact Bool.noConfusion ht\nprivate theorem mem_perms5 (p : Raw5) (hp : isEvenR p = true) : p \u2208 perms5 := by\n  rcases p with \u27e8a, b, c, d, e\u27e9\n  have hT : allFin5.all (fun x0 => allFin5.all (fun x1 => allFin5.all (fun x2 =>\n      allFin5.all (fun x3 => allFin5.all (fun x4 =>\n        if isEvenPerm5 x0 x1 x2 x3 x4 then perms5.any (eq5 (x0, x1, x2, x3, x4))\n        else true))))) = true := rfl\n  have hA := lall (lall (lall (lall (lall hT a (mem_allFin5 a)) b (mem_allFin5 b))\n    c (mem_allFin5 c)) d (mem_allFin5 d)) e (mem_allFin5 e)\n  have hp' : isEvenPerm5 a b c d e = true := hp\n  rw [hp'] at hA\n  rcases lany hA with \u27e8q, hq, heq\u27e9\n  rw [eq5_eq heq]\n  exact hq\n/-- Concrete 60-element even permutation group `A\u2085` (`bool_eq_irrel` strict equality). -/\nstructure Alt5 : Type where\n  v0 : Fin 5\n  v1 : Fin 5\n  v2 : Fin 5\n  v3 : Fin 5\n  v4 : Fin 5\n  ok : isEvenPerm5 v0 v1 v2 v3 v4 = true\nprivate def Alt5.toRaw (g : Alt5) : Raw5 := (g.v0, g.v1, g.v2, g.v3, g.v4)\nprivate theorem alt5_ext {a b : Alt5} (h : a.toRaw = b.toRaw) : a = b := by\n  rcases a with \u27e8a0, a1, a2, a3, a4, ha\u27e9\n  rcases b with \u27e8b0, b1, b2, b3, b4, hb\u27e9\n  cases h\n  exact congrArg _ (bool_eq_irrel ha hb)\ndef alt5Act (g : Alt5) (x : Fin 5) : Fin 5 := apply5 g.toRaw x\ndef alt5One : Alt5 := \u27e8f0, f1, f2, f3, f4, rfl\u27e9\ndef alt5Mul (g h : Alt5) : Alt5 :=\n  let r := comp5 g.toRaw h.toRaw\n  \u27e8r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2,\n    lall (lall (rfl : perms5.all (fun x => perms5.all (fun y => isEvenR (comp5 x y))) = true)\n      g.toRaw (mem_perms5 g.toRaw g.ok)) h.toRaw (mem_perms5 h.toRaw h.ok)\u27e9\ndef alt5Inv (g : Alt5) : Alt5 :=\n  let r := inv5 g.toRaw\n  \u27e8r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2,\n    lall (rfl : perms5.all (fun x => isEvenR (inv5 x)) = true)\n      g.toRaw (mem_perms5 g.toRaw g.ok)\u27e9\ndef alt5ScarGroup : ScarGroup :=\n  \u27e8Alt5, alt5Mul, alt5One, alt5Inv,\n   fun a b c => alt5_ext <|\n     have hc : \u2200 p q : Raw5, \u2200 k : Fin 5, apply5 (comp5 p q) k = apply5 p (apply5 q k) :=\n       fun _ _ k => by rcases fin5_eq k with rfl | rfl | rfl | rfl | rfl <;> rfl\n     Prod.ext (hc a.toRaw b.toRaw c.v0) (Prod.ext (hc a.toRaw b.toRaw c.v1)\n       (Prod.ext (hc a.toRaw b.toRaw c.v2) (Prod.ext (hc a.toRaw b.toRaw c.v3)\n         (hc a.toRaw b.toRaw c.v4)))),\n   fun a => alt5_ext <|\n     have hi : \u2200 k : Fin 5, apply5 id5 k = k := fun k => by\n       rcases fin5_eq k with rfl | rfl | rfl | rfl | rfl <;> rfl\n     Prod.ext (hi a.v0) (Prod.ext (hi a.v1) (Prod.ext (hi a.v2) (Prod.ext (hi a.v3) (hi a.v4)))),\n   fun _ => alt5_ext (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl rfl)))),\n   fun a => alt5_ext (eq5_eq (lall\n     (rfl : perms5.all (fun y => eq5 (comp5 (inv5 y) y) id5) = true)\n     a.toRaw (mem_perms5 a.toRaw a.ok))),\n   fun a => alt5_ext (eq5_eq (lall\n     (rfl : perms5.all (fun y => eq5 (comp5 y (inv5 y)) id5) = true)\n     a.toRaw (mem_perms5 a.toRaw a.ok)))\u27e9\nprivate theorem alt5_par_false (g : Alt5) : perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4 = false := by\n  cases hp : perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4 <;>\n    first | rfl | exact Bool.noConfusion (hp \u25b8 (band_t g.ok).2)\ndef alt5DiscTorsor : Z2Torsor alt5ScarGroup :=\n  \u27e8\u27e8fun g => perm5Parity g.v0 g.v1 g.v2 g.v3 g.v4, rfl, fun a b =>\n    (alt5_par_false (alt5Mul a b)).trans\n      (congrArg\u2082 Bool.xor (alt5_par_false a) (alt5_par_false b)).symm\u27e9\u27e9\nprivate def mkAlt5List : \u2200 l : List Raw5, (\u2200 r \u2208 l, isEvenR r = true) \u2192 List Alt5\n  | [], _ => []\n  | r :: rs, h => \u27e8r.1, r.2.1, r.2.2.1, r.2.2.2.1, r.2.2.2.2, h r (.head _)\u27e9 ::\n      mkAlt5List rs (fun x hx => h x (.tail _ hx))\ndef alt5List : List Alt5 := mkAlt5List perms5 (lall (rfl : perms5.all isEvenR = true))\nabbrev EvenFrame5 : Type := Alt5\nprivate def comm5 (u v : Raw5) : Raw5 := comp5 (comp5 u v) (comp5 (inv5 u) (inv5 v))\nprivate def repPairs : List (Raw5 \u00d7 Raw5) := [\n  ((f0,f1,f2,f3,f4),(f0,f1,f2,f3,f4)), ((f0,f2,f3,f1,f4),(f2,f0,f1,f3,f4)),\n  ((f0,f2,f1,f4,f3),(f1,f0,f2,f4,f3)), ((f0,f1,f3,f4,f2),(f3,f2,f0,f4,f1)),\n  ((f0,f1,f4,f2,f3),(f4,f2,f0,f1,f3))]\n\nprivate theorem alt5_comm (g : Alt5) : \u2203 u v : Alt5,\n    g = alt5Mul (alt5Mul u v) (alt5Mul (alt5Inv u) (alt5Inv v)) := by\n  have hOk : perms5.all (fun x => perms5.any (fun h => repPairs.any (fun rp =>\n    eq5 (comm5 (comp5 (comp5 h rp.1) (inv5 h)) (comp5 (comp5 h rp.2) (inv5 h))) x))) =\n    true := rfl\n  have hRp : repPairs.all (fun rp => isEvenR rp.1 && isEvenR rp.2) = true := rfl\n  rcases lany (lall hOk g.toRaw (mem_perms5 g.toRaw g.ok)) with \u27e8hR, hMH, hA\u27e9\n  rcases lany hA with \u27e8\u27e8uR, vR\u27e9, hMR, hEqC\u27e9\n  let \u27e8hU, hV\u27e9 := band_t (lall hRp (uR, vR) hMR)\n  let h0 : Alt5 := \u27e8hR.1, hR.2.1, hR.2.2.1, hR.2.2.2.1, hR.2.2.2.2,\n    lall (rfl : perms5.all isEvenR = true) hR hMH\u27e9\n  exact \u27e8alt5Mul (alt5Mul h0 \u27e8uR.1, uR.2.1, uR.2.2.1, uR.2.2.2.1, uR.2.2.2.2, hU\u27e9) (alt5Inv h0),\n    alt5Mul (alt5Mul h0 \u27e8vR.1, vR.2.1, vR.2.2.1, vR.2.2.2.1, vR.2.2.2.2, hV\u27e9) (alt5Inv h0),\n    alt5_ext (eq5_eq hEqC).symm\u27e9\nprivate theorem alt5_hom_trivial (A : PolyAbGroup.{u}) (\u03c7 : Alt5 \u2192 A.Carrier)\n    (h\u03c7 : \u2200 x y, \u03c7 (alt5Mul x y) = A.mul (\u03c7 x) (\u03c7 y)) (g : Alt5) : \u03c7 g = A.one := by\n  have hC : \u2200 a b c : A.Carrier, A.mul a b = A.mul a c \u2192 b = c := fun a _ _ h => by\n    have h1 := congrArg (A.mul (A.inv a)) h\n    rwa [\u2190 A.mul_assoc, \u2190 A.mul_assoc, A.inv_mul, A.one_mul, A.one_mul] at h1\n  have h1 : \u03c7 alt5One = A.one :=\n    hC (\u03c7 alt5One) _ _ ((h\u03c7 alt5One alt5One).symm.trans\n      ((congrArg \u03c7 (alt5ScarGroup.one_mul alt5One)).trans (A.mul_one _).symm))\n  have hI : \u2200 x, \u03c7 (alt5Inv x) = A.inv (\u03c7 x) := fun x =>\n    hC (\u03c7 x) _ _ ((h\u03c7 x (alt5Inv x)).symm.trans\n      ((congrArg \u03c7 (alt5ScarGroup.mul_inv x)).trans (h1.trans (A.mul_inv _).symm)))\n  rcases alt5_comm g with \u27e8u, v, rfl\u27e9\n  rw [h\u03c7, h\u03c7, h\u03c7, hI u, hI v, A.mul_comm (A.inv (\u03c7 u)) (A.inv (\u03c7 v)),\n      A.mul_assoc, \u2190 A.mul_assoc (\u03c7 v), A.mul_inv, A.one_mul, A.mul_inv]\n/-- Coherent `Disc\u2083` vs. `BA\u2083` and perfect simple `BA\u2085` abelian-blind frame scar theorem. -/\ntheorem coherent_discriminant_and_ba5_simple_frame_scar :\n    ((\u2200 (\u03c3 : Perm3) (fr : Frame3),\n        frame3Parity (actFrame3 \u03c3 fr) = Bool.xor (perm3Parity \u03c3) (frame3Parity fr)) \u2227\n      (\u2203 \u03c3, s3DiscCocycle.c \u03c3 = true) \u2227 (\u2203 \u03c4, s3DiscCocycle.c \u03c4 = false) \u2227\n      \u00ac HasZ2Fixed s3DiscTorsor \u2227 HasZ2Fixed a3DiscTorsor \u2227\n      (\u2200 i : Fin 3, \u2203 a : A3Sub, perm3Act a.perm i \u2260 i)) \u2227\n    (alt5List.length = 60 \u2227 alt5List.Nodup \u2227 \u2200 g : Alt5, g \u2208 alt5List) \u2227\n    (\u2200 g : Alt5, \u2203 u v : Alt5,\n      g = alt5Mul (alt5Mul u v) (alt5Mul (alt5Inv u) (alt5Inv v))) \u2227\n    (\u2200 (A : PolyAbGroup.{u}) (\u03c7 : Alt5 \u2192 A.Carrier),\n      (\u2200 x y, \u03c7 (alt5Mul x y) = A.mul (\u03c7 x) (\u03c7 y)) \u2192 \u2200 g, \u03c7 g = A.one) \u2227\n    (\u2200 (A : ScarGroup), (\u2200 x y, A.mul x y = A.mul y x) \u2192\n      \u2200 \u03c7 : GroupCocycle alt5ScarGroup A, \u2200 g, \u03c7.c g = A.one) \u2227\n    (\u2200 U : Z2Torsor alt5ScarGroup,\n      Nonempty (Z2TorsorIso U (trivZ2Torsor alt5ScarGroup)) \u2227 HasZ2Fixed U) \u2227\n    (HasZ2Fixed alt5DiscTorsor \u2227\n      (\u2200 g h : Alt5, (\u2200 x : Fin 5, alt5Act g x = alt5Act h x) \u2192 g = h) \u2227\n      (\u2200 x : Fin 5, \u2203 g : Alt5, alt5Act g x \u2260 x) \u2227\n      (\u00ac \u2203 f : Fin 5 \u2192 Alt5, \u2200 g : Alt5, \u2203 x : Fin 5, f x = g) \u2227\n      (\u2200 fr : EvenFrame5, \u2203 g : Alt5, alt5Mul g fr \u2260 fr)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `Disc\u2083` separation and `BA\u2085` frame scars. -/\ntheorem discriminant_and_ba5_scar_inhabited :\n    \u00ac HasZ2Fixed s3DiscTorsor \u2227 HasZ2Fixed a3DiscTorsor \u2227 alt5List.length = 60 \u2227\n    HasZ2Fixed alt5DiscTorsor \u2227 (\u2200 fr : EvenFrame5, \u2203 g : Alt5, alt5Mul g fr \u2260 fr) \u2227\n    alt5Act alt5One f0 = f0 := by\n  have h := coherent_discriminant_and_ba5_simple_frame_scar.{0}\n  exact \u27e8h.1.2.2.2.1, h.1.2.2.2.2.1, h.2.1.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl\u27e9\n"
+    },
+    {
+      "id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "theorem",
+      "is_core": true,
+      "cohort": "Cohort I",
+      "title": "Mostowski-Truss C_2 <-> C_4 Tournament Selector and Etale Slice Tournament Dichotomy",
+      "chapter": "ch06",
+      "section": "6.3",
+      "seq_order": 650,
+      "axis": "two_crm",
+      "grounding_tier": "lean_ok",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.SliceTournamentObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol3.isBij4",
+        "HomotopyCRM.Vol3.isEvenPerm4",
+        "HomotopyCRM.Vol3.Perm4",
+        "HomotopyCRM.Vol3.Perm4.apply",
+        "HomotopyCRM.Vol3.Perm4.inv",
+        "HomotopyCRM.Vol3.Alt4",
+        "HomotopyCRM.Vol3.Alt4.toPerm4",
+        "HomotopyCRM.Vol3.Alt4.apply",
+        "HomotopyCRM.Vol3.Tourn4",
+        "HomotopyCRM.Vol3.Tourn4.beats",
+        "HomotopyCRM.Vol3.actTourn4",
+        "HomotopyCRM.Vol3.outdeg4",
+        "HomotopyCRM.Vol3.tournSelect4",
+        "HomotopyCRM.Vol3.Tourn3",
+        "HomotopyCRM.Vol3.Tourn3.beats",
+        "HomotopyCRM.Vol3.actTourn3",
+        "HomotopyCRM.Vol3.cycTourn3",
+        "HomotopyCRM.Vol3.alt4SliceTourn",
+        "HomotopyCRM.Vol3.Tourn5",
+        "HomotopyCRM.Vol3.Tourn5.beats",
+        "HomotopyCRM.Vol3.actTourn5",
+        "HomotopyCRM.Vol3.restrictTourn5To4",
+        "HomotopyCRM.Vol3.embedAlt4InAlt5",
+        "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+        "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+      ],
+      "actual_axioms": [],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited"
+      ],
+      "spec_hash": "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7",
+      "body_hash": "9a190f2a09367ff5d7ff840b066b6e0c050b07ea246f215c7e63bf1862dfcd93",
+      "grounding_hash": "26113f0d81eddb3fd6347ff4b5125b2b288471e5f6c30bd91a1e7e85607e4bb4",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/thm_c2_iff_c4_tournament_retraction_and_slice_dichotomy.toml",
+      "primary_category": "Proved by Lean code",
+      "blueprint_tier": "lean_ok",
+      "witness_scope": "",
+      "statement": "Constructively with zero axioms (stratum Emerald; Gate R2 witness tournament_c2_c4_and_slice_inhabited): (i) Mostowski-Truss C_2 <-> C_4 Equivariant Tournament Selector: defines Perm4 (24 permutations), Alt4 (12 even permutations), Tourn4 (64 irreflexive asymmetric total tournaments on Fin 4 stored as 6 upper-triangle Bool bits), left action actTourn4, and explicit selector tournSelect4 (unique outdegree-3 vertex, else unique outdegree-0 vertex, else the outdegree-2 vertex beating the other outdegree-2 vertex). Proves full Perm4-equivariance tournSelect4 (actTourn4 sigma T) = sigma.apply (tournSelect4 T) and deduces that any subgroup action on Fin 4 preserving a base tournament must fix a vertex, refuting base tournaments over fixed-point-free V_4, C_4, A_4, and S_4; (ii) C_2 =/=> C_3 and Etale Slice Dichotomy: proves Tourn3 admits an A_3-invariant cyclic tournament cycTourn3 while Fin 3 has no A_3-fixed point (refuting any A_3-equivariant selector Tourn3 -> Fin 3), constructs the explicit Alt4-equivariant 1-step etale slice tournament alt4SliceTourn : Fin 4 -> Tourn4 (W_+), refutes any Perm4-equivariant slice map Fin 4 -> Tourn4 (W_-), and proves via tournSelect4 on the embedded Alt4 stabilizer of 0 in Fin 5 that no alt5ScarGroup-equivariant 1-step slice tournament Fin 5 -> Tourn5 exists over BA_5.",
+      "lean_signature": "private theorem bool_irrel_t {b : Bool} (h\u2081 h\u2082 : b = true) : h\u2081 = h\u2082 := rfl\nprivate theorem band_t {a b : Bool} (h : (a && b) = true) : a = true \u2227 b = true := by\n  cases a <;> cases b <;> first | exact \u27e8rfl, rfl\u27e9 | exact Bool.noConfusion h\nprivate theorem nat_beq_refl_t : \u2200 n : Nat, Nat.beq n n = true\n  | 0 => rfl\n  | n + 1 => nat_beq_refl_t n\nprivate theorem fin_ne_t {n : Nat} {a b : Fin n} (h : Nat.beq a.val b.val = false) : a \u2260 b := by\n  intro he\n  rw [he, nat_beq_refl_t] at h\n  exact Bool.noConfusion h\nprivate abbrev t3f0 : Fin 3 := \u27e80, Nat.zero_lt_succ 2\u27e9\nprivate abbrev t3f1 : Fin 3 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 1)\u27e9\nprivate abbrev t3f2 : Fin 3 := \u27e82, by decide\u27e9\nprivate abbrev q0 : Fin 4 := \u27e80, Nat.zero_lt_succ 3\u27e9\nprivate abbrev q1 : Fin 4 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 2)\u27e9\nprivate abbrev q2 : Fin 4 := \u27e82, by decide\u27e9\nprivate abbrev q3 : Fin 4 := \u27e83, by decide\u27e9\nprivate abbrev p0 : Fin 5 := \u27e80, Nat.zero_lt_succ 4\u27e9\nprivate abbrev p1 : Fin 5 := \u27e81, Nat.succ_lt_succ (Nat.zero_lt_succ 3)\u27e9\nprivate abbrev p2 : Fin 5 := \u27e82, by decide\u27e9\nprivate abbrev p3 : Fin 5 := \u27e83, by decide\u27e9\nprivate abbrev p4 : Fin 5 := \u27e84, by decide\u27e9\nprivate def allFin4 : List (Fin 4) := [q0, q1, q2, q3]\nprivate def b2n (b : Bool) : Nat := if b then 1 else 0\nprivate theorem fin3_eq_t (i : Fin 3) : i = t3f0 \u2228 i = t3f1 \u2228 i = t3f2 :=\n  match iv : i.val, i.isLt with\n  | 0, _ => .inl (Fin.ext iv)\n  | 1, _ => .inr (.inl (Fin.ext iv))\n  | 2, _ => .inr (.inr (Fin.ext iv))\n  | _ + 3, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)\nprivate theorem fin4_eq (i : Fin 4) : i = q0 \u2228 i = q1 \u2228 i = q2 \u2228 i = q3 :=\n  match iv : i.val, i.isLt with\n  | 0, _ => .inl (Fin.ext iv)\n  | 1, _ => .inr (.inl (Fin.ext iv))\n  | 2, _ => .inr (.inr (.inl (Fin.ext iv)))\n  | 3, _ => .inr (.inr (.inr (Fin.ext iv)))\n  | _ + 4, h => False.elim (Nat.not_lt_of_le (Nat.le_add_left 4 _) h)\nprivate theorem lall_t {\u03b1 : Type} {p : \u03b1 \u2192 Bool} :\n    \u2200 {l : List \u03b1}, l.all p = true \u2192 \u2200 a \u2208 l, p a = true\n  | _ :: _, h, _, ha => by\n    have \u27e8hx, ht\u27e9 := band_t h\n    cases ha with\n    | head => exact hx\n    | tail _ hm => exact lall_t ht _ hm\nprivate theorem mem_allFin4 (x : Fin 4) : x \u2208 allFin4 := by\n  rcases fin4_eq x with rfl | rfl | rfl | rfl <;>\n    first | exact .head _ | exact .tail _ (.head _) | exact .tail _ (.tail _ (.head _))\n          | exact .tail _ (.tail _ (.tail _ (.head _)))\ndef isBij4 (a b c d : Fin 4) : Bool :=\n  !Nat.beq a.val b.val && !Nat.beq a.val c.val && !Nat.beq a.val d.val &&\n  !Nat.beq b.val c.val && !Nat.beq b.val d.val && !Nat.beq c.val d.val\ndef isEvenPerm4 (a b c d : Fin 4) : Bool :=\n  isBij4 a b c d &&\n  !(Bool.xor (Nat.blt b.val a.val) (Bool.xor (Nat.blt c.val a.val)\n    (Bool.xor (Nat.blt d.val a.val) (Bool.xor (Nat.blt c.val b.val)\n    (Bool.xor (Nat.blt d.val b.val) (Nat.blt d.val c.val))))))\n/-- Symmetric group `S\u2084` represented as 4-tuples with `bool_eq_irrel` strict equality. -/\nstructure Perm4 : Type where\n  v0 : Fin 4\n  v1 : Fin 4\n  v2 : Fin 4\n  v3 : Fin 4\n  ok : isBij4 v0 v1 v2 v3 = true\ndef Perm4.apply (\u03c3 : Perm4) (k : Fin 4) : Fin 4 :=\n  match k.val with\n  | 0 => \u03c3.v0\n  | 1 => \u03c3.v1\n  | 2 => \u03c3.v2\n  | _ => \u03c3.v3\nprivate def inv4Raw (a b c _ k : Fin 4) : Fin 4 :=\n  if Nat.beq a.val k.val then q0 else if Nat.beq b.val k.val then q1\n  else if Nat.beq c.val k.val then q2 else q3\nprivate def perm4Raw : List (Fin 4 \u00d7 Fin 4 \u00d7 Fin 4 \u00d7 Fin 4) := [\n  (q0,q1,q2,q3),(q0,q1,q3,q2),(q0,q2,q1,q3),(q0,q2,q3,q1),(q0,q3,q1,q2),(q0,q3,q2,q1),\n  (q1,q0,q2,q3),(q1,q0,q3,q2),(q1,q2,q0,q3),(q1,q2,q3,q0),(q1,q3,q0,q2),(q1,q3,q2,q0),\n  (q2,q0,q1,q3),(q2,q0,q3,q1),(q2,q1,q0,q3),(q2,q1,q3,q0),(q2,q3,q0,q1),(q2,q3,q1,q0),\n  (q3,q0,q1,q2),(q3,q0,q2,q1),(q3,q1,q0,q2),(q3,q1,q2,q0),(q3,q2,q0,q1),(q3,q2,q1,q0)]\nprivate def mkPerm4List : \u2200 l : List (Fin 4 \u00d7 Fin 4 \u00d7 Fin 4 \u00d7 Fin 4),\n    (\u2200 r \u2208 l, isBij4 r.1 r.2.1 r.2.2.1 r.2.2.2 = true) \u2192 List Perm4\n  | [], _ => []\n  | r :: rs, h => \u27e8r.1, r.2.1, r.2.2.1, r.2.2.2, h r (.head _)\u27e9 ::\n      mkPerm4List rs (fun x hx => h x (.tail _ hx))\nprivate def perm4List : List Perm4 :=\n  mkPerm4List perm4Raw\n    (lall_t (rfl : perm4Raw.all (fun r => isBij4 r.1 r.2.1 r.2.2.1 r.2.2.2) = true))\nprivate theorem perm4_eq {a b : Perm4} (h0 : a.v0 = b.v0) (h1 : a.v1 = b.v1)\n    (h2 : a.v2 = b.v2) (h3 : a.v3 = b.v3) : a = b := by\n  rcases a with \u27e8a0, a1, a2, a3, ha\u27e9\n  rcases b with \u27e8b0, b1, b2, b3, hb\u27e9\n  dsimp only at h0 h1 h2 h3\n  subst h0 h1 h2 h3\n  exact congrArg _ (bool_irrel_t ha hb)\nprivate def eq4 (\u03c4 : Perm4) (a b c d : Fin 4) : Bool :=\n  Nat.beq \u03c4.v0.val a.val && Nat.beq \u03c4.v1.val b.val &&\n  Nat.beq \u03c4.v2.val c.val && Nat.beq \u03c4.v3.val d.val\nprivate theorem mem_perm4List (\u03c3 : Perm4) : \u03c3 \u2208 perm4List := by\n  have hT : allFin4.all (fun a => allFin4.all (fun b => allFin4.all (fun c =>\n    allFin4.all (fun d => if isBij4 a b c d then perm4List.any (fun \u03c4 => eq4 \u03c4 a b c d)\n      else true)))) = true := rfl\n  have hA := lall_t (lall_t (lall_t (lall_t hT \u03c3.v0 (mem_allFin4 _))\n    \u03c3.v1 (mem_allFin4 _)) \u03c3.v2 (mem_allFin4 _)) \u03c3.v3 (mem_allFin4 _)\n  rw [\u03c3.ok] at hA\n  have hFind : \u2200 {l : List Perm4},\n      l.any (fun \u03c4 => eq4 \u03c4 \u03c3.v0 \u03c3.v1 \u03c3.v2 \u03c3.v3) = true \u2192 \u03c3 \u2208 l := fun {l} hl => by\n    induction l with\n    | nil => cases hl\n    | cons \u03c4 _ ih =>\n      cases he : eq4 \u03c4 \u03c3.v0 \u03c3.v1 \u03c3.v2 \u03c3.v3 with\n      | false =>\n        rw [List.any_cons, he] at hl\n        exact .tail _ (ih hl)\n      | true =>\n        have \u27e8h012, h3\u27e9 := band_t he\n        have \u27e8h01, h2\u27e9 := band_t h012\n        have \u27e8h0, h1\u27e9 := band_t h01\n        exact (perm4_eq (Fin.ext (Nat.eq_of_beq_eq_true h0))\n          (Fin.ext (Nat.eq_of_beq_eq_true h1)) (Fin.ext (Nat.eq_of_beq_eq_true h2))\n          (Fin.ext (Nat.eq_of_beq_eq_true h3))) \u25b8 .head _\n  exact hFind hA\ndef Perm4.inv (\u03c3 : Perm4) : Perm4 :=\n  let f := inv4Raw \u03c3.v0 \u03c3.v1 \u03c3.v2 \u03c3.v3\n  \u27e8f q0, f q1, f q2, f q3, lall_t (rfl : perm4List.all (fun \u03c4 =>\n    let g := inv4Raw \u03c4.v0 \u03c4.v1 \u03c4.v2 \u03c4.v3\n    isBij4 (g q0) (g q1) (g q2) (g q3)) = true) \u03c3 (mem_perm4List \u03c3)\u27e9\n/-- Alternating subgroup `A\u2084 \u2286 S\u2084` with `bool_eq_irrel` strict equality. -/\nstructure Alt4 : Type where\n  v0 : Fin 4\n  v1 : Fin 4\n  v2 : Fin 4\n  v3 : Fin 4\n  ok : isEvenPerm4 v0 v1 v2 v3 = true\ndef Alt4.toPerm4 (\u03c3 : Alt4) : Perm4 := \u27e8\u03c3.v0, \u03c3.v1, \u03c3.v2, \u03c3.v3, (band_t \u03c3.ok).1\u27e9\ndef Alt4.apply (\u03c3 : Alt4) (k : Fin 4) : Fin 4 := \u03c3.toPerm4.apply k\nprivate def filterAlt4 : List Perm4 \u2192 List Alt4\n  | [] => []\n  | \u03c4 :: \u03c4s => if h : isEvenPerm4 \u03c4.v0 \u03c4.v1 \u03c4.v2 \u03c4.v3 = true then\n      \u27e8\u03c4.v0, \u03c4.v1, \u03c4.v2, \u03c4.v3, h\u27e9 :: filterAlt4 \u03c4s\n    else filterAlt4 \u03c4s\nprivate def alt4List : List Alt4 := filterAlt4 perm4List\nprivate theorem mem_alt4List (\u03c3 : Alt4) : \u03c3 \u2208 alt4List := by\n  have hGo : \u2200 l : List Perm4, \u03c3.toPerm4 \u2208 l \u2192 \u03c3 \u2208 filterAlt4 l := fun l hl => by\n    induction l with\n    | nil => cases hl\n    | cons _ _ ih =>\n      dsimp only [filterAlt4]\n      split\n      \u00b7 cases hl with\n        | head =>\n          rcases \u03c3 with \u27e8_, _, _, _, ha\u27e9\n          exact Eq.mp (congrArg (\u00b7 \u2208 _) (congrArg (Alt4.mk _ _ _ _) (bool_irrel_t _ ha))) (.head _)\n        | tail _ hm => exact .tail _ (ih hm)\n      \u00b7 rename_i hne\n        cases hl with\n        | head => exact False.elim (hne \u03c3.ok)\n        | tail _ hm => exact ih hm\n  exact hGo perm4List (mem_perm4List \u03c3.toPerm4)\n/-- Irreflexive asymmetric total tournament on `Fin 4` (6 upper-triangle bits). -/\nstructure Tourn4 : Type where\n  e01 : Bool\n  e02 : Bool\n  e03 : Bool\n  e12 : Bool\n  e13 : Bool\n  e23 : Bool\nprivate def Tourn4.upper (T : Tourn4) (i j : Nat) : Bool :=\n  match i, j with\n  | 0, 1 => T.e01\n  | 0, 2 => T.e02\n  | 0, 3 => T.e03\n  | 1, 2 => T.e12\n  | 1, 3 => T.e13\n  | 2, 3 => T.e23\n  | _, _ => false\ndef Tourn4.beats (T : Tourn4) (i j : Fin 4) : Bool :=\n  if Nat.blt i.val j.val then T.upper i.val j.val\n  else if Nat.blt j.val i.val then !(T.upper j.val i.val)\n  else false\ndef actTourn4 (\u03c3 : Perm4) (T : Tourn4) : Tourn4 :=\n  let s := \u03c3.inv\n  \u27e8T.beats (s.apply q0) (s.apply q1), T.beats (s.apply q0) (s.apply q2),\n   T.beats (s.apply q0) (s.apply q3), T.beats (s.apply q1) (s.apply q2),\n   T.beats (s.apply q1) (s.apply q3), T.beats (s.apply q2) (s.apply q3)\u27e9\ndef outdeg4 (T : Tourn4) (i : Fin 4) : Nat :=\n  b2n (T.beats i q0) + b2n (T.beats i q1) + b2n (T.beats i q2) + b2n (T.beats i q3)\n/-- Explicit `Perm4`-equivariant tournament selector realizing `C\u2082 \u21d2 C\u2084`. -/\ndef tournSelect4 (T : Tourn4) : Fin 4 :=\n  let d0 := outdeg4 T q0\n  let d1 := outdeg4 T q1\n  let d2 := outdeg4 T q2\n  let d3 := outdeg4 T q3\n  if Nat.beq d0 3 then q0 else if Nat.beq d1 3 then q1\n  else if Nat.beq d2 3 then q2 else if Nat.beq d3 3 then q3\n  else if Nat.beq d0 0 then q0 else if Nat.beq d1 0 then q1\n  else if Nat.beq d2 0 then q2 else if Nat.beq d3 0 then q3\n  else if Nat.beq d0 2 && Nat.beq d1 2 then (if T.beats q0 q1 then q0 else q1)\n  else if Nat.beq d0 2 && Nat.beq d2 2 then (if T.beats q0 q2 then q0 else q2)\n  else if Nat.beq d0 2 && Nat.beq d3 2 then (if T.beats q0 q3 then q0 else q3)\n  else if Nat.beq d1 2 && Nat.beq d2 2 then (if T.beats q1 q2 then q1 else q2)\n  else if Nat.beq d1 2 && Nat.beq d3 2 then (if T.beats q1 q3 then q1 else q3)\n  else if T.beats q2 q3 then q2 else q3\n/-- Irreflexive asymmetric total tournament on `Fin 3` (3 upper-triangle bits). -/\nstructure Tourn3 : Type where\n  e01 : Bool\n  e02 : Bool\n  e12 : Bool\nprivate def Tourn3.upper (T : Tourn3) (i j : Nat) : Bool :=\n  match i, j with\n  | 0, 1 => T.e01\n  | 0, 2 => T.e02\n  | 1, 2 => T.e12\n  | _, _ => false\ndef Tourn3.beats (T : Tourn3) (i j : Fin 3) : Bool :=\n  if Nat.blt i.val j.val then T.upper i.val j.val\n  else if Nat.blt j.val i.val then !(T.upper j.val i.val)\n  else false\ndef actTourn3 (\u03c3 : Perm3) (T : Tourn3) : Tourn3 :=\n  let s := perm3Inv \u03c3\n  \u27e8T.beats (perm3Act s t3f0) (perm3Act s t3f1), T.beats (perm3Act s t3f0) (perm3Act s t3f2),\n   T.beats (perm3Act s t3f1) (perm3Act s t3f2)\u27e9\ndef cycTourn3 : Tourn3 := \u27e8true, false, true\u27e9\ndef alt4SliceTourn (u : Fin 4) : Tourn4 :=\n  match u.val with\n  | 0 => \u27e8true, true, true, true, false, true\u27e9\n  | 1 => \u27e8false, false, true, true, true, false\u27e9\n  | 2 => \u27e8true, false, false, false, true, true\u27e9\n  | _ => \u27e8false, true, false, false, false, false\u27e9\n/-- Irreflexive asymmetric total tournament on `Fin 5` (10 upper-triangle bits). -/\nstructure Tourn5 : Type where\n  e01 : Bool\n  e02 : Bool\n  e03 : Bool\n  e04 : Bool\n  sub : Tourn4\nprivate def Tourn5.upper (T : Tourn5) (i j : Nat) : Bool :=\n  match i with\n  | 0 =>\n    match j with\n    | 1 => T.e01\n    | 2 => T.e02\n    | 3 => T.e03\n    | 4 => T.e04\n    | _ => false\n  | i' + 1 =>\n    match j with\n    | 0 => false\n    | j' + 1 => T.sub.upper i' j'\ndef Tourn5.beats (T : Tourn5) (i j : Fin 5) : Bool :=\n  if Nat.blt i.val j.val then T.upper i.val j.val\n  else if Nat.blt j.val i.val then !(T.upper j.val i.val)\n  else false\ndef actTourn5 (g : Alt5) (T : Tourn5) : Tourn5 :=\n  let s := alt5Inv g\n  \u27e8T.beats (alt5Act s p0) (alt5Act s p1), T.beats (alt5Act s p0) (alt5Act s p2),\n   T.beats (alt5Act s p0) (alt5Act s p3), T.beats (alt5Act s p0) (alt5Act s p4),\n   \u27e8T.beats (alt5Act s p1) (alt5Act s p2), T.beats (alt5Act s p1) (alt5Act s p3),\n    T.beats (alt5Act s p1) (alt5Act s p4), T.beats (alt5Act s p2) (alt5Act s p3),\n    T.beats (alt5Act s p2) (alt5Act s p4), T.beats (alt5Act s p3) (alt5Act s p4)\u27e9\u27e9\ndef restrictTourn5To4 (T : Tourn5) : Tourn4 := T.sub\nprivate def shift4 (k : Fin 4) : Fin 5 :=\n  match k.val with\n  | 0 => p1\n  | 1 => p2\n  | 2 => p3\n  | _ => p4\ndef embedAlt4InAlt5 (\u03c3 : Alt4) : Alt5 :=\n  \u27e8p0, shift4 \u03c3.v0, shift4 \u03c3.v1, shift4 \u03c3.v2, shift4 \u03c3.v3,\n    lall_t (rfl : alt4List.all (fun \u03c4 =>\n      isEvenPerm5 p0 (shift4 \u03c4.v0) (shift4 \u03c4.v1) (shift4 \u03c4.v2) (shift4 \u03c4.v3)) = true)\n      \u03c3 (mem_alt4List \u03c3)\u27e9\n\n/-- Mostowski-Truss `C\u2082 \u2194 C\u2084` selector, `C\u2082 \u21cf C\u2083`, and \u00e9tale slice tournament dichotomy. -/\ntheorem c2_iff_c4_tournament_retraction_and_slice_dichotomy :\n    (\u2200 (\u03c3 : Perm4) (T : Tourn4), tournSelect4 (actTourn4 \u03c3 T) = \u03c3.apply (tournSelect4 T)) \u2227\n    (\u2200 (\u0393 : ScarGroup) (\u03c1 : \u0393.G \u2192 Perm4) (T : Tourn4),\n      (\u2200 g, actTourn4 (\u03c1 g) T = T) \u2192 \u2203 v : Fin 4, \u2200 g, (\u03c1 g).apply v = v) \u2227\n    (\u00ac \u2203 T : Tourn4,\n      actTourn4 \u27e8q1,q0,q3,q2,rfl\u27e9 T = T \u2227 actTourn4 \u27e8q2,q3,q0,q1,rfl\u27e9 T = T) \u2227\n    (\u00ac \u2203 T : Tourn4, actTourn4 \u27e8q1,q2,q3,q0,rfl\u27e9 T = T) \u2227\n    (\u00ac \u2203 T : Tourn4, \u2200 \u03c3 : Alt4, actTourn4 \u03c3.toPerm4 T = T) \u2227\n    (\u00ac \u2203 T : Tourn4, \u2200 \u03c3 : Perm4, actTourn4 \u03c3 T = T) \u2227\n    ((\u2200 \u03c3 : Perm3, perm3Parity \u03c3 = false \u2192 actTourn3 \u03c3 cycTourn3 = cycTourn3) \u2227\n      (\u2200 i : Fin 3, perm3Act .c012 i \u2260 i) \u2227\n      \u00ac \u2203 sel : Tourn3 \u2192 Fin 3,\n        \u2200 \u03c3 : Perm3, perm3Parity \u03c3 = false \u2192 \u2200 T : Tourn3,\n          sel (actTourn3 \u03c3 T) = perm3Act \u03c3 (sel T)) \u2227\n    (\u2200 (\u03c3 : Alt4) (u : Fin 4),\n      alt4SliceTourn (\u03c3.apply u) = actTourn4 \u03c3.toPerm4 (alt4SliceTourn u)) \u2227\n    (\u00ac \u2203 S : Fin 4 \u2192 Tourn4, \u2200 (\u03c3 : Perm4) (u : Fin 4),\n      S (\u03c3.apply u) = actTourn4 \u03c3 (S u)) \u2227\n    (\u2200 (\u03c3 : Alt4) (T : Tourn5),\n      restrictTourn5To4 (actTourn5 (embedAlt4InAlt5 \u03c3) T) =\n        actTourn4 \u03c3.toPerm4 (restrictTourn5To4 T)) \u2227\n    (\u00ac \u2203 S : Fin 5 \u2192 Tourn5, \u2200 (g : Alt5) (u : Fin 5),\n      S (alt5Act g u) = actTourn5 g (S u)) := by\n  {{LEAN_BODY}}\n\n/-- AST Gate R2 witness inhabiting `tournSelect4`, `cycTourn3`, `alt4SliceTourn`, and `BA\u2085`. -/\ntheorem tournament_c2_c4_and_slice_inhabited :\n    tournSelect4 (alt4SliceTourn q0) = q0 \u2227\n    (\u2200 \u03c3 : Perm3, perm3Parity \u03c3 = false \u2192 actTourn3 \u03c3 cycTourn3 = cycTourn3) \u2227\n    (\u2200 \u03c3 : Alt4, \u2200 u : Fin 4,\n      alt4SliceTourn (\u03c3.apply u) = actTourn4 \u03c3.toPerm4 (alt4SliceTourn u)) \u2227\n    (\u00ac \u2203 S : Fin 5 \u2192 Tourn5, \u2200 (g : Alt5) (u : Fin 5),\n      S (alt5Act g u) = actTourn5 g (S u)) \u2227\n    alt5Act (embedAlt4InAlt5 \u27e8q1, q2, q0, q3, rfl\u27e9) p0 = p0 := by\n  have h := c2_iff_c4_tournament_retraction_and_slice_dichotomy\n  exact \u27e8rfl, h.2.2.2.2.2.2.1.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2, rfl\u27e9\n"
+    },
+    {
+      "id": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "kind": "inline_claim",
+      "is_core": true,
+      "cohort": "Cohort III",
+      "title": "Literature Context: Giraud, Serre, Breen, KMRT, Mostowski, and Truss",
+      "chapter": "ch06",
+      "section": "6.3",
+      "seq_order": 660,
+      "axis": "two_crm",
+      "grounding_tier": "external_theorem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "1cd1143c6ecadc3211061375bce76a3c29317588c73014e50435dc7bfcf3c47a",
+      "body_hash": "2b91f2d3328ae699f41dcd530ca471d79e9933ddd7ab8f58cda7b6e65d1834a7",
+      "grounding_hash": "36896e9ade48c9a0433416f98c5f4663cdddb5f785d9f4993193b1d390b4ee39",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/claim_giraud_serre_mostowski_truss_bitorsors_and_choice.toml",
+      "primary_category": "External theorem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "External Cohort III literature synthesis anchoring \u00a7\u00a76.1-6.3 across six foundational references: Giraud (1971, non-abelian cohomology, bitorsors, and contracted products), Serre (1997, Galois cohomology and inner twisting of automorphism groups), Breen (2006, bitorsors and non-abelian gerbe composition), Knus-Merkurjev-Rost-Tignol (1998, discriminant torsors of degree-n etale algebras), Mostowski (1945, axiom of choice for finite sets and permutation models), and Truss (1973, finite axioms of choice including C_2 <=> C_4 and C_2 =/=> C_3).",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "kind": "problem",
+      "is_core": true,
+      "cohort": "Cohort II",
+      "title": "Open Problem 6.1: Gerbe Band Obstructions H^2(E_0, Z(Aut(U))) and Higher Conway-Guy-Truss C_n Thresholds",
+      "chapter": "ch06",
+      "section": "6.4",
+      "seq_order": 670,
+      "axis": "two_crm",
+      "grounding_tier": "open_problem",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "6c5c28e2c680b61c29a71290fd8a262e3270aafafe47f007ece98980d378c43e",
+      "body_hash": "9be643d3b62b42ed0b554a6ad2ff99878e7b26a79ce8a9aebc385abb89515c5b",
+      "grounding_hash": "e575a875d798928e472ed578c93f74cda39a0068ae0b446b132aeae58727fb44",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/prob_gerbe_band_obstructions_and_higher_cn_tournament_thresholds.toml",
+      "primary_category": "Open problem",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "Open Problem 6.1: Extending Chapter 6's degree-n >= 3 inner-twisted bitorsor composition, abelian-blind BA_5 frame scars, and C_2 <=> C_4 / BA_4 vs. BS_4 & BA_5 slice tournament dichotomy: (1) classify the degree-2 gerbe band obstructions H^2(E_0, Z(Aut^{tw}(U))) arising when local route equivalences in a non-abelian witness bitorsor fail to glue across triple overlaps; (2) formalize and calibrate higher Conway-Guy-Truss finite-choice thresholds (such as C_{2,3} =/=> C_5 via BA_5 and odd-prime cyclic covers) inside constructive 2-CRM witness toposes; and (3) characterize which higher-arity orientation bundles beyond binary tournaments detect non-abelian simple frame scars invisible to all abelian cohomology probes.",
+      "lean_signature": ""
+    },
+    {
+      "id": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "kind": "summary_table",
+      "is_core": true,
+      "cohort": "Cohort IV",
+      "title": "Table 6.1: Chapter 6 & Part III Closing Summary Ledger \u2014 Non-Abelian Bitorsors, Coherent Discriminants, Perfect BA_5 Scars, & Slice Tournaments",
+      "chapter": "ch06",
+      "section": "6.4",
+      "seq_order": 680,
+      "axis": "two_crm",
+      "grounding_tier": "conceptual",
+      "formal_pkg": "none",
+      "stratum": "none",
+      "module": "",
+      "decl_names": [],
+      "actual_axioms": [],
+      "inhabitation_decls": [],
+      "spec_hash": "849c61ace98488a9dc6f1293fa3111085c5b22c6df8e98b168a976e5d2aedbfd",
+      "body_hash": "8a77f8692d906790e0496c274a7f9ac64185b277daef4249efe92b15e3bcec06",
+      "grounding_hash": "b798aa675749b006a09971fc78d1a6bc1f04964fd770ccc440d6a8073670e9ef",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
+      "file_path": "nodes/ch06/tab_ch06_bitorsors_discriminants_tournaments_ledger.toml",
+      "primary_category": "Verified paraphrase container",
+      "blueprint_tier": "none",
+      "witness_scope": "",
+      "statement": "",
+      "lean_signature": ""
+    },
+    {
       "id": "pub:doc:repo-frontdoor",
       "kind": "pub_target",
       "is_core": false,
@@ -2702,8 +3118,8 @@
       "spec_hash": "3146120a800bcac72e774a61178a8e2a3f5a8ee5dad8eac59c1ddac2dd1b67b7",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2731,8 +3147,8 @@
       "spec_hash": "f5c22e62bc9719ef0c33879b65f75b3957ee42b02f8489a573ce838b7e1f6536",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2789,8 +3205,8 @@
       "spec_hash": "775d982fdd3d4ea411deba67cf671776e647c4713d8cd91980ec5a9f1f894b37",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -2803,7 +3219,7 @@
       "kind": "pub_target",
       "is_core": false,
       "cohort": "Publication Sink",
-      "title": "Publication Sink: Standalone Chapter 1-5 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-6 Course Pack PDFs",
       "chapter": "ch00",
       "section": "PUB.5",
       "seq_order": 905,
@@ -2815,7 +3231,7 @@
       "decl_names": [],
       "actual_axioms": [],
       "inhabitation_decls": [],
-      "spec_hash": "a65fa5842f0d2e735f274d59379844c072c3d53fde6ff3e71c3ab4211ecf5f43",
+      "spec_hash": "05d146695cad65c25d30691ed691ab72bc8732a6df150577960d9934efbcdcd6",
       "body_hash": "2702ca9ad80ac1276923b5f3c2646717ea7fb1931155bb8b763ffb62d8e602ab",
       "grounding_hash": "204b86a61d3f41ac1626c999c8f5d9a6c2cbf408d01183a0df5742d3432790cb",
       "taint_status": "CLEAN",
@@ -3770,6 +4186,150 @@
       "metadata": {}
     },
     {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "dst": "pub:pdf:course-packs",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
       "src": "sym:witness-quantale",
       "dst": "ch01:tab:1crm-vs-2crm-and-atg-probe-ledger",
       "fiber": "curriculum",
@@ -3826,6 +4386,18 @@
     {
       "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
       "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "fiber": "curriculum",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
       "fiber": "curriculum",
       "metadata": {}
     },
@@ -4125,6 +4697,24 @@
     },
     {
       "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -4186,6 +4776,24 @@
     {
       "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
       "dst": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
       "fiber": "lean_dep",
       "metadata": {}
     },
@@ -4257,6 +4865,12 @@
     },
     {
       "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -4287,6 +4901,60 @@
     },
     {
       "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "pub:branch:lean-export",
+      "fiber": "lean_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
       "dst": "pub:branch:lean-export",
       "fiber": "lean_dep",
       "metadata": {}
@@ -4766,6 +5434,24 @@
       "metadata": {}
     },
     {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch03:prop:group-free-permutation-frame-scar-s3",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch03:prose:part2-ch03-conservativity-scars-roadmap",
       "dst": "pub:pdf:monograph",
       "fiber": "logical_dep",
@@ -4894,6 +5580,12 @@
     {
       "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
       "dst": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch04:def:coset-section-and-comonadic-scar-orbit",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -5048,6 +5740,30 @@
       "metadata": {}
     },
     {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "ch05:prob:higher-configuration-confk-unwinding-and-borromean-heights",
       "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
@@ -5134,6 +5850,132 @@
     {
       "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
       "dst": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "pub:gh:issues-board",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "dst": "pub:pdf:monograph",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -5276,6 +6118,12 @@
       "metadata": {}
     },
     {
+      "src": "plan:ch06-higher-bitorsors-discriminants",
+      "dst": "pub:web:observatory",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
       "src": "plan:ch07-atg-spectral-wire-scotoma",
       "dst": "plan:ch08-cross-proof-tomography-class-2crm",
       "fiber": "logical_dep",
@@ -5284,6 +6132,12 @@
     {
       "src": "plan:ch07-atg-spectral-wire-scotoma",
       "dst": "pub:doc:repo-frontdoor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "plan:ch07-atg-spectral-wire-scotoma",
+      "dst": "pub:gh:issues-board",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -5404,6 +6258,30 @@
     {
       "src": "vol2:claim:kihara-ew-weihrauch-ltt-duality",
       "dst": "ch02:thm:medvedev-heyting-vs-weihrauch-nonbrouwerian-split",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "logical_dep",
+      "metadata": {}
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
       "fiber": "logical_dep",
       "metadata": {}
     },
@@ -6182,6 +7060,150 @@
       }
     },
     {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+      }
+    },
+    {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor"
+      }
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds"
+      }
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar"
+      }
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+      }
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition"
+      }
+    },
+    {
       "src": "sym:baer-borromean-unwinding",
       "dst": "ch05:claim:baer-luckhardt-mumford-kohlenbach-synthesis",
       "fiber": "notation",
@@ -6251,6 +7273,86 @@
       "fiber": "notation",
       "metadata": {
         "macro_key": "baer-sum"
+      }
+    },
+    {
+      "src": "sym:baer-borromean-unwinding",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "isom-bitorsor"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "contracted-prod"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "inner-aut"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "ba5"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "inner-aut"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "ba5"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "tourn-bundle"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "coh-disc"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "inner-aut"
+      }
+    },
+    {
+      "src": "sym:bitorsors-discriminants-tournaments",
+      "dst": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "fiber": "notation",
+      "metadata": {
+        "macro_key": "contracted-prod"
       }
     },
     {
@@ -6603,6 +7705,22 @@
       "fiber": "notation",
       "metadata": {
         "ref_id": "vol2:claim:kihara-ew-weihrauch-ltt-duality"
+      }
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+      }
+    },
+    {
+      "src": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "notation",
+      "metadata": {
+        "ref_id": "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
       }
     },
     {
@@ -7732,6 +8850,177 @@
         "locked_spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
         "scope_note": "Front-door summary of Choice-free universe-polymorphic quotient Baer exponential splitting"
       }
+    },
+    {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1cd1143c6ecadc3211061375bce76a3c29317588c73014e50435dc7bfcf3c47a",
+        "scope_note": "Roadmap summary of Chapter 6 literature context"
+      }
+    },
+    {
+      "src": "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "1cd1143c6ecadc3211061375bce76a3c29317588c73014e50435dc7bfcf3c47a",
+        "scope_note": "Table 6.1 row for Chapter 6 literature context"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731",
+        "scope_note": "Roadmap summary of inner-twisted automorphism bundles and witness bitorsors"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731",
+        "scope_note": "Table 6.1 row for inner-twisted automorphism bundles and witness bitorsors"
+      }
+    },
+    {
+      "src": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "08d6d1ce579a252d91995118122b423ccece7c6ca9a52163b26e1e5a28c29731",
+        "scope_note": "Front-door summary of inner-twisted automorphism bundles and witness bitorsors"
+      }
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6c5c28e2c680b61c29a71290fd8a262e3270aafafe47f007ece98980d378c43e",
+        "scope_note": "Roadmap summary of Open Problem 6.1"
+      }
+    },
+    {
+      "src": "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "6c5c28e2c680b61c29a71290fd8a262e3270aafafe47f007ece98980d378c43e",
+        "scope_note": "Table 6.1 row for Open Problem 6.1"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7",
+        "scope_note": "Roadmap summary of C_2 <=> C_4 selector, C_2 =/=> C_3, and slice tournament dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7",
+        "scope_note": "Table 6.1 row for C_2 <=> C_4 selector, C_2 =/=> C_3, and slice tournament dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "86efb7438ac36f9acb004552bd5c248e6e312ebaca9e72be52a54767e936efa7",
+        "scope_note": "Front-door summary of C_2 <=> C_4 selector, C_2 =/=> C_3, and slice tournament dichotomy"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51",
+        "scope_note": "Roadmap summary of Disc_3 dichotomy and perfect simple BA_5 frame scars"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51",
+        "scope_note": "Table 6.1 row for Disc_3 dichotomy and perfect simple BA_5 frame scars"
+      }
+    },
+    {
+      "src": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "ce2b68d40428748c50b9650f0c15c433f3a5f831d4d456bd393305834f5f8e51",
+        "scope_note": "Front-door summary of Disc_3 dichotomy and perfect simple BA_5 frame scars"
+      }
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260",
+        "scope_note": "Roadmap summary of global section exactness, S_3 collapse, and BA_3 restoration"
+      }
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260",
+        "scope_note": "Table 6.1 row for global section exactness, S_3 collapse, and BA_3 restoration"
+      }
+    },
+    {
+      "src": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "41ad78ff709958b75a41cca878b1882dfa86cf57f00a6f81a03c3635a5f36260",
+        "scope_note": "Front-door summary of global section exactness, S_3 collapse, and BA_3 restoration"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed",
+        "scope_note": "Roadmap summary of Choice-free 3-universe contracted bitorsor composition"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed",
+        "scope_note": "Table 6.1 row for Choice-free 3-universe contracted bitorsor composition"
+      }
+    },
+    {
+      "src": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "dst": "pub:doc:repo-frontdoor",
+      "fiber": "prose_paraphrase",
+      "metadata": {
+        "locked_spec_hash": "7ad4acd08c80b974753016ef8b676b8f3cc34a4431bf2402d57a5746305a9fed",
+        "scope_note": "Front-door summary of Choice-free 3-universe contracted bitorsor composition"
+      }
     }
   ],
   "work_items": [
@@ -7945,19 +9234,31 @@
       "milestone_num": 6,
       "slice_code": "Ch. 6",
       "target_modules": [
-        "HomotopyCRM.Vol3.HigherBitorsorDiscriminants"
+        "HomotopyCRM.Vol3.NonAbelianWitnessBitorsors",
+        "HomotopyCRM.Vol3.CoherentDiscriminantAndSimpleScars",
+        "HomotopyCRM.Vol3.SliceTournamentObstruction"
       ],
       "deliverable_nodes": [
-        "ch06:thm:inner-twisted-bitorsor-discriminant-a5"
+        "vol2:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+        "sym:bitorsors-discriminants-tournaments",
+        "ch06:prose:part3-ch06-bitorsors-discriminants-roadmap",
+        "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+        "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+        "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+        "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+        "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+        "ch06:claim:giraud-serre-mostowski-truss-bitorsors-and-choice",
+        "ch06:prob:gerbe-band-obstructions-and-higher-cn-tournament-thresholds",
+        "ch06:tab:ch06-bitorsors-discriminants-tournaments-ledger"
       ],
       "guardrails": [
         "degree2_baer_vs_higher_bitorsors",
         "nom_not_iac"
       ],
-      "summary": "North Star I (Hilbert's 24th Problem, Part III): extend 'the area lying between routes' beyond abelian Baer sums to degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors, coherent discriminants Disc(U) = Fr_n(U)/A_n, and A_5/A_4 frame scars.",
-      "status": "ACTIVE",
-      "verified_deliverables": 0,
-      "total_deliverables": 1
+      "summary": "North Star I (Hilbert's 24th Problem, Part III / Ch. 6 Complete, \u00a7\u00a76.1-6.4): Vol. II ghost-scar bridge; symbol registry and Part III closing roadmap; inner-twisted automorphism bundles and witness bitorsors; global-section exactness, S_3 deck collapse, and BA_3 cyclic restoration; Choice-free Amber 3-universe contracted bitorsor Morita composition (Quot.sound); coherent frame discriminants Disc_3 and 60-element single-commutator perfect simple BA_5 abelian-blind frame scars; Mostowski-Truss C_2 <-> C_4 tournament selector, C_2 =/=> C_3, and BA_4 vs. BS_4/BA_5 etale slice tournament dichotomy; 6-citation Cohort III literature grounding, Open Problem 6.1 (auto-synced to GitHub Issues), and Table 6.1 (Course Pack #6 root).",
+      "status": "VERIFIED",
+      "verified_deliverables": 11,
+      "total_deliverables": 11
     },
     {
       "id": "plan:ch07-atg-spectral-wire-scotoma",
@@ -7976,7 +9277,7 @@
         "atg_preprint_scientific_neutrality"
       ],
       "summary": "North Star III (Strassen-Zuiddam-Fritz Quantitative Vergleichsstellensatze): TR_+ -> B semiring probe hierarchy, planar convex-hull wire prices W(S) log_2 q, 3-site Flattening Scotoma, I = Z + G + L robust cut rank, and Smith-factor L_p(M) Stasis under strict scientific neutrality.",
-      "status": "PLANNED",
+      "status": "ACTIVE",
       "verified_deliverables": 0,
       "total_deliverables": 1
     },
@@ -8032,8 +9333,8 @@
       "title": "Publication Sink: Tracked Front-Door Docs (README, PROCESS, ROADMAP, CITATION, llms.txt)",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
-      "cone_hash": "bf665c0e8e57d353dba33254f555ab9fc0364301249861ebacb50c9e79659a97",
-      "pub_status": "CLEAN",
+      "cone_hash": "bb624eb48fb4a427fea4e84464eadb0461b19470ed4ef962bb61bb59b48bd85f",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": []
     },
     {
@@ -8041,8 +9342,8 @@
       "title": "Publication Sink: Glass-Box Interactive Web Observatory & Yoneda AI Capsule (gh-pages)",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "5582334a965386790068091e826c609a257ec9b407fa0ba3a995494559a33d17",
-      "pub_status": "CLEAN",
+      "cone_hash": "60e0c448c922088f077ce49292bfdf439de63111a31aa41d500e7ef8672ebb7a",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -8061,7 +9362,7 @@
       "title": "Publication Sink: Royal Octavo Volume III Monograph PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "7edc9c2a133861aadaefba01c0f6b1b9ead63d4b92cd394725f070c5b4604de8",
+      "cone_hash": "7099d20c0cfe8d21bfe4dd1e6d6f5f4f0e913ff88be6e240f8df7acaaad8f93c",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/crm_vol3_monograph.pdf"
@@ -8072,25 +9373,26 @@
       "title": "Publication Sink: Master Claims & Grounding Ledger PDF",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
-      "cone_hash": "b43f619cd752851197cd1b0f3bb8c42cc01ec4a2bf05a1b1cb7e0a3c89e5f3c0",
-      "pub_status": "CLEAN",
+      "cone_hash": "03b8888a41ed323f2c7a5f22b76e749880dc8726d5ca8f7b6aec90b018babbf1",
+      "pub_status": "ARTIFACT_DIRTY",
       "published_paths": [
         "pdfs/crm_vol3_claims_ledger.pdf"
       ]
     },
     {
       "id": "pub:pdf:course-packs",
-      "title": "Publication Sink: Standalone Chapter 1-5 Course Pack PDFs",
+      "title": "Publication Sink: Standalone Chapter 1-6 Course Pack PDFs",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
-      "cone_hash": "4512e97a9a5e6cc172db312c477390b3332ce92ef2cf9283f531b4dc3069e006",
+      "cone_hash": "6d398f6f257c65096764ec2f0de777fcbd5f49c461b934af1f1ce3fd68c26f92",
       "pub_status": "CLEAN",
       "published_paths": [
         "pdfs/course_pack_ch01_witness_quantales_and_atg.pdf",
         "pdfs/course_pack_ch02_overlap_cocycles_and_dialectica.pdf",
         "pdfs/course_pack_ch03_conservativity_and_choice_scars.pdf",
         "pdfs/course_pack_ch04_lax_comma_and_comonadic_scars.pdf",
-        "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf"
+        "pdfs/course_pack_ch05_baer_cohomology_and_unwinding.pdf",
+        "pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf"
       ]
     },
     {
@@ -8098,7 +9400,7 @@
       "title": "Publication Sink: Standalone lean-export Branch",
       "channel": "lean_export",
       "sensitivity": "lean_only",
-      "cone_hash": "a666b4304ba958eb91839cd4d34f1cce4d0ce7790c3570da6a1bc312ad4eb403",
+      "cone_hash": "acc6d7ba960f84b95270abd28f184c1ad8122ee5e4f43a6d174c350ef48845e4",
       "pub_status": "CLEAN",
       "published_paths": []
     },
@@ -8107,7 +9409,7 @@
       "title": "Publication Sink: GitHub Milestones & Issue Board",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
-      "cone_hash": "a20aac16430458a7e0abd2dbb2e9c5663643c4f97f272a4718c73dac15438e80",
+      "cone_hash": "6e0798c17b498eb47eb687f86fdca9921fc3085bb9f1cbba4f3fc88151b9b116",
       "pub_status": "CLEAN",
       "published_paths": []
     }
@@ -10027,6 +11329,416 @@
       "decl": "HomotopyCRM.Vol3.unsplitExp",
       "node_id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
       "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverBij",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverBij.comp",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverBij.id",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.CoverBij.symm",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.GlobalDeckAut",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.WitnessCover",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.WitnessCover.actInv",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bitorsorConjAct",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bitorsorLeftAct",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.bitorsorRightAct",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.innerAutAct",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.witness_bitorsor_action_laws",
+      "node_id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Alt4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Alt4.apply",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Alt4.toPerm4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Perm4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Perm4.apply",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Perm4.inv",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn3",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn3.beats",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn4.beats",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn5",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Tourn5.beats",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.actTourn3",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.actTourn4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.actTourn5",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt4SliceTourn",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.c2_iff_c4_tournament_retraction_and_slice_dichotomy",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.cycTourn3",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.embedAlt4InAlt5",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.isBij4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.isEvenPerm4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.outdeg4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.restrictTourn5To4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.tournSelect4",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.tournament_c2_c4_and_slice_inhabited",
+      "node_id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.A3Sub",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.A3Sub.perm",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Alt5",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.EvenFrame5",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.PolyAbGroup",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.a3DiscTorsor",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.a3SubGroup",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5Act",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5DiscTorsor",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5Inv",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5List",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5Mul",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5One",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt5ScarGroup",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.coherent_discriminant_and_ba5_simple_frame_scar",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.discriminant_and_ba5_scar_inhabited",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.frame3Parity",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.isBij5",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.isEvenPerm5",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3Parity",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm5Parity",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.s3DiscCocycle",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.s3DiscGroup",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.s3DiscTorsor",
+      "node_id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.Alt3",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3DeckId",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3DeckRot1",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3DeckRot2",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3Fin3Cover",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3ScarGroup",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.alt3ToPerm3",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.degree3_baer_collapse_and_bitorsor_inhabited",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.degree3_untwisted_baer_collapse_and_bitorsor_splitting",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3ScarGroup",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.perm3ToBij",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.s3Fin3Cover",
+      "node_id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ContractedBitorsor",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.InnerAutStep",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.composeBitorsor",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.contractedBitorsorAct",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.decomposeBitorsor",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.polymorphic_bitorsor_composition_inhabited",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.polymorphic_contracted_bitorsor_morita_composition",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ulift1To0Bij",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
+    },
+    {
+      "decl": "HomotopyCRM.Vol3.ulift2To1Bij",
+      "node_id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+      "kind": "lean_decl"
     }
   ],
   "symbols": [
@@ -10035,6 +11747,12 @@
       "node_id": "sym:cocycle-dialectica",
       "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}}",
       "description": "Sheaf of fiberwise covariant witness automorphisms (local gauge group)"
+    },
+    {
+      "macro_key": "ba5",
+      "node_id": "sym:bitorsors-discriminants-tournaments",
+      "latex": "\\ensuremath{\\mathbf{B}A_5}",
+      "description": "Classifying groupoid of the 60-element perfect simple alternating group A_5"
     },
     {
       "macro_key": "baer-sum",
@@ -10061,6 +11779,12 @@
       "description": "Shulman's 2-Chu-Dialectica category of witness-challenge pairings"
     },
     {
+      "macro_key": "coh-disc",
+      "node_id": "sym:bitorsors-discriminants-tournaments",
+      "latex": "\\ensuremath{\\mathrm{Disc}_n}",
+      "description": "Coherent frame discriminant Z/2Z-torsor Fr_n(U)/A_n associated to a degree-n witness cover"
+    },
+    {
       "macro_key": "comonad-ker",
       "node_id": "sym:lax-comonadic-scars",
       "latex": "\\ensuremath{H^0(\\mathcal{E}_0, (p_* p^* G)/G)/H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)}",
@@ -10071,6 +11795,12 @@
       "node_id": "sym:baer-borromean-unwinding",
       "latex": "\\ensuremath{\\mathrm{Conf}_2}",
       "description": "Off-diagonal two-point configuration space supporting involution-invariant gap bounds"
+    },
+    {
+      "macro_key": "contracted-prod",
+      "node_id": "sym:bitorsors-discriminants-tournaments",
+      "latex": "\\ensuremath{\\wedge^{\\underline{\\mathrm{Aut}}}}",
+      "description": "Contracted bitorsor product identifying (psi, alpha o phi) ~ (psi o alpha, phi)"
     },
     {
       "macro_key": "deck-aut",
@@ -10101,6 +11831,12 @@
       "node_id": "sym:conservativity-scars",
       "latex": "\\ensuremath{\\twoheadrightarrow_{\\mathrm{geom}}}",
       "description": "1-conservative geometric surjection of toposes or witness sites"
+    },
+    {
+      "macro_key": "inner-aut",
+      "node_id": "sym:bitorsors-discriminants-tournaments",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Aut}}^{\\mathrm{tw}}}",
+      "description": "Inner-twisted automorphism bundle acting by conjugation g . alpha(x) = g . alpha(g^{-1} . x)"
     },
     {
       "macro_key": "inv-img",
@@ -10185,6 +11921,12 @@
       "node_id": "sym:lax-comonadic-scars",
       "latex": "\\ensuremath{(\\mathcal{E}_{\\mathrm{aux}} \\times_{\\mathcal{E}_0} \\mathcal{E}_{\\mathrm{aux}})}",
       "description": "Symmetric 2-pullback kernel pair collapsing on non-open stalk evaluations"
+    },
+    {
+      "macro_key": "tourn-bundle",
+      "node_id": "sym:bitorsors-discriminants-tournaments",
+      "latex": "\\ensuremath{\\underline{\\mathrm{Tourn}}}",
+      "description": "Bundle of irreflexive asymmetric total tournaments supporting slice orientation probes"
     },
     {
       "macro_key": "trunc-m1",
@@ -10282,9 +12024,9 @@
       "filename": "crm_vol3_monograph.pdf",
       "href": "pdfs/crm_vol3_monograph.pdf",
       "label": "Royal Octavo Monograph",
-      "description": "Volume III Parts I-II & Chapter 5 (Chs. 1\u20135): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p \u2193 p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), degree-2 Baer cohomology, Choice-free polymorphic exponential splitting (OC-3), Borromean BV_4 triads, 2-sock atomic simplicity, Diophantine involution unwinding, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
+      "description": "Volume III Parts I-III Complete (Chs. 1\u20136): witness quantales, Russell's socks 3-antichain, Hilbert-24 truncation dichotomy, quantale Heyting residuation, j-transparency vs. Omega_5 schism, overlap 1-cocycles, 2-Chu-Dialectica pairings, Weihrauch-Medvedev split, four-rung conservativity ladder, split vs. unsplit cut scars, S_3 frame torsors, relative Beth & Diaconescu choice split, four-point poset circle, directed lax comma nerves (p \u2193 p), N^op infinite tower escape (OC-5), universal comonadic Giraud kernels (OC-4 bridge), degree-2 Baer cohomology, Choice-free polymorphic exponential splitting (OC-3), Borromean BV_4 triads, 2-sock atomic simplicity, Diophantine involution unwinding, non-abelian witness bitorsors (n >= 3), 3-universe contracted Morita composition (OC-3), coherent discriminants, perfect simple BA_5 abelian-blind frame scars, C_2 <-> C_4 tournament selector, BA_4 vs. BS_4/BA_5 slice dichotomy, ATG robust cut-rank pincer, 10 guardrails, and Subject Index.",
       "available": true,
-      "size_kb": 699.8
+      "size_kb": 737.0
     },
     {
       "filename": "crm_vol3_claims_ledger.pdf",
@@ -10292,7 +12034,7 @@
       "label": "Master Claims & Grounding Ledger",
       "description": "Cohorts I\u2013IV audit ledger with Gate R2 `_inhabited` witnesses, paraphrase lock matrix, and disjoint Lean 4 declaration census.",
       "available": true,
-      "size_kb": 342.6
+      "size_kb": 346.4
     },
     {
       "filename": "course_pack_ch01_witness_quantales_and_atg.pdf",
@@ -10333,6 +12075,14 @@
       "description": "Chapter 5 (\u00a7\u00a75.1\u20135.4) curriculum-cone extract terminating at Table 5.1 (Degree-2 Baer Cohomology, Choice-Free Exp Splitting, Borromean BV_4 Triads, 2-Sock Simplicity, & Diophantine Unwinding Ledger).",
       "available": true,
       "size_kb": 425.6
+    },
+    {
+      "filename": "course_pack_ch06_bitorsors_discriminants_tournaments.pdf",
+      "href": "pdfs/course_pack_ch06_bitorsors_discriminants_tournaments.pdf",
+      "label": "Standalone Ch. 6 Course Pack",
+      "description": "Chapter 6 & Part III closing (\u00a7\u00a76.1\u20136.4) curriculum-cone extract terminating at Table 6.1 (Non-Abelian Witness Bitorsors, Morita Composition, Coherent Discriminants, Perfect BA_5 Scars, & Slice Tournaments Ledger).",
+      "available": true,
+      "size_kb": 406.3
     }
   ],
   "kernel_tomography": {
@@ -10548,14 +12298,49 @@
         "id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
         "choice_skolem_signatures": [],
         "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch06:def:inner-twisted-aut-and-witness-bitorsor",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch06:thm:c2-iff-c4-tournament-retraction-and-slice-dichotomy",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch06:thm:coherent-discriminant-and-ba5-simple-frame-scar",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "emerald",
+        "id": "ch06:thm:degree3-untwisted-baer-collapse-and-bitorsor-splitting",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
+      },
+      {
+        "unused_structure_projections": [],
+        "stratum": "amber",
+        "id": "ch06:thm:polymorphic-contracted-bitorsor-morita-composition",
+        "choice_skolem_signatures": [],
+        "choice_profile": null
       }
     ],
     "crimson_nodes": 0,
-    "audited_mathlib_nodes": 30
+    "audited_mathlib_nodes": 35
   },
   "transversal_tomography": {
     "schema": "vol3.transversal_tomography.v1",
-    "grid_count": 6,
+    "grid_count": 7,
     "unseparated_pairs_total": 0,
     "grids": [
       {
@@ -12460,6 +14245,175 @@
             "prime_transversals": [],
             "maximal_extents": [],
             "regime": "Provable Scotoma"
+          }
+        ],
+        "missing_touchstone_symptom_vectors": [],
+        "unseparated_pairs": 0
+      },
+      {
+        "grid_id": "ch06_bitorsors_discriminants_tournaments_grid",
+        "title": "Chapter 6 Calibration Grid #7: Non-Abelian Bitorsors, Coherent Discriminants, Perfect BA_5 Scars, & Slice Tournaments",
+        "chapter": "ch06",
+        "file_path": "nodes/matrices/ch06_bitorsors_discriminants_tournaments_grid.toml",
+        "grid_hash": "1d92a59576b58fab5b872bddb77cc42167b880e0cb829975c240e03aa4d16d1c",
+        "probes": [
+          {
+            "id": "UnsplitBaseWitnessScar",
+            "label": "Unsplit Base Witness Scar (No Global Section in U)"
+          },
+          {
+            "id": "NonTrivialGlobalDeckAut",
+            "label": "Non-Trivial Global Equivariant Deck Automorphisms (Aut_Gamma(U) != {id})"
+          },
+          {
+            "id": "SplitCoherentDiscriminant",
+            "label": "Split Coherent Discriminant (Disc_n(U) = Fr_n(U)/A_n Admits Global Section)"
+          },
+          {
+            "id": "VanishingAbelianCohomology",
+            "label": "Vanishing Abelian Cohomology (Hom(Gamma, A) = {1} for All Abelian A)"
+          },
+          {
+            "id": "AdmitsEtaleSliceTournament",
+            "label": "Admits Gamma-Equivariant 1-Step Etale Slice Tournament (U -> Tourn(U))"
+          }
+        ],
+        "touchstones": [
+          {
+            "id": "TrivialSplitThreeCover",
+            "k_ast": 1,
+            "label": "Split 3-Sheeted Cover (1 + 1 + 1) over B{1}",
+            "sat": [
+              "NonTrivialGlobalDeckAut",
+              "SplitCoherentDiscriminant",
+              "VanishingAbelianCohomology",
+              "AdmitsEtaleSliceTournament"
+            ]
+          },
+          {
+            "id": "AbelianCyclicThreeTorsor_BA3",
+            "k_ast": 1,
+            "label": "Cyclic 3-Torsor U_3 = Fin 3 over BA_3 ~= B(Z/3Z)",
+            "sat": [
+              "UnsplitBaseWitnessScar",
+              "NonTrivialGlobalDeckAut",
+              "SplitCoherentDiscriminant",
+              "AdmitsEtaleSliceTournament"
+            ]
+          },
+          {
+            "id": "Degree2SignTorsor_BS3",
+            "k_ast": 1,
+            "label": "Degree-2 Sign Cover U_sgn = Fin 2 over BS_3",
+            "sat": [
+              "UnsplitBaseWitnessScar",
+              "NonTrivialGlobalDeckAut",
+              "AdmitsEtaleSliceTournament"
+            ]
+          },
+          {
+            "id": "NonAbelianFrameCover_BS3",
+            "k_ast": 2,
+            "label": "Standard 3-Element Cover U_3 = Fin 3 over BS_3 (Rigid Deck Group)",
+            "sat": [
+              "UnsplitBaseWitnessScar"
+            ]
+          },
+          {
+            "id": "TetrahedralAlternatingCover_BA4",
+            "k_ast": 2,
+            "label": "Tetrahedral Cover U_4 = Fin 4 over BA_4 (Oriented BC_3 Slice Tournament)",
+            "sat": [
+              "UnsplitBaseWitnessScar",
+              "SplitCoherentDiscriminant",
+              "AdmitsEtaleSliceTournament"
+            ]
+          },
+          {
+            "id": "IcosahedralPerfectSimpleCover_BA5",
+            "k_ast": 2,
+            "label": "Icosahedral Cover U_5 = Fin 5 over Perfect Simple BA_5",
+            "sat": [
+              "UnsplitBaseWitnessScar",
+              "SplitCoherentDiscriminant",
+              "VanishingAbelianCohomology"
+            ]
+          }
+        ],
+        "specific_gravity": [
+          {
+            "touchstone_id": "AbelianCyclicThreeTorsor_BA3",
+            "label": "Cyclic 3-Torsor U_3 = Fin 3 over BA_3 ~= B(Z/3Z)",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "Degree2SignTorsor_BS3",
+            "label": "Degree-2 Sign Cover U_sgn = Fin 2 over BS_3",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "TrivialSplitThreeCover",
+            "label": "Split 3-Sheeted Cover (1 + 1 + 1) over B{1}",
+            "minimal_cuts": 0,
+            "k_ast": 1,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "IcosahedralPerfectSimpleCover_BA5",
+            "label": "Icosahedral Cover U_5 = Fin 5 over Perfect Simple BA_5",
+            "minimal_cuts": 0,
+            "k_ast": 2,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "NonAbelianFrameCover_BS3",
+            "label": "Standard 3-Element Cover U_3 = Fin 3 over BS_3 (Rigid Deck Group)",
+            "minimal_cuts": 0,
+            "k_ast": 2,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          },
+          {
+            "touchstone_id": "TetrahedralAlternatingCover_BA4",
+            "label": "Tetrahedral Cover U_4 = Fin 4 over BA_4 (Oriented BC_3 Slice Tournament)",
+            "minimal_cuts": 0,
+            "k_ast": 2,
+            "sg_exact": "0/1",
+            "sg_float": 0.0,
+            "cut_implications": []
+          }
+        ],
+        "implications": [
+          {
+            "id": "imp_vanishing_abelian_to_split_disc",
+            "premises": [
+              "VanishingAbelianCohomology"
+            ],
+            "conclusion": "SplitCoherentDiscriminant",
+            "description": "Universal Horn law: vanishing abelian cohomology Hom(Gamma, A) = {1} kills the Z/2Z-valued sign homomorphism and forces the coherent discriminant Disc_n(U) to split",
+            "core_K": [
+              "TrivialSplitThreeCover",
+              "IcosahedralPerfectSimpleCover_BA5"
+            ],
+            "defects_W": [],
+            "valid_candidate_probes": [],
+            "hyperedges": [],
+            "prime_transversals": [],
+            "maximal_extents": [],
+            "regime": "Vacuous / Already Valid"
           }
         ],
         "missing_touchstone_symptom_vectors": [],
