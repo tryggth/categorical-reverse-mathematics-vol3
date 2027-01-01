@@ -724,6 +724,145 @@
       "inhabitation_decls": [
         "HomotopyCRM.Vol3.comonadic_kernel_and_bridge_inhabited"
       ]
+    },
+    {
+      "id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "definition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.z2ScarGroup",
+        "HomotopyCRM.Vol3.Z2Torsor",
+        "HomotopyCRM.Vol3.Z2Torsor.act",
+        "HomotopyCRM.Vol3.HasZ2Fixed",
+        "HomotopyCRM.Vol3.Z2TorsorHom",
+        "HomotopyCRM.Vol3.Z2TorsorIso",
+        "HomotopyCRM.Vol3.trivZ2Torsor",
+        "HomotopyCRM.Vol3.z2RegularTorsor",
+        "HomotopyCRM.Vol3.baerSum",
+        "HomotopyCRM.Vol3.BaerBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorAct",
+        "HomotopyCRM.Vol3.bitorsorToBaer",
+        "HomotopyCRM.Vol3.baerToBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorId",
+        "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor"
+      ],
+      "inhabitation_decls": []
+    },
+    {
+      "id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "proposition",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.twoSocksAuxCover",
+        "HomotopyCRM.Vol3.twoSocksCocycle",
+        "HomotopyCRM.Vol3.coverR",
+        "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+        "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+        "ch05:thm:borromean-klein-four-witness-synthesis"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+      ]
+    },
+    {
+      "id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.v4ScarGroup",
+        "HomotopyCRM.Vol3.torsorR",
+        "HomotopyCRM.Vol3.torsorB",
+        "HomotopyCRM.Vol3.torsorRB",
+        "HomotopyCRM.Vol3.z2CubeScarGroup",
+        "HomotopyCRM.Vol3.torsorE1",
+        "HomotopyCRM.Vol3.torsorE2",
+        "HomotopyCRM.Vol3.torsorE3",
+        "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+        "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:thm:borromean-klein-four-witness-synthesis"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+      ]
+    },
+    {
+      "id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol3.OffDiagInv",
+        "HomotopyCRM.Vol3.GapRepel",
+        "HomotopyCRM.Vol3.gap_repel_card_bound",
+        "HomotopyCRM.Vol3.natDist",
+        "HomotopyCRM.Vol3.twinFlip",
+        "HomotopyCRM.Vol3.twinGapMetric",
+        "HomotopyCRM.Vol3.FirstHitTwin",
+        "HomotopyCRM.Vol3.bucket2",
+        "HomotopyCRM.Vol3.firstHitGapRepel",
+        "HomotopyCRM.Vol3.escapeStream",
+        "HomotopyCRM.Vol3.hasHitBelow",
+        "HomotopyCRM.Vol3.decideSigma01",
+        "HomotopyCRM.Vol3.diagonal_involution_descent_and_diophantine_gap",
+        "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch05:thm:diagonal-involution-descent-and-diophantine-gap"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited"
+      ]
+    },
+    {
+      "id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "theorem",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol3.Deg2InvolType",
+        "HomotopyCRM.Vol3.Deg2Act",
+        "HomotopyCRM.Vol3.DiagInvStep",
+        "HomotopyCRM.Vol3.BaerQuot",
+        "HomotopyCRM.Vol3.TruncInhab",
+        "HomotopyCRM.Vol3.splitExp",
+        "HomotopyCRM.Vol3.unsplitExp",
+        "HomotopyCRM.Vol3.baerQuotAct",
+        "HomotopyCRM.Vol3.uliftBoolDeg2",
+        "HomotopyCRM.Vol3.boolDeg2",
+        "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+        "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "allowed_ancestors": [
+        "ch04:def:coset-section-and-comonadic-scar-orbit",
+        "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+        "ch05:thm:polymorphic-quotient-baer-exponential-splitting"
+      ],
+      "inhabitation_decls": [
+        "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+      ]
     }
   ]
 }

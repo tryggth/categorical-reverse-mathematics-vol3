@@ -3,7 +3,7 @@
   "working_title": "Categorical Reverse Mathematics \u2014 Volume III",
   "working_subtitle": "Proof-Level Cohomology, Cut-Elimination Scars, and Quantitative Proof Tomography",
   "title_locked": false,
-  "version": "0.5.0-ch04",
+  "version": "0.6.0-ch05",
   "lean_toolchain": "leanprover/lean4:v4.28.0",
   "vol1_concept_doi": "10.5281/zenodo.24238086",
   "vol1_pinned_head": "61de48cd",
@@ -13,7 +13,10 @@
     "HomotopyCRM.EmeraldInt"
   ],
   "emitted_modules": [
+    "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
     "HomotopyCRM.Vol3.BoundarySharpness",
+    "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+    "HomotopyCRM.Vol3.DiophantineInvolutionUnwinding",
     "HomotopyCRM.Vol3.DirectedLaxCommaDescent",
     "HomotopyCRM.Vol3.OverlapCocycleObstruction",
     "HomotopyCRM.Vol3.PosetCircleSymmetricCollapse",
@@ -28,7 +31,7 @@
     "HomotopyCRM.Vol3.WeihrauchMedvedevBifurcation",
     "HomotopyCRM.Vol3.WitnessTruncationBridge"
   ],
-  "formal_node_count": 25,
+  "formal_node_count": 30,
   "formal_nodes": [
     {
       "id": "ch01:def:upper-set-residuum-quantale",
@@ -681,6 +684,129 @@
       "expected_axioms": [],
       "spec_hash": "53576257816f2ad4cc83aebcb080213731fded29932b20e5768b8481afdf7f34",
       "body_hash": "1f1c9e36bf89fc75dda30c79498dcbf352e1feaed5419d58dd2b20b1f8dc0991"
+    },
+    {
+      "id": "ch05:def:degree2-involutive-cover-and-baer-bitorsor",
+      "kind": "definition",
+      "title": "Degree-2 Z/2Z-Torsors, Baer Bitorsors Isom_(E_0)(U_1, U_2), and Hilbert-24 Self-Cancellation",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+      "decl_names": [
+        "HomotopyCRM.Vol3.z2ScarGroup",
+        "HomotopyCRM.Vol3.Z2Torsor",
+        "HomotopyCRM.Vol3.Z2Torsor.act",
+        "HomotopyCRM.Vol3.HasZ2Fixed",
+        "HomotopyCRM.Vol3.Z2TorsorHom",
+        "HomotopyCRM.Vol3.Z2TorsorIso",
+        "HomotopyCRM.Vol3.trivZ2Torsor",
+        "HomotopyCRM.Vol3.z2RegularTorsor",
+        "HomotopyCRM.Vol3.baerSum",
+        "HomotopyCRM.Vol3.BaerBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorAct",
+        "HomotopyCRM.Vol3.bitorsorToBaer",
+        "HomotopyCRM.Vol3.baerToBitorsor",
+        "HomotopyCRM.Vol3.baerBitorsorId",
+        "HomotopyCRM.Vol3.baer_bitorsor_and_group_laws"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "e199af42e19b0d9ad810831b176f6de641c7bb300fcdc0abdf51bdd8935f415b",
+      "body_hash": "e94c6e6345b66552bbbb48ec6c59fc9945e42606d07e9c7b0427adab926d7139"
+    },
+    {
+      "id": "ch05:thm:polymorphic-quotient-baer-exponential-splitting",
+      "kind": "theorem",
+      "title": "Choice-Free Universe-Polymorphic Quotient Baer Exponential Splitting (OC-3)",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol3.Degree2BaerProofCohomology",
+      "decl_names": [
+        "HomotopyCRM.Vol3.Deg2InvolType",
+        "HomotopyCRM.Vol3.Deg2Act",
+        "HomotopyCRM.Vol3.DiagInvStep",
+        "HomotopyCRM.Vol3.BaerQuot",
+        "HomotopyCRM.Vol3.TruncInhab",
+        "HomotopyCRM.Vol3.splitExp",
+        "HomotopyCRM.Vol3.unsplitExp",
+        "HomotopyCRM.Vol3.baerQuotAct",
+        "HomotopyCRM.Vol3.uliftBoolDeg2",
+        "HomotopyCRM.Vol3.boolDeg2",
+        "HomotopyCRM.Vol3.polymorphic_quotient_baer_exponential_splitting",
+        "HomotopyCRM.Vol3.polymorphic_baer_exp_splitting_inhabited"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "spec_hash": "51deacaf1b9f74d164d2d0fd4fc9d6105106bb63f13005120384aa44a366c4ba",
+      "body_hash": "fef14cc30c9c232a4c278a65376e3d01dfd5dd2ad44621d5f619ecc20d3b6ce9"
+    },
+    {
+      "id": "ch05:thm:borromean-klein-four-witness-synthesis",
+      "kind": "theorem",
+      "title": "Borromean Klein-Four BV_4 Witness Synthesis vs. Odd 3-Copy and Rank-3 Controls",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.v4ScarGroup",
+        "HomotopyCRM.Vol3.torsorR",
+        "HomotopyCRM.Vol3.torsorB",
+        "HomotopyCRM.Vol3.torsorRB",
+        "HomotopyCRM.Vol3.z2CubeScarGroup",
+        "HomotopyCRM.Vol3.torsorE1",
+        "HomotopyCRM.Vol3.torsorE2",
+        "HomotopyCRM.Vol3.torsorE3",
+        "HomotopyCRM.Vol3.borromean_klein_four_witness_synthesis",
+        "HomotopyCRM.Vol3.borromean_klein_four_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "776b0072593e9ff41b19e348e125b09366d8e9a2a609fe06dec1d7fe6ad50b84",
+      "body_hash": "9c8765c9762fe9e5fc6d974121984c522adeac1f64a43f993ed7b2fc87c036e1"
+    },
+    {
+      "id": "ch05:prop:russell-two-socks-atomic-simplicity-vs-index",
+      "kind": "proposition",
+      "title": "Atomic Simplicity of the 2-Sock Oracle on Degree-2 Scars vs. V_4 Stabilizer-Parity Obstruction",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.BorromeanTriadAndSockSimplicity",
+      "decl_names": [
+        "HomotopyCRM.Vol3.twoSocksAuxCover",
+        "HomotopyCRM.Vol3.twoSocksCocycle",
+        "HomotopyCRM.Vol3.coverR",
+        "HomotopyCRM.Vol3.russell_two_socks_atomic_simplicity_vs_index",
+        "HomotopyCRM.Vol3.russell_two_socks_simplicity_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "a9d10348963cb6fd6573f4eb8acd27f97b13fcec4e3dcc5a29402a320a65a220",
+      "body_hash": "36ea6125e28b7f8000d9d894241354332ee6bce0f6b5946a5caf27712996d161"
+    },
+    {
+      "id": "ch05:thm:diagonal-involution-descent-and-diophantine-gap",
+      "kind": "theorem",
+      "title": "Diagonal Involution Descent, Off-Diagonal Gap Repulsion, and Sigma^0_1-LEM Reversal of Max-Height Bounds",
+      "formal_pkg": "mathlib_vol3",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol3.DiophantineInvolutionUnwinding",
+      "decl_names": [
+        "HomotopyCRM.Vol3.OffDiagInv",
+        "HomotopyCRM.Vol3.GapRepel",
+        "HomotopyCRM.Vol3.gap_repel_card_bound",
+        "HomotopyCRM.Vol3.natDist",
+        "HomotopyCRM.Vol3.twinFlip",
+        "HomotopyCRM.Vol3.twinGapMetric",
+        "HomotopyCRM.Vol3.FirstHitTwin",
+        "HomotopyCRM.Vol3.bucket2",
+        "HomotopyCRM.Vol3.firstHitGapRepel",
+        "HomotopyCRM.Vol3.escapeStream",
+        "HomotopyCRM.Vol3.hasHitBelow",
+        "HomotopyCRM.Vol3.decideSigma01",
+        "HomotopyCRM.Vol3.diagonal_involution_descent_and_diophantine_gap",
+        "HomotopyCRM.Vol3.diophantine_involution_unwinding_inhabited"
+      ],
+      "expected_axioms": [],
+      "spec_hash": "60c8a77b617ca71ce3ffa2425e9db68ef69dd4d52bee9503759c585933fccc15",
+      "body_hash": "1d6ab7c16c9ad0c0b7f67a146e79505819d1840376a27d711fe0bb028f81117b"
     }
   ]
 }
